@@ -53,7 +53,7 @@
  "issingle": 0, 
  "istable": 0, 
  "max_attachments": 0, 
- "modified": "2018-01-15 23:35:26.099230", 
+ "modified": "2018-01-23 20:12:28.430469", 
  "modified_by": "Administrator", 
  "module": "Construction Management", 
  "name": "Steering", 
@@ -83,10 +83,11 @@
  ], 
  "quick_entry": 1, 
  "read_only": 0, 
- "read_only_onload": 0, 
- "show_name_in_global_search": 0, 
+ "read_only_onload": 1, 
+ "show_name_in_global_search": 1, 
  "sort_field": "modified", 
  "sort_order": "DESC", 
+ "title_field": "steering", 
  "track_changes": 1, 
  "track_seen": 0
 }
