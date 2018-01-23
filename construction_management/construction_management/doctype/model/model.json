@@ -3,6 +3,7 @@
  "allow_guest_to_view": 0, 
  "allow_import": 0, 
  "allow_rename": 0, 
+ "autoname": "field:model_name", 
  "beta": 0, 
  "creation": "2018-01-15 23:38:36.019520", 
  "custom": 0, 
@@ -98,7 +99,7 @@
    "read_only": 0, 
    "remember_last_selected_value": 0, 
    "report_hide": 0, 
-   "reqd": 0, 
+   "reqd": 1, 
    "search_index": 0, 
    "set_only_once": 0, 
    "unique": 0
@@ -218,7 +219,7 @@
    "read_only": 0, 
    "remember_last_selected_value": 0, 
    "report_hide": 0, 
-   "reqd": 0, 
+   "reqd": 1, 
    "search_index": 0, 
    "set_only_once": 0, 
    "unique": 0
@@ -309,7 +310,7 @@
    "read_only": 0, 
    "remember_last_selected_value": 0, 
    "report_hide": 0, 
-   "reqd": 0, 
+   "reqd": 1, 
    "search_index": 0, 
    "set_only_once": 0, 
    "unique": 0
@@ -340,7 +341,7 @@
    "read_only": 0, 
    "remember_last_selected_value": 0, 
    "report_hide": 0, 
-   "reqd": 0, 
+   "reqd": 1, 
    "search_index": 0, 
    "set_only_once": 0, 
    "unique": 0
@@ -352,7 +353,7 @@
    "collapsible": 0, 
    "columns": 0, 
    "fieldname": "brake", 
-   "fieldtype": "Data", 
+   "fieldtype": "Link", 
    "hidden": 0, 
    "ignore_user_permissions": 0, 
    "ignore_xss_filter": 0, 
@@ -371,7 +372,7 @@
    "read_only": 0, 
    "remember_last_selected_value": 0, 
    "report_hide": 0, 
-   "reqd": 0, 
+   "reqd": 1, 
    "search_index": 0, 
    "set_only_once": 0, 
    "unique": 0
@@ -620,7 +621,6 @@
  "has_web_view": 0, 
  "hide_heading": 0, 
  "hide_toolbar": 0, 
- "icon": "fa fa-tag", 
  "idx": 0, 
  "image_view": 0, 
  "in_create": 0, 
@@ -628,15 +628,11 @@
  "issingle": 0, 
  "istable": 0, 
  "max_attachments": 0, 
-<<<<<<< HEAD
- "modified": "2018-01-23 20:35:15.517581", 
-=======
- "modified": "2018-01-22 22:50:24.453300", 
->>>>>>> dc22cb0effd8a97f8c05c8b07447efa3040458e5
+ "modified": "2018-01-23 23:23:45.796731", 
  "modified_by": "Administrator", 
  "module": "Construction Management", 
  "name": "Model", 
- "name_case": "", 
+ "name_case": "Title Case", 
  "owner": "Administrator", 
  "permissions": [
   {
@@ -662,8 +658,8 @@
  ], 
  "quick_entry": 1, 
  "read_only": 0, 
- "read_only_onload": 1, 
- "show_name_in_global_search": 1, 
+ "read_only_onload": 0, 
+ "show_name_in_global_search": 0, 
  "sort_field": "modified", 
  "sort_order": "DESC", 
  "title_field": "model_name", 
