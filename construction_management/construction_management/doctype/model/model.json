@@ -628,7 +628,11 @@
  "issingle": 0, 
  "istable": 0, 
  "max_attachments": 0, 
+<<<<<<< HEAD
  "modified": "2018-01-23 20:35:15.517581", 
+=======
+ "modified": "2018-01-22 22:50:24.453300", 
+>>>>>>> dc22cb0effd8a97f8c05c8b07447efa3040458e5
  "modified_by": "Administrator", 
  "module": "Construction Management", 
  "name": "Model", 
