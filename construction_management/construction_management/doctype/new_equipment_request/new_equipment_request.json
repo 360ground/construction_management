@@ -63,6 +63,7 @@
    "length": 0, 
    "no_copy": 0, 
    "options": "Equipment Profile", 
+
    "permlevel": 0, 
    "precision": "", 
    "print_hide": 0, 
@@ -866,7 +867,10 @@
  "issingle": 0, 
  "istable": 0, 
  "max_attachments": 0, 
+
  "modified": "2018-01-24 10:04:06.138531", 
+
+
  "modified_by": "Administrator", 
  "module": "Construction Management", 
  "name": "New Equipment Request", 
