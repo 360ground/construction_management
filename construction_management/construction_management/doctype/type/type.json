@@ -54,7 +54,7 @@
  "issingle": 0, 
  "istable": 0, 
  "max_attachments": 0, 
- "modified": "2018-01-23 20:59:10.983727", 
+ "modified": "2018-01-24 02:27:29.173596", 
  "modified_by": "Administrator", 
  "module": "Construction Management", 
  "name": "Type", 
@@ -88,6 +88,7 @@
  "show_name_in_global_search": 0, 
  "sort_field": "modified", 
  "sort_order": "DESC", 
+ "title_field": "type", 
  "track_changes": 1, 
  "track_seen": 0
 }

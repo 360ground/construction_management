@@ -629,8 +629,7 @@
  "issingle": 0, 
  "istable": 0, 
  "max_attachments": 0, 
-
- "modified": "2018-01-23 22:08:25.407320", 
+ "modified": "2018-01-24 02:26:04.183989", 
  "modified_by": "Administrator", 
  "module": "Construction Management", 
  "name": "Model", 
@@ -660,14 +659,9 @@
  ], 
  "quick_entry": 1, 
  "read_only": 0, 
-<<<<<<< HEAD
- "read_only_onload": 0, 
- "show_name_in_global_search": 0, 
-=======
  "read_only_onload": 1, 
  "search_fields": "model_name, equipment_type, maker", 
  "show_name_in_global_search": 1, 
->>>>>>> 85a14ad9013b2249a93ebc0de319af970123b4cb
  "sort_field": "modified", 
  "sort_order": "DESC", 
  "title_field": "model_name", 
