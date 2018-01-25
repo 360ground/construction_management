@@ -72,8 +72,8 @@ def get_data():
 			"items": [
 				{
 					"type": "doctype",
-					"name": "Equipment",
-					"label": _("Equipment"),
+					"name": "Equipment Profile",
+					"label": _("Equipment Profile"),
 				},
 				{
 					"type": "doctype",
@@ -82,12 +82,7 @@ def get_data():
 				},
 				{
 					"type": "doctype",
-					"name": "Equipment Profile",
-					"label": _("Equipment Profile"),
-				},
-				{
-					"type": "doctype",
-					"name": "Equipment Request",
+					"name": "New Equipment Request",
 					"label": _("Equipment Request"),
 				},
 				{
@@ -102,9 +97,35 @@ def get_data():
 				},
 				{
 					"type": "doctype",
-					"name": "Equipment Type",
+					"name": "Type",
 					"label": _("Type"),
 				},
+				{
+					"type": "doctype",
+					"name": "Maker",
+					"label": _("Maker"),
+				},
+				{
+                                        "type": "doctype",
+                                        "name": "Steering",
+                                        "label": _("Steering"),
+                                },
+				{
+                                        "type": "doctype",
+                                        "name": "Tyres",
+                                        "label": _("Tyres"),
+                                },
+				{
+                                        "type": "doctype",
+                                        "name": "Brake",
+                                        "label": _("Brake"),
+                                },
+				{
+                                        "type": "doctype",
+                                        "name": "Contract",
+                                        "label": _("Contract"),
+                                }
+
 			]
 		},
 		{
