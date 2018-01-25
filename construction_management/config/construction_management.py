@@ -5,6 +5,31 @@ from frappe import _
 def get_data():
 	return [
 		{
+			"label": _("Operation"),
+			"items": [
+				{
+					"type": "doctype",
+					"name": "Construction Project",
+					"label": _("Project")
+				},
+				{
+					"type": "doctype",
+					"name": "Series",
+					"label": _("Series")
+				},
+				{
+					"type": "doctype",
+					"name": "Activity Item Group",
+					"label": _("Activity Group")
+				},
+				{
+					"type": "doctype",
+					"name": "Activity Item",
+					"label": _("Activity")
+				}
+			]
+		},
+		{
 			"label": _("Bidding"),
 			"items": [
 				{
@@ -106,25 +131,25 @@ def get_data():
 					"label": _("Maker"),
 				},
 				{
-                                        "type": "doctype",
-                                        "name": "Steering",
-                                        "label": _("Steering"),
-                                },
+					"type": "doctype",
+					"name": "Steering",
+					"label": _("Steering"),
+				},
 				{
-                                        "type": "doctype",
-                                        "name": "Tyres",
-                                        "label": _("Tyres"),
-                                },
+					"type": "doctype",
+					"name": "Tyres",
+					"label": _("Tyres"),
+				},
 				{
-                                        "type": "doctype",
-                                        "name": "Brake",
-                                        "label": _("Brake"),
-                                },
+					"type": "doctype",
+					"name": "Brake",
+					"label": _("Brake"),
+				},
 				{
-                                        "type": "doctype",
-                                        "name": "Contract",
-                                        "label": _("Contract"),
-                                }
+					"type": "doctype",
+					"name": "Contract",
+					"label": _("Contract"),
+				}
 
 			]
 		},
@@ -146,21 +171,6 @@ def get_data():
 		{
 			"label": _("Material & Stock"),
 			"items": []
-		},
-		{
-			"label": _("Operation"),
-			"items": [
-				{
-					"type": "doctype",
-					"name": "Equipment Report",
-					"label": _("Equipment Report"),
-				},
-				{
-					"type": "doctype",
-					"name": "Daily Purchase Report",
-					"label": _("Daily Purchase Report"),
-				},
-			]
 		},
 	]
 
