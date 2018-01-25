@@ -9,7 +9,7 @@
  "custom": 0, 
  "docstatus": 0, 
  "doctype": "DocType", 
- "document_type": "", 
+ "document_type": "Document", 
  "editable_grid": 1, 
  "engine": "InnoDB", 
  "fields": [
@@ -84,7 +84,7 @@
  "issingle": 0, 
  "istable": 0, 
  "max_attachments": 0, 
- "modified": "2018-01-15 14:39:41.937144", 
+ "modified": "2018-01-24 15:33:03.218728", 
  "modified_by": "Administrator", 
  "module": "Construction Management", 
  "name": "Claim Type", 
