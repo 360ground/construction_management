@@ -14,7 +14,7 @@ def get_data():
 				},
 				{
 					"type": "doctype",
-					"name": "Series",
+					"name": "Activity Series",
 					"label": _("Series")
 				},
 				{
