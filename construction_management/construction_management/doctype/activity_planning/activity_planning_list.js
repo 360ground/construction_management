@@ -1,0 +1,18 @@
+frappe.listview_settings['Activity Planning'] = {
+	add_fields: ["project", "start_date",
+		"end_date", "activity", "activity_description"],
+	gantt_custom_popup_html: function(ganttobj, activity_planning) {
+		var html = `<h5>${ganttobj.name}</h5>`;
+		if(activity_planning.project) html += `<p>Project: ${activity_planning.project}</p>`;
+		html += `<p>Progress: ${ganttobj.progress}</p>`;
+
+		if(activity_planning._assign_list) {
+			html += activity_planning._assign_list.reduce(
+				(html, user) => html + frappe.avatar(user)
+			, '');
+		}
+
+		return html;
+	}
+
+};
