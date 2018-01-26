@@ -16,7 +16,7 @@ def get_data():
 			# },
 			{
 				'label': _('Operation'),
-				'items': ['Daily Entry']
+				'items': ['Daily Entry', 'Equipment Log', 'Material Log']
 			}
 		]
 	}
