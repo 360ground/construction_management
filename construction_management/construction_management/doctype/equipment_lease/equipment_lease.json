@@ -31,8 +31,7 @@
    "label": "Equipment Request", 
    "length": 0, 
    "no_copy": 0, 
-   "options": "New Equipment Request", 
-
+   "options": "Equipment Request", 
    "permlevel": 0, 
    "precision": "", 
    "print_hide": 0, 
@@ -297,8 +296,7 @@
  "issingle": 0, 
  "istable": 0, 
  "max_attachments": 0, 
-
- "modified": "2018-01-24 05:35:23.187706", 
+ "modified": "2018-01-31 20:55:07.585631", 
  "modified_by": "Administrator", 
  "module": "Construction Management", 
  "name": "Equipment Lease", 
