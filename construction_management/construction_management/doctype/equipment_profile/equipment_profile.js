@@ -97,21 +97,21 @@ frappe.ui.form.on('Equipment Profile', 'model',
 //     })
 // });
 
-frappe.ui.form.on("Equipment Profile", reload {
-    "onload": function(frm) {
-        frappe.model.with_doc("Repair Request", frm.doc.plate, function() {
-			var tabletransfer= frappe.model.get_doc("Repair Request", frm.doc.plate);
-			console.log(tabletransfer);
-			console.log("i am");
-            $.each(tabletransfer.table_9, function(index, row){
+// frappe.ui.form.on("Equipment Profile", reload {
+//     "onload": function(frm) {
+//         frappe.model.with_doc("Repair Request", frm.doc.plate, function() {
+// 			var tabletransfer= frappe.model.get_doc("Repair Request", frm.doc.plate);
+// 			console.log(tabletransfer);
+// 			console.log("i am");
+//             $.each(tabletransfer.table_9, function(index, row){
 				
-                d = frm.add_child("items");
-                d.code = row.item_code;
-                d.name1 = row.item_name;
-		    d.uom = row.stock_uom;
-                d.qty = row.qty;
-                frm.refresh_field("maintenance_history");
-            });
-        });
-    }
-});
+//                 d = frm.add_child("items");
+//                 d.code = row.item_code;
+//                 d.name1 = row.item_name;
+// 		    d.uom = row.stock_uom;
+//                 d.qty = row.qty;
+//                 frm.refresh_field("maintenance_history");
+//             });
+//         });
+//     }
+// });
