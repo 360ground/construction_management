@@ -26,12 +26,17 @@ def get_data():
 					"type": "doctype",
 					"name": "Activity Item",
 					"label": _("Activity")
-				}
+				},
 			]
 		},
 		{
 			"label": _("Bidding"),
 			"items": [
+				{
+					"type": "doctype",
+					"name": "Manpower Activity Planning",
+					"label": _("Manpower Activity Planning"),
+				},
 				{
 					"type": "doctype",
 					"name": "Bid Opportunity",
@@ -149,7 +154,17 @@ def get_data():
 					"type": "doctype",
 					"name": "Contract",
 					"label": _("Contract"),
-				}
+				},
+				{
+					"type": "doctype",
+					"name": "Equipment Acceptance",
+					"label": _("Equipment Acceptance"),
+				},
+				{
+					"type": "doctype",
+					"name": "Equipment Return",
+					"label": _("Equipment Return"),
+				},
 
 			]
 		},
@@ -173,4 +188,3 @@ def get_data():
 			"items": []
 		},
 	]
-
