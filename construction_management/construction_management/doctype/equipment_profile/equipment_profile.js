@@ -97,12 +97,14 @@ frappe.ui.form.on('Equipment Profile', 'model',
 //     })
 // });
 
-frappe.ui.form.on("Equipment Profile", {
+frappe.ui.form.on("Equipment Profile", reload {
     "onload": function(frm) {
         frappe.model.with_doc("Repair Request", frm.doc.plate, function() {
-			var tabletransfer= frappe.model.get_doc("Repair Request", frm.doc.plate)
+			var tabletransfer= frappe.model.get_doc("Repair Request", frm.doc.plate);
+			console.log(tabletransfer);
+			console.log("i am");
             $.each(tabletransfer.table_9, function(index, row){
-				console.log("i am");
+				
                 d = frm.add_child("items");
                 d.code = row.item_code;
                 d.name1 = row.item_name;
