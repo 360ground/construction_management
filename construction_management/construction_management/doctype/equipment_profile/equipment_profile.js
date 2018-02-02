@@ -1,18 +1,18 @@
 // Copyright (c) 2018, Zoorya Technologies and contributors
 // For license information, please see license.txt
 
-frappe.ui.form.on('Equipment Profile', 'model', 
-	function(frm) {
+frappe.ui.form.on('Equipment Profile', 'model',
+	function (frm) {
 		frappe.call({
-            "method": "frappe.client.get",
-            args: {
-                doctype: "Model",
-                name: frm.doc.model
-            },
-            callback: function (data) {
+			"method": "frappe.client.get",
+			args: {
+				doctype: "Model",
+				name: frm.doc.model
+			},
+			callback: function (data) {
 
 				frappe.call({
-					"method": "frappe.client.get",
+					"method": ".client.get",
 					args: {
 						doctype: "Maker",
 						name: data.message.maker
@@ -55,32 +55,61 @@ frappe.ui.form.on('Equipment Profile', 'model',
 						)
 					}
 				})
-					
+
 				frappe.model.set_value(
 					frm.doctype,
-                    frm.docname, "engine",
+					frm.docname, "engine",
 					data.message.model_name
 				)
 				frappe.model.set_value(
 					frm.doctype,
-                    frm.docname, "steering",
+					frm.docname, "steering",
 					data.message.steering.steering
 				)
 				frappe.model.set_value(
 					frm.doctype,
-                    frm.docname, "cab",
+					frm.docname, "cab",
 					data.message.cab
 				)
 				frappe.model.set_value(
 					frm.doctype,
-                    frm.docname, "brake",
+					frm.docname, "brake",
 					data.message.brake
 				)
 				frappe.model.set_value(
 					frm.doctype,
-                    frm.docname, "transmission",
+					frm.docname, "transmission",
 					data.message.transmission
 				)
 			}
-	})
+		})
+	});
+
+// frappe.ui.form.on("DocTypeB", "Trigger", function(frm) {
+//     frappe.model.with_doc("DocTypeA", frm.doc.trigger, function() {
+//         var tabletransfer= frappe.model.get_doc("DocTypeA", frm.doc.Trigger)
+//         $.each(qmtable.ChildTableA, function(index, row){
+//             d = frm.add_child("ChildTableB");
+//             d.field1 = row.fielda;
+//             d.field2 = row.fieldb;
+//             cur_frm.refresh_field("ChildTableB");
+//         });
+//     })
+// });
+
+frappe.ui.form.on("Equipment Profile", {
+    "onload": function(frm) {
+        frappe.model.with_doc("Repair Request", frm.doc.plate, function() {
+			var tabletransfer= frappe.model.get_doc("Repair Request", frm.doc.plate)
+            $.each(tabletransfer.table_9, function(index, row){
+				console.log("i am");
+                d = frm.add_child("items");
+                d.code = row.item_code;
+                d.name1 = row.item_name;
+		    d.uom = row.stock_uom;
+                d.qty = row.qty;
+                frm.refresh_field("maintenance_history");
+            });
+        });
+    }
 });
