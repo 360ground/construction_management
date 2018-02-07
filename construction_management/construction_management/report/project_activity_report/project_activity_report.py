@@ -46,5 +46,37 @@ def execute(filters=None):
 		WHERE `tabDaily Entry`.`date` BETWEEN %(start_date)s AND %(end_date)s AND `tabDaily Entry`.`project` = %(project)s
 		""", {"start_date" : filters.start_date, "end_date" : filters.end_date, "project" : filters.project})
 
+
+	income_data  = frappe.db.sql("""
+		SELECT `contract_amount` - 
+			((SELECT COUNT(*) 
+			FROM `tabDaily Entry`
+			INNER JOIN `tabActivity Entry` ON `tabActivity Entry`.`parent` = `tabDaily Entry`.`name`
+			INNER JOIN `tabActivity Planning` ON `tabActivity Entry`.`activity` = `tabActivity Planning`.`name`
+			INNER JOIN `tabActivity Item` ON `tabActivity Item`.`name` = `tabActivity Planning`.`activity`
+			WHERE `tabDaily Entry`.`date` BETWEEN %(start_date)s AND report_date AND `tabDaily Entry`.`project` = %(project)s 
+			AND `tabActivity Planning`.`name` = plan) * `daily_load`), 
+			`tabActivity Entry`.`amout`,
+			(SELECT SUM(`tabActivity Entry`.`amout`)
+			FROM `tabDaily Entry`
+			INNER JOIN `tabActivity Entry` ON `tabActivity Entry`.`parent` = `tabDaily Entry`.`name`
+			INNER JOIN `tabActivity Planning` ON `tabActivity Entry`.`activity` = `tabActivity Planning`.`name`
+			INNER JOIN `tabActivity Item` ON `tabActivity Item`.`name` = `tabActivity Planning`.`activity`
+			WHERE `tabDaily Entry`.`date` BETWEEN %(start_date)s AND report_date AND `tabDaily Entry`.`project` = %(project)s 
+			AND `tabActivity Planning`.`name` = plan) / (SELECT COUNT(*) 
+			FROM `tabDaily Entry`
+			INNER JOIN `tabActivity Entry` ON `tabActivity Entry`.`parent` = `tabDaily Entry`.`name`
+			INNER JOIN `tabActivity Planning` ON `tabActivity Entry`.`activity` = `tabActivity Planning`.`name`
+			INNER JOIN `tabActivity Item` ON `tabActivity Item`.`name` = `tabActivity Planning`.`activity`
+			WHERE `tabDaily Entry`.`date` BETWEEN %(start_date)s AND report_date AND `tabDaily Entry`.`project` = %(project)s 
+			AND `tabActivity Planning`.`name` = plan) ,
+			`daily_load`
+		FROM `tabActivity Entry` 
+		INNER JOIN `tabActivity Planning` ON `tabActivity Entry`.`activity` = `tabActivity Planning`.`name`
+		INNER JOIN `tabActivity Item` ON `tabActivity Item`.`name` = `tabActivity Planning`.`activity`
+		INNER JOIN `tabDaily Entry` ON `tabActivity Entry`.`parent` = `tabDaily Entry`.`name`
+		WHERE `tabDaily Entry`.`date` BETWEEN %(start_date)s AND %(end_date)s AND `tabDaily Entry`.`project` = %(project)s
+		""", {"start_date" : filters.start_date, "end_date" : filters.end_date, "project" : filters.project})
+
 	newcol = ["Date", "Planning", "Activity", "Unit", "Rate", "Contract Amount", "Contract Quantity", "Planned Ammount", "Done Amount", "Daily Load Average", "Planned Load", ]
 	return newcol, data
