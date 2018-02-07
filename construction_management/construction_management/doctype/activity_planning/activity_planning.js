@@ -6,3 +6,31 @@ frappe.ui.form.on('Activity Planning', {
 
 	}
 });
+
+
+frappe.ui.form.on("Activity Planning", {
+  working_days: function(frm) {
+  	var working_days = frm.doc.working_days;
+  	var contract_quantity = frm.doc.contract_quantity;
+
+  	if((typeof working_days !== 'undefined') && (typeof contract_quantity !== 'undefined')) {
+		var daily_load = Number(contract_quantity)/Number(working_days)
+		frm.set_value('daily_load',  daily_load);
+		refresh_field('daily_load');
+  	}
+  }
+});
+
+frappe.ui.form.on("Activity Planning", {
+  contract_quantity: function(frm) {
+	var working_days = frm.doc.working_days;
+  	var contract_quantity = frm.doc.contract_quantity;
+
+  	if((typeof working_days !== 'undefined') && (typeof contract_quantity !== 'undefined')) {
+		var daily_load = Number(contract_quantity)/Number(working_days)
+		frm.set_value('daily_load',  daily_load);
+		refresh_field('daily_load');
+  	}
+  }
+});
+

@@ -5,16 +5,35 @@
 frappe.query_reports["Project Activity Report"] = {
 	"filters": [
 		{
-            "fieldname":"date",
-            "label": __("Date"),
+			"fieldname":"project",
+			"label":__("Project"),
+			"fieldtype": "Link",
+			"options": "Construction Project",
+			"default": frappe.defaults.get_user_default("project")
+		},
+		{
+            "fieldname":"start_date",
+            "label": __("Start Date"),
+            "fieldtype": "Date",
+            "default": new Date(new Date().getTime()-1000*60*60*24*7)
+		},
+		{
+            "fieldname":"end_date",
+            "label": __("End Date"),
             "fieldtype": "Date",
             "default": new Date()
 		},
 		{
-			"fieldname":"project",
-			"label":__("Project"),
+			"fieldname":"series",
+			"label":__("Activity Series"),
 			"fieldtype": "Link",
-			"options": "Construction Project"
-		}
+			"options": "Activity Series"
+		},
+		{
+			"fieldname":"activity_group",
+			"label":__("Activity Group"),
+			"fieldtype": "Link",
+			"options": "Activity Group"
+		},
 	]
 }
