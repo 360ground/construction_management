@@ -2,15 +2,15 @@
 // rename this file from _test_[name] to test_[name] to activate
 // and remove above this line
 
-QUnit.test("test: Equipment Log", function (assert) {
+QUnit.test("test: Equipment Log 2", function (assert) {
 	let done = assert.async();
 
 	// number of asserts
 	assert.expect(1);
 
 	frappe.run_serially([
-		// insert a new Equipment Log
-		() => frappe.tests.make('Equipment Log', [
+		// insert a new Equipment Log 2
+		() => frappe.tests.make('Equipment Log 2', [
 			// values to be set
 			{key: 'value'}
 		]),
