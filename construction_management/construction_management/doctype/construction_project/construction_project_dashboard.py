@@ -8,15 +8,15 @@ def get_data():
 		'transactions': [
 			{
 				'label': _('Planning'),
-				'items': ['Activity Planning', 'Manpower', 'Equipment Planning', 'Auxiliary Planning', 'Material Planning']
+				'items': ['Activity Planning']
 			},
+			# {
+			# 	'label': _('Inception'),
+			# 	'items': ['Man Power Transfer', 'Site Facilities Requirements', 'Site Construction']
+			# },
 			{
-				'label': _('Inception'),
-				'items': ['Man Power Transfer', 'Site Facilities Requirements', 'Site Construction']
-			},
-			{
-				'label': _('Operation and Construction'),
-				'items': ['Daily Entry']
+				'label': _('Operation'),
+				'items': ['Daily Entry', 'Equipment Log', 'Material Log']
 			}
 		]
 	}
