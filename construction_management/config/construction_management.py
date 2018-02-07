@@ -107,7 +107,7 @@ def get_data():
 				},
 				{
 					"type": "doctype",
-					"name": "New Equipment Request",
+					"name": "Equipment Request",
 					"label": _("Equipment Request"),
 				},
 				{
