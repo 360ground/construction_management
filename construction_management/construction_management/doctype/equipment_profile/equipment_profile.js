@@ -56,11 +56,39 @@ frappe.ui.form.on('Equipment Profile', 'model',
 					}
 				})
 
+				
+
+				frappe.model.set_value(
+					frm.doctype,
+					frm.docname, "equipment_type",
+					data.message.equipment_type
+				)
+
 				frappe.model.set_value(
 					frm.doctype,
 					frm.docname, "engine",
+					data.message.engine_description
+				)
+
+
+				frappe.model.set_value(
+					frm.doctype,
+					frm.docname, "model_name",
 					data.message.model_name
 				)
+
+				frappe.model.set_value(
+					frm.doctype,
+					frm.docname, "maker",
+					data.message.maker
+				)
+
+				frappe.model.set_value(
+					frm.doctype,
+					frm.docname, "transmission",
+					data.message.transmission
+				)
+
 				frappe.model.set_value(
 					frm.doctype,
 					frm.docname, "steering",
@@ -71,16 +99,44 @@ frappe.ui.form.on('Equipment Profile', 'model',
 					frm.docname, "cab",
 					data.message.cab
 				)
+
+				frappe.model.set_value(
+					frm.doctype,
+					frm.docname, "rim_tyres",
+					data.message.tyres
+				)
+
 				frappe.model.set_value(
 					frm.doctype,
 					frm.docname, "brake",
 					data.message.brake
 				)
+
 				frappe.model.set_value(
 					frm.doctype,
-					frm.docname, "transmission",
-					data.message.transmission
+					frm.docname, "carriage_internal_dimensions",
+					data.message.carriage_internal_dimensions
 				)
+
+				frappe.model.set_value(
+					frm.doctype,
+					frm.docname, "steel_thickness_of_carriage",
+					data.message.steel_thickness_of_carriage
+				)
+
+				frappe.model.set_value(
+					frm.doctype,
+					frm.docname, "hydraulic_lift_of_carriage",
+					data.message.hydraulic_lift_of_carriage
+				)
+
+				frappe.model.set_value(
+					frm.doctype,
+					frm.docname, "fuel_tank",
+					data.message.fuel_tank
+				)
+
+				
 			}
 		})
 	});
