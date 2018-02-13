@@ -30,6 +30,16 @@ def get_data():
 			]
 		},
 		{
+			"label": _("Report"),
+			"items": [
+				{
+					"type": "doctype",
+					"name": "Project Activity Report",
+					"label": _("Project Activity Report"),
+				}
+			]
+		},
+		{
 			"label": _("Bidding"),
 			"items": [
 				{
@@ -149,6 +159,11 @@ def get_data():
 					"type": "doctype",
 					"name": "Contract",
 					"label": _("Contract"),
+				},
+				{
+					"type": "doctype",
+					"name": "Equipment Acceptance",
+					"label": _("Equipment Acceptance"),
 				}
 
 			]
@@ -173,4 +188,3 @@ def get_data():
 			"items": []
 		},
 	]
-
