@@ -3,6 +3,5 @@
 
 frappe.ui.form.on('Material Log', {
 	validate: function(frm) {
-		console.log(frm.doc.fuel_log_table[0].qty);
 	}
 });

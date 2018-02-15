@@ -7,13 +7,11 @@ import frappe
 def execute(filters=None):
 	columns = ["Project", "Equipment Type", "Qty"]
 	data = frappe.db.sql("""
-		SELECT `tabConstruction Project`.name,`tabEquipment Activity Planning`.equipment_type, count(*) as Qty
-		FROM `tabConstruction Project`
-		INNER JOIN `tabActivity Planning`
-		on `tabConstruction Project`.name=`tabActivity Planning`.project
-		INNER JOIN `tabEquipment Activity Planning`
-		ON `tabActivity Planning`.name=`tabEquipment Activity Planning`.parent
-		WHERE project="Sample Proj"
-		GROUP BY `tabEquipment Activity Planning`.equipment_type
-	""");
+		SELECT project,equipment_type, count(*) AS qty FROM `tabEquipment Movement`
+		LEFT JOIN `tabEquipment Profile`
+		ON `tabEquipment Profile`.plate = `tabEquipment Movement`.plate
+		WHERE project = IFNULL(%(project)s, project LIKE '') AND
+			  equipment_type = IFNULL(%(equipment_type)s, equipment_type LIKE '')
+		GROUP BY equipment_type
+	""", {"project":filters.project, "equipment_type": filters.equipment_type});
 	return columns, data

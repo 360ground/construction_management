@@ -30,13 +30,65 @@ def get_data():
 			]
 		},
 		{
-			"label": _("Report"),
+			"label": _("Report Section"),
 			"items": [
 				{
-					"type": "doctype",
+					"type": "report",
+					"name": "Equipment Allocation",
+					"doctype": "Equipment Movement",
+					"is_query_report": True,
+					"label": _("Equipment Allocation")
+				},
+				{
+					"type": "report",
+					"name": "Equipment Allocation Project",
+					"doctype": "Equipment Movement",
+					"is_query_report": True,
+					"label": _("Equipment Allocation Project")
+				},
+				{
+					"type": "report",
 					"name": "Project Activity Report",
-					"label": _("Project Activity Report"),
-				}
+					"doctype": "Dailly Entry",
+					"is_query_report": True,
+					"label": _("Project Activity Report")
+				},
+				{
+					"type": "report",
+					"name": "Driver History",
+					"doctype": "Equipment Movement",
+					"is_query_report": True,
+					"label": _("Driver History")
+				},
+				{
+					"type": "report",
+					"name": "Cost Report",
+					"doctype": "Dailly Entry",
+					"is_query_report": True,
+					"label": _("Cost Report")
+				},
+				{
+					"type": "report",
+					"name": "Activity Vs Resource",
+					"doctype": "Dailly Entry",
+					"is_query_report": True,
+					"label": _("Activity Vs Resource")
+				},
+				{
+					"type": "report",
+					"name": "Material Direct Cost Report",
+					"doctype": "Activity Planning",
+					"is_query_report": True,
+					"label": _("Material Direct Cost Report")
+				},
+				{
+					"type": "report",
+					"name": "HR Direct Cost Report",
+					"doctype": "Activity Planning",
+					"is_query_report": True,
+					"label": _("HR Direct Cost Report")
+				},
+
 			]
 		},
 		{
