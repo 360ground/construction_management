@@ -17,30 +17,63 @@ def execute(filters=None):
 			INNER JOIN `tabActivity Item` ON `tabActivity Item`.`name` = `tabActivity Planning`.`activity`
 			WHERE `tabDaily Entry`.`date` BETWEEN %(start_date)s AND report_date AND `tabDaily Entry`.`project` = %(project)s 
 			AND `tabActivity Planning`.`name` = plan) * `daily_load`), 
+
 			`tabActivity Entry`.`amout`,
+
 			(SELECT SUM(`tabActivity Entry`.`amout`)
 			FROM `tabDaily Entry`
 			INNER JOIN `tabActivity Entry` ON `tabActivity Entry`.`parent` = `tabDaily Entry`.`name`
 			INNER JOIN `tabActivity Planning` ON `tabActivity Entry`.`activity` = `tabActivity Planning`.`name`
 			INNER JOIN `tabActivity Item` ON `tabActivity Item`.`name` = `tabActivity Planning`.`activity`
 			WHERE `tabDaily Entry`.`date` BETWEEN %(start_date)s AND report_date AND `tabDaily Entry`.`project` = %(project)s 
-			AND `tabActivity Planning`.`name` = plan) / (SELECT COUNT(*) 
+			AND `tabActivity Planning`.`name` = plan) / 
+			(SELECT COUNT(*) 
 			FROM `tabDaily Entry`
 			INNER JOIN `tabActivity Entry` ON `tabActivity Entry`.`parent` = `tabDaily Entry`.`name`
 			INNER JOIN `tabActivity Planning` ON `tabActivity Entry`.`activity` = `tabActivity Planning`.`name`
 			INNER JOIN `tabActivity Item` ON `tabActivity Item`.`name` = `tabActivity Planning`.`activity`
 			WHERE `tabDaily Entry`.`date` BETWEEN %(start_date)s AND report_date AND `tabDaily Entry`.`project` = %(project)s 
 			AND `tabActivity Planning`.`name` = plan) ,
-			`daily_load`
-		FROM `tabActivity Entry` 
+
+			`daily_load`,
+
+			`contract_quantity`-
+			(SELECT SUM(`tabActivity Entry`.`amout`)
+			FROM `tabDaily Entry`
+			INNER JOIN `tabActivity Entry` ON `tabActivity Entry`.`parent` = `tabDaily Entry`.`name`
+			INNER JOIN `tabActivity Planning` ON `tabActivity Entry`.`activity` = `tabActivity Planning`.`name`
+			INNER JOIN `tabActivity Item` ON `tabActivity Item`.`name` = `tabActivity Planning`.`activity`
+			WHERE `tabDaily Entry`.`date` BETWEEN %(start_date)s AND report_date AND `tabDaily Entry`.`project` = %(project)s 
+			AND `tabActivity Planning`.`name` = plan),
+
+			`contract_amount`*
+			(SELECT SUM(`tabActivity Entry`.`amout`)
+			FROM `tabDaily Entry`
+			INNER JOIN `tabActivity Entry` ON `tabActivity Entry`.`parent` = `tabDaily Entry`.`name`
+			INNER JOIN `tabActivity Planning` ON `tabActivity Entry`.`activity` = `tabActivity Planning`.`name`
+			INNER JOIN `tabActivity Item` ON `tabActivity Item`.`name` = `tabActivity Planning`.`activity`
+			WHERE `tabDaily Entry`.`date` BETWEEN %(start_date)s AND report_date AND `tabDaily Entry`.`project` = %(project)s 
+			AND `tabActivity Planning`.`name` = plan) /
+			`contract_quantity`,
+
+
+			(SELECT SUM((`tabDesignation`.`salary`/30) * `tabManpower Activity Planning`.`qty`)
+			FROM `tabManpower Activity Planning`
+			INNER JOIN `tabDesignation` ON `tabDesignation`.`name` = `tabManpower Activity Planning`.`role`
+			INNER JOIN `tabActivity Planning` ON `tabManpower Activity Planning`.`parent` = `tabActivity Planning`.`name`
+			INNER JOIN `tabActivity Entry` ON `tabActivity Entry`.`activity` = `tabActivity Planning`.`name`
+			INNER JOIN `tabDaily Entry` ON `tabActivity Entry`.`parent` = `tabDaily Entry`.`name`
+			WHERE `tabDaily Entry`.`date` = report_date AND `tabDaily Entry`.`project` = %(project)s)
+
+
+		FROM `tabDaily Entry` 
+		INNER JOIN `tabActivity Entry` ON `tabActivity Entry`.`parent` = `tabDaily Entry`.`name`
 		INNER JOIN `tabActivity Planning` ON `tabActivity Entry`.`activity` = `tabActivity Planning`.`name`
 		INNER JOIN `tabActivity Item` ON `tabActivity Item`.`name` = `tabActivity Planning`.`activity`
-		INNER JOIN `tabDaily Entry` ON `tabActivity Entry`.`parent` = `tabDaily Entry`.`name`
 		WHERE `tabDaily Entry`.`date` BETWEEN %(start_date)s AND %(end_date)s AND `tabDaily Entry`.`project` = %(project)s
-		GROUP BY `tabActivity Planning`.`name`
 		""", {"start_date" : filters.start_date, "end_date" : filters.end_date, "project" : filters.project})
 
 
 
-	col = ["Date", "Planning", "Activity", "Unit", "Rate", "Contract Amt", "Contract Qty", "Planned Amt", "Done Qty", "Daily Load Avg", "Daily Load", ]
+	col = ["Date", "Planning", "Activity", "Unit", "Rate", "Contract Amt", "Contract Qty", "Planned Amt", "Done Qty", "Daily Load Avg", "Daily Load", "Remaining Qty", "Income", "Expense"]
 	return col, data
