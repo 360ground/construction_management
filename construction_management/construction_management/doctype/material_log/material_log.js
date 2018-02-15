@@ -2,7 +2,7 @@
 // For license information, please see license.txt
 
 frappe.ui.form.on('Material Log', {
-	refresh: function(frm) {
-
+	validate: function(frm) {
+		console.log(frm.doc.fuel_log_table[0].qty);
 	}
 });

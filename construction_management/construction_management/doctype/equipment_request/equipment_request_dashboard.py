@@ -14,7 +14,11 @@ def get_data():
 				'label': _(''),
 				'items': ['Request Driver', 'Transport Request', 'Delivery Note']
 			},
-			
-			
+			{
+				'label': _('Equipment'),
+				'items': ['Equipment Movement']
+			},
+
+
 		]
 	}
