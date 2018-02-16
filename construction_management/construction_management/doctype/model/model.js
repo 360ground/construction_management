@@ -12,7 +12,7 @@ frappe.ui.form.on('Model', 'maker',
             callback: function (data) {
                 frappe.model.set_value(
 					frm.doctype,
-                    frm.docname, "logo",
+                    frm.docname, "photo",
 					data.message.logo
 				)
             }

@@ -7,4 +7,21 @@ import frappe
 from frappe.model.document import Document
 
 class EquipmentProfile(Document):
-	pass
+
+	def get_all_equipment_log(self, plate):
+		allEntries = []
+		entries = frappe.db.get_all('Equipment Log')
+		plate = plate + ""
+		for d in entries:
+			temp = frappe.db.sql("""select name from `tabEquipment Log` where equipment = %(plate)""", {"plate": "1423"}, as_dict=1)
+			if temp:
+				# If the task had a timesheet detail associated with it, append it to the array
+				allEntries.append(temp)
+
+		return allEntries
+
+
+# @frappe.whitelist()
+# def get_all_equipment_log():
+#
+# 	return "works"
