@@ -14,9 +14,9 @@ frappe.ui.form.on("Activity Planning", {
   	var contract_quantity = frm.doc.contract_quantity;
 
   	if((typeof working_days !== 'undefined') && (typeof contract_quantity !== 'undefined')) {
-		var daily_load = Number(contract_quantity)/Number(working_days)
-		frm.set_value('daily_load',  daily_load);
-		refresh_field('daily_load');
+		  var daily_load = Number(contract_quantity)/Number(working_days)
+		  frm.set_value('daily_load',  daily_load);
+		  refresh_field('daily_load');
   	}
   }
 });
@@ -24,13 +24,44 @@ frappe.ui.form.on("Activity Planning", {
 frappe.ui.form.on("Activity Planning", {
   contract_quantity: function(frm) {
 	var working_days = frm.doc.working_days;
-  	var contract_quantity = frm.doc.contract_quantity;
+  var contract_quantity = frm.doc.contract_quantity;
+  var unit_rate = frm.doc.unit_rate;
 
   	if((typeof working_days !== 'undefined') && (typeof contract_quantity !== 'undefined')) {
-		var daily_load = Number(contract_quantity)/Number(working_days)
-		frm.set_value('daily_load',  daily_load);
-		refresh_field('daily_load');
+		  var daily_load = Number(contract_quantity)/Number(working_days)
+		  frm.set_value('daily_load',  daily_load);
+		  refresh_field('daily_load');
   	}
+
+    if((typeof unit_rate !== 'undefined') && (typeof contract_quantity !== 'undefined')) {
+      var contract_amount = Number(contract_quantity)*Number(unit_rate)
+      frm.set_value('contract_amount',  contract_amount);
+      refresh_field('contract_amount');
+    }
+    
   }
 });
+
+
+frappe.ui.form.on("Activity Planning", {
+  unit_rate: function(frm) {
+  var unit_rate = frm.doc.unit_rate;
+  var contract_quantity = frm.doc.contract_quantity;
+
+    if((typeof unit_rate !== 'undefined') && (typeof contract_quantity !== 'undefined')) {
+      var contract_amount = Number(contract_quantity)*Number(unit_rate)
+      frm.set_value('contract_amount',  contract_amount);
+      refresh_field('contract_amount');
+    }
+  }
+})
+
+
+frappe.ui.form.on("Equipment Activity Planning", {
+  hour: function(frm) {
+    frm.set_value('daily_load',  100);
+
+  }
+});
+
 
