@@ -11,60 +11,39 @@ frappe.ui.form.on('Equipment Profile', 'model',
 			},
 			callback: function (data) {
 
-				frappe.call({
-					"method": ".client.get",
-					args: {
-						doctype: "Maker",
-						name: data.message.maker
-					},
-					callback: function (data1) {
-						frappe.model.set_value(
-							frm.doctype,
-							frm.docname, "maker",
-							data1.message.brand
-						)
-					}
-				})
-
-				frappe.call({
-					"method": "frappe.client.get",
-					args: {
-						doctype: "Type",
-						name: data.message.equipment_type
-					},
-					callback: function (data2) {
-						frappe.model.set_value(
-							frm.doctype,
-							frm.docname, "equipment_type",
-							data2.message.type
-						)
-					}
-				})
-
-				frappe.call({
-					"method": "frappe.client.get",
-					args: {
-						doctype: "Steering",
-						name: data.message.steering
-					},
-					callback: function (data2) {
-						frappe.model.set_value(
-							frm.doctype,
-							frm.docname, "steering",
-							data2.message.steering
-						)
-					}
-				})
+				frappe.model.set_value(
+					frm.doctype,
+					frm.docname, "equipment_type",
+					data.message.equipment_type
+				)
 
 				frappe.model.set_value(
 					frm.doctype,
 					frm.docname, "engine",
-					data.message.model_name
+					data.message.engine_description
 				)
+
+				frappe.model.set_value(
+					frm.doctype,
+					frm.docname, "model_name",
+					data.message.model_name
+				) 
+
+				frappe.model.set_value(
+					frm.doctype,
+					frm.docname, "maker",
+					data.message.maker
+				) 
+				frappe.model.set_value(
+					frm.doctype,
+					frm.docname, "transmission",
+					data.message.transmission
+				) 
+
 				frappe.model.set_value(
 					frm.doctype,
 					frm.docname, "steering",
-					data.message.steering.steering
+					data.message.steering
 				)
 				frappe.model.set_value(
 					frm.doctype,
@@ -73,13 +52,34 @@ frappe.ui.form.on('Equipment Profile', 'model',
 				)
 				frappe.model.set_value(
 					frm.doctype,
+					frm.docname, "rim_tyres",
+					data.message.tyres
+				)
+
+				frappe.model.set_value(
+					frm.doctype,
 					frm.docname, "brake",
 					data.message.brake
 				)
 				frappe.model.set_value(
 					frm.doctype,
-					frm.docname, "transmission",
-					data.message.transmission
+					frm.docname, "carriage_internal_dimensions",
+					data.message.carriage_internal_dimensions
+				)
+				frappe.model.set_value(
+					frm.doctype,
+					frm.docname, "steel_thickness_of_carriage",
+					data.message.steel_thickness_of_carriage
+				)
+				frappe.model.set_value(
+					frm.doctype,
+					frm.docname, "hydraulic_lift_of_carriage",
+					data.message.hydraulic_lift_of_carriage
+				)
+				frappe.model.set_value(
+					frm.doctype,
+					frm.docname, "fuel_tank",
+					data.message.fuel_tank
 				)
 			}
 		})
