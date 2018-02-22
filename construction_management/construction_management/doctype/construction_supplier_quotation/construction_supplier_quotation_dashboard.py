@@ -10,7 +10,5 @@ def get_data():
 				'label': _(''),
 				'items': ['Equipment Contract']
 			},
-		
-			
 		]
 	}
