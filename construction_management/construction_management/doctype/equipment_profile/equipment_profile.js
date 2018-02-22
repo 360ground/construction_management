@@ -85,33 +85,49 @@ frappe.ui.form.on('Equipment Profile', 'model',
 		})
 	});
 
-// frappe.ui.form.on("DocTypeB", "Trigger", function(frm) {
-//     frappe.model.with_doc("DocTypeA", frm.doc.trigger, function() {
-//         var tabletransfer= frappe.model.get_doc("DocTypeA", frm.doc.Trigger)
-//         $.each(qmtable.ChildTableA, function(index, row){
-//             d = frm.add_child("ChildTableB");
-//             d.field1 = row.fielda;
-//             d.field2 = row.fieldb;
-//             cur_frm.refresh_field("ChildTableB");
-//         });
-//     })
-// });
+	frappe.ui.form.on('Equipment Profile',{
+		refresh: function(frm){
+			table_fetch_mov(frm);
+		}
+	});
 
-// frappe.ui.form.on("Equipment Profile", reload {
-//     "onload": function(frm) {
-//         frappe.model.with_doc("Repair Request", frm.doc.plate, function() {
-// 			var tabletransfer= frappe.model.get_doc("Repair Request", frm.doc.plate);
-// 			console.log(tabletransfer);
-// 			console.log("i am");
-//             $.each(tabletransfer.table_9, function(index, row){
+	
+
+	function table_fetch_mov(frm){
+		//get all equipment movement
+		frappe.call({
+			method: 'frappe.client.get_list',
+			args:{
+				doctype: "Equipment Movement",
+				"fields": "driver, project, date",
+				filters:{
+					plate: cur_frm.doc.plate
+				},
+				fieldname: ["plate","project","status", "driver","date", "location", "remark"]
+			},
+			callback: function(data) {
+				console.log(data);
+
+                if (data.message) {
+					frm.clear_table("driver_history");
+
+					$.each(data.message, function(i, d){
+						var c = frm.add_child("driver_history");
+						c.driver = data.message[i].driver;
+						c.project = data.message[i].project;
+						c.start_end_date = data.message[i].date;
+						c.cost = 1222;
+						c.note = "note";
+					})
+                    
+				}
+
+				refresh_field("driver_history");
+				frm.layout.refresh_sections();
 				
-//                 d = frm.add_child("items");
-//                 d.code = row.item_code;
-//                 d.name1 = row.item_name;
-// 		    d.uom = row.stock_uom;
-//                 d.qty = row.qty;
-//                 frm.refresh_field("maintenance_history");
-//             });
-//         });
-//     }
-// });
+
+				
+			}
+		});
+	}
+
