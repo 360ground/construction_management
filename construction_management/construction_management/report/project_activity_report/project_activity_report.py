@@ -57,12 +57,18 @@ def execute(filters=None):
 			`contract_quantity`,
 
 
-			(SELECT SUM((`tabDesignation`.`salary`/30) * `tabManpower Activity Planning`.`qty`)
+			(SELECT IFNULL(SUM( 
+			CASE 
+				WHEN (`tabHuman Resource Request`.`monthly_salary` != 0 ) THEN  
+					(`tabHuman Resource Request`.`monthly_salary`/30) * `tabManpower Activity Planning`.`qty`
+				ELSE 
+					`tabHuman Resource Request`.`daily_payment` * `tabManpower Activity Planning`.`qty`
+			END), 0) AS hr_cost
 			FROM `tabManpower Activity Planning`
-			INNER JOIN `tabDesignation` ON `tabDesignation`.`name` = `tabManpower Activity Planning`.`role`
 			INNER JOIN `tabActivity Planning` ON `tabManpower Activity Planning`.`parent` = `tabActivity Planning`.`name`
 			INNER JOIN `tabActivity Entry` ON `tabActivity Entry`.`activity` = `tabActivity Planning`.`name`
 			INNER JOIN `tabDaily Entry` ON `tabActivity Entry`.`parent` = `tabDaily Entry`.`name`
+			INNER JOIN `tabHuman Resource Request` ON `tabActivity Planning`.`project` = `tabHuman Resource Request`.`parent`
 			WHERE `tabDaily Entry`.`date` = report_date AND `tabDaily Entry`.`project` = %(project)s) +
 			(SELECT IFNULL(SUM(
 				CASE
@@ -154,10 +160,10 @@ def execute(filters=None):
 	#
 	#	12, Remaining Qty 	- is the remaining qty of work
 	#						- Table ==> `tabDaily Entry` ()
-	#						- Calculation ==> 
+	#						- Calculation ==> contract qty - sum of done qty unto the report date
 	#
 	#
-	#
+	#	13, Income - 
 	#
 	#
 	#

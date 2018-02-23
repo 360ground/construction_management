@@ -54,14 +54,30 @@ frappe.ui.form.on("Activity Planning", {
       refresh_field('contract_amount');
     }
   }
-})
-
-
-frappe.ui.form.on("Equipment Activity Planning", {
-  hour: function(frm) {
-    frm.set_value('daily_load',  100);
-
-  }
 });
+
+frappe.ui.form.on("Equipment Activity Planning", "hour", function(frm,cdt,cdn) {
+    var d = locals[cdt][cdn];
+    var hour = d["hour"];
+    var working_days = frm.doc.working_days;
+    var daily_equipment_hour = hour/working_days
+
+    frappe.model.set_value(d.doctype, d.name, "daily_load", daily_equipment_hour);
+});
+
+// frappe.ui.form.on("Manpower Activity Planning", "onload", function(frm) {
+//     console.log("Project "+frm.doc.project);
+//     frm.fields_dict.items.grid.get_field('role').get_query =
+//       function() {
+//         return {
+//           filters: {
+//             "parent": "Hawassa"
+//           }
+//         }
+//       }
+// });
+
+
+
 
 
