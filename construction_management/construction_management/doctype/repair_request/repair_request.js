@@ -12,6 +12,7 @@ frappe.ui.form.on('Repair Request', {
 
 calculate_total_cost = function(doc) {
 	var measurements = doc.table_9 || [];
+	console.log(measurements);
 	doc.cost_total_13 = 0.0;
 	for(var i=0;i<measurements.length;i++) {
 		cost_total_13 = measurements[i].cost;
