@@ -11,6 +11,25 @@ frappe.ui.form.on('Equipment Log', {
 })
 
 frappe.ui.form.on('Equipment Log', {
+	equipment:function(frm){
+		frappe.call({
+			method: "frappe.client.get_value",
+			args:{
+				doctype: "Equipment Movement",
+				filters: {
+					plate: frm.doc.equipment
+				},
+				fieldname: ["driver"]
+			},
+			callback: function(r){
+				console.log(r);
+				frm.set_value("driver", r.message.driver);
+			}
+		})
+	}
+})
+
+frappe.ui.form.on('Equipment Log', {
 	type: function(frm) {
 			if(frm.doc.type === "Machine"){
 				frm.toggle_display("equipment_entry_planned", false);
