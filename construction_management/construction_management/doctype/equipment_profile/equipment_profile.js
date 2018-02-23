@@ -88,6 +88,7 @@ frappe.ui.form.on('Equipment Profile', 'model',
 	frappe.ui.form.on('Equipment Profile',{
 		refresh: function(frm){
 			table_fetch_mov(frm);
+			table_fetch_maintenanace(frm);
 		}
 	});
 
@@ -116,8 +117,8 @@ frappe.ui.form.on('Equipment Profile', 'model',
 						c.driver = data.message[i].driver;
 						c.project = data.message[i].project;
 						c.start_end_date = data.message[i].date;
-						c.cost = 1222;
-						c.note = "note";
+						c.cost = 1222;  //place holder value will be changed
+						c.note = "note"; //place holder value will be changed
 					})
                     
 				}
@@ -130,4 +131,42 @@ frappe.ui.form.on('Equipment Profile', 'model',
 			}
 		});
 	}
+
+	// function table_fetch_maintenanace(frm){
+	// 	//get all maintenanace module
+	// 	frappe.call({
+	// 		method: 'frappe.client.get_list',
+	// 		args:{
+	// 			doctype: "Equipment Movement",
+	// 			"fields": "driver, project, date",
+	// 			filters:{
+	// 				plate: cur_frm.doc.plate
+	// 			},
+	// 			fieldname: ["plate","project","status", "driver","date", "location", "remark"]
+	// 		},
+	// 		callback: function(data) {
+	// 			console.log(data);
+
+    //             if (data.message) {
+	// 				frm.clear_table("driver_history");
+
+	// 				$.each(data.message, function(i, d){
+	// 					var c = frm.add_child("driver_history");
+	// 					c.driver = data.message[i].driver;
+	// 					c.project = data.message[i].project;
+	// 					c.start_end_date = data.message[i].date;
+	// 					c.cost = 1222;  //place holder value will be changed
+	// 					c.note = "note"; //place holder value will be changed
+	// 				})
+                    
+	// 			}
+
+	// 			refresh_field("driver_history");
+	// 			frm.layout.refresh_sections();
+				
+
+				
+	// 		}
+	// 	});
+	// }
 
