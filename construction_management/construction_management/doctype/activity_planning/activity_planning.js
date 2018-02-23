@@ -60,7 +60,8 @@ frappe.ui.form.on("Equipment Activity Planning", "hour", function(frm,cdt,cdn) {
     var d = locals[cdt][cdn];
     var hour = d["hour"];
     var working_days = frm.doc.working_days;
-    var daily_equipment_hour = hour/working_days
+    var daily_work_hour = frm.doc.daily_work_hour;
+    var daily_equipment_hour = hour/working_days;
 
     frappe.model.set_value(d.doctype, d.name, "daily_load", daily_equipment_hour);
 });
