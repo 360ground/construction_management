@@ -9,14 +9,14 @@ def execute(filters=None):
 	data = []
 
 	data = frappe.db.sql("""
-		SELECT `tabActivity Planning`.`name` AS `plan`, `tabDesignation`.`designation_name`, `tabManpower Activity Planning`.`qty`,
+		SELECT `tabActivity Planning`.`name` AS `plan`, `tabDesignation`.`name` AS `des`, `tabManpower Activity Planning`.`qty`,
 		(SELECT SUM(`tabDesignation`.`salary`/30)
 		FROM `tabManpower Activity Planning`
 		INNER JOIN `tabDesignation` ON `tabDesignation`.`name` = `tabManpower Activity Planning`.`role`
 		INNER JOIN `tabActivity Planning` ON `tabManpower Activity Planning`.`parent` = `tabActivity Planning`.`name`
 		INNER JOIN `tabActivity Entry` ON `tabActivity Entry`.`activity` = `tabActivity Planning`.`name`
 		INNER JOIN `tabDaily Entry` ON `tabActivity Entry`.`parent` = `tabDaily Entry`.`name`
-		WHERE `tabDaily Entry`.`project` = %(project)s) ,
+		WHERE `tabDaily Entry`.`project` = %(project)s AND `tabDesignation`.`name` = `des`) ,
 
 		(SELECT SUM((`tabDesignation`.`salary`/30) * `tabManpower Activity Planning`.`qty`)
 		FROM `tabManpower Activity Planning`
@@ -24,7 +24,7 @@ def execute(filters=None):
 		INNER JOIN `tabActivity Planning` ON `tabManpower Activity Planning`.`parent` = `tabActivity Planning`.`name`
 		INNER JOIN `tabActivity Entry` ON `tabActivity Entry`.`activity` = `tabActivity Planning`.`name`
 		INNER JOIN `tabDaily Entry` ON `tabActivity Entry`.`parent` = `tabDaily Entry`.`name`
-		WHERE `tabDaily Entry`.`project` = %(project)s) ,
+		WHERE `tabDaily Entry`.`project` = %(project)s AND `tabDesignation`.`name` = `des`) ,
 
 		(SELECT COUNT(*) 
 		FROM `tabDaily Entry`
@@ -39,22 +39,22 @@ def execute(filters=None):
 		INNER JOIN `tabActivity Planning` ON `tabManpower Activity Planning`.`parent` = `tabActivity Planning`.`name`
 		INNER JOIN `tabActivity Entry` ON `tabActivity Entry`.`activity` = `tabActivity Planning`.`name`
 		INNER JOIN `tabDaily Entry` ON `tabActivity Entry`.`parent` = `tabDaily Entry`.`name`
-		WHERE `tabDaily Entry`.`project` = %(project)s) *
+		WHERE `tabDaily Entry`.`project` = %(project)s AND `tabDesignation`.`name` = `des`) *
 		(SELECT COUNT(*) 
 		FROM `tabDaily Entry`
 		INNER JOIN `tabActivity Entry` ON `tabActivity Entry`.`parent` = `tabDaily Entry`.`name`
 		INNER JOIN `tabActivity Planning` ON `tabActivity Entry`.`activity` = `tabActivity Planning`.`name`
 		INNER JOIN `tabActivity Item` ON `tabActivity Item`.`name` = `tabActivity Planning`.`activity`
-		WHERE `tabDaily Entry`.`project` = %(project)s AND `tabActivity Planning`.`name` = `plan`))
+		WHERE `tabDaily Entry`.`project` = %(project)s AND `tabActivity Planning`.`name` = `plan` AND `tabDesignation`.`name` = `des`))
 
 
 		FROM `tabActivity Planning` 
 		INNER JOIN `tabManpower Activity Planning` ON `tabManpower Activity Planning`.`parent` = `tabActivity Planning`.`name`
 		INNER JOIN `tabDesignation` ON `tabDesignation`.`name` = `tabManpower Activity Planning`.`role` 
 		WHERE `tabActivity Planning`.`project` = %(project)s AND `tabActivity Planning`.`name` = %(activity_planning)s
-		GROUP BY `tabDesignation`.`designation_name` """, {"project" : filters.project, "activity_planning": filters.activity_planning})
+		""", {"project" : filters.project, "activity_planning": filters.activity_planning})
 
-	col = ["Plan", "Title", "Qty", "Daily Rate", "Cost Perperson", "Work Days", "Total Cost" ]
+	col = ["Plan", "Title", "Qty", "Cost Perperson", "Daily Rate", "Work Days", "Total Cost" ]
 
 	
 

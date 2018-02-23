@@ -57,13 +57,39 @@ def execute(filters=None):
 			`contract_quantity`,
 
 
-			(SELECT SUM((`tabDesignation`.`salary`/30) * `tabManpower Activity Planning`.`qty`)
+			(SELECT IFNULL(SUM( 
+			CASE 
+				WHEN (`tabHuman Resource Request`.`monthly_salary` != 0 ) THEN  
+					(`tabHuman Resource Request`.`monthly_salary`/30) * `tabManpower Activity Planning`.`qty`
+				ELSE 
+					`tabHuman Resource Request`.`daily_payment` * `tabManpower Activity Planning`.`qty`
+			END), 0) AS hr_cost
 			FROM `tabManpower Activity Planning`
-			INNER JOIN `tabDesignation` ON `tabDesignation`.`name` = `tabManpower Activity Planning`.`role`
 			INNER JOIN `tabActivity Planning` ON `tabManpower Activity Planning`.`parent` = `tabActivity Planning`.`name`
 			INNER JOIN `tabActivity Entry` ON `tabActivity Entry`.`activity` = `tabActivity Planning`.`name`
 			INNER JOIN `tabDaily Entry` ON `tabActivity Entry`.`parent` = `tabDaily Entry`.`name`
-			WHERE `tabDaily Entry`.`date` = report_date AND `tabDaily Entry`.`project` = %(project)s)
+			INNER JOIN `tabHuman Resource Request` ON `tabActivity Planning`.`project` = `tabHuman Resource Request`.`parent`
+			WHERE `tabDaily Entry`.`date` = report_date AND `tabDaily Entry`.`project` = %(project)s) +
+			(SELECT IFNULL(SUM(
+				CASE
+			    	WHEN `tabEquipment Profile`.`owner` = "Beaka" THEN 
+			    		(`tabEquipment Cost Entry`.`total_cost_hr` * HOUR(TIMEDIFF(`end_time`, `start_time`)))+
+			    		(`range` / `tabEquipment Cost Entry`.`std_fuel_consumption`)+
+			    		(`tabEquipment Cost Entry`.`overhead_cost` * HOUR(TIMEDIFF(`end_time`, `start_time`)))
+			    	ELSE 
+			    		((`tabSupplier Quotation Table`.`total_cost_hr`-  
+			    		(`tabSupplier Quotation Table`.`total_cost_hr`*`tabSupplier Quotation Table`.`discount`/100))*
+			    		HOUR(TIMEDIFF(`end_time`, `start_time`)))+
+			    		(`range` / `tabSupplier Quotation Table`.`std_fuel_consumption`)
+				END) , 0) AS equipment_cost
+			FROM `tabEquipment Log`
+			LEFT JOIN `tabEquipment Profile` ON `tabEquipment Profile`.`name` = `tabEquipment Log`.`equipment`
+			LEFT JOIN `tabEquipment Cost Entry` ON `tabEquipment Profile`.`name` = `tabEquipment Cost Entry`.`parent`
+			LEFT JOIN `tabSupplier Quotation Table` ON `tabSupplier Quotation Table`.`equipment` = `tabEquipment Profile`.`name`
+			LEFT JOIN `tabEquipment Log Entry Planned` ON `tabEquipment Log Entry Planned`.`parent` = `tabEquipment Log`.`name`
+			WHERE `tabEquipment Cost Entry`.`date` = (SELECT `date` FROM `tabEquipment Cost Entry` WHERE `date`<= report_date ORDER BY `date` DESC LIMIT 1)
+			AND `tabEquipment Log Entry Planned`.`activity_planning` = plan
+			AND `tabEquipment Log`.`report_date` = report_date)
 
 
 		FROM `tabDaily Entry` 
@@ -77,3 +103,74 @@ def execute(filters=None):
 
 	col = ["Date", "Planning", "Activity", "Unit", "Rate", "Contract Amt", "Contract Qty", "Planned Amt", "Done Qty", "Daily Load Avg", "Daily Load", "Remaining Qty", "Income", "Expense"]
 	return col, data
+
+
+
+
+	# Documentation
+	# This report is vast and include multiple tables
+	# Here we describe how to get each column and what are those columns mean
+	#  
+	#
+	#	1, Date - is the report date (The date selected when daily entry inserted)
+	#			- Table ==>	`tabDaily Entry` (Daily Entry)
+	#			- Calculation ==>	no calculation 	
+	#
+	#	2, Planning - is the name in Activity Planning. It is automatically generated in the sysytem.
+	#				- Table ==>	`tabActivity Planning` (Activity Planning)
+	#				- Calculation ==>	no calculation
+	#
+	#	3, Activity - is the name of activity given when the activity entered. It is referenced in Activity Planning
+	#				- Table ==> `tabActivity Item` (Activity Item)
+	#				- Calculation ==> no calculation
+	#
+	#	4, Unit - is the unit given when the Activity Item inserted
+	#			- Table ==> `tabActivity Item` (Activity Item)
+	#			- Calculation ==> no calculation
+	#
+	#	5, Rate - is the unit rate given when the Activity Item inserted
+	#			- Table ==> `tabActivity Item` (Activity Item)
+	#			- Calculation ==> no calculation
+	#
+	#	6, Contract Amt - is the Birr amount of the planned acticity. It is automatically calculated by multiplying unit rate and contract qty
+	#					- Table ==>	`tabActivity Planning` (Activity Planning)
+	#					- Calculation ==> (unit_rate * contract_qty) ... but its is calculated when the form is submitted.
+	#
+	#	7, Contact Qty 	- is the qty work to be done base on the unit given
+	#					- Table ==>	`tabActivity Planning` (Activity Planning)
+	#					- Calculation ==> no calculation
+	#
+	#	8, Planned Amt 	- is the the expected work done upto the report day based on daily_load (including repor date)
+	#					- Table ==> `tabDaily Entry` (to get how many days worked upto report date) and `tabActivity Planning` (to get daily load)
+	#					- Calculation ==> Number of reports or daily entries upto report date * daily load
+	#
+	#	9, Done Qty - is the qty enetered when the Daily Entry is submitted
+	#				- Table ==> `tabDaily Entry`
+	#				- Calculation ==> no calculation
+	#
+	#	10, Daily Load Avg 	- is calculated to find the average done qty based on the report date
+	#						- Table ==> `tabDaily Entry` (Daily Entry)
+	#						- Calculation ==> The sum of done qty / the count of reports (Daily entry) or worked days
+	#
+	#
+	#	11, Daily Load 	- is the avarage qty of contract qty for working days
+	#					- Table ==> `tabActivity Planning` (Activity Planning)
+	#					- Calculation ==> (contract_qty / working_days) ... but its is calculated when the form is submitted.
+	#
+	#
+	#	12, Remaining Qty 	- is the remaining qty of work
+	#						- Table ==> `tabDaily Entry` ()
+	#						- Calculation ==> contract qty - sum of done qty unto the report date
+	#
+	#
+	#	13, Income - 
+	#
+	#
+	#
+	#
+	#
+
+
+
+
+
