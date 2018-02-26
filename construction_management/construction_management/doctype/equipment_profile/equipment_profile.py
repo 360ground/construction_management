@@ -5,6 +5,9 @@
 from __future__ import unicode_literals
 import frappe
 from frappe.model.document import Document
+# import frappe.utils
+from frappe.utils import flt, time_diff_in_hours, get_datetime, getdate, cint
 
 class EquipmentProfile(Document):
 	pass
+
