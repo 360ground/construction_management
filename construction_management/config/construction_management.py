@@ -184,6 +184,11 @@ def get_data():
 				},
 				{
 					"type": "doctype",
+					"name": "Construction Delivery Note",
+					"label": _("Construction Delivery Note"),
+				},
+				{
+					"type": "doctype",
 					"name": "Type",
 					"label": _("Type"),
 				},
