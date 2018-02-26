@@ -11,60 +11,39 @@ frappe.ui.form.on('Equipment Profile', 'model',
 			},
 			callback: function (data) {
 
-				frappe.call({
-					"method": ".client.get",
-					args: {
-						doctype: "Maker",
-						name: data.message.maker
-					},
-					callback: function (data1) {
-						frappe.model.set_value(
-							frm.doctype,
-							frm.docname, "maker",
-							data1.message.brand
-						)
-					}
-				})
-
-				frappe.call({
-					"method": "frappe.client.get",
-					args: {
-						doctype: "Type",
-						name: data.message.equipment_type
-					},
-					callback: function (data2) {
-						frappe.model.set_value(
-							frm.doctype,
-							frm.docname, "equipment_type",
-							data2.message.type
-						)
-					}
-				})
-
-				frappe.call({
-					"method": "frappe.client.get",
-					args: {
-						doctype: "Steering",
-						name: data.message.steering
-					},
-					callback: function (data2) {
-						frappe.model.set_value(
-							frm.doctype,
-							frm.docname, "steering",
-							data2.message.steering
-						)
-					}
-				})
+				frappe.model.set_value(
+					frm.doctype,
+					frm.docname, "equipment_type",
+					data.message.equipment_type
+				)
 
 				frappe.model.set_value(
 					frm.doctype,
 					frm.docname, "engine",
-					data.message.model_name
+					data.message.engine_description
 				)
+
+				frappe.model.set_value(
+					frm.doctype,
+					frm.docname, "model_name",
+					data.message.model_name
+				) 
+
+				frappe.model.set_value(
+					frm.doctype,
+					frm.docname, "maker",
+					data.message.maker
+				) 
+				frappe.model.set_value(
+					frm.doctype,
+					frm.docname, "transmission",
+					data.message.transmission
+				) 
+
 				frappe.model.set_value(
 					frm.doctype,
 					frm.docname, "steering",
-					data.message.steering.steering
+					data.message.steering
 				)
 				frappe.model.set_value(
 					frm.doctype,
@@ -73,45 +52,174 @@ frappe.ui.form.on('Equipment Profile', 'model',
 				)
 				frappe.model.set_value(
 					frm.doctype,
+					frm.docname, "rim_tyres",
+					data.message.tyres
+				)
+
+				frappe.model.set_value(
+					frm.doctype,
 					frm.docname, "brake",
 					data.message.brake
 				)
 				frappe.model.set_value(
 					frm.doctype,
-					frm.docname, "transmission",
-					data.message.transmission
+					frm.docname, "carriage_internal_dimensions",
+					data.message.carriage_internal_dimensions
+				)
+				frappe.model.set_value(
+					frm.doctype,
+					frm.docname, "steel_thickness_of_carriage",
+					data.message.steel_thickness_of_carriage
+				)
+				frappe.model.set_value(
+					frm.doctype,
+					frm.docname, "hydraulic_lift_of_carriage",
+					data.message.hydraulic_lift_of_carriage
+				)
+				frappe.model.set_value(
+					frm.doctype,
+					frm.docname, "fuel_tank",
+					data.message.fuel_tank
 				)
 			}
 		})
 	});
 
-// frappe.ui.form.on("DocTypeB", "Trigger", function(frm) {
-//     frappe.model.with_doc("DocTypeA", frm.doc.trigger, function() {
-//         var tabletransfer= frappe.model.get_doc("DocTypeA", frm.doc.Trigger)
-//         $.each(qmtable.ChildTableA, function(index, row){
-//             d = frm.add_child("ChildTableB");
-//             d.field1 = row.fielda;
-//             d.field2 = row.fieldb;
-//             cur_frm.refresh_field("ChildTableB");
-//         });
-//     })
-// });
+	frappe.ui.form.on('Equipment Profile',{
+		refresh: function(frm){
+			table_fetch_mov(frm);
+			table_fetch_maintenanace(frm);
+			
+		}
+	});
 
-// frappe.ui.form.on("Equipment Profile", reload {
-//     "onload": function(frm) {
-//         frappe.model.with_doc("Repair Request", frm.doc.plate, function() {
-// 			var tabletransfer= frappe.model.get_doc("Repair Request", frm.doc.plate);
-// 			console.log(tabletransfer);
-// 			console.log("i am");
-//             $.each(tabletransfer.table_9, function(index, row){
+	
+
+	function table_fetch_mov(frm){
+		//get all equipment movement
+		
+
+
+
+		frappe.call({
+			method: 'frappe.client.get_list',
+			args:{
+				doctype: "Equipment Movement",
+				"fields": "driver, project, date",
+				filters:{
+					plate: cur_frm.doc.plate
+				},
+				fieldname: ["plate","project","status", "driver","date", "location", "remark"]
+			},
+			callback: function(data) {
+				// console.log(data);
+
+                if (data.message) {
+					frm.clear_table("driver_history");
+
+					$.each(data.message, function(i, d){
+						var c = frm.add_child("driver_history");
+						c.driver = data.message[i].driver;
+						c.project = data.message[i].project;
+						c.start_end_date = data.message[i].date;
+						c.cost = 1222;  //place holder value will be changed
+						c.note = "note"; //place holder value will be changed
+					})
+                    
+				}
+
+				refresh_field("driver_history");
+				frm.layout.refresh_sections();
 				
-//                 d = frm.add_child("items");
-//                 d.code = row.item_code;
-//                 d.name1 = row.item_name;
-// 		    d.uom = row.stock_uom;
-//                 d.qty = row.qty;
-//                 frm.refresh_field("maintenance_history");
-//             });
-//         });
-//     }
-// });
+
+				
+			}
+		});
+	}
+
+	driver_project = [];
+	function table_fetch_maintenanace(frm){
+		
+		//get all maintenanace module
+		frappe.call({
+			method: 'frappe.client.get_list',
+			args:{
+				doctype: "Equipment Movement",
+				"fields": "driver, project",
+				filters:{
+					plate: cur_frm.doc.plate
+				}
+			},
+			callback: function(data) {
+				// console.log(data);
+
+                if (data.message) {
+					frm.clear_table("driver_history");
+					driver_project.push(data.message[0].driver,data.message[0].project);
+                    
+				}
+				
+			}
+		});
+
+
+
+
+
+
+		frappe.call({
+			method: 'frappe.client.get_list',
+			args:{
+				doctype: "Repair Request",
+				"fields": "plate_number, maintenance_type, cost_total_13, maintenance_type ",
+				filters:{
+					plate_number: cur_frm.doc.plate
+				},
+				fieldname: ["plate_number","maintenance_type","cost_total_13, ", "maintenance_type"]
+			},
+			callback: function(data) {
+				// console.log(data);
+
+                if (data.message) {
+					frm.clear_table("maintenance_history");
+				
+					total_maintenance_cost = 0.0;
+					
+
+					$.each(data.message, function(i, d){
+						var c = frm.add_child("maintenance_history");
+						c.project = driver_project[1];
+						c.driv = driver_project[0];
+
+						// c.driver = driver_project[0];
+						console.log(driver_project[1]);
+						c.technical_cause = data.message[i].technical_cause;
+						c.driver = data.message[i].driver;
+						c.cost = data.message[i].cost_total_13;  
+						c.status = data.message[i].maintenance_type;
+						total_maintenance_cost += data.message[i].cost_total_13; 
+						// 
+					})
+                    
+				}
+
+				refresh_field("maintenance_history");
+				frm.layout.refresh_sections();
+				// console.log(total_maintenance_cost);
+				cur_frm.set_value('total_maintenance',  total_maintenance_cost);
+				
+
+				
+			}
+		});
+	
+	}
+
+
+
+	
+
+
+
+	
+	
