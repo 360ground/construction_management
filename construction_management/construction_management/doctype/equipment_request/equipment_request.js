@@ -6,3 +6,7 @@ frappe.ui.form.on('Equipment Request', {
 
 	}
 });
+
+cur_frm.add_fetch("requested_by", "employee_name","full_name_1");
+cur_frm.add_fetch("checked_by", "employee_name","full_name_2");
+cur_frm.add_fetch("approved_by", "employee_name","full_name_3");
