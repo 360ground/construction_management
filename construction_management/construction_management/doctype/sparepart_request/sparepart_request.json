@@ -3,6 +3,7 @@
  "allow_guest_to_view": 0, 
  "allow_import": 0, 
  "allow_rename": 0, 
+ "autoname": "SPR.####", 
  "beta": 0, 
  "creation": "2018-01-15 15:42:30.356857", 
  "custom": 0, 
@@ -385,11 +386,11 @@
  "issingle": 0, 
  "istable": 0, 
  "max_attachments": 0, 
- "modified": "2018-01-25 13:00:01.601960", 
+ "modified": "2018-02-27 15:15:57.612028", 
  "modified_by": "Administrator", 
  "module": "Construction Management", 
  "name": "Sparepart Request", 
- "name_case": "", 
+ "name_case": "UPPER CASE", 
  "owner": "Administrator", 
  "permissions": [
   {
@@ -419,6 +420,7 @@
  "show_name_in_global_search": 0, 
  "sort_field": "modified", 
  "sort_order": "DESC", 
+ "title_field": "plate", 
  "track_changes": 1, 
  "track_seen": 0
 }
