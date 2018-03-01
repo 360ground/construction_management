@@ -2,9 +2,8 @@ from frappe import _
 
 def get_data():
 	return {
-		'heatmap': True,
-		'heatmap_message': _('This is based on the Time Sheets created against this project'),
-		'fieldname': 'equipment_request',
+		
+		# 'fieldname': 'equipment_request',
 		'transactions': [
 			{
 				'label': _(''),
@@ -12,7 +11,7 @@ def get_data():
 			},
 			{
 				'label': _(''),
-				'items': ['Request Driver', 'Transport Request', 'Delivery Note']
+				'items': [ 'Request Driver', 'Transport Request','Delivery Note'] # 'Request Driver', 'Transport Request'
 			},
 			{
 				'label': _('Equipment'),
