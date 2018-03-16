@@ -45,6 +45,8 @@ frappe.ui.form.on('Equipment Log', {
 				frm.toggle_display("machine_planned_activity", true);
 				frm.toggle_display("machine_entry_unplanned", true);
 				frm.toggle_display("machine_unplanned_activity", true);
+				frm.toggle_display("machine_total_planned", true);
+				frm.toggle_display("machine_total_unplanned", true);
 
 			}else{
 				frm.toggle_display("equipment_entry_planned", true);
@@ -60,6 +62,28 @@ frappe.ui.form.on('Equipment Log', {
 				frm.toggle_display("machine_planned_activity", false);
 				frm.toggle_display("machine_entry_unplanned", false);
 				frm.toggle_display("machine_unplanned_activity", false);
+				frm.toggle_display("machine_total_planned", false);
+				frm.toggle_display("machine_total_unplanned", false);
 			}
+	}
+});
+
+frappe.ui.form.on('Machine Log Entry Planned', {
+	done_amount: function(frm) {
+		var total = 0
+		frm.doc.machine_entry_planned.forEach(function (m){
+			total += parseInt(m.done_amount)
+		})
+		frm.set_value("machine_total_planned", total)
+	}
+});
+
+frappe.ui.form.on('Machine Log Entry Unplanned', {
+	done_amount: function(frm) {
+		var total = 0
+		frm.doc.machine_entry_unplanned.forEach(function (m){
+			total += parseInt(m.done_amount)
+		})
+		frm.set_value("machine_total_unplanned", total)
 	}
 });
