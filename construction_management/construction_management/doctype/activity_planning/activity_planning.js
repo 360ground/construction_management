@@ -66,18 +66,6 @@ frappe.ui.form.on("Equipment Activity Planning", "hour", function(frm,cdt,cdn) {
     frappe.model.set_value(d.doctype, d.name, "daily_load", daily_equipment_hour);
 });
 
-// frappe.ui.form.on("Manpower Activity Planning", "onload", function(frm) {
-//     console.log("Project "+frm.doc.project);
-//     frm.fields_dict.items.grid.get_field('role').get_query =
-//       function() {
-//         return {
-//           filters: {
-//             "parent": "Hawassa"
-//           }
-//         }
-//       }
-// });
-
 
 
 
