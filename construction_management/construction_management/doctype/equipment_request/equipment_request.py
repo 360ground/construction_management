@@ -5,6 +5,14 @@
 from __future__ import unicode_literals
 import frappe
 from frappe.model.document import Document
+from frappe.desk.notifications import clear_doctype_notifications
 
 class EquipmentRequest(Document):
-	pass
+
+	def update_status(self, status):
+		self.check_modified_date()
+		self.set_status(update=True, status=status)
+		# self.update_requested_qty()
+		# self.update_ordered_qty()
+		self.notify_update()
+		clear_doctype_notifications(self)

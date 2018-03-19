@@ -27,3 +27,67 @@ cur_frm.cscript.validate = function(doc, dt, dn) {
 }
 
 
+frappe.ui.form.on("Repair Request",{
+	refresh: function(frm) {
+		
+        frm.add_custom_button(__("Open"), function() {
+			document_status = "open";	
+			cur_frm.set_df_property("field_name", "read_only", 1);  
+			cur_frm.set_value('document_status', document_status);
+			console.log(cur_frm.doc.document_status);
+			
+			
+		
+		}, __("Status"));
+
+	
+		frm.add_custom_button(__("on repair"), function() {
+			document_status = "on repair";	
+			cur_frm.set_df_property("field_name", "read_only", 1);  
+			cur_frm.set_value('document_status', document_status);
+			console.log(cur_frm.doc.document_status);
+			
+			
+
+		
+		}, __("Status"));
+
+		frm.add_custom_button(__("Repaired"), function() {
+			document_status = "repaired";	
+			cur_frm.set_df_property("field_name", "read_only", 1);  
+			cur_frm.set_value('document_status', document_status);
+			console.log(cur_frm.doc.document_status);
+			
+			
+
+		
+		}, __("Status"));
+
+		frm.add_custom_button(__("Pending"), function() {
+			document_status = "pending";	
+			cur_frm.set_df_property("field_name", "read_only", 1);  
+			cur_frm.set_value('document_status', document_status);
+			console.log(cur_frm.doc.document_status);
+			
+			
+
+		
+		}, __("Status"));
+
+		frm.add_custom_button(__("Stuck"), function() {
+			document_status = "stuck";	
+			cur_frm.set_df_property("field_name", "read_only", 1);  
+			cur_frm.set_value('document_status', document_status);
+			console.log(cur_frm.doc.document_status);
+			
+			
+
+		
+		}, __("Status"));
+
+		
+
+	}
+		
+       
+    });
