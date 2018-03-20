@@ -9,7 +9,7 @@ def get_data():
 				'items': ['Site Visit Guide', 
 				'Bid Preparation Activities', 
 				'Technical Evaluation Checklist', 
-				'Financial Evaluation Checklist', 
+				'Financial Evaluation Checklist'
 				# 'Material Planning'
 				]
 			}
