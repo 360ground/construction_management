@@ -6,7 +6,12 @@ def get_data():
 		'transactions': [
 			{
 				'label': _('Bidding Opportunity'),
-				'items': ['Site Visit Guide', 'Bid Preparation Activities', 'Technical Evaluation Checklist', 'Financial Evaluation Checklist', 'Material Planning']
+				'items': ['Site Visit Guide', 
+				'Bid Preparation Activities', 
+				'Technical Evaluation Checklist', 
+				'Financial Evaluation Checklist', 
+				# 'Material Planning'
+				]
 			}
 		]
 	}

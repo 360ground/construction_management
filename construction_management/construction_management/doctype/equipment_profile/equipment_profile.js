@@ -183,7 +183,7 @@ function table_fetch_maintenanace(frm) {
 			fieldname: ["plate_number", "maintenance_type", "cost_total_13", ]
 		},
 		callback: function (data) {
-			// console.log(data);
+			// console.log(cur_frm.doc);
 
 			if (data.message) {
 				frm.clear_table("maintenance_history");
@@ -195,9 +195,6 @@ function table_fetch_maintenanace(frm) {
 					var c = frm.add_child("maintenance_history");
 					c.project = driver_project[1];
 					c.driv = driver_project[0];
-
-					// c.driver = driver_project[0];
-					// console.log(driver_project[1]);
 					c.technical_cause = data.message[i].technical_cause;
 					c.driver = data.message[i].driver;
 					c.cost = data.message[i].cost_total_13;
@@ -238,7 +235,7 @@ function table_fetch_log(frm) {
 			doctype: "Equipment Status Entry",
 			"fields": "start_time, end_time, status",
 			filters: {
-				// plate: cur_frm.doc.plate
+				plate: cur_frm.doc.plate
 			},
 			fieldname: ["remark"]
 		},
@@ -278,9 +275,7 @@ function table_fetch_log(frm) {
 						c.op_hr = hours + "Hr (" + minutes + "min)" ;
 						c.idle_hr = " _ ";
 						c.down_hr = " _ ";
-						c.fuel_utilization = cur_frm.doc.standard_fuel_consumption * hours + "L";
-
-
+						c.fuel_utilization = cur_frm.doc.standard_fuel_consumption / hours + "L/Hr";
 
 					}else if(data.message[i].status == "Idle"){
 						c.op_hr = " _ ";
