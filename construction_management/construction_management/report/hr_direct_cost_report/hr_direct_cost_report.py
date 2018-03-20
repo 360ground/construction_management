@@ -8,150 +8,59 @@ def execute(filters=None):
 
 
 	project = ""
-	activity = ""
+	activity_planning = ""
 
-	if(filters.get("start_date")):
-		start_date = filters.get("start_date");
+	if(filters.get("project")):
+		project = filters.get("project");
 	
 	if(filters.get("activty")):
-		start_date = filters.get("activity");
+		activity_planning = filters.get("activity_planning");
 
 
 	
 	data = []
 
-	if(project!=""):
-		data = frappe.db.sql("""
-			SELECT `tabActivity Planning`.`name` AS `plan`, `tabDesignation`.`name` AS `des`, `tabManpower Activity Planning`.`qty`,
-			(SELECT IFNULL(SUM( 
-				CASE 
-					WHEN (`tabHuman Resource Request`.`monthly_salary` != 0 ) THEN  
-						(`tabHuman Resource Request`.`monthly_salary`/30)
-					ELSE 
-						`tabHuman Resource Request`.`daily_payment`
-				END), 0) AS hr_cost
-			FROM `tabManpower Activity Planning`
-			INNER JOIN `tabActivity Planning` ON `tabManpower Activity Planning`.`parent` = `tabActivity Planning`.`name`
-			INNER JOIN `tabActivity Entry` ON `tabActivity Entry`.`activity` = `tabActivity Planning`.`name`
-			INNER JOIN `tabDaily Entry` ON `tabActivity Entry`.`parent` = `tabDaily Entry`.`name`
-			INNER JOIN `tabHuman Resource Request` ON `tabActivity Planning`.`project` = `tabHuman Resource Request`.`parent`
-			WHERE `tabDaily Entry`.`project` = IFNULL(%(project)s,  `tabDaily Entry`.`project` LIKE '')) ,
+	data = frappe.db.sql("""
+		SELECT `tabActivity Planning`.`name` AS `plan`, `tabHR Log`.`date` AS report_date ,`tabDesignation`.`name` AS `des`, `tabHR Log Entry`.`qty`,
+		(SELECT IFNULL(SUM(
+			CASE 
+				WHEN (`tabHuman Resource Request`.`monthly_salary` != 0 ) THEN  
+					(`tabHuman Resource Request`.`monthly_salary`/30)
+				ELSE 
+					`tabHuman Resource Request`.`daily_payment`
+			END), 0) AS hr_count
+		FROM `tabHR Log Entry`
+		INNER JOIN `tabHR Log` ON `tabHR Log Entry`.`parent` = `tabHR Log`.`name`
+		INNER JOIN `tabActivity Planning` ON `tabActivity Planning`.`name` = `tabHR Log Entry`.`activity`
+		INNER JOIN `tabHuman Resource Request` ON `tabHR Log Entry`.`role` = `tabHuman Resource Request`.`name`
+		WHERE `tabHR Log`.`date` = report_date AND `tabHR Log`.`project` = IFNULL(%(project)s,  `tabHR Log`.`project` LIKE '')) ,
 
-			(SELECT IFNULL(SUM( 
-				CASE 
-					WHEN (`tabHuman Resource Request`.`monthly_salary` != 0 ) THEN  
-						(`tabHuman Resource Request`.`monthly_salary`/30) * `tabManpower Activity Planning`.`qty`
-					ELSE 
-						`tabHuman Resource Request`.`daily_payment` * `tabManpower Activity Planning`.`qty`
-				END), 0) AS hr_cost
-			FROM `tabManpower Activity Planning`
-			INNER JOIN `tabActivity Planning` ON `tabManpower Activity Planning`.`parent` = `tabActivity Planning`.`name`
-			INNER JOIN `tabActivity Entry` ON `tabActivity Entry`.`activity` = `tabActivity Planning`.`name`
-			INNER JOIN `tabDaily Entry` ON `tabActivity Entry`.`parent` = `tabDaily Entry`.`name`
-			INNER JOIN `tabHuman Resource Request` ON `tabActivity Planning`.`project` = `tabHuman Resource Request`.`parent`
-			WHERE `tabDaily Entry`.`project` = IFNULL(%(project)s,  `tabDaily Entry`.`project` LIKE '')) ,
+		(SELECT COUNT( DISTINCT `tabHR Log`.`date`)
+		FROM `tabHR Log Entry`
+		INNER JOIN `tabHR Log` ON `tabHR Log`.`name` = `tabHR Log Entry`.`parent`
+		WHERE `tabHR Log`.`project` = IFNULL(%(project)s,  `tabHR Log`.`project` LIKE '') AND `tabHR Log Entry`.`activity` = `plan`),
 
-			(SELECT COUNT(*) 
-			FROM `tabDaily Entry`
-			INNER JOIN `tabActivity Entry` ON `tabActivity Entry`.`parent` = `tabDaily Entry`.`name`
-			INNER JOIN `tabActivity Planning` ON `tabActivity Entry`.`activity` = `tabActivity Planning`.`name`
-			INNER JOIN `tabActivity Item` ON `tabActivity Item`.`name` = `tabActivity Planning`.`activity`
-			WHERE `tabDaily Entry`.`project` = %(project)s AND `tabActivity Planning`.`name` = `plan`),
+		(SELECT IFNULL(SUM( 
+			CASE 
+				WHEN (`tabHuman Resource Request`.`monthly_salary` != 0 ) THEN  
+					(`tabHuman Resource Request`.`monthly_salary`/30) * `tabHR Log Entry`.`qty`
+				ELSE 
+					`tabHuman Resource Request`.`daily_payment` * `tabHR Log Entry`.`qty`
+			END), 0) AS hr_cost
+		FROM `tabHR Log Entry`
+		INNER JOIN `tabHR Log` ON `tabHR Log Entry`.`parent` = `tabHR Log`.`name`
+		INNER JOIN `tabActivity Planning` ON `tabActivity Planning`.`name` = `tabHR Log Entry`.`activity`
+		INNER JOIN `tabHuman Resource Request` ON `tabHR Log Entry`.`role` = `tabHuman Resource Request`.`name`
+		WHERE `tabHR Log`.`date` = report_date AND `tabHR Log`.`project` = IFNULL(%(project)s,  `tabHR Log`.`project` LIKE ''))
+			
+		FROM `tabHR Log Entry`
+		INNER JOIN `tabHR Log` ON `tabHR Log Entry`.`parent` = `tabHR Log`.`name`
+		INNER JOIN `tabActivity Planning` ON `tabActivity Planning`.`name` = `tabHR Log Entry`.`activity`
+		INNER JOIN `tabHuman Resource Request` ON `tabHR Log Entry`.`role` = `tabHuman Resource Request`.`name`
+		INNER JOIN `tabDesignation` ON `tabHuman Resource Request`.`designation` = `tabDesignation`.`name`
+		WHERE `tabHR Log`.`project` = IFNULL(%(project)s,  `tabHR Log`.`project` LIKE '')
+		""", {"project" : filters.project, "activity_planning": filters.activity_planning})
 
-			((SELECT IFNULL(SUM( 
-				CASE 
-					WHEN (`tabHuman Resource Request`.`monthly_salary` != 0 ) THEN  
-						(`tabHuman Resource Request`.`monthly_salary`/30) * `tabManpower Activity Planning`.`qty`
-					ELSE 
-						`tabHuman Resource Request`.`daily_payment` * `tabManpower Activity Planning`.`qty`
-				END), 0) AS hr_cost
-			FROM `tabManpower Activity Planning`
-			INNER JOIN `tabActivity Planning` ON `tabManpower Activity Planning`.`parent` = `tabActivity Planning`.`name`
-			INNER JOIN `tabActivity Entry` ON `tabActivity Entry`.`activity` = `tabActivity Planning`.`name`
-			INNER JOIN `tabDaily Entry` ON `tabActivity Entry`.`parent` = `tabDaily Entry`.`name`
-			INNER JOIN `tabHuman Resource Request` ON `tabActivity Planning`.`project` = `tabHuman Resource Request`.`parent`
-			WHERE `tabDaily Entry`.`project` = IFNULL(%(project)s,  `tabDaily Entry`.`project` LIKE '')) *
-			(SELECT COUNT(*) 
-			FROM `tabDaily Entry`
-			INNER JOIN `tabActivity Entry` ON `tabActivity Entry`.`parent` = `tabDaily Entry`.`name`
-			INNER JOIN `tabActivity Planning` ON `tabActivity Entry`.`activity` = `tabActivity Planning`.`name`
-			INNER JOIN `tabActivity Item` ON `tabActivity Item`.`name` = `tabActivity Planning`.`activity`
-			WHERE `tabDaily Entry`.`project` = %(project)s AND `tabActivity Planning`.`name` = `plan` AND `tabDesignation`.`name` = `des`))
-				
-			FROM `tabActivity Planning` 
-			INNER JOIN `tabManpower Activity Planning` ON `tabManpower Activity Planning`.`parent` = `tabActivity Planning`.`name`
-			INNER JOIN `tabHuman Resource Request` ON `tabManpower Activity Planning`.`role` = `tabHuman Resource Request`.`name`
-			INNER JOIN `tabDesignation` ON `tabDesignation`.`name` = `tabHuman Resource Request`.`designation` 
-			WHERE `tabActivity Planning`.`project` = IFNULL(%(project)s,  `tabDaily Entry`.`project` LIKE '') AND `tabActivity Planning`.`name` = IFNULL(%(activity_planning)s,  `tabDaily Entry`.`project` LIKE ''))
-			""", {"project" : filters.project, "activity_planning": filters.activity_planning})
+	col = ["Plan", "Date", "Title", "Qty", "Daily Cost Perperson", "Work Days", "Total Cost" ]
 
-		col = ["Plan", "Title", "Qty", "Cost Perperson", "Daily Rate", "Work Days", "Total Cost" ]
-
-	else :
-		data = frappe.db.sql("""
-			SELECT `tabActivity Planning`.`name` AS `plan`, `tabActivity Planning`.`project`, SUM(`tabManpower Activity Planning`.`qty`),
-			AVG(SELECT IFNULL(SUM( 
-				CASE 
-					WHEN (`tabHuman Resource Request`.`monthly_salary` != 0 ) THEN  
-						(`tabHuman Resource Request`.`monthly_salary`/30)
-					ELSE 
-						`tabHuman Resource Request`.`daily_payment`
-				END), 0) AS hr_cost
-			FROM `tabManpower Activity Planning`
-			INNER JOIN `tabActivity Planning` ON `tabManpower Activity Planning`.`parent` = `tabActivity Planning`.`name`
-			INNER JOIN `tabActivity Entry` ON `tabActivity Entry`.`activity` = `tabActivity Planning`.`name`
-			INNER JOIN `tabDaily Entry` ON `tabActivity Entry`.`parent` = `tabDaily Entry`.`name`
-			INNER JOIN `tabHuman Resource Request` ON `tabActivity Planning`.`project` = `tabHuman Resource Request`.`parent`
-			WHERE `tabDaily Entry`.`project` = IFNULL(%(project)s,  `tabDaily Entry`.`project` LIKE '')) ,
-
-			AVG(SELECT IFNULL(SUM( 
-				CASE 
-					WHEN (`tabHuman Resource Request`.`monthly_salary` != 0 ) THEN  
-						(`tabHuman Resource Request`.`monthly_salary`/30) * `tabManpower Activity Planning`.`qty`
-					ELSE 
-						`tabHuman Resource Request`.`daily_payment` * `tabManpower Activity Planning`.`qty`
-				END), 0) AS hr_cost
-			FROM `tabManpower Activity Planning`
-			INNER JOIN `tabActivity Planning` ON `tabManpower Activity Planning`.`parent` = `tabActivity Planning`.`name`
-			INNER JOIN `tabActivity Entry` ON `tabActivity Entry`.`activity` = `tabActivity Planning`.`name`
-			INNER JOIN `tabDaily Entry` ON `tabActivity Entry`.`parent` = `tabDaily Entry`.`name`
-			INNER JOIN `tabHuman Resource Request` ON `tabActivity Planning`.`project` = `tabHuman Resource Request`.`parent`
-			WHERE `tabDaily Entry`.`project` = IFNULL(%(project)s,  `tabDaily Entry`.`project` LIKE '')) ,
-
-			COUNT((SELECT COUNT(*) 
-			FROM `tabDaily Entry`
-			INNER JOIN `tabActivity Entry` ON `tabActivity Entry`.`parent` = `tabDaily Entry`.`name`
-			INNER JOIN `tabActivity Planning` ON `tabActivity Entry`.`activity` = `tabActivity Planning`.`name`
-			INNER JOIN `tabActivity Item` ON `tabActivity Item`.`name` = `tabActivity Planning`.`activity`
-			WHERE `tabDaily Entry`.`project` = %(project)s AND `tabActivity Planning`.`name` = `plan`),
-
-			SUM((SELECT IFNULL(SUM( 
-				CASE 
-					WHEN (`tabHuman Resource Request`.`monthly_salary` != 0 ) THEN  
-						(`tabHuman Resource Request`.`monthly_salary`/30) * `tabManpower Activity Planning`.`qty`
-					ELSE 
-						`tabHuman Resource Request`.`daily_payment` * `tabManpower Activity Planning`.`qty`
-				END), 0) AS hr_cost
-			FROM `tabManpower Activity Planning`
-			INNER JOIN `tabActivity Planning` ON `tabManpower Activity Planning`.`parent` = `tabActivity Planning`.`name`
-			INNER JOIN `tabActivity Entry` ON `tabActivity Entry`.`activity` = `tabActivity Planning`.`name`
-			INNER JOIN `tabDaily Entry` ON `tabActivity Entry`.`parent` = `tabDaily Entry`.`name`
-			INNER JOIN `tabHuman Resource Request` ON `tabActivity Planning`.`project` = `tabHuman Resource Request`.`parent`
-			WHERE `tabDaily Entry`.`project` = IFNULL(%(project)s,  `tabDaily Entry`.`project` LIKE '')) *
-			(SELECT COUNT(*) 
-			FROM `tabDaily Entry`
-			INNER JOIN `tabActivity Entry` ON `tabActivity Entry`.`parent` = `tabDaily Entry`.`name`
-			INNER JOIN `tabActivity Planning` ON `tabActivity Entry`.`activity` = `tabActivity Planning`.`name`
-			INNER JOIN `tabActivity Item` ON `tabActivity Item`.`name` = `tabActivity Planning`.`activity`
-			WHERE `tabDaily Entry`.`project` = %(project)s AND `tabActivity Planning`.`name` = `plan` AND `tabDesignation`.`name` = `des`))
-				
-			FROM `tabActivity Planning` 
-			INNER JOIN `tabManpower Activity Planning` ON `tabManpower Activity Planning`.`parent` = `tabActivity Planning`.`name`
-			INNER JOIN `tabHuman Resource Request` ON `tabManpower Activity Planning`.`role` = `tabHuman Resource Request`.`name`
-			INNER JOIN `tabDesignation` ON `tabDesignation`.`name` = `tabHuman Resource Request`.`designation` 
-			WHERE `tabActivity Planning`.`project` = IFNULL(%(project)s,  `tabDaily Entry`.`project` LIKE '') AND `tabActivity Planning`.`name` = IFNULL(%(activity_planning)s,  `tabDaily Entry`.`project` LIKE '')
-			""", {"project" : filters.project, "activity_planning": filters.activity_planning})
-
-		col = ["Plan", "Project", "Qty", "Cost Perperson", "Daily Rate", "Work Days", "Total Cost" ]
-		return col, data
-
+	return col, data

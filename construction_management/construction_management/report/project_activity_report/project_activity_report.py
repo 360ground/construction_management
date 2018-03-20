@@ -75,16 +75,15 @@ def execute(filters=None):
 				(SELECT IFNULL(SUM( 
 				CASE 
 					WHEN (`tabHuman Resource Request`.`monthly_salary` != 0 ) THEN  
-						(`tabHuman Resource Request`.`monthly_salary`/30) * `tabManpower Activity Planning`.`qty`
+						(`tabHuman Resource Request`.`monthly_salary`/30) * `tabHR Log Entry`.`qty`
 					ELSE 
-						`tabHuman Resource Request`.`daily_payment` * `tabManpower Activity Planning`.`qty`
+						`tabHuman Resource Request`.`daily_payment` * `tabHR Log Entry`.`qty`
 				END), 0) AS hr_cost
-				FROM `tabManpower Activity Planning`
-				INNER JOIN `tabActivity Planning` ON `tabManpower Activity Planning`.`parent` = `tabActivity Planning`.`name`
-				INNER JOIN `tabActivity Entry` ON `tabActivity Entry`.`activity` = `tabActivity Planning`.`name`
-				INNER JOIN `tabDaily Entry` ON `tabActivity Entry`.`parent` = `tabDaily Entry`.`name`
-				INNER JOIN `tabHuman Resource Request` ON `tabActivity Planning`.`project` = `tabHuman Resource Request`.`parent`
-				WHERE `tabDaily Entry`.`project` = IFNULL(%(project)s,  `tabDaily Entry`.`project` LIKE '') +
+				FROM `tabHR Log Entry`
+				INNER JOIN `tabHR Log` ON `tabHR Log Entry`.`parent` = `tabHR Log`.`name`
+				INNER JOIN `tabActivity Planning` ON `tabActivity Planning`.`name` = `tabHR Log Entry`.`activity`
+				INNER JOIN `tabHuman Resource Request` ON `tabHR Log Entry`.`role` = `tabHuman Resource Request`.`name`
+				WHERE `tabHR Log`.`date` = report_date AND `tabHR Log`.`project` = IFNULL(%(project)s,  `tabHR Log`.`project` LIKE '') +
 				
 				(SELECT IFNULL(SUM(
 					CASE
@@ -140,16 +139,15 @@ def execute(filters=None):
 				SUM((SELECT IFNULL(SUM( 
 				CASE 
 					WHEN (`tabHuman Resource Request`.`monthly_salary` != 0 ) THEN  
-						(`tabHuman Resource Request`.`monthly_salary`/30) * `tabManpower Activity Planning`.`qty`
+						(`tabHuman Resource Request`.`monthly_salary`/30) * `tabHR Log Entry`.`qty`
 					ELSE 
-						`tabHuman Resource Request`.`daily_payment` * `tabManpower Activity Planning`.`qty`
+						`tabHuman Resource Request`.`daily_payment` * `tabHR Log Entry`.`qty`
 				END), 0) AS hr_cost
-				FROM `tabManpower Activity Planning`
-				INNER JOIN `tabActivity Planning` ON `tabManpower Activity Planning`.`parent` = `tabActivity Planning`.`name`
-				INNER JOIN `tabActivity Entry` ON `tabActivity Entry`.`activity` = `tabActivity Planning`.`name`
-				INNER JOIN `tabDaily Entry` ON `tabActivity Entry`.`parent` = `tabDaily Entry`.`name`
-				INNER JOIN `tabHuman Resource Request` ON `tabActivity Planning`.`project` = `tabHuman Resource Request`.`parent`
-				WHERE `tabDaily Entry`.`date` = report_date AND `tabDaily Entry`.`project` = IFNULL(%(project)s,  `tabDaily Entry`.`project` LIKE '')+
+				FROM `tabHR Log Entry`
+				INNER JOIN `tabHR Log` ON `tabHR Log Entry`.`parent` = `tabHR Log`.`name`
+				INNER JOIN `tabActivity Planning` ON `tabActivity Planning`.`name` = `tabHR Log Entry`.`activity`
+				INNER JOIN `tabHuman Resource Request` ON `tabHR Log Entry`.`role` = `tabHuman Resource Request`.`name`
+				WHERE `tabHR Log`.`date` = report_date AND `tabHR Log`.`project` = IFNULL(%(project)s,  `tabHR Log`.`project` LIKE '')+
 				(SELECT IFNULL(SUM(
 					CASE
 				    	WHEN `tabEquipment Profile`.`owner` = "Beaka" THEN 
