@@ -12,6 +12,18 @@ frappe.query_reports["HR Direct Cost Report"] = {
 			"default": frappe.defaults.get_user_default("project")
 		},
 		{
+            "fieldname":"start_date",
+            "label": __("Start Date"),
+            "fieldtype": "Date",
+            "default": new Date(new Date().getTime()-1000*60*60*24*7)
+		},
+		{
+            "fieldname":"end_date",
+            "label": __("End Date"),
+            "fieldtype": "Date",
+            "default": new Date()
+		},
+		{
 			"fieldname":"activity_planning",
 			"label":__("Activity"),
 			"fieldtype": "Link",
