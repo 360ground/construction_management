@@ -12,6 +12,7 @@ def execute(filters=None):
 		ON `tabEquipment Profile`.plate = `tabEquipment Movement`.plate
 		LEFT JOIN `tabRepair Request`
 		ON `tabRepair Request`.plate_number = `tabEquipment Movement`.plate
+		AND `tabRepair Request`.document_status != 'repaired'
 		WHERE project = IFNULL(%(project)s, project LIKE '') AND
 			  equipment_type = IFNULL(%(equipment_type)s, equipment_type LIKE '')"""
 	    ,{"project":filters.project, "equipment_type": filters.equipment_type})
