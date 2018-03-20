@@ -87,30 +87,18 @@ frappe.ui.form.on('Equipment Profile', 'model',
 
 frappe.ui.form.on('Equipment Profile', {
 	refresh: function (frm) {
-		// console.log(cur_frm.doc.docstatus);
 		if (cur_frm.doc.docstatus){
-		table_fetch_mov(frm);
+		table_fetch_movement(frm);
 		table_fetch_maintenanace(frm);
-		table_fetch_log(frm);
+		table_fetch_project_history(frm);
 		
 	}
-	// console.log(submited);
-	// console.log(cur_frm.states.get_state());
 
 	}
 });
 
-// cur_frm.cscript.submited = function(doc, cdt, cdn) {
-// 	// your script
-// 	submited = true;
-// 	console.log(cur_frm.states.get_state());
-	
-// 	}
 
-
-
-
-function table_fetch_mov(frm) {
+function table_fetch_movement(frm) {
 	//get all equipment movement
 
 	frappe.call({
@@ -217,16 +205,8 @@ function table_fetch_maintenanace(frm) {
 
 }
 
-
-
-
-
-
-
-// table_fetch_log
-
-
-function table_fetch_log(frm) {
+// table_fetch_project_history
+function table_fetch_project_history(frm) {
 	//get all equipment movement
 
 	frappe.call({
@@ -266,9 +246,6 @@ function table_fetch_log(frm) {
 					console.log(total_t);
 					total_time = total_t;
 					console.log(cur_frm.doc.standard_fuel_consumption);
-
-					// difff = moment(data.message[i].end_time).diff(moment(data.message[i].start_time));
-					// console.log(difff);
 
 
 					if (data.message[i].status == "Mobilization"){
