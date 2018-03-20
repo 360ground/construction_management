@@ -278,3 +278,35 @@ function table_fetch_project_history(frm) {
 		}
 	});
 }
+
+
+
+
+frappe.ui.form.on("Equipment Profile",{
+	refresh: function(frm) {
+		
+        frm.add_custom_button(__("Operational"), function() {
+			document_status = "Operational";	
+			cur_frm.set_df_property("field_name", "read_only", 1);  
+			cur_frm.set_value('document_status', document_status);
+			console.log(cur_frm.doc.document_status);
+			
+			
+		
+		}, __("Status"));
+
+	
+		frm.add_custom_button(__("Non Operational"), function() {
+			document_status = "Non Operational";	
+			cur_frm.set_df_property("field_name", "read_only", 1);  
+			cur_frm.set_value('document_status', document_status);
+			console.log(cur_frm.doc.document_status);
+			
+			
+
+		
+		}, __("Status"));			
+	}
+		
+       
+    });

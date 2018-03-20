@@ -41,7 +41,7 @@ frappe.ui.form.on("Repair Request",{
 		}, __("Status"));
 
 	
-		frm.add_custom_button(__("on repair"), function() {
+		frm.add_custom_button(__("On Repair"), function() {
 			document_status = "on repair";	
 			cur_frm.set_df_property("field_name", "read_only", 1);  
 			cur_frm.set_value('document_status', document_status);

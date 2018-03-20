@@ -193,38 +193,6 @@ def get_data():
 					"label": _("Brake"),
 				}
 				
-				
-				
-				# {
-				# 	"type": "doctype",
-				# 	"name": "Equipment Request",
-				# 	"label": _("Equipment Request"),
-				# },
-				# {
-				# 	"type": "doctype",
-				# 	"name": "Equipment Lease",
-				# 	"label": _("Equipment Lease"),
-				# },
-				# {
-				# 	"type": "doctype",
-				# 	"name": "Equipment Transportation",
-				# 	"label": _("Transportation Request"),
-				# },
-				# {
-				# 	"type": "doctype",
-				# 	"name": "Construction Delivery Note",
-				# 	"label": _("Construction Delivery Note"),
-				# },
-				# {
-				# 	"type": "doctype",
-				# 	"name": "Contract",
-				# 	"label": _("Contract"),
-				# },
-				# {
-				# 	"type": "doctype",
-				# 	"name": "Equipment Acceptance",
-				# 	"label": _("Equipment Acceptance"),
-				# }
 
 			]
 		},
