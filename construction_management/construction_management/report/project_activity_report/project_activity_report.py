@@ -10,29 +10,16 @@ def execute(filters=None):
 	start_date = ""
 	end_date = ""
 
-	start_date_project = "";
-	start_date_end_date_project= ""
-
-
 	if(filters.get("start_date")):
 		start_date = filters.get("start_date");
 	
-
 	if(filters.get("end_date")):
 		end_date = filters.get("end_date");
-	
 
 	if(filters.get("project")):
 		project = filters.get("project");
 	
 
-	if(project != "" and start_date != ""):
-		start_date_project = "WHERE `tabDaily Entry`.`date` BETWEEN "+start_date+" AND report_date AND `tabDaily Entry`.`project` = "+project
-	
-
-	if(project != "" and start_date != "" and end_date!=""):
-		start_date_end_date_project = "WHERE `tabDaily Entry`.`date` BETWEEN "+start_date+" AND "+end_date+" AND `tabDaily Entry`.`project` = "+project
-	
 	if(project!=""):
 		data = []
 		data = frappe.db.sql("""
@@ -84,19 +71,20 @@ def execute(filters=None):
 				`contract_quantity`,
 
 
+
 				(SELECT IFNULL(SUM( 
 				CASE 
 					WHEN (`tabHuman Resource Request`.`monthly_salary` != 0 ) THEN  
-						(`tabHuman Resource Request`.`monthly_salary`/30) * `tabManpower Activity Planning`.`qty`
+						(`tabHuman Resource Request`.`monthly_salary`/30) * `tabHR Log Entry`.`qty`
 					ELSE 
-						`tabHuman Resource Request`.`daily_payment` * `tabManpower Activity Planning`.`qty`
+						`tabHuman Resource Request`.`daily_payment` * `tabHR Log Entry`.`qty`
 				END), 0) AS hr_cost
-				FROM `tabManpower Activity Planning`
-				INNER JOIN `tabActivity Planning` ON `tabManpower Activity Planning`.`parent` = `tabActivity Planning`.`name`
-				INNER JOIN `tabActivity Entry` ON `tabActivity Entry`.`activity` = `tabActivity Planning`.`name`
-				INNER JOIN `tabDaily Entry` ON `tabActivity Entry`.`parent` = `tabDaily Entry`.`name`
-				INNER JOIN `tabHuman Resource Request` ON `tabActivity Planning`.`project` = `tabHuman Resource Request`.`parent`
-				WHERE `tabDaily Entry`.`date` = report_date AND `tabDaily Entry`.`project` = IFNULL(%(project)s,  `tabDaily Entry`.`project` LIKE '') +
+				FROM `tabHR Log Entry`
+				INNER JOIN `tabHR Log` ON `tabHR Log Entry`.`parent` = `tabHR Log`.`name`
+				INNER JOIN `tabActivity Planning` ON `tabActivity Planning`.`name` = `tabHR Log Entry`.`activity`
+				INNER JOIN `tabHuman Resource Request` ON `tabHR Log Entry`.`role` = `tabHuman Resource Request`.`name`
+				WHERE `tabHR Log`.`date` = report_date AND `tabHR Log`.`project` = IFNULL(%(project)s,  `tabHR Log`.`project` LIKE '') +
+				
 				(SELECT IFNULL(SUM(
 					CASE
 				    	WHEN `tabEquipment Profile`.`owner` = "Beaka" THEN 
@@ -115,7 +103,15 @@ def execute(filters=None):
 				LEFT JOIN `tabSupplier Quotation Table` ON `tabSupplier Quotation Table`.`equipment` = `tabEquipment Profile`.`name`
 				LEFT JOIN `tabEquipment Log Entry Planned` ON `tabEquipment Log Entry Planned`.`parent` = `tabEquipment Log`.`name`
 				WHERE `tabEquipment Cost Entry`.`date` = (SELECT `date` FROM `tabEquipment Cost Entry` WHERE `date`<= report_date ORDER BY `date` DESC LIMIT 1)
-				AND `tabEquipment Log Entry Planned`.`activity_planning` = plan AND `tabEquipment Log`.`report_date` = report_date))
+				AND `tabEquipment Log Entry Planned`.`activity_planning` = plan AND `tabEquipment Log`.`report_date` = report_date)) +
+
+				(SELECT IFNULL(SUM(`tabMaterial Log Entry`.`qty` * `tabItem`.`standard_rate`), 0) AS material_cost
+				FROM `tabMaterial Log Entry`
+				INNER JOIN `tabActivity Planning` ON `tabMaterial Log Entry`.`activity` = `tabActivity Planning`.`name`
+				INNER JOIN `tabMaterial Log` ON `tabMaterial Log`.`name` = `tabMaterial Log Entry`.`parent`
+				INNER JOIN `tabItem` ON `tabItem`.`name` = `tabMaterial Log Entry`.`item`
+				WHERE `tabMaterial Log Entry`.`activity` = plan AND `tabMaterial Log`.`date` = report_date AND `tabMaterial Log`.`project` = IFNULL(%(project)s,  `tabMaterial Log`.`project` LIKE ''))
+
 			FROM `tabDaily Entry` 
 			INNER JOIN `tabActivity Entry` ON `tabActivity Entry`.`parent` = `tabDaily Entry`.`name`
 			INNER JOIN `tabActivity Planning` ON `tabActivity Entry`.`activity` = `tabActivity Planning`.`name`
@@ -130,8 +126,8 @@ def execute(filters=None):
 	else:
 		data = []
 		data = frappe.db.sql("""
-			SELECT `tabDaily Entry`.`project`, `tabDaily Entry`.`date` as report_date, `tabActivity Planning`.`name` as plan,
-				`contract_amount`*
+			SELECT `tabDaily Entry`.`project` as project , `tabDaily Entry`.`date` as report_date, `tabActivity Planning`.`name` as plan ,
+				SUM(`contract_amount`*
 				(SELECT SUM(`tabActivity Entry`.`amout`)
 				FROM `tabDaily Entry`
 				INNER JOIN `tabActivity Entry` ON `tabActivity Entry`.`parent` = `tabDaily Entry`.`name`
@@ -139,21 +135,19 @@ def execute(filters=None):
 				INNER JOIN `tabActivity Item` ON `tabActivity Item`.`name` = `tabActivity Planning`.`activity`
 				WHERE IF(ISNULL(%(start_date)s), `tabDaily Entry`.`date` < report_date, `tabDaily Entry`.`date` BETWEEN %(start_date)s AND report_date) AND `tabDaily Entry`.`project` = IFNULL(%(project)s,  `tabDaily Entry`.`project` LIKE '') 
 				AND `tabActivity Planning`.`name` = plan)  /
-				`contract_quantity`,
-				(SELECT IFNULL(SUM( 
+				`contract_quantity`),
+				SUM((SELECT IFNULL(SUM( 
 				CASE 
 					WHEN (`tabHuman Resource Request`.`monthly_salary` != 0 ) THEN  
-						(`tabHuman Resource Request`.`monthly_salary`/30) * `tabManpower Activity Planning`.`qty`
+						(`tabHuman Resource Request`.`monthly_salary`/30) * `tabHR Log Entry`.`qty`
 					ELSE 
-						`tabHuman Resource Request`.`daily_payment` * `tabManpower Activity Planning`.`qty`
+						`tabHuman Resource Request`.`daily_payment` * `tabHR Log Entry`.`qty`
 				END), 0) AS hr_cost
-				FROM `tabManpower Activity Planning`
-				INNER JOIN `tabActivity Planning` ON `tabManpower Activity Planning`.`parent` = `tabActivity Planning`.`name`
-				INNER JOIN `tabActivity Entry` ON `tabActivity Entry`.`activity` = `tabActivity Planning`.`name`
-				INNER JOIN `tabDaily Entry` ON `tabActivity Entry`.`parent` = `tabDaily Entry`.`name`
-				INNER JOIN `tabHuman Resource Request` ON `tabActivity Planning`.`project` = `tabHuman Resource Request`.`parent`
-				WHERE `tabDaily Entry`.`date` = report_date AND `tabDaily Entry`.`project` = IFNULL(%(project)s,  `tabDaily Entry`.`project` LIKE '')
-				GROUP BY `tabDaily Entry`.`project` +
+				FROM `tabHR Log Entry`
+				INNER JOIN `tabHR Log` ON `tabHR Log Entry`.`parent` = `tabHR Log`.`name`
+				INNER JOIN `tabActivity Planning` ON `tabActivity Planning`.`name` = `tabHR Log Entry`.`activity`
+				INNER JOIN `tabHuman Resource Request` ON `tabHR Log Entry`.`role` = `tabHuman Resource Request`.`name`
+				WHERE `tabHR Log`.`date` = report_date AND `tabHR Log`.`project` = IFNULL(%(project)s,  `tabHR Log`.`project` LIKE '')+
 				(SELECT IFNULL(SUM(
 					CASE
 				    	WHEN `tabEquipment Profile`.`owner` = "Beaka" THEN 
@@ -173,13 +167,20 @@ def execute(filters=None):
 				LEFT JOIN `tabEquipment Log Entry Planned` ON `tabEquipment Log Entry Planned`.`parent` = `tabEquipment Log`.`name`
 				WHERE `tabEquipment Cost Entry`.`date` = (SELECT `date` FROM `tabEquipment Cost Entry` WHERE `date`<= report_date ORDER BY `date` DESC LIMIT 1)
 				AND `tabEquipment Log Entry Planned`.`activity_planning` = plan AND `tabEquipment Log`.`report_date` = report_date
-				GROUP BY `tabDaily Entry`.`project`))
+				))+
+
+				(SELECT IFNULL(SUM(`tabMaterial Log Entry`.`qty` * `tabItem`.`standard_rate`), 0) AS material_cost
+				FROM `tabMaterial Log Entry`
+				INNER JOIN `tabActivity Planning` ON `tabMaterial Log Entry`.`activity` = `tabActivity Planning`.`name`
+				INNER JOIN `tabMaterial Log` ON `tabMaterial Log`.`name` = `tabMaterial Log Entry`.`parent`
+				INNER JOIN `tabItem` ON `tabItem`.`name` = `tabMaterial Log Entry`.`item`
+				WHERE `tabMaterial Log Entry`.`activity` = plan AND `tabMaterial Log`.`date` = report_date AND `tabMaterial Log`.`project` = IFNULL(%(project)s,  `tabMaterial Log`.`project` LIKE '')))
 			FROM `tabDaily Entry` 
 			INNER JOIN `tabActivity Entry` ON `tabActivity Entry`.`parent` = `tabDaily Entry`.`name`
 			INNER JOIN `tabActivity Planning` ON `tabActivity Entry`.`activity` = `tabActivity Planning`.`name`
 			INNER JOIN `tabActivity Item` ON `tabActivity Item`.`name` = `tabActivity Planning`.`activity`
 			WHERE IF(ISNULL(%(start_date)s), `tabDaily Entry`.`date`  LIKE '', `tabDaily Entry`.`date` BETWEEN %(start_date)s AND %(end_date)s) AND `tabDaily Entry`.`project` = IFNULL(%(project)s,  `tabDaily Entry`.`project` LIKE '')
-			GROUP BY `tabDaily Entry`.`project`
+			GROUP BY project
 			""", {"start_date" : filters.start_date, "end_date" : filters.end_date, "project" : filters.project})
 
 

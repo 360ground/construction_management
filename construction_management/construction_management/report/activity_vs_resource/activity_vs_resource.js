@@ -24,16 +24,10 @@ frappe.query_reports["Activity vs Resource"] = {
             "default": new Date()
 		},
 		{
-			"fieldname":"series",
-			"label":__("Activity Series"),
+			"fieldname":"activity_planning",
+			"label":__("Activity Planning"),
 			"fieldtype": "Link",
-			"options": "Activity Series"
-		},
-		{
-			"fieldname":"activity_group",
-			"label":__("Activity Group"),
-			"fieldtype": "Link",
-			"options": "Activity Group"
+			"options": "Activity Planning"
 		},
 	]
 }
