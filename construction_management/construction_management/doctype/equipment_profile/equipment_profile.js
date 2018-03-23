@@ -87,30 +87,18 @@ frappe.ui.form.on('Equipment Profile', 'model',
 
 frappe.ui.form.on('Equipment Profile', {
 	refresh: function (frm) {
-		// console.log(cur_frm.doc.docstatus);
 		if (cur_frm.doc.docstatus){
-		table_fetch_mov(frm);
+		table_fetch_movement(frm);
 		table_fetch_maintenanace(frm);
-		table_fetch_log(frm);
+		table_fetch_project_history(frm);
 		
 	}
-	// console.log(submited);
-	// console.log(cur_frm.states.get_state());
 
 	}
 });
 
-// cur_frm.cscript.submited = function(doc, cdt, cdn) {
-// 	// your script
-// 	submited = true;
-// 	console.log(cur_frm.states.get_state());
-	
-// 	}
 
-
-
-
-function table_fetch_mov(frm) {
+function table_fetch_movement(frm) {
 	//get all equipment movement
 
 	frappe.call({
@@ -183,7 +171,7 @@ function table_fetch_maintenanace(frm) {
 			fieldname: ["plate_number", "maintenance_type", "cost_total_13", ]
 		},
 		callback: function (data) {
-			// console.log(data);
+			// console.log(cur_frm.doc);
 
 			if (data.message) {
 				frm.clear_table("maintenance_history");
@@ -195,9 +183,6 @@ function table_fetch_maintenanace(frm) {
 					var c = frm.add_child("maintenance_history");
 					c.project = driver_project[1];
 					c.driv = driver_project[0];
-
-					// c.driver = driver_project[0];
-					// console.log(driver_project[1]);
 					c.technical_cause = data.message[i].technical_cause;
 					c.driver = data.message[i].driver;
 					c.cost = data.message[i].cost_total_13;
@@ -220,16 +205,8 @@ function table_fetch_maintenanace(frm) {
 
 }
 
-
-
-
-
-
-
-// table_fetch_log
-
-
-function table_fetch_log(frm) {
+// table_fetch_project_history
+function table_fetch_project_history(frm) {
 	//get all equipment movement
 
 	frappe.call({
@@ -238,7 +215,7 @@ function table_fetch_log(frm) {
 			doctype: "Equipment Status Entry",
 			"fields": "start_time, end_time, status",
 			filters: {
-				// plate: cur_frm.doc.plate
+				plate: cur_frm.doc.plate
 			},
 			fieldname: ["remark"]
 		},
@@ -270,17 +247,12 @@ function table_fetch_log(frm) {
 					total_time = total_t;
 					console.log(cur_frm.doc.standard_fuel_consumption);
 
-					// difff = moment(data.message[i].end_time).diff(moment(data.message[i].start_time));
-					// console.log(difff);
-
 
 					if (data.message[i].status == "Mobilization"){
 						c.op_hr = hours + "Hr (" + minutes + "min)" ;
 						c.idle_hr = " _ ";
 						c.down_hr = " _ ";
-						c.fuel_utilization = cur_frm.doc.standard_fuel_consumption * hours + "L";
-
-
+						c.fuel_utilization = cur_frm.doc.standard_fuel_consumption / hours + "L/Hr";
 
 					}else if(data.message[i].status == "Idle"){
 						c.op_hr = " _ ";

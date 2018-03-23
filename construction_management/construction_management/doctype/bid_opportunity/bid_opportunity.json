@@ -3,7 +3,7 @@
  "allow_guest_to_view": 0, 
  "allow_import": 0, 
  "allow_rename": 0, 
- "autoname": "bid-[series] ", 
+ "autoname": "Bid.####", 
  "beta": 0, 
  "creation": "2018-01-11 13:42:06.345912", 
  "custom": 0, 
@@ -16,7 +16,7 @@
   {
    "allow_bulk_edit": 0, 
    "allow_on_submit": 0, 
-   "bold": 1, 
+   "bold": 0, 
    "collapsible": 0, 
    "columns": 0, 
    "fieldname": "new_opportunity", 
@@ -40,7 +40,7 @@
    "report_hide": 0, 
    "reqd": 0, 
    "search_index": 0, 
-   "set_only_once": 1, 
+   "set_only_once": 0, 
    "unique": 0
   }, 
   {
@@ -1289,7 +1289,7 @@
  "issingle": 0, 
  "istable": 0, 
  "max_attachments": 0, 
- "modified": "2018-01-26 15:11:51.729704", 
+ "modified": "2018-03-20 11:41:04.353656", 
  "modified_by": "Administrator", 
  "module": "Construction Management", 
  "name": "Bid Opportunity", 
@@ -1320,6 +1320,7 @@
  "quick_entry": 0, 
  "read_only": 0, 
  "read_only_onload": 0, 
+ "search_fields": "opportunity_form", 
  "show_name_in_global_search": 0, 
  "sort_field": "modified", 
  "sort_order": "DESC", 
