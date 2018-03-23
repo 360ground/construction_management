@@ -6,42 +6,310 @@ import frappe
 
 def execute(filters=None):
 	
-	data = []
-	data = frappe.db.sql("""
-		SELECT `tabActivity Planning`.`name` as plan, `tabActivity Item`.`activity`, `tabActivity Item`.`unit`, 
-		`tabActivity Item`.`unit_rate`, `contract_quantity`,
-			((SELECT COUNT(*) 
-			FROM `tabDaily Entry`
+	project = ""
+	start_date = ""
+	end_date = ""
+
+	if(filters.get("start_date")):
+		start_date = filters.get("start_date");
+	
+	if(filters.get("end_date")):
+		end_date = filters.get("end_date");
+
+	if(filters.get("project")):
+		project = filters.get("project");
+	
+
+	if(project!=""):
+		data = []
+		data = frappe.db.sql("""
+			SELECT `tabDaily Entry`.`date` AS report_date, `tabActivity Planning`.`name` AS plan, `tabActivity Item`.`activity`, `tabActivity Item`.`unit`, 
+			`tabActivity Item`.`unit_rate`, `contract_amount`, `contract_quantity`,
+				
+				(SELECT IFNULL(SUM(`tabHR Log Entry`.`qty`), 0) AS hp_count
+				FROM `tabHR Log Entry`
+				INNER JOIN `tabHR Log` ON `tabHR Log Entry`.`parent` = `tabHR Log`.`name`
+				INNER JOIN `tabActivity Planning` ON `tabActivity Planning`.`name` = `tabHR Log Entry`.`activity`
+				INNER JOIN `tabHuman Resource Request` ON `tabHR Log Entry`.`role` = `tabHuman Resource Request`.`name`
+				WHERE `tabHR Log`.`date` = report_date AND `tabHR Log`.`project` = IFNULL(%(project)s,  `tabHR Log`.`project` LIKE '')),
+
+				(SELECT IFNULL(SUM(
+					CASE
+				    	WHEN `tabEquipment Profile`.`owner` = "Beaka" THEN 
+				    		1
+				    	ELSE 
+				    		0
+					END) , 0) AS own_equipment_count
+				FROM `tabEquipment Log`
+				LEFT JOIN `tabEquipment Profile` ON `tabEquipment Profile`.`name` = `tabEquipment Log`.`equipment`
+				LEFT JOIN `tabEquipment Cost Entry` ON `tabEquipment Profile`.`name` = `tabEquipment Cost Entry`.`parent`
+				LEFT JOIN `tabSupplier Quotation Table` ON `tabSupplier Quotation Table`.`equipment` = `tabEquipment Profile`.`name`
+				LEFT JOIN `tabEquipment Log Entry Planned` ON `tabEquipment Log Entry Planned`.`parent` = `tabEquipment Log`.`name`
+				WHERE `tabEquipment Cost Entry`.`date` = (SELECT `date` FROM `tabEquipment Cost Entry` WHERE `date`<= report_date ORDER BY `date` DESC LIMIT 1)
+				AND `tabEquipment Log Entry Planned`.`activity_planning` = plan AND `tabEquipment Log`.`report_date` = report_date),
+
+				(SELECT IFNULL(SUM(
+					CASE
+				    	WHEN `tabEquipment Profile`.`owner` = "Beaka" THEN 
+				    		0
+				    	ELSE 
+				    		1
+					END) , 0) AS rental_equipment_count
+					FROM `tabEquipment Log`
+				LEFT JOIN `tabEquipment Profile` ON `tabEquipment Profile`.`name` = `tabEquipment Log`.`equipment`
+				LEFT JOIN `tabEquipment Cost Entry` ON `tabEquipment Profile`.`name` = `tabEquipment Cost Entry`.`parent`
+				LEFT JOIN `tabSupplier Quotation Table` ON `tabSupplier Quotation Table`.`equipment` = `tabEquipment Profile`.`name`
+				LEFT JOIN `tabEquipment Log Entry Planned` ON `tabEquipment Log Entry Planned`.`parent` = `tabEquipment Log`.`name`
+				WHERE `tabEquipment Cost Entry`.`date` = (SELECT `date` FROM `tabEquipment Cost Entry` WHERE `date`<= report_date ORDER BY `date` DESC LIMIT 1)
+				AND `tabEquipment Log Entry Planned`.`activity_planning` = plan AND `tabEquipment Log`.`report_date` = report_date) ,
+
+				(SELECT IFNULL(COUNT(*), 0) AS material_count
+				FROM `tabMaterial Log Entry`
+				INNER JOIN `tabActivity Planning` ON `tabMaterial Log Entry`.`activity` = `tabActivity Planning`.`name`
+				INNER JOIN `tabMaterial Log` ON `tabMaterial Log`.`name` = `tabMaterial Log Entry`.`parent`
+				INNER JOIN `tabItem` ON `tabItem`.`name` = `tabMaterial Log Entry`.`item`
+				WHERE `tabMaterial Log Entry`.`activity` = plan AND `tabMaterial Log`.`date` = report_date AND `tabMaterial Log`.`project` = IFNULL(%(project)s,  `tabMaterial Log`.`project` LIKE '')), 
+
+				@income := (`contract_amount`*
+				(SELECT SUM(`tabActivity Entry`.`amout`)
+				FROM `tabDaily Entry`
+				INNER JOIN `tabActivity Entry` ON `tabActivity Entry`.`parent` = `tabDaily Entry`.`name`
+				INNER JOIN `tabActivity Planning` ON `tabActivity Entry`.`activity` = `tabActivity Planning`.`name`
+				INNER JOIN `tabActivity Item` ON `tabActivity Item`.`name` = `tabActivity Planning`.`activity`
+				WHERE IF(ISNULL(%(start_date)s), `tabDaily Entry`.`date` < report_date, `tabDaily Entry`.`date` BETWEEN %(start_date)s AND report_date) AND `tabDaily Entry`.`project` = IFNULL(%(project)s,  `tabDaily Entry`.`project` LIKE '') 
+				AND `tabActivity Planning`.`name` = plan) /
+				`contract_quantity`) AS income ,
+
+				@expense := (((SELECT IFNULL(SUM( 
+				CASE 
+					WHEN (`tabHuman Resource Request`.`monthly_salary` != 0 ) THEN  
+						(`tabHuman Resource Request`.`monthly_salary`/30) * `tabHR Log Entry`.`qty`
+					ELSE 
+						`tabHuman Resource Request`.`daily_payment` * `tabHR Log Entry`.`qty`
+				END), 0) AS hr_cost
+				FROM `tabHR Log Entry`
+				INNER JOIN `tabHR Log` ON `tabHR Log Entry`.`parent` = `tabHR Log`.`name`
+				INNER JOIN `tabActivity Planning` ON `tabActivity Planning`.`name` = `tabHR Log Entry`.`activity`
+				INNER JOIN `tabHuman Resource Request` ON `tabHR Log Entry`.`role` = `tabHuman Resource Request`.`name`
+				WHERE `tabHR Log`.`date` = report_date AND `tabHR Log`.`project` = IFNULL(%(project)s,  `tabHR Log`.`project` LIKE '')) +
+				
+				(SELECT IFNULL(SUM(
+					CASE
+				    	WHEN `tabEquipment Profile`.`owner` = "Beaka" THEN 
+				    		(`tabEquipment Cost Entry`.`total_cost_hr` * HOUR(TIMEDIFF(`end_time`, `start_time`)))+
+				    		(`range` / `tabEquipment Cost Entry`.`std_fuel_consumption`)+
+				    		(`tabEquipment Cost Entry`.`overhead_cost` * HOUR(TIMEDIFF(`end_time`, `start_time`)))
+				    	ELSE 
+				    		((`tabSupplier Quotation Table`.`total_cost_hr`-  
+				    		(`tabSupplier Quotation Table`.`total_cost_hr`*`tabSupplier Quotation Table`.`discount`/100))*
+				    		HOUR(TIMEDIFF(`end_time`, `start_time`)))+
+				    		(`range` / `tabSupplier Quotation Table`.`std_fuel_consumption`)
+					END) , 0) AS equipment_cost
+				FROM `tabEquipment Log`
+				LEFT JOIN `tabEquipment Profile` ON `tabEquipment Profile`.`name` = `tabEquipment Log`.`equipment`
+				LEFT JOIN `tabEquipment Cost Entry` ON `tabEquipment Profile`.`name` = `tabEquipment Cost Entry`.`parent`
+				LEFT JOIN `tabSupplier Quotation Table` ON `tabSupplier Quotation Table`.`equipment` = `tabEquipment Profile`.`name`
+				LEFT JOIN `tabEquipment Log Entry Planned` ON `tabEquipment Log Entry Planned`.`parent` = `tabEquipment Log`.`name`
+				WHERE `tabEquipment Cost Entry`.`date` = (SELECT `date` FROM `tabEquipment Cost Entry` WHERE `date`<= report_date ORDER BY `date` DESC LIMIT 1)
+				AND `tabEquipment Log Entry Planned`.`activity_planning` = plan AND `tabEquipment Log`.`report_date` = report_date)) +
+
+				(SELECT IFNULL(SUM(`tabMaterial Log Entry`.`qty` * `tabItem`.`standard_rate`), 0) AS material_cost
+				FROM `tabMaterial Log Entry`
+				INNER JOIN `tabActivity Planning` ON `tabMaterial Log Entry`.`activity` = `tabActivity Planning`.`name`
+				INNER JOIN `tabMaterial Log` ON `tabMaterial Log`.`name` = `tabMaterial Log Entry`.`parent`
+				INNER JOIN `tabItem` ON `tabItem`.`name` = `tabMaterial Log Entry`.`item`
+				WHERE `tabMaterial Log Entry`.`activity` = plan AND `tabMaterial Log`.`date` = report_date AND `tabMaterial Log`.`project` = IFNULL(%(project)s,  `tabMaterial Log`.`project` LIKE ''))) AS expense,
+				@income-@expense AS profit
+
+			FROM `tabDaily Entry` 
 			INNER JOIN `tabActivity Entry` ON `tabActivity Entry`.`parent` = `tabDaily Entry`.`name`
 			INNER JOIN `tabActivity Planning` ON `tabActivity Entry`.`activity` = `tabActivity Planning`.`name`
 			INNER JOIN `tabActivity Item` ON `tabActivity Item`.`name` = `tabActivity Planning`.`activity`
-			WHERE `tabDaily Entry`.`date` BETWEEN %(start_date)s AND %(end_date)s AND `tabDaily Entry`.`project` = %(project)s 
-			AND `tabActivity Planning`.`name` = plan) * `daily_load`), 
+			WHERE IF(ISNULL(%(start_date)s), `tabDaily Entry`.`date`  LIKE '', `tabDaily Entry`.`date` BETWEEN %(start_date)s AND %(end_date)s) AND `tabDaily Entry`.`project` = IFNULL(%(project)s,  `tabDaily Entry`.`project` LIKE '')
+			""", {"start_date" : filters.start_date, "end_date" : filters.end_date, "project" : filters.project})
 
-			(SELECT SUM(`tabActivity Entry`.`amout`)
-			FROM `tabDaily Entry`
+
+
+		col = ["Date", "Planning", "Activity", "Unit", "Rate", "Contract Amt", "Contract Qty", "Man Power","Own Equipment", "Rental Equipment", "Material", "Income", "Expense", "Profit"]
+		return col, data
+	else:
+		data = []
+		data = frappe.db.sql("""
+			SELECT `tabDaily Entry`.`project` AS project , `tabDaily Entry`.`date` AS report_date, `tabActivity Planning`.`name` AS plan ,
+				SUM((SELECT IFNULL(SUM(`tabHR Log Entry`.`qty`), 0) AS hp_count
+				FROM `tabHR Log Entry`
+				INNER JOIN `tabHR Log` ON `tabHR Log Entry`.`parent` = `tabHR Log`.`name`
+				INNER JOIN `tabActivity Planning` ON `tabActivity Planning`.`name` = `tabHR Log Entry`.`activity`
+				INNER JOIN `tabHuman Resource Request` ON `tabHR Log Entry`.`role` = `tabHuman Resource Request`.`name`
+				WHERE `tabHR Log`.`date` = report_date AND `tabHR Log`.`project` = IFNULL(%(project)s,  `tabHR Log`.`project` LIKE ''))),
+
+				SUM((SELECT IFNULL(SUM(
+					CASE
+				    	WHEN `tabEquipment Profile`.`owner` = "Beaka" THEN 
+				    		1
+				    	ELSE 
+				    		0
+					END) , 0) AS own_equipment_count
+				FROM `tabEquipment Log`
+				LEFT JOIN `tabEquipment Profile` ON `tabEquipment Profile`.`name` = `tabEquipment Log`.`equipment`
+				LEFT JOIN `tabEquipment Cost Entry` ON `tabEquipment Profile`.`name` = `tabEquipment Cost Entry`.`parent`
+				LEFT JOIN `tabSupplier Quotation Table` ON `tabSupplier Quotation Table`.`equipment` = `tabEquipment Profile`.`name`
+				LEFT JOIN `tabEquipment Log Entry Planned` ON `tabEquipment Log Entry Planned`.`parent` = `tabEquipment Log`.`name`
+				WHERE `tabEquipment Cost Entry`.`date` = (SELECT `date` FROM `tabEquipment Cost Entry` WHERE `date`<= report_date ORDER BY `date` DESC LIMIT 1)
+				AND `tabEquipment Log Entry Planned`.`activity_planning` = plan AND `tabEquipment Log`.`report_date` = report_date)),
+
+				SUM((SELECT IFNULL(SUM(
+					CASE
+				    	WHEN `tabEquipment Profile`.`owner` = "Beaka" THEN 
+				    		0
+				    	ELSE 
+				    		1
+					END) , 0) AS rental_equipment_count
+					FROM `tabEquipment Log`
+				LEFT JOIN `tabEquipment Profile` ON `tabEquipment Profile`.`name` = `tabEquipment Log`.`equipment`
+				LEFT JOIN `tabEquipment Cost Entry` ON `tabEquipment Profile`.`name` = `tabEquipment Cost Entry`.`parent`
+				LEFT JOIN `tabSupplier Quotation Table` ON `tabSupplier Quotation Table`.`equipment` = `tabEquipment Profile`.`name`
+				LEFT JOIN `tabEquipment Log Entry Planned` ON `tabEquipment Log Entry Planned`.`parent` = `tabEquipment Log`.`name`
+				WHERE `tabEquipment Cost Entry`.`date` = (SELECT `date` FROM `tabEquipment Cost Entry` WHERE `date`<= report_date ORDER BY `date` DESC LIMIT 1)
+				AND `tabEquipment Log Entry Planned`.`activity_planning` = plan AND `tabEquipment Log`.`report_date` = report_date)),
+
+				SUM((SELECT IFNULL(COUNT(*), 0) AS material_count
+				FROM `tabMaterial Log Entry`
+				INNER JOIN `tabActivity Planning` ON `tabMaterial Log Entry`.`activity` = `tabActivity Planning`.`name`
+				INNER JOIN `tabMaterial Log` ON `tabMaterial Log`.`name` = `tabMaterial Log Entry`.`parent`
+				INNER JOIN `tabItem` ON `tabItem`.`name` = `tabMaterial Log Entry`.`item`
+				WHERE `tabMaterial Log Entry`.`activity` = plan AND `tabMaterial Log`.`date` = report_date 
+				AND `tabMaterial Log`.`project` = IFNULL(%(project)s,  `tabMaterial Log`.`project` LIKE ''))), 
+
+
+				@income := (SUM(`contract_amount`*
+				(SELECT SUM(`tabActivity Entry`.`amout`)
+				FROM `tabDaily Entry`
+				INNER JOIN `tabActivity Entry` ON `tabActivity Entry`.`parent` = `tabDaily Entry`.`name`
+				INNER JOIN `tabActivity Planning` ON `tabActivity Entry`.`activity` = `tabActivity Planning`.`name`
+				INNER JOIN `tabActivity Item` ON `tabActivity Item`.`name` = `tabActivity Planning`.`activity`
+				WHERE IF(ISNULL(%(start_date)s), `tabDaily Entry`.`date` < report_date, `tabDaily Entry`.`date` BETWEEN %(start_date)s AND report_date) AND `tabDaily Entry`.`project` = IFNULL(%(project)s,  `tabDaily Entry`.`project` LIKE '') 
+				AND `tabActivity Planning`.`name` = plan)  /
+				`contract_quantity`)) as income,
+
+				@expense := (SUM((SELECT IFNULL(SUM( 
+				CASE 
+					WHEN (`tabHuman Resource Request`.`monthly_salary` != 0 ) THEN  
+						(`tabHuman Resource Request`.`monthly_salary`/30) * `tabHR Log Entry`.`qty`
+					ELSE 
+						`tabHuman Resource Request`.`daily_payment` * `tabHR Log Entry`.`qty`
+				END), 0) AS hr_cost
+				FROM `tabHR Log Entry`
+				INNER JOIN `tabHR Log` ON `tabHR Log Entry`.`parent` = `tabHR Log`.`name`
+				INNER JOIN `tabActivity Planning` ON `tabActivity Planning`.`name` = `tabHR Log Entry`.`activity`
+				INNER JOIN `tabHuman Resource Request` ON `tabHR Log Entry`.`role` = `tabHuman Resource Request`.`name`
+				WHERE `tabHR Log`.`date` = report_date AND `tabHR Log`.`project` = IFNULL(%(project)s,  `tabHR Log`.`project` LIKE '')+
+				(SELECT IFNULL(SUM(
+					CASE
+				    	WHEN `tabEquipment Profile`.`owner` = "Beaka" THEN 
+				    		(`tabEquipment Cost Entry`.`total_cost_hr` * HOUR(TIMEDIFF(`end_time`, `start_time`)))+
+				    		(`range` / `tabEquipment Cost Entry`.`std_fuel_consumption`)+
+				    		(`tabEquipment Cost Entry`.`overhead_cost` * HOUR(TIMEDIFF(`end_time`, `start_time`)))
+				    	ELSE 
+				    		((`tabSupplier Quotation Table`.`total_cost_hr`-  
+				    		(`tabSupplier Quotation Table`.`total_cost_hr`*`tabSupplier Quotation Table`.`discount`/100))*
+				    		HOUR(TIMEDIFF(`end_time`, `start_time`)))+
+				    		(`range` / `tabSupplier Quotation Table`.`std_fuel_consumption`)
+					END) , 0) AS equipment_cost
+				FROM `tabEquipment Log`
+				LEFT JOIN `tabEquipment Profile` ON `tabEquipment Profile`.`name` = `tabEquipment Log`.`equipment`
+				LEFT JOIN `tabEquipment Cost Entry` ON `tabEquipment Profile`.`name` = `tabEquipment Cost Entry`.`parent`
+				LEFT JOIN `tabSupplier Quotation Table` ON `tabSupplier Quotation Table`.`equipment` = `tabEquipment Profile`.`name`
+				LEFT JOIN `tabEquipment Log Entry Planned` ON `tabEquipment Log Entry Planned`.`parent` = `tabEquipment Log`.`name`
+				WHERE `tabEquipment Cost Entry`.`date` = (SELECT `date` FROM `tabEquipment Cost Entry` WHERE `date`<= report_date ORDER BY `date` DESC LIMIT 1)
+				AND `tabEquipment Log Entry Planned`.`activity_planning` = plan AND `tabEquipment Log`.`report_date` = report_date
+				))+
+				(SELECT IFNULL(SUM(`tabMaterial Log Entry`.`qty` * `tabItem`.`standard_rate`), 0) AS material_cost
+				FROM `tabMaterial Log Entry`
+				INNER JOIN `tabActivity Planning` ON `tabMaterial Log Entry`.`activity` = `tabActivity Planning`.`name`
+				INNER JOIN `tabMaterial Log` ON `tabMaterial Log`.`name` = `tabMaterial Log Entry`.`parent`
+				INNER JOIN `tabItem` ON `tabItem`.`name` = `tabMaterial Log Entry`.`item`
+				WHERE `tabMaterial Log Entry`.`activity` = plan AND `tabMaterial Log`.`date` = report_date AND `tabMaterial Log`.`project` = IFNULL(%(project)s,  `tabMaterial Log`.`project` LIKE '')))) as expense
+			FROM `tabDaily Entry` 
 			INNER JOIN `tabActivity Entry` ON `tabActivity Entry`.`parent` = `tabDaily Entry`.`name`
 			INNER JOIN `tabActivity Planning` ON `tabActivity Entry`.`activity` = `tabActivity Planning`.`name`
 			INNER JOIN `tabActivity Item` ON `tabActivity Item`.`name` = `tabActivity Planning`.`activity`
-			WHERE `tabDaily Entry`.`date` BETWEEN %(start_date)s AND %(end_date)s AND `tabDaily Entry`.`project` = %(project)s 
-			AND `tabActivity Planning`.`name` = plan),
+			WHERE IF(ISNULL(%(start_date)s), `tabDaily Entry`.`date`  LIKE '', `tabDaily Entry`.`date` BETWEEN %(start_date)s AND %(end_date)s) AND `tabDaily Entry`.`project` = IFNULL(%(project)s,  `tabDaily Entry`.`project` LIKE '')
+			GROUP BY project
+			""", {"start_date" : filters.start_date, "end_date" : filters.end_date, "project" : filters.project})
 
-			(SELECT SUM(`qty`) 
-			FROM `tabManpower Activity Planning`
-			WHERE `tabManpower Activity Planning`.`parent`=plan),
 
-			(SELECT COUNT(*) 
-			FROM `tabMaterial Activity Planning`
-			WHERE `tabMaterial Activity Planning`.`parent`=plan)
 
-		FROM `tabActivity Planning` 
-		INNER JOIN `tabActivity Entry` ON `tabActivity Entry`.`activity` = `tabActivity Planning`.`name`
-		INNER JOIN `tabManpower Activity Planning` ON `tabManpower Activity Planning`.`parent` = `tabActivity Planning`.`name`
-		INNER JOIN `tabActivity Item` ON `tabActivity Item`.`name` = `tabActivity Planning`.`activity`
-		INNER JOIN `tabDaily Entry` ON `tabActivity Entry`.`parent` = `tabDaily Entry`.`name`
-		WHERE `tabDaily Entry`.`date` BETWEEN %(start_date)s AND %(end_date)s AND `tabDaily Entry`.`project` = %(project)s
-		GROUP BY `tabActivity Planning`.`name`
-		""", {"start_date" : filters.start_date, "end_date" : filters.end_date, "project" : filters.project})
+		col = ["Project",  "Date", "Activity", "Man Power", "Own Equipment", "Rent Equipment", "Material",  "Income", "Expense"]
+		return col, data
 
-	newcol = ["Planning", "Activity", "Unit", "Rate",  "Contract Qty", "Planned", "Done Qty", "Man Power", "Materials", "Activity Cost", ]
-	return newcol, data
+
+
+
+	# Documentation
+	# This report is vast and include multiple tables
+	# Here we describe how to get each column and what are those columns mean
+	#  
+	#
+	#	1, Date - is the report date (The date selected when daily entry inserted)
+	#			- Table ==>	`tabDaily Entry` (Daily Entry)
+	#			- Calculation ==>	no calculation 	
+	#
+	#	2, Planning - is the name in Activity Planning. It is automatically generated in the sysytem.
+	#				- Table ==>	`tabActivity Planning` (Activity Planning)
+	#				- Calculation ==>	no calculation
+	#
+	#	3, Activity - is the name of activity given when the activity entered. It is referenced in Activity Planning
+	#				- Table ==> `tabActivity Item` (Activity Item)
+	#				- Calculation ==> no calculation
+	#
+	#	4, Unit - is the unit given when the Activity Item inserted
+	#			- Table ==> `tabActivity Item` (Activity Item)
+	#			- Calculation ==> no calculation
+	#
+	#	5, Rate - is the unit rate given when the Activity Item inserted
+	#			- Table ==> `tabActivity Item` (Activity Item)
+	#			- Calculation ==> no calculation
+	#
+	#	6, Contract Amt - is the Birr amount of the planned acticity. It is automatically calculated by multiplying unit rate and contract qty
+	#					- Table ==>	`tabActivity Planning` (Activity Planning)
+	#					- Calculation ==> (unit_rate * contract_qty) ... but its is calculated when the form is submitted.
+	#
+	#	7, Contact Qty 	- is the qty work to be done base on the unit given
+	#					- Table ==>	`tabActivity Planning` (Activity Planning)
+	#					- Calculation ==> no calculation
+	#
+	#	8, Planned Amt 	- is the the expected work done upto the report day based on daily_load (including repor date)
+	#					- Table ==> `tabDaily Entry` (to get how many days worked upto report date) and `tabActivity Planning` (to get daily load)
+	#					- Calculation ==> Number of reports or daily entries upto report date * daily load
+	#
+	#	9, Done Qty - is the qty enetered when the Daily Entry is submitted
+	#				- Table ==> `tabDaily Entry`
+	#				- Calculation ==> no calculation
+	#
+	#	10, Daily Load Avg 	- is calculated to find the average done qty based on the report date
+	#						- Table ==> `tabDaily Entry` (Daily Entry)
+	#						- Calculation ==> The sum of done qty / the count of reports (Daily entry) or worked days
+	#
+	#
+	#	11, Daily Load 	- is the avarage qty of contract qty for working days
+	#					- Table ==> `tabActivity Planning` (Activity Planning)
+	#					- Calculation ==> (contract_qty / working_days) ... but its is calculated when the form is submitted.
+	#
+	#
+	#	12, Remaining Qty 	- is the remaining qty of work
+	#						- Table ==> `tabDaily Entry` ()
+	#						- Calculation ==> contract qty - sum of done qty unto the report date
+	#
+	#
+	#	13, Income - 
+	#
+	#
+	#
+	#
+	#
+
+
+
+
+
