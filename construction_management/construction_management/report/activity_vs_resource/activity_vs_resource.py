@@ -1,8 +1,15 @@
 # Copyright (c) 2013, Zoorya Technologies and contributors
 # For license information, please see license.txt
 
-from __future__ import unicode_literals
 import frappe
+import os, json
+
+from frappe import _
+from frappe.modules import scrub, get_module_path
+from frappe.utils import flt, cint, get_html_format
+from frappe.translate import send_translations
+import frappe.desk.reportview
+from frappe.permissions import get_role_permissions
 
 def execute(filters=None):
 	
@@ -126,11 +133,12 @@ def execute(filters=None):
 			INNER JOIN `tabActivity Planning` ON `tabActivity Entry`.`activity` = `tabActivity Planning`.`name`
 			INNER JOIN `tabActivity Item` ON `tabActivity Item`.`name` = `tabActivity Planning`.`activity`
 			WHERE IF(ISNULL(%(start_date)s), `tabDaily Entry`.`date`  LIKE '', `tabDaily Entry`.`date` BETWEEN %(start_date)s AND %(end_date)s) AND `tabDaily Entry`.`project` = IFNULL(%(project)s,  `tabDaily Entry`.`project` LIKE '')
-			""", {"start_date" : filters.start_date, "end_date" : filters.end_date, "project" : filters.project})
+			""", {"start_date" : filters.start_date, "end_date" : filters.end_date, "project" : filters.project}, as_list=1)
 
 
 
 		col = ["Date", "Planning", "Activity", "Unit", "Rate", "Contract Amt", "Contract Qty", "Man Power","Own Equipment", "Rental Equipment", "Material", "Income", "Expense", "Profit"]
+		data = add_total_row(col, data)
 		return col, data
 	else:
 		data = []
@@ -236,15 +244,27 @@ def execute(filters=None):
 			INNER JOIN `tabActivity Item` ON `tabActivity Item`.`name` = `tabActivity Planning`.`activity`
 			WHERE IF(ISNULL(%(start_date)s), `tabDaily Entry`.`date`  LIKE '', `tabDaily Entry`.`date` BETWEEN %(start_date)s AND %(end_date)s) AND `tabDaily Entry`.`project` = IFNULL(%(project)s,  `tabDaily Entry`.`project` LIKE '')
 			GROUP BY project
-			""", {"start_date" : filters.start_date, "end_date" : filters.end_date, "project" : filters.project})
+			""", {"start_date" : filters.start_date, "end_date" : filters.end_date, "project" : filters.project}, as_list=1)
 
 
 
 		col = ["Project",  "Date", "Activity", "Man Power", "Own Equipment", "Rent Equipment", "Material",  "Income", "Expense"]
+		data = add_total_row(col, data)
 		return col, data
 
 
+def add_total_row(columns, result):
+	total_row = [""]*len(columns)
+	for row in result:
+		for i, col in enumerate(columns):
+			if isinstance(row[i], long) or isinstance(row[i], float):
+				total_row[i] = flt(total_row[i]) + flt(row[i])
 
+	
+	total_row[0] = "Total"
+
+	result.append(total_row)
+	return result
 
 	# Documentation
 	# This report is vast and include multiple tables

@@ -2,7 +2,16 @@
 # For license information, please see license.txt
 
 from __future__ import unicode_literals
+
 import frappe
+import os, json
+
+from frappe import _
+from frappe.modules import scrub, get_module_path
+from frappe.utils import flt, cint, get_html_format
+from frappe.translate import send_translations
+import frappe.desk.reportview
+from frappe.permissions import get_role_permissions
 
 def execute(filters=None):
 	
@@ -25,8 +34,8 @@ def execute(filters=None):
 		data = frappe.db.sql("""
 			SELECT `tabMaterial Log Entry`.`activity`,
 			`tabItem`.`item_name`, `tabItem`.`stock_uom`, 
-			FORMAT(`tabMaterial Log Entry`.`qty`, 0), FORMAT(`tabItem`.`standard_rate`, 2), 
-			FORMAT(`tabMaterial Log Entry`.`qty` * `tabItem`.`standard_rate`, 2) AS material_cost
+			`tabMaterial Log Entry`.`qty`, `tabItem`.`standard_rate`, 
+			`tabMaterial Log Entry`.`qty` * `tabItem`.`standard_rate` AS material_cost
 			FROM `tabMaterial Log Entry`
 			INNER JOIN `tabActivity Planning` ON `tabMaterial Log Entry`.`activity` = `tabActivity Planning`.`name`
 			INNER JOIN `tabMaterial Log` ON `tabMaterial Log`.`name` = `tabMaterial Log Entry`.`parent`
@@ -34,17 +43,16 @@ def execute(filters=None):
 			WHERE `tabMaterial Log Entry`.`activity` = IFNULL(%(activity_planning)s,  `tabMaterial Log`.`project` LIKE '') AND 
 			`tabMaterial Log`.`project` = IFNULL(%(project)s,  `tabMaterial Log`.`project` LIKE '') AND 
 			IF(ISNULL(%(start_date)s), `tabMaterial Log`.`date`  LIKE '', `tabMaterial Log`.`date` BETWEEN %(start_date)s AND %(end_date)s)
-			""", {"project" : filters.project, "activity_planning": filters.activity_planning, "start_date": start_date, "end_date": end_date})
+			""", {"project" : filters.project, "activity_planning": filters.activity_planning, "start_date": start_date, "end_date": end_date}, as_list=1)
 
 		col = ["Activity", "Type", "Unit", "Qty",  "Rate", "Cost" ]
-
-		add_total_row(data, col)
+		data = add_total_row(col, data)
 		return col, data
 	else:
 		data = frappe.db.sql("""
 			SELECT `tabMaterial Log`.`project`, `tabItem`.`item_name`, `tabItem`.`stock_uom`, 
-			FORMAT(`tabMaterial Log Entry`.`qty`, 0), FORMAT(`tabItem`.`standard_rate`, 2), 
-			FORMAT(`tabMaterial Log Entry`.`qty` * `tabItem`.`standard_rate`, 2) AS material_cost
+			`tabMaterial Log Entry`.`qty`, `tabItem`.`standard_rate`, 
+			`tabMaterial Log Entry`.`qty` * `tabItem`.`standard_rate` AS material_cost
 			FROM `tabMaterial Log Entry`
 			INNER JOIN `tabActivity Planning` ON `tabMaterial Log Entry`.`activity` = `tabActivity Planning`.`name`
 			INNER JOIN `tabMaterial Log` ON `tabMaterial Log`.`name` = `tabMaterial Log Entry`.`parent`
@@ -52,7 +60,22 @@ def execute(filters=None):
 			WHERE `tabMaterial Log Entry`.`activity` = IFNULL(%(activity_planning)s,  `tabMaterial Log`.`project` LIKE '') AND 
 			`tabMaterial Log`.`project` = IFNULL(%(project)s,  `tabMaterial Log`.`project` LIKE '') AND 
 			IF(ISNULL(%(start_date)s), `tabMaterial Log`.`date`  LIKE '', `tabMaterial Log`.`date` BETWEEN %(start_date)s AND %(end_date)s)
-			""", {"project" : filters.project, "activity_planning": filters.activity_planning, "start_date": filters.start_date, "end_date": filters.end_date})
+			""", {"project" : filters.project, "activity_planning": filters.activity_planning, "start_date": filters.start_date, "end_date": filters.end_date}, as_list=1)
 
 		col = ["Project", "Type", "Unit", "Qty",  "Rate", "Cost" ]
+		data = add_total_row(col, data)
 		return col, data
+
+
+def add_total_row(columns, result):
+	total_row = [""]*len(columns)
+	for row in result:
+		for i, col in enumerate(columns):
+			if isinstance(row[i], long) or isinstance(row[i], float):
+				total_row[i] = flt(total_row[i]) + flt(row[i])
+
+	
+	total_row[0] = "Total"
+
+	result.append(total_row)
+	return result
