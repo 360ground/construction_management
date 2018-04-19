@@ -145,11 +145,7 @@
  "issingle": 0, 
  "istable": 0, 
  "max_attachments": 0, 
-<<<<<<< HEAD
- "modified": "2018-03-15 13:04:40.609131", 
-=======
- "modified": "2018-03-19 17:40:54.938098", 
->>>>>>> 38a45c8dfd56be31933bcee49fba31d96a88edd0
+ "modified": "2018-03-19 17:40:54.938098",
  "modified_by": "Administrator", 
  "module": "Construction Management", 
  "name": "Equipment Status Entry", 
