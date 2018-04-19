@@ -24,6 +24,8 @@ populate_activites = function(frm, callback) {
 
 frappe.ui.form.on('Bid Preparation Activities', {
 	refresh: function(frm) {
-
+		populate_activites(frm, function() {
+			refresh_field('activities');
+		});
 	}
 });
