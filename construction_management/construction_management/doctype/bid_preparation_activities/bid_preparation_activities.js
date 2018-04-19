@@ -8,7 +8,7 @@ populate_activites = function(frm, callback) {
 	frappe.call({
 		method: 'frappe.client.get_list',
 		args: {
-			'doctype': 'Site Visit Guide Activity Task',
+			'doctype': 'Bid Preparation Activity Task',
 			'fields': [ 'name' ] 
 		},
 		callback: function(r) {

@@ -8,7 +8,7 @@ populate_activites = function(frm, callback) {
 	frappe.call({
 		method: 'frappe.client.get_list',
 		args: {
-			'doctype': 'Site Visit Guide Activity Task',
+			'doctype': 'Technical Evaluation Activity Task',
 			'fields': [ 'name' ] 
 		},
 		callback: function(r) {
@@ -24,6 +24,8 @@ populate_activites = function(frm, callback) {
 
 frappe.ui.form.on('Technical Evaluation Checklist', {
 	refresh: function(frm) {
-
+		populate_activites(frm, function() {
+			refresh_field('activities');
+		});
 	}
 });
