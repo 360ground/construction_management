@@ -55,6 +55,13 @@ def get_data():
 				},
 				{
 					"type": "report",
+					"name": "Maintenance Report",
+					"doctype": "Dailly Entry",
+					"is_query_report": True,
+					"label": _("Maintenance Report")
+				},
+				{
+					"type": "report",
 					"name": "Driver History",
 					"doctype": "Equipment Movement",
 					"is_query_report": True,
