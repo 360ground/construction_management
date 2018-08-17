@@ -56,9 +56,16 @@ def get_data():
 				{
 					"type": "report",
 					"name": "Maintenance Report",
-					"doctype": "Dailly Entry",
+					"doctype": "Activity Planning",
 					"is_query_report": True,
 					"label": _("Maintenance Report")
+				},
+				{
+					"type": "report",
+					"name": "Expense and Income Report",
+					"doctype": "Dailly Entry",
+					"is_query_report": True,
+					"label": _("Expense and Income Report")
 				},
 				{
 					"type": "report",
