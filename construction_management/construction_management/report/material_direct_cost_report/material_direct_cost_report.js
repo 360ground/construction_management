@@ -29,5 +29,11 @@ frappe.query_reports["Material Direct Cost Report"] = {
 			"fieldtype": "Link",
 			"options": "Activity Planning"
 		},
+		{
+			"fieldname":"material",
+			"label":__("Material Type"),
+			"fieldtype": "Link",
+			"options": "Item"
+		},
 	]
 }

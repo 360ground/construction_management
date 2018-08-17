@@ -48,6 +48,13 @@ def get_data():
 				},
 				{
 					"type": "report",
+					"name": "Equipment Report",
+					"doctype": "Equipment Movement",
+					"is_query_report": True,
+					"label": _("Equipment Report")
+				},
+				{
+					"type": "report",
 					"name": "Project Activity Report",
 					"doctype": "Dailly Entry",
 					"is_query_report": True,

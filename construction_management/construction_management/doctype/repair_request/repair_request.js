@@ -11,19 +11,39 @@ frappe.ui.form.on('Repair Request', {
 
 
 calculate_total_cost = function(doc) {
-	var measurements = doc.table_9 || [];
-	console.log(measurements);
-	doc.cost_total_13 = 0.0;
-	for(var i=0;i<measurements.length;i++) {
-		cost_total_13 = measurements[i].cost;
-		doc.cost_total_13 += cost_total_13;
+doc.cost_total_13=Number(Number(doc.activity_cost)+Number(doc.sparepart_cost));
+}
+calculate_activity_cost = function(doc) {
+doc.activity_cost=Number(doc.activity_cost);
+console.log("Calculating Activity cost")
+	var activites = doc.table_7 || [];
+	console.log(activites);
+	doc.activity_cost = 0.0;
+	for(var i=0;i<activites.length;i++) {
+		var activity_cost = Number(activites[i].maintenance_cost);
+		doc.activity_cost += activity_cost;
 		console.log("hello");
 	}
-	refresh_field('cost_total_13');
+	doc.activity_cost=Number(doc.activity_cost);
+	refresh_field('activity_cost');
+}
+calculate_sparepart_cost = function(doc) {
+	var measurements = doc.table_9 || [];
+//	console.log(measurements);
+	doc.sparepart_cost = 0.0;
+	for(var i=0;i<measurements.length;i++) {
+		sparepart_cost = measurements[i].cost*measurements[i].qty;
+		doc.sparepart_cost += sparepart_cost;
+		//console.log("hello");
+	}
+	refresh_field('sparepart_cost');
 }
 
 cur_frm.cscript.validate = function(doc, dt, dn) {
+	calculate_sparepart_cost(doc);
+	calculate_activity_cost(doc);
 	calculate_total_cost(doc);
+
 }
 
 
