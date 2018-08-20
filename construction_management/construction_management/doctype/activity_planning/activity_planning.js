@@ -71,8 +71,8 @@ frappe.call({ method:"frappe.client.get_list",
     limit_page_length: 5
   },
       callback: function(res){ 
-        // console.log(res);
-
+        console.log(res);
+        total_act = 0;
         $.each(res.message, function (i, d) {
           console.log(res.message[i].amout)
           total_act +=res.message[i].amout;
@@ -80,8 +80,41 @@ frappe.call({ method:"frappe.client.get_list",
 					// 
         })
         console.log(total_act);
+        ta = total_act;
+        activity_progress = 0;
+        
+        activity_progress = total_act / cur_frm.doc.contract_quantity;
+        activity_progress = activity_progress * 100;
+        if (activity_progress > 100 ){
+          activity_progress = 0;
+        }
+        total_act = total_act * cur_frm.doc.working_unit_rate;
         frm.set_value('actual_price', total_act);
         refresh_field('actual_price');
+
+        frm.set_value('activity_progress', activity_progress);
+        refresh_field('activity_progress');
+
+        estimated_income = 0;
+        actual_income= 0;
+        income_variance =0; 
+        rate_variation=0;
+
+        rate_variation = cur_frm.doc.unit_rate - cur_frm.doc.working_unit_rate;
+        estimated_income = rate_variation * cur_frm.doc.contract_quantity;
+
+        actual_income = rate_variation * ta;
+        income_variance = estimated_income - actual_income;
+
+        
+
+
+        frm.set_value('estimated_income', estimated_income);
+        refresh_field('estimated_income');
+        frm.set_value('actual_income', actual_income);
+        refresh_field('actual_income');
+        frm.set_value('income_variance', income_variance);
+        refresh_field('income_variance');
        }
 });
 

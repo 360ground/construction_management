@@ -16,28 +16,41 @@ def execute(filters=None):
 	columns, data = [], []
 	columns=get_columns()
 
-	data  = frappe.db.sql("""
-		SELECT `tabActivity Planning`.project, `tabActivity Planning`.name, 
-		`tabActivity Planning`.contract_amount, `tabActivity Planning`.actual_price, 
-		`tabActivity Planning`.variance FROM `tabActivity Planning`  
-		WHERE 
-			project = IFNULL(%(project)s, project LIKE '') 
-		 AND
-			name = IFNULL(%(name)s, name LIKE'')"""
-		,{"project":filters.project, "name": filters.name}, as_list=1)
+	columns, data = [], []
+	columns=get_columns()
+	plate_number="%%"
+	if(filters.get("plate_number")):
+		plate_number = filters.get("plate_number")
+
+	# data  = frappe.db.sql("""
+	# 	SELECT `tabEquipment Log`.driver, `tabEquipment Profile`.name, 
+	# 	`tabRepair Request`.breakdown_date, `tabRepair Request`.cost_total_13, 
+	# 	`tabRepair Request`.plate_number FROM `tabRepair Request` LEFT JOIN `tabEquipment Log` 
+	# 	ON  `tabEquipment Log`.equipment = `tabRepair Request`.plate_number 
+		# LEFT JOIN `tabEquipment Profile` 
+		# ON  `tabEquipment Profile`.equipment = `tabRepair Request`.plate_number 
+	# 	WHERE 
+	# 	project = IFNULL(%(project)s, project LIKE '') 
+	# 	 AND
+	# 	plate_number LIKE IFNULL(%(plate_number)s, plate LIKE '')
+	# 	 AND
+	# 	driver = IFNULL(%(driver)s, driver LIKE'')"""
+	# 	,{"project":filters.project, "driver": filters.driver, "plate_number": plate_number }, as_list=1)
+		
 	return columns, data
 
 
 def get_columns():
 	columns = [
-		_("Project") + ":Link/Construction Project:100",
-		_("Activity Planning") + ":Link/Activity Planning:100",
-		_("Estimated Expense") + ":data:50", 
-		_("Actual Expense") + ":data:100",
-		_("Expense Variance") + ":data:50",
-		_("Estimated Income") + ":data:100",
-		_("Actual Income") + ":data:50",
-		_("Income Variance") + ":data:50"
+		_("Driver      ") + "width:120" + ":Link/Employee:100" ,
+		_("Equipment      ") + "width:120" + ":Link/Construction Project:100" + "width: 120",
+		_("Change Date       ") + ":data:50" + "width: 120", 
+		_("Qty       ") + ":data:100"+ "width: 120",
+		_("Plate       ") + ":data:50"+ "width: 120",
+		_("Model       ") + ":data:100"+ "width: 120",
+		_("Total Price       ") + ":data:50"+ "width: 120",
+		_("Ownership       ") + ":data:100"+ "width: 120",
+		_("Note        ") + ":data:50"+ "width: 120"
 	]
 
 	

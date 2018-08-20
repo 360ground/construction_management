@@ -19,7 +19,8 @@ def execute(filters=None):
 	data  = frappe.db.sql("""
 		SELECT `tabActivity Planning`.project, `tabActivity Planning`.name, 
 		`tabActivity Planning`.contract_amount, `tabActivity Planning`.actual_price, 
-		`tabActivity Planning`.variance FROM `tabActivity Planning`  
+		`tabActivity Planning`.variance, `tabActivity Planning`.estimated_income,
+		`tabActivity Planning`.actual_income, `tabActivity Planning`.income_variance FROM `tabActivity Planning`  
 		WHERE 
 			project = IFNULL(%(project)s, project LIKE '') 
 		 AND
@@ -30,14 +31,14 @@ def execute(filters=None):
 
 def get_columns():
 	columns = [
-		_("Project") + ":Link/Construction Project:100",
-		_("Activity Planning") + ":Link/Activity Planning:100",
-		_("Estimated Expense") + ":data:50", 
-		_("Actual Expense") + ":data:100",
-		_("Expense Variance") + ":data:50",
-		_("Estimated Income") + ":data:100",
-		_("Actual Income") + ":data:50",
-		_("Income Variance") + ":data:50"
+		_("Project          ") + "width: 120"+ ":Link/Construction Project:100" , 
+		_("Activity Planning       ") + "width: 120"+ ":Link/Activity Planning:100" ,
+		_("Contract Amount       ") + ":data:50" + "width: 120", 
+		_("Actual Expense      ") + ":data:100" + "width: 120",
+		_("Expense Variance      ") + ":data:50" + "width: 120",
+		_("Estimated Income     ") + ":data:100" + "width: 120",
+		_("Actual Income        ") + ":data:50" + "width: 120",
+		_("Income Variance         ") + ":data:50"+ "width: 120"
 	]
 
 	

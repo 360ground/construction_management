@@ -37,11 +37,11 @@ def execute(filters=None):
 
 def get_columns():
 	columns = [
-		_("Driver") + ":Link/Employee:100",
-		_("Project") + ":Link/Construction Project:100",
-		_("Issue Date") + ":data:50", 
-		_("Maintenance Cost") + ":data:100",
-		_("Plate Number") + ":data:50" # _("Maintenance serial number") + ":data:100"
+		_("Driver      ") + "width:120" + ":Link/Employee:100" ,
+		_("Project      ") + "width:120" + ":Link/Construction Project:100" + "width: 120",
+		_("Issue Date       ") + ":data:50" + "width: 120", 
+		_("Maintenance Cost       ") + ":data:100"+ "width: 120",
+		_("Plate Number       ") + ":data:50"+ "width: 120" # _("Maintenance serial number") + ":data:100"
 	]
 
 	
