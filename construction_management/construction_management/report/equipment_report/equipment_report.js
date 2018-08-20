@@ -7,3 +7,4 @@ frappe.query_reports["Equipment Report"] = {
 
 	]
 }
+

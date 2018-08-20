@@ -1,23 +1,55 @@
 # Copyright (c) 2013, Zoorya Technologies and contributors
 # For license information, please see license.txt
 
+
 from __future__ import unicode_literals
 import frappe
+import frappe
+from frappe import _
+from frappe.utils import flt,cstr
+from frappe.modules import scrub, get_module_path
+from frappe.utils import flt, cint, get_html_format
+from frappe.translate import send_translations
+import frappe.desk.reportview
+from frappe.permissions import get_role_permissions
+
+
 
 def execute(filters=None):
-	columns, data = [], []
-	return columns, data
+ columns, data = [], []
+ columns=get_columns()
+ data= frappe.db.sql("""
+    SELECT 
+    `tabEquipment Log`.`project`,
+	`tabEquipment Profile`.`plate`,
+    `tabEquipment Log`.`equipment`,
+    `tabEquipment Log Entry Planned`.`activity_planning`,
+	`tabEquipment Contract Table`.`rate`,
+	`tabEquipment Contract Table`.`rate`*6,
+	`tabEquipment Log Entry Planned`.`activity_planning`,
+	`tabEquipment Contract Table`.`rate`,
+	`tabEquipment Contract Table`.`rate`*6
+	FROM
+	`tabEquipment Log`
+	inner JOIN `tabEquipment Profile`             ON  `tabEquipment Profile`.`name`                        = `tabEquipment Log`.`equipment`
+	left JOIN `tabEquipment Log Entry Unplanned` ON  `tabEquipment Log Entry Unplanned`.`parent`		 = `tabEquipment Log`.`name`
+	left JOIN `tabEquipment Status Entry`        ON  `tabEquipment Status Entry`.`parent` 				 = `tabEquipment Log`.`name`
+	left JOIN `tabEquipment Contract Table`      ON  `tabEquipment Contract Table`.`equipment_profile` = `tabEquipment Log`.`equipment`
+	left JOIN `tabEquipment Log Entry Planned`   ON  `tabEquipment Log Entry Planned`.`parent` 		  	= `tabEquipment Log`.`name`
+    """)
+ return columns, data
 
 
 def get_columns():
  columns = [
-  _("Project") + ":Construction Project/:100",
-  _("Plate") + ":Link/Equipment Profile:100",
-  _("Equipment") + ":Equipment Profile:50",
-  _("Activity Name") + ":Activity Planning:100",
-  _("Rate Price") + "::50" # _("Maintenance serial number") + ":data:100",
-  _("Machine Idle Hr") + "::50" # _("Maintenance serial number") + ":data:100",
-  _("Machine Working Hr") + "::50" # _("Maintenance serial number") + ":data:100",
-  _("Machine Down Hr") + "::50" # _("Maintenance serial number") + ":data:100",
-  _("Total Price") + "::50" # _("Maintenance serial number") + ":data:100",
+  _("Project") + ":Data:150",
+  _("Plate") + ":Data:70",
+  _("Equipment") + ":Data:150",
+  _("Activity Name") + ":Data:150",
+  _("Unit Rate") + ":Data:70" ,
+  _("Idle Hr") + ":Data:100" ,
+  _("Working Hr") + ":Data:100" ,
+  _("Down Hr") + ":Data:100" ,
+  _("Total Price") + ":Data:100"
  ]
+ return columns

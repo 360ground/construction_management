@@ -55,6 +55,13 @@ def get_data():
 				},
 				{
 					"type": "report",
+					"name": "Fuel Report",
+					"doctype": "Material Log",
+					"is_query_report": True,
+					"label": _("Fuel Report")
+				},
+				{
+					"type": "report",
 					"name": "Project Activity Report",
 					"doctype": "Dailly Entry",
 					"is_query_report": True,

@@ -3,5 +3,6 @@
 
 frappe.ui.form.on('Material Log', {
 	validate: function(frm) {
+
 	}
 });
