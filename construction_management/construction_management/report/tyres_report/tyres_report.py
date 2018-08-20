@@ -22,26 +22,36 @@ def execute(filters=None):
 	if(filters.get("plate_number")):
 		plate_number = filters.get("plate_number")
 
-	# data  = frappe.db.sql("""
-	# 	SELECT `tabEquipment Log`.driver, `tabEquipment Profile`.name, 
-	# 	`tabRepair Request`.breakdown_date, `tabRepair Request`.cost_total_13, 
-	# 	`tabRepair Request`.plate_number FROM `tabRepair Request` LEFT JOIN `tabEquipment Log` 
-	# 	ON  `tabEquipment Log`.equipment = `tabRepair Request`.plate_number 
-		# LEFT JOIN `tabEquipment Profile` 
-		# ON  `tabEquipment Profile`.equipment = `tabRepair Request`.plate_number 
-	# 	WHERE 
-	# 	project = IFNULL(%(project)s, project LIKE '') 
-	# 	 AND
-	# 	plate_number LIKE IFNULL(%(plate_number)s, plate LIKE '')
-	# 	 AND
-	# 	driver = IFNULL(%(driver)s, driver LIKE'')"""
-	# 	,{"project":filters.project, "driver": filters.driver, "plate_number": plate_number }, as_list=1)
+	data  = frappe.db.sql("""
+		SELECT `tabSpare part and Lubricant Used`.`data_1`,`tabEquipment Log`.`driver`, 
+		`tabEquipment Profile`.`name`, `tabSpare part and Lubricant Used`.`change_date`, 
+		`tabSpare part and Lubricant Used`.`qty`,`tabRepair Request`.`plate_number`, 
+		`tabEquipment Profile`.`model`,`tabSpare part and Lubricant Used`.`cost`,
+		`tabEquipment Profile`.`owner`,`tabSpare part and Lubricant Used`.`note`
+FROM `tabSpare part and Lubricant Used`
+		LEFT JOIN `tabRepair Request`
+		ON `tabRepair Request`.`name`= `tabSpare part and Lubricant Used`.`parent`
+		LEFT JOIN `tabEquipment Log`
+		ON `tabEquipment Log`.`equipment` = `tabRepair Request`.`plate_number`	
+		LEFT JOIN `tabEquipment Profile`
+		ON `tabEquipment Log`.`equipment` = `tabEquipment Profile`.`plate` 
+		WHERE `tabSpare part and Lubricant Used`.`data_1`="Tyre"
+		AND 
+		model = IFNULL(%(model)s, model LIKE '') 
+		 AND
+		driver = IFNULL(%(driver)s, driver LIKE'')
+		AND
+		plate_number LIKE IFNULL(%(plate_number)s, plate_number LIKE '')
+		
+		"""
+		,{"model":filters.model, "driver": filters.driver, "plate_number": plate_number }, as_list=1)
 		
 	return columns, data
 
 
 def get_columns():
 	columns = [
+		_("Tyre      ") + "width:120" + ":Link/Item:100" ,
 		_("Driver      ") + "width:120" + ":Link/Employee:100" ,
 		_("Equipment      ") + "width:120" + ":Link/Construction Project:100" + "width: 120",
 		_("Change Date       ") + ":data:50" + "width: 120", 
