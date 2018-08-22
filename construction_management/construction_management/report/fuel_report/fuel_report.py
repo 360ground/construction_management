@@ -35,8 +35,8 @@ def execute(filters=None):
 		`tabEquipment Profile`.`model`,
 		`tabEquipment Profile`.`owner`,
 		`tabEquipment Profile`.`fuel`,
-		`tabItem Price`.`price_list_rate`,
-		`tabFuel Log Entry`.`qty`*`tabItem Price`.`price_list_rate` AS total_cost
+		ROUND(`tabItem Price`.`price_list_rate`,2),
+		ROUND(`tabFuel Log Entry`.`qty`*`tabItem Price`.`price_list_rate`,2) AS total_cost
 		FROM 
 		(`tabFuel Log Entry` 
 		INNER JOIN `tabMaterial Log` ON `tabMaterial Log`.`name` = `tabFuel Log Entry`.`parent`
@@ -60,8 +60,8 @@ def get_columns():
   _("Model") + ":data:100",
   _("Owner") + ":data:100",
   _("Fuel Type") + ":data:100",
-  _("Unit Price") + ":data:100", # _("Maintenance serial number") + ":data:100"
-  _("Total Price") + ":data:100"
+  _("Unit Price") + ":Currency:100", # _("Maintenance serial number") + ":data:100"
+  _("Total Price") + ":Currency:100"
  ]
  return columns
 

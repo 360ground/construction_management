@@ -178,6 +178,16 @@ def get_data():
 				},
 				{
 					"type": "doctype",
+					"name": "Fuel",
+					"label": _("Fuel"),
+				},
+				{
+					"type": "doctype",
+					"name": "Fuel Type",
+					"label": _("Fuel Type"),
+				},
+				{
+					"type": "doctype",
 					"name": "Model",
 					"label": _("Model"),
 				},
