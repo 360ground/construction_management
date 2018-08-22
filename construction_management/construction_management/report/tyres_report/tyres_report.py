@@ -57,7 +57,7 @@ def get_columns():
 		_("Change Date       ") + ":data:50" + "width: 120", 
 		_("Qty       ") + ":data:100"+ "width: 120",
 		_("Plate       ") + ":data:50"+ "width: 120",
-		_("Model       ") + ":data:100"+ "width: 120",
+		_("Model       ") + "width: 120" + ":Link/Model:100",
 		_("Total Price       ") + ":data:50"+ "width: 120",
 		_("Ownership       ") + ":data:100"+ "width: 120",
 		_("Note        ") + ":data:50"+ "width: 120"

@@ -4,6 +4,7 @@
 frappe.ui.form.on('Activity Planning', {
   refresh: function (frm) {
     table_fetch_activities(frm);
+    fetch_contract_value(frm);
   }
 });
 
@@ -139,6 +140,7 @@ frappe.ui.form.on("Activity Planning", {
     }
     // }
   }
+
 });
 
 
@@ -155,3 +157,29 @@ frappe.ui.form.on("Equipment Activity Planning", "hour", function (frm, cdt, cdn
 
 
 
+function fetch_contract_value(frm) {
+	//get all equipment movement
+
+	frappe.call({
+		method: 'frappe.client.get_list',
+		args: {
+			doctype: "Construction Project",
+			"fields": "contract_amount",
+			filters: {
+				name: cur_frm.doc.project
+			},
+			fieldname: [
+        ]
+		},
+		callback: function (data) {
+    
+      console.log( cur_frm.doc.contract_amount /data.message[0].contract_amount);
+      var weight = cur_frm.doc.contract_amount /data.message[0].contract_amount * 100;
+      frm.set_value('activity_weight', weight);
+      refresh_field('activity_weight');
+      
+
+		
+		}
+	});
+}

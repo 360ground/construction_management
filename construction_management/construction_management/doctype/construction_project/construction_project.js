@@ -3,6 +3,7 @@
 
 frappe.ui.form.on('Construction Project', {
 	refresh: function(frm) {
+    fetch_activity_planning(frm);
 
 	}
 });
@@ -56,3 +57,36 @@ frappe.ui.form.on("Human Resource Request", "daily_payment", function(frm,cdt,cd
       frappe.model.set_value(d.doctype, d.name, "monthly_salary", monthly_salary);
     }
 });
+
+function fetch_activity_planning(frm) {
+	//get all equipment movement
+
+	frappe.call({
+		method: 'frappe.client.get_list',
+		args: {
+			doctype: "Activity Planning",
+			"fields": "activity_progress, activity_weight",
+			filters: {
+				project: cur_frm.doc.project_name
+			},
+			fieldname: [
+        ]
+		},
+		callback: function (data) {
+      // console.log(data);
+      var prog = 0;
+      $.each(data.message, function (i,d){
+        console.log(data.message[i]);
+        var product = data.message[i].activity_progress * data.message[i].activity_weight / 100;
+        prog += product;
+        console.log(product);
+      })
+      console.log(prog);
+      frm.set_value('percent_completed', prog);
+      refresh_field('percent_completed');
+      
+
+		
+		}
+	});
+}
