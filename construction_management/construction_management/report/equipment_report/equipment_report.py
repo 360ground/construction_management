@@ -27,7 +27,12 @@ def execute(filters=None):
  		 activ = filters.get("activity")
  if(filters.get("equipment")):
  		 equip = filters.get("equipment")
-
+ start_date = "%%"
+ if(filters.get("start_date")):
+        start_date = filters.get("start_date")
+ end_date = "%%"
+ if(filters.get("end_date")):
+        end_date = filters.get("end_date")
  data= frappe.db.sql("""
     SELECT 
  `tabEquipment Log`.`project`,
@@ -52,7 +57,9 @@ def execute(filters=None):
 	  `tabEquipment Log Entry Planned`.`activity_planning` LIKE IFNULL(%(act)s, `tabEquipment Log Entry Planned`.`activity_planning` LIKE '')
 	   AND
 	  `tabEquipment Log`.`equipment` LIKE IFNULL(%(eqp)s, `tabEquipment Log`.`equipment` LIKE'')
-	
+	   AND
+	  IF(ISNULL(%(start_date)s), `tabEquipment Log`.`report_date`  LIKE "%%", `tabEquipment Log`.`report_date` BETWEEN %(start_date)s AND %(end_date)s)
+
 	
 	
 	Union All
@@ -78,7 +85,9 @@ def execute(filters=None):
 	  `tabEquipment Log`.`project` LIKE IFNULL(%(proj)s, `tabEquipment Log`.`project` LIKE '') 
 	   AND
 	  `tabEquipment Log`.`equipment` LIKE IFNULL(%(eqp)s, `tabEquipment Log`.`equipment` LIKE'')
-	
+	   AND
+	  IF(ISNULL(%(start_date)s), `tabEquipment Log`.`report_date`  LIKE "%%", `tabEquipment Log`.`report_date` BETWEEN %(start_date)s AND %(end_date)s)
+
 	
 	Union All
 	
@@ -107,23 +116,40 @@ def execute(filters=None):
 	  `tabEquipment Log`.`project` LIKE IFNULL(%(proj)s, `tabEquipment Log`.`project` LIKE '') 
 	   AND
 	  `tabEquipment Log`.`equipment` LIKE IFNULL(%(eqp)s, `tabEquipment Log`.`equipment` LIKE'')
+	  AND
+	  IF(ISNULL(%(start_date)s), `tabEquipment Log`.`report_date`  LIKE "%%", `tabEquipment Log`.`report_date` BETWEEN %(start_date)s AND %(end_date)s)
+
 	
-	
-	 """,{"proj":proj, "act": activ, "eqp": equip }, as_list=1)
+	 """,{"proj":proj, "act": activ, "eqp": equip, "start_date": start_date, "end_date": end_date }, as_list=1)
+ col = ["Project", "Plate", "Equipment", "Date", "Activity Name",  "Unit Rate", "Idle Hr", "Working Hr", "Down Hr", "Total Price" ]
+ data = add_total_row(col, data)
  return columns, data
 
 
 def get_columns():
  columns = [
   _("Project") + ":Link/Construction Project:150",
-  _("Plate") + ":Data:70",
+  _("Plate") + ":Data:75",
   _("Equipment") + ":Data:150",
   _("Date") + ":Data:80",
   _("Activity Name") + ":Data:150",
-  _("Unit Rate") + ":Data:70" ,
-  _("Idle Hr") + ":Data:100" ,
+  _("Unit Rate") + ":Currency:70" ,
+  _("Idle Hr") + ":Data:70" ,
   _("Working Hr") + ":Data:100" ,
-  _("Down Hr") + ":Data:100" ,
-  _("Total Price") + ":Data:100"
+  _("Down Hr") + ":Data:80" ,
+  _("Total Price") + ":Currency:100"
  ]
  return columns
+
+def add_total_row(columns, result):
+	total_row = [""]*len(columns)
+	for row in result:
+		for i, col in enumerate(columns):
+			if isinstance(row[i], long) or isinstance(row[i], float):
+				total_row[i] = flt(total_row[i]) + flt(row[i])
+
+
+	total_row[0] = "Total"
+
+	result.append(total_row)
+	return result

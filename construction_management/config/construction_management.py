@@ -186,6 +186,7 @@ def get_data():
 					"name": "Fuel Type",
 					"label": _("Fuel Type"),
 				},
+
 				{
 					"type": "doctype",
 					"name": "Model",

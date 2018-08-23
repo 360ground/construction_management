@@ -21,6 +21,18 @@ frappe.query_reports["Equipment Report"] = {
             "label": __("Equipment"),
             "fieldtype": "Link",
             "options": "Equipment Contract Table"
+		},
+		{
+            "fieldname":"start_date",
+            "label": __("Start Date"),
+            "fieldtype": "Date",
+            "default": new Date(new Date().getTime()-1000*60*60*24*7)
+		},
+		{
+            "fieldname":"end_date",
+            "label": __("End Date"),
+            "fieldtype": "Date",
+            "default": new Date()
 		}
 	]
 }

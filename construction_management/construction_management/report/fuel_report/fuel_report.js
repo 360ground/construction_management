@@ -13,13 +13,25 @@ frappe.query_reports["Fuel Report"] = {
 		{
             "fieldname":"fuel_type",
             "label": __("Fuel Type"),
-            "fieldtype": "Select",
-            "options": "\nNaftha\nBenzene"
+            "fieldtype": "Link",
+            "options": "Fuel Type"
 		},
 		{
             "fieldname":"plate",
             "label": __("Plate"),
             "fieldtype": "Data"
 		},
+		{
+            "fieldname":"start_date",
+            "label": __("Start Date"),
+            "fieldtype": "Date",
+            "default": new Date(new Date().getTime()-1000*60*60*24*7)
+		},
+		{
+            "fieldname":"end_date",
+            "label": __("End Date"),
+            "fieldtype": "Date",
+            "default": new Date()
+		}
 	]
 }
