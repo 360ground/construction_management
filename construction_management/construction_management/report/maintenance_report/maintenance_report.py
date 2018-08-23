@@ -29,8 +29,13 @@ def execute(filters=None):
 		 AND
 		plate_number LIKE IFNULL(%(plate_number)s, plate LIKE '')
 		 AND
+		`tabRepair Request`.breakdown_date between %(from_date)s and %(to_date)s
+		 AND
 		driver = IFNULL(%(driver)s, driver LIKE'')"""
-		,{"project":filters.project, "driver": filters.driver, "plate_number": plate_number }, as_list=1)
+		,{"project":filters.project, "driver": filters.driver, "plate_number": plate_number,"from_date": filters.from_date, "to_date": filters.to_date }, as_list=1)
+	
+	col = ["Driver", "Project", "Issue Date","Maintenance Cost", "Plate Number" ]
+	data = add_total_row(col, data)
 		
 	return columns, data
 
@@ -40,7 +45,7 @@ def get_columns():
 		_("Driver      ") + "width:120" + ":Link/Employee:100" ,
 		_("Project      ") + "width:120" + ":Link/Construction Project:100" ,
 		_("Issue Date       ") + ":data:50" + "width: 120", 
-		_("Maintenance Cost       ") + ":data:100"+ "width: 120",
+		_("Maintenance Cost       ") + ":Currency:100"+ "width: 120",
 		_("Plate Number       ") + ":data:50"+ "width: 120" # _("Maintenance serial number") + ":data:100"
 	]
 

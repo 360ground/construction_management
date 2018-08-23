@@ -42,9 +42,14 @@ FROM `tabSpare part and Lubricant Used`
 		driver = IFNULL(%(driver)s, driver LIKE'')
 		AND
 		plate_number LIKE IFNULL(%(plate_number)s, plate_number LIKE '')
+		 AND
+		`tabSpare part and Lubricant Used`.`change_date` between %(from_date)s and %(to_date)s
 		
 		"""
-		,{"model":filters.model, "driver": filters.driver, "plate_number": plate_number }, as_list=1)
+		,{"model":filters.model, "driver": filters.driver, "plate_number": plate_number,"from_date": filters.from_date, "to_date": filters.to_date }, as_list=1)
+	
+	col = ["Tyre", "Driver", "Equipment","Change Date", "Qty", ]
+	data = add_total_row(col, data)
 		
 	return columns, data
 
@@ -58,7 +63,7 @@ def get_columns():
 		_("Qty       ") + ":data:100"+ "width: 120",
 		_("Plate       ") + ":data:50"+ "width: 120",
 		_("Model       ") + "width: 120" + ":Link/Model:100",
-		_("Total Price       ") + ":data:50"+ "width: 120",
+		_("Total Price       ") + ":float:100"+ "width: 120",
 		_("Ownership       ") + ":data:100"+ "width: 120",
 		_("Note        ") + ":data:50"+ "width: 120"
 	]
