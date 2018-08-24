@@ -21,7 +21,7 @@ def execute(filters=None):
 
 	data  = frappe.db.sql("""
 		SELECT `tabEquipment Log`.driver, `tabEquipment Log`.project, 
-		`tabRepair Request`.breakdown_date, `tabRepair Request`.cost_total_13, 
+		`tabRepair Request`.breakdown_date, ROUND(`tabRepair Request`.cost_total_13,2), 
 		`tabRepair Request`.plate_number FROM `tabRepair Request` LEFT JOIN `tabEquipment Log` 
 		ON  `tabEquipment Log`.equipment = `tabRepair Request`.plate_number 
 		WHERE 
@@ -42,11 +42,11 @@ def execute(filters=None):
 
 def get_columns():
 	columns = [
-		_("Driver      ") + "width:120" + ":Link/Employee:100" ,
-		_("Project      ") + "width:120" + ":Link/Construction Project:100" ,
-		_("Issue Date       ") + ":data:50" + "width: 120", 
-		_("Maintenance Cost       ") + ":Currency:100"+ "width: 120",
-		_("Plate Number       ") + ":data:50"+ "width: 120" # _("Maintenance serial number") + ":data:100"
+		_("Driver      ") +  ":Link/Employee:150" ,
+		_("Project      ") +  ":Link/Construction Project:150" ,
+		_("Issue Date       ") + ":data:100" , 
+		_("Maintenance Cost       ") + ":Currency:150",
+		_("Plate Number       ") + ":data:120" 
 	]
 
 	

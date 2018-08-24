@@ -26,7 +26,7 @@ def execute(filters=None):
 		SELECT `tabSpare part and Lubricant Used`.`data_1`,`tabEquipment Log`.`driver`, 
 		`tabEquipment Profile`.`name`, `tabSpare part and Lubricant Used`.`change_date`, 
 		`tabSpare part and Lubricant Used`.`qty`,`tabRepair Request`.`plate_number`, 
-		`tabEquipment Profile`.`model`,`tabSpare part and Lubricant Used`.`cost`,
+		`tabEquipment Profile`.`model`, ROUND(`tabSpare part and Lubricant Used`.`cost`,2),
 		`tabEquipment Profile`.`owner`,`tabSpare part and Lubricant Used`.`note`
 FROM `tabSpare part and Lubricant Used`
 		LEFT JOIN `tabRepair Request`
@@ -48,7 +48,7 @@ FROM `tabSpare part and Lubricant Used`
 		"""
 		,{"model":filters.model, "driver": filters.driver, "plate_number": plate_number,"from_date": filters.from_date, "to_date": filters.to_date }, as_list=1)
 	
-	col = ["Tyre", "Driver", "Equipment","Change Date", "Qty", ]
+	col = ["Tyre", "Driver", "Equipment","Change Date", "Qty","Plate", "Model", "Total Price","Ownership", "Note", ]
 	data = add_total_row(col, data)
 		
 	return columns, data
@@ -56,16 +56,16 @@ FROM `tabSpare part and Lubricant Used`
 
 def get_columns():
 	columns = [
-		_("Tyre      ") + "width:120" + ":Link/Item:100" ,
-		_("Driver      ") + "width:120" + ":Link/Employee:100" ,
-		_("Equipment      ") + "width:120" + ":Link/Construction Project:100" + "width: 120",
-		_("Change Date       ") + ":data:50" + "width: 120", 
-		_("Qty       ") + ":data:100"+ "width: 120",
-		_("Plate       ") + ":data:50"+ "width: 120",
-		_("Model       ") + "width: 120" + ":Link/Model:100",
-		_("Total Price       ") + ":float:100"+ "width: 120",
-		_("Ownership       ") + ":data:100"+ "width: 120",
-		_("Note        ") + ":data:50"+ "width: 120"
+		_("Tyre      ")  + ":Link/Item:150" ,
+		_("Driver      ")  + ":Link/Employee:150" ,
+		_("Equipment      ")  + ":Link/Construction Project:150",
+		_("Change Date       ") + ":date:100" , 
+		_("Qty       ") + ":data:100",
+		_("Plate       ") + ":data:100",
+		_("Model       ")  + ":Link/Model:100",
+		_("Total Price       ") + ":Currency:150",
+		_("Ownership       ") + ":data:100",
+		_("Note        ") + ":data:100"
 	]
 
 	

@@ -86,9 +86,7 @@ frappe.call({ method:"frappe.client.get_list",
         
         activity_progress = total_act / cur_frm.doc.contract_quantity;
         activity_progress = activity_progress * 100;
-        if (activity_progress > 100 ){
-          activity_progress = 0;
-        }
+        
         total_act = total_act * cur_frm.doc.working_unit_rate;
         frm.set_value('actual_price', total_act);
         refresh_field('actual_price');

@@ -18,9 +18,9 @@ def execute(filters=None):
 
 	data  = frappe.db.sql("""
 		SELECT `tabActivity Planning`.project, `tabActivity Planning`.name, 
-		`tabActivity Planning`.contract_amount, `tabActivity Planning`.actual_price, 
-		`tabActivity Planning`.variance, `tabActivity Planning`.estimated_income,
-		`tabActivity Planning`.actual_income, `tabActivity Planning`.income_variance FROM `tabActivity Planning`  
+		ROUND(`tabActivity Planning`.`contract_amount`,2), ROUND(`tabActivity Planning`.`actual_price`,2) , 
+		ROUND(`tabActivity Planning`.variance, 2), ROUND(`tabActivity Planning`.estimated_income,2),
+		ROUND(`tabActivity Planning`.actual_income,2), ROUND(`tabActivity Planning`.income_variance,2) FROM `tabActivity Planning`  
 		WHERE 
 			project = IFNULL(%(project)s, project LIKE '') 
 		 AND
@@ -36,15 +36,17 @@ def execute(filters=None):
 
 def get_columns():
 	columns = [
-		_("Project          ") + "width: 120"+ ":Link/Construction Project:100" , 
-		_("Activity Planning       ") + "width: 120"+ ":Link/Activity Planning:100" ,
-		_("Contract Amount       ") + ":Currency:50" + "width: 120", 
-		_("Actual Expense      ") + ":Currency:100" + "width: 120",
-		_("Expense Variance      ") + ":Currency:50" + "width: 120",
-		_("Estimated Income     ") + ":Currency:100" + "width: 120",
-		_("Actual Income        ") + ":Currency:50" + "width: 120",
-		_("Income Variance         ") + ":Currency:50"+ "width: 120"
+		_("Project          ") + ":Link/Construction Project:150" , 
+		_("Activity Planning       ") +  ":Link/Activity Planning:150" ,
+		_("Contract Amount       ") + ":Currency" + ":150", 
+		_("Actual Expense      ") + ":Currency" + ":150",
+		_("Expense Variance      ") + ":Currency" + ":150",
+		_("Estimated Income     ") + ":Currency" + ":150",
+		_("Actual Income        ") + ":Currency" + ":150",
+		_("Income Variance         ") + ":Currency"+ ":150"
 	]
+
+
 
 	
 	return columns
