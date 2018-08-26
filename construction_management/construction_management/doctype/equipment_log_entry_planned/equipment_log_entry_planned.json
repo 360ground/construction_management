@@ -68,7 +68,7 @@
    "read_only": 0, 
    "remember_last_selected_value": 0, 
    "report_hide": 0, 
-   "reqd": 0, 
+   "reqd": 1, 
    "search_index": 1, 
    "set_only_once": 0, 
    "unique": 0
@@ -99,7 +99,7 @@
    "read_only": 0, 
    "remember_last_selected_value": 0, 
    "report_hide": 0, 
-   "reqd": 0, 
+   "reqd": 1, 
    "search_index": 1, 
    "set_only_once": 0, 
    "unique": 0
@@ -266,7 +266,7 @@
  "issingle": 0, 
  "istable": 1, 
  "max_attachments": 0, 
- "modified": "2018-03-19 16:28:55.172490", 
+ "modified": "2018-08-26 15:52:41.624794", 
  "modified_by": "Administrator", 
  "module": "Construction Management", 
  "name": "Equipment Log Entry Planned", 

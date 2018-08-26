@@ -36,20 +36,20 @@ def execute(filters=None):
  data= frappe.db.sql("""
     SELECT 
  `tabEquipment Log`.`project`,
- `tabEquipment Profile`.`plate`,
+ `tabEquipment Profile`.`owner`,
  `tabEquipment Log`.`equipment`,
  `tabEquipment Log`.`report_date`,
  `tabEquipment Log Entry Planned`.`activity_planning` as activity,
- `tabEquipment Contract Table`.`rate`,
+ `cost`.`rate`,
  "-" as idle_hr,
  ROUND((TIMESTAMPDIFF(minute,`tabEquipment Log Entry Planned`.`start_time`,`tabEquipment Log Entry Planned`.`end_time`))/60,2) as working_hr,
  "-" as down_hr,
- ROUND(`tabEquipment Contract Table`.`rate`* (
+ ROUND(`cost`.`rate`* (
 	((TIMESTAMPDIFF(minute,`tabEquipment Log Entry Planned`.`start_time`,`tabEquipment Log Entry Planned`.`end_time`))/60) ),2)
 	  FROM
 	((`tabEquipment Log`
 	inner JOIN `tabEquipment Profile`             ON  `tabEquipment Profile`.`name`                        = `tabEquipment Log`.`equipment`)
-	inner JOIN `tabEquipment Contract Table`      ON  `tabEquipment Contract Table`.`name` = `tabEquipment Log`.`equipment`)
+	left JOIN (select * From `tabEquipment Contract Table` where `tabEquipment Contract Table`.`contract_status`="Active" ) as cost      ON  `cost`.`equipment_profile` = `tabEquipment Log`.`equipment`)
 	inner JOIN `tabEquipment Log Entry Planned`   ON  `tabEquipment Log Entry Planned`.`parent` 		  	= `tabEquipment Log`.`name`
 	WHERE 
 	  `tabEquipment Log`.`project` LIKE IFNULL(%(proj)s, `tabEquipment Log`.`project` LIKE '') 
@@ -60,26 +60,26 @@ def execute(filters=None):
 	   AND
 	  IF(ISNULL(%(start_date)s), `tabEquipment Log`.`report_date`  LIKE "%%", `tabEquipment Log`.`report_date` BETWEEN %(start_date)s AND %(end_date)s)
 
-	
+
 	
 	Union All
    
 	SELECT 
    `tabEquipment Log`.`project`,
-   `tabEquipment Profile`.`plate`,
+   `tabEquipment Profile`.`owner`,
    `tabEquipment Log`.`equipment`,
    `tabEquipment Log`.`report_date`,
    "Unplanned" as activity,
-   `tabEquipment Contract Table`.`rate`,
+   `cost`.`rate`,
    "-" as idle_hr,
    ROUND((TIMESTAMPDIFF(minute,`tabEquipment Log Entry Unplanned`.`start_time`,`tabEquipment Log Entry Unplanned`.`end_time`))/60,2) as working_hr,
    "-" as down_hr,
-	ROUND(`tabEquipment Contract Table`.`rate`* (
+	ROUND(`cost`.`rate`* (
 	((TIMESTAMPDIFF(minute,`tabEquipment Log Entry Unplanned`.`start_time`,`tabEquipment Log Entry Unplanned`.`end_time`))/60) ),2)
 	  FROM
 	((`tabEquipment Log`
 	inner JOIN `tabEquipment Profile`             ON  `tabEquipment Profile`.`name`                        = `tabEquipment Log`.`equipment`)
-	inner JOIN `tabEquipment Contract Table`      ON  `tabEquipment Contract Table`.`name` = `tabEquipment Log`.`equipment`)
+	left JOIN (select * From `tabEquipment Contract Table` where `tabEquipment Contract Table`.`contract_status`="Active" ) as cost      ON  `cost`.`equipment_profile` = `tabEquipment Log`.`equipment`)
 	inner JOIN `tabEquipment Log Entry Unplanned` ON  `tabEquipment Log Entry Unplanned`.`parent`		 = `tabEquipment Log`.`name`
 	WHERE 
 	  `tabEquipment Log`.`project` LIKE IFNULL(%(proj)s, `tabEquipment Log`.`project` LIKE '') 
@@ -93,24 +93,24 @@ def execute(filters=None):
 	
 	SELECT 
    `tabEquipment Log`.`project`,
-   `tabEquipment Profile`.`plate`,
+   `tabEquipment Profile`.`owner`,
    `tabEquipment Log`.`equipment`,
    `tabEquipment Log`.`report_date`,
    "-" as activity,
-   `tabEquipment Contract Table`.`rate`,
+   `cost`.`rate`,
    IF(  STRCMP(`tabEquipment Status Entry`.`status`,"Payable Idle") = 0,(
 	ROUND(TIMESTAMPDIFF(minute,`tabEquipment Status Entry`.`start_time`,`tabEquipment Status Entry`.`end_time`)/60,2)),0) as idle_hr,
 	"-" as working_hr,
 	IF(  STRCMP(`tabEquipment Status Entry`.`status`,"") = 0,(
 	ROUND(TIMESTAMPDIFF(minute,`tabEquipment Status Entry`.`start_time`,`tabEquipment Status Entry`.`end_time`)/60,2)),0) as down_hr,
-	`tabEquipment Contract Table`.`rate`* ((IF(  STRCMP(`tabEquipment Status Entry`.`status`,"Payable Idle") = 0,(
+	`cost`.`rate`* ((IF(  STRCMP(`tabEquipment Status Entry`.`status`,"Payable Idle") = 0,(
 	TIMESTAMPDIFF(minute,`tabEquipment Status Entry`.`start_time`,`tabEquipment Status Entry`.`end_time`)/60),0))
 	)
    
 	  FROM
 	((`tabEquipment Log`
 	inner JOIN `tabEquipment Profile`             ON  `tabEquipment Profile`.`name`                        = `tabEquipment Log`.`equipment`)
-	inner JOIN `tabEquipment Contract Table`      ON  `tabEquipment Contract Table`.`name` = `tabEquipment Log`.`equipment`)
+	left JOIN (select * From `tabEquipment Contract Table` where `tabEquipment Contract Table`.`contract_status`="Active" ) as cost      ON  `cost`.`equipment_profile` = `tabEquipment Log`.`equipment`)
 	inner JOIN `tabEquipment Status Entry`        ON  `tabEquipment Status Entry`.`parent` 				 = `tabEquipment Log`.`name`
 	WHERE 
 	  `tabEquipment Log`.`project` LIKE IFNULL(%(proj)s, `tabEquipment Log`.`project` LIKE '') 
@@ -129,7 +129,7 @@ def execute(filters=None):
 def get_columns():
  columns = [
   _("Project") + ":Link/Construction Project:150",
-  _("Plate") + ":Data:75",
+  _("Ownership") + ":Data:75",
   _("Equipment") + ":Data:150",
   _("Date") + ":Data:80",
   _("Activity Name") + ":Data:150",
@@ -149,7 +149,7 @@ def add_total_row(columns, result):
 				total_row[i] = flt(total_row[i]) + flt(row[i])
 
 
-	total_row[0] = "Total"
+	total_row[0] = "<b>Total<b>"
 
 	result.append(total_row)
 	return result

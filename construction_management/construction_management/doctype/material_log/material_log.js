@@ -15,6 +15,7 @@ frappe.ui.form.on('Material Log', {
     var fueltype;
     var itemname;
     var unitprice;
+    var latestoddo=0;
 
     frappe.call({
             "method": "frappe.client.get",
@@ -46,23 +47,92 @@ frappe.ui.form.on('Material Log', {
             unitprice=data3.message.price_list_rate;
             //console.log("Unit Price Is "+unitprice);
             frappe.model.set_value(d.doctype, d.name, "unit_price", unitprice);
+} })}}) } })
 
 
 
-            }
-        })
 
 
 
-            }
-        })
-
-
-            }
-        })
 
 
 });
+
+
+  frappe.ui.form.on("Fuel Log Entry", "odometer_reading_engine_hour", function(frm,cdt,cdn) {
+    var d = locals[cdt][cdn];
+    var plate = d["plate"];
+    var curoddo = d["odometer_reading_engine_hour"];
+    var fueltype;
+    var itemname;
+    var unitprice;
+    var latestoddo=0;
+    var lastfuel=0;
+
+     frappe.call({
+            "method": "frappe.client.get_list",
+            args: {
+                doctype: "Fuel Log Entry",
+                fields :["odometer_reading_engine_hour","qty"],
+                filters :{
+                  plate : plate
+                 }
+
+            },
+            callback: function (data) {
+            //console.log(data.message)
+
+
+
+
+             for(var i=0;i<data.message.length;i++)
+            {
+            if((latestoddo-1)<(data.message[i].odometer_reading_engine_hour-1))
+            {
+            latestoddo=data.message[i].odometer_reading_engine_hour;
+            lastfuel=data.message[i].qty
+            }
+            if(i+1==data.message.length)
+            {
+            if(latestoddo==0)
+            {
+            latestoddo=curoddo;
+            lastfuel=0;
+            frappe.model.set_value(d.doctype, d.name, "previous_reading", latestoddo);
+            frappe.model.set_value(d.doctype, d.name, "previous_fuel", lastfuel);
+
+            }
+            else{
+            frappe.model.set_value(d.doctype, d.name, "previous_reading", latestoddo);
+            frappe.model.set_value(d.doctype, d.name, "previous_fuel", lastfuel);
+
+            }
+           if((curoddo-1) < (latestoddo-1))
+           {
+            msgprint(" ","<i>Current Engine Hour \\ Odometer reading less than Previous Value\n<i> -\n"+latestoddo+"<i>- Please enter a valid data<i> ")
+            frappe.model.set_value(d.doctype, d.name, "odometer_reading_engine_hour", '');
+           }
+
+
+
+            }
+
+            }
+
+
+         } })
+
+
+
+
+
+});
+
+
+
+
+
+
 /*
 frappe.model.set_value(d.doctype, d.name, "qty", data.message.fuel);
 

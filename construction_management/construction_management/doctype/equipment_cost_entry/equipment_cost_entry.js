@@ -6,3 +6,8 @@ frappe.ui.form.on('Equipment Cost Entry', {
 
 	}
 });
+
+
+
+
+
