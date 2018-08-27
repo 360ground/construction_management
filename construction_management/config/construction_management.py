@@ -55,6 +55,13 @@ def get_data():
 				},
 				{
 					"type": "report",
+					"name": "Overall Equipment Report",
+					"doctype": "Equipment Movement",
+					"is_query_report": True,
+					"label": _("Overall Equipment Report")
+				},
+				{
+					"type": "report",
 					"name": "Fuel Report",
 					"doctype": "Material Log",
 					"is_query_report": True,

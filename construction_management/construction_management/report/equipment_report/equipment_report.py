@@ -35,11 +35,11 @@ def execute(filters=None):
         end_date = filters.get("end_date")
  data= frappe.db.sql("""
     SELECT 
+    
+ `tabEquipment Log`.`equipment`,
  `tabEquipment Log`.`project`,
  `tabEquipment Profile`.`owner`,
- `tabEquipment Log`.`equipment`,
  `tabEquipment Log`.`report_date`,
- `tabEquipment Log Entry Planned`.`activity_planning` as activity,
  `cost`.`rate`,
  "-" as idle_hr,
  ROUND((TIMESTAMPDIFF(minute,`tabEquipment Log Entry Planned`.`start_time`,`tabEquipment Log Entry Planned`.`end_time`))/60,2) as working_hr,
@@ -65,11 +65,11 @@ def execute(filters=None):
 	Union All
    
 	SELECT 
+	
+   `tabEquipment Log`.`equipment`,
    `tabEquipment Log`.`project`,
    `tabEquipment Profile`.`owner`,
-   `tabEquipment Log`.`equipment`,
    `tabEquipment Log`.`report_date`,
-   "Unplanned" as activity,
    `cost`.`rate`,
    "-" as idle_hr,
    ROUND((TIMESTAMPDIFF(minute,`tabEquipment Log Entry Unplanned`.`start_time`,`tabEquipment Log Entry Unplanned`.`end_time`))/60,2) as working_hr,
@@ -92,11 +92,11 @@ def execute(filters=None):
 	Union All
 	
 	SELECT 
+	
+   `tabEquipment Log`.`equipment`,
    `tabEquipment Log`.`project`,
    `tabEquipment Profile`.`owner`,
-   `tabEquipment Log`.`equipment`,
    `tabEquipment Log`.`report_date`,
-   "-" as activity,
    `cost`.`rate`,
    IF(  STRCMP(`tabEquipment Status Entry`.`status`,"Payable Idle") = 0,(
 	ROUND(TIMESTAMPDIFF(minute,`tabEquipment Status Entry`.`start_time`,`tabEquipment Status Entry`.`end_time`)/60,2)),0) as idle_hr,
@@ -121,23 +121,23 @@ def execute(filters=None):
 
 	
 	 """,{"proj":proj, "act": activ, "eqp": equip, "start_date": start_date, "end_date": end_date }, as_list=1)
- col = ["Project", "Plate", "Equipment", "Date", "Activity Name",  "Unit Rate", "Idle Hr", "Working Hr", "Down Hr", "Total Price" ]
+ col = ["Equipment","Project", "Plate",  "Date",   "Unit Rate", "Idle Hr", "Working Hr", "Down Hr", "Total Price" ]
  data = add_total_row(col, data)
  return columns, data
 
 
 def get_columns():
  columns = [
+     _("Equipment") + ":Data:150",
   _("Project") + ":Link/Construction Project:150",
   _("Ownership") + ":Data:75",
-  _("Equipment") + ":Data:150",
-  _("Date") + ":Data:80",
-  _("Activity Name") + ":Data:150",
-  _("Unit Rate") + ":Currency:70" ,
+
+  _("Date") + ":Data:90",
+  _("Unit Rate") + ":Currency:100" ,
   _("Idle Hr") + ":Data:70" ,
   _("Working Hr") + ":Data:100" ,
   _("Down Hr") + ":Data:80" ,
-  _("Total Price") + ":Currency:100"
+  _("Total Price") + ":Currency:130"
  ]
  return columns
 

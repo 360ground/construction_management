@@ -35,13 +35,12 @@ def execute(filters=None):
 	  	SELECT 
 		`tabFuel Log Entry`.`plate`,
 		`tabFuel Log Entry`.`qty`,
+		Round((`tabFuel Log Entry`.`odometer_reading_engine_hour`-`tabFuel Log Entry`.`previous_reading`)/`tabEquipment Profile`.`standard_fuel_consumption` ,2),
 		`tabMaterial Log`.`date`,
-		`tabEquipment Profile`.`plate`,
 		`tabEquipment Profile`.`model`,
 		`tabEquipment Profile`.`owner`,
-		`tabEquipment Profile`.`fuel`,
 		ROUND(`tabFuel Log Entry`.`unit_price`,2),
-		Round(((((`tabFuel Log Entry`.`odometer_reading_engine_hour`-`tabFuel Log Entry`.`previous_reading`)/`tabFuel Log Entry`.`previous_fuel`)-`tabEquipment Profile`.`standard_fuel_consumption`)*100)/`tabEquipment Profile`.`standard_fuel_consumption` ,2) as diffrence,
+		Round((`tabFuel Log Entry`.`previous_fuel`/((`tabFuel Log Entry`.`odometer_reading_engine_hour`-`tabFuel Log Entry`.`previous_reading`)/`tabEquipment Profile`.`standard_fuel_consumption`))*100,2),
 		ROUND(`tabFuel Log Entry`.`qty`*`tabFuel Log Entry`.`unit_price`,2) AS total_cost
 		FROM 
 		(`tabFuel Log Entry` 
@@ -58,19 +57,18 @@ def execute(filters=None):
 
 	  """
 	  ,{"eqp":equip, "plt": plate, "futyp": fuletype, "start_date": start_date, "end_date": end_date}, as_list=1)
-    col = ["Equipment Name", "Amount lit.", "Purchase Date", "Plate No.", "Model", "Owner", "Fuel Type", "Unit Price",  "% Efficency", "Total Price" ]
+    col = ["Plate No.", "Actual Fuel in lit.","Standard Fuel in lit." ,"Purchase Date", "Model", "Owner", "Unit Price",  "% Efficency", "Total Price" ]
     data = add_total_row(col, data)
     return columns, data
 
 def get_columns():
  columns = [
-  _("Equipment Name") + ":Link/Equipment Contract Table:150",
-  _("Amount lit.") + ":150",
+  _("Plate No.") + ":Link/Equipment Contract Table:150",
+  _("Actual Fuel in lit.") + ":150",
+  _("Standard Fuel in lit.") + ":150",
   _("Purchase Date") + ":data:100",
-  _("Plate No.") + ":data:100",
   _("Model") + ":data:100",
   _("Owner") + ":data:100",
-  _("Fuel Type") + ":data:100",
   _("Unit Price") + ":Currency:100", # _("Maintenance serial number") + ":data:100"
  _("% Efficency") + ":data:100",
   _("Total Price") + ":Currency:100"
@@ -81,7 +79,7 @@ def add_total_row(columns, result):
 	total_row = [""]*len(columns)
 	for row in result:
             for i, col in enumerate(columns):
-                if (i !=1) & (i !=9) :
+                if (i !=1) & (i !=8) :
                     continue
                 total_row[i] = flt(total_row[i]) + flt(row[i])
 	total_row[0] = "<b>Total<b>"
