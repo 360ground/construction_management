@@ -27,7 +27,7 @@ def execute(filters=None):
 		WHERE 
 		project = IFNULL(%(project)s, project LIKE '') 
 		 AND
-		plate_number LIKE IFNULL(%(plate_number)s, plate LIKE '')
+		plate_number LIKE IFNULL(%(plate_number)s, plate_number LIKE '')
 		 AND
 		`tabRepair Request`.breakdown_date between %(from_date)s and %(to_date)s
 		 AND
