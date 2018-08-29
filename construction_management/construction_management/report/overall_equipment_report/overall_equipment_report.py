@@ -40,7 +40,26 @@ def execute(filters=None):
 
 
 
-Select * from
+Select
+
+
+plat,
+   dat,
+   owner,
+   rate,
+   sum(idle_hr),
+	sum(down_hr),
+	sum(working_hr),
+	sum(qty),
+	sum(stdqty),
+ 	unitp,
+	 AVG(eff),
+	sum(equipcost),
+	sum(total_cost)
+
+
+
+from
 ((SELECT 
 
  `tabEquipment Log`.`equipment` as plat,
@@ -84,11 +103,11 @@ union All
 		sum(0) as down_hr,
 		sum(0) as working_hr,
 		Sum(`tabFuel Log Entry`.`qty`) as qty,
-		Round((`tabFuel Log Entry`.`odometer_reading_engine_hour`-`tabFuel Log Entry`.`previous_reading`)/`tabEquipment Profile`.`standard_fuel_consumption` ,2) as stdqty,
+		Round((sum(`tabFuel Log Entry`.`odometer_reading_engine_hour`-`tabFuel Log Entry`.`previous_reading`)/`tabEquipment Profile`.`standard_fuel_consumption`) ,2) as stdqty,
 		ROUND(`tabFuel Log Entry`.`unit_price`,2) as unitp,
 		Round(AVG((`tabFuel Log Entry`.`previous_fuel`/((`tabFuel Log Entry`.`odometer_reading_engine_hour`-`tabFuel Log Entry`.`previous_reading`)/`tabEquipment Profile`.`standard_fuel_consumption`))*100),2) as eff,
 		0 as equipcost,
-		ROUND(`tabFuel Log Entry`.`qty`*`tabFuel Log Entry`.`unit_price`,2) AS total_cost
+		ROUND(sum(`tabFuel Log Entry`.`qty`*`tabFuel Log Entry`.`unit_price`),2) AS total_cost
 		FROM 
 		(`tabFuel Log Entry` 
 		INNER JOIN `tabMaterial Log` ON `tabMaterial Log`.`name` = `tabFuel Log Entry`.`parent`
@@ -147,7 +166,7 @@ SELECT
    `cost`.`rate` as rate,
    sum(IF(  STRCMP(`tabEquipment Status Entry`.`status`,"Payable Idle") = 0,(
 	ROUND(TIMESTAMPDIFF(minute,`tabEquipment Status Entry`.`start_time`,`tabEquipment Status Entry`.`end_time`)/60,2)),0)) as idle_hr,
-	sum(IF(  STRCMP(`tabEquipment Status Entry`.`status`,"") = 0,(
+	sum(IF(  STRCMP(`tabEquipment Status Entry`.`status`,"Down") = 0,(
 	ROUND(TIMESTAMPDIFF(minute,`tabEquipment Status Entry`.`start_time`,`tabEquipment Status Entry`.`end_time`)/60,2)),0)) as down_hr,
 	sum(0) as working_hr,
 	sum(0) as qty,

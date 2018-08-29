@@ -101,7 +101,7 @@ def execute(filters=None):
    IF(  STRCMP(`tabEquipment Status Entry`.`status`,"Payable Idle") = 0,(
 	ROUND(TIMESTAMPDIFF(minute,`tabEquipment Status Entry`.`start_time`,`tabEquipment Status Entry`.`end_time`)/60,2)),0) as idle_hr,
 	0 as working_hr,
-	IF(  STRCMP(`tabEquipment Status Entry`.`status`,"") = 0,(
+	IF(  STRCMP(`tabEquipment Status Entry`.`status`,"Down") = 0,(
 	ROUND(TIMESTAMPDIFF(minute,`tabEquipment Status Entry`.`start_time`,`tabEquipment Status Entry`.`end_time`)/60,2)),0) as down_hr,
 	`cost`.`rate`* ((IF(  STRCMP(`tabEquipment Status Entry`.`status`,"Payable Idle") = 0,(
 	TIMESTAMPDIFF(minute,`tabEquipment Status Entry`.`start_time`,`tabEquipment Status Entry`.`end_time`)/60),0))

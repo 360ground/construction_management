@@ -20,7 +20,7 @@ frappe.query_reports["Overall Equipment Report"] = {
             "fieldname":"equipment",
             "label": __("Equipment"),
             "fieldtype": "Link",
-            "options": "Equipment Contract Table"
+            "options": "Equipment Profile"
 		},
 		{
             "fieldname":"start_date",

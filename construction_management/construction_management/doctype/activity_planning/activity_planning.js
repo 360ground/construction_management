@@ -44,6 +44,36 @@ frappe.ui.form.on("Activity Planning", {
 });
 
 
+ frappe.ui.form.on("Equipment Activity Planning", "equipment_type", function(frm,cdt,cdn) {
+    var d = locals[cdt][cdn];
+    var contract = d["equipment_type"];
+
+          frappe.call({
+            "method": "frappe.client.get_list",
+            args: {
+                doctype: "Equipment Contract Table",
+                fields :["equipment_profile"],
+                filters :{
+                  name: contract
+                 }
+
+
+            },
+            callback: function (data) {
+            //console.log(data.message[0].equipment_profile)
+            frappe.model.set_value(d.doctype,d.name, "equipment_type",data.message[0].equipment_profile);
+            }
+        })
+
+
+
+
+    });
+
+
+
+
+
 frappe.ui.form.on("Activity Planning", {
   unit_rate: function (frm) {
     console.log("this is it");

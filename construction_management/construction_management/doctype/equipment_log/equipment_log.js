@@ -9,7 +9,26 @@ frappe.ui.form.on('Equipment Log', {
 		frm.toggle_display("machine_unplanned_activity", false);
 	}
 })
+frappe.ui.form.on("Equipment Log", "equipment_contract",
+    function(frm) {
 
+        frappe.call({
+            "method": "frappe.client.get_list",
+            args: {
+                doctype: "Equipment Contract Table",
+                fields :["equipment_profile"],
+                filters :{
+                  name: frm.doc.equipment_contract
+                 }
+
+
+            },
+            callback: function (data) {
+           // console.log(data.message[0].equipment_profile)
+            frappe.model.set_value(frm.doctype,frm.docname, "equipment",data.message[0].equipment_profile);
+            }
+        })
+    });
 frappe.ui.form.on('Equipment Log', {
 	equipment:function(frm){
 		frappe.call({
