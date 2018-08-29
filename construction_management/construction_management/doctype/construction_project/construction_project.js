@@ -3,7 +3,10 @@
 
 frappe.ui.form.on('Construction Project', {
 	refresh: function(frm) {
-   // console.log("========  GNA CALL ==========");
+
+    fetch_activity_planning(frm);
+
+
 	}
 });
 
@@ -76,3 +79,42 @@ frappe.ui.form.on("Human Resource Request", "daily_payment", function(frm,cdt,cd
       frappe.model.set_value(d.doctype, d.name, "monthly_salary", monthly_salary);
     }
 });
+
+function fetch_activity_planning(frm) {
+	//get all equipment movement
+
+	frappe.call({
+		method: 'frappe.client.get_list',
+		args: {
+			doctype: "Activity Planning",
+			"fields": "activity_progress, activity_weight, actual_price",
+			filters: {
+				project: cur_frm.doc.project_name
+			},
+			fieldname: [
+        ]
+		},
+		callback: function (data) {
+      // console.log(data);
+      var prog = 0;
+      var prj_variance=cur_frm.doc.contract_amount;
+      $.each(data.message, function (i,d){
+        console.log(data.message[i]);
+        var product = data.message[i].activity_progress * data.message[i].activity_weight / 100;
+        prog += product;
+
+        prj_variance -= data.message[i].actual_price;
+        console.log(product);
+      })
+      console.log(prog);
+      console.log("variance " + prj_variance);
+      frm.set_value('percent_completed', prog);
+      refresh_field('percent_completed');
+      frm.set_value('project_variance', prj_variance);
+      refresh_field('project_variance');
+      
+
+		
+		}
+	});
+}

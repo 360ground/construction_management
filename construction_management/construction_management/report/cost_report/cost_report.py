@@ -161,10 +161,20 @@ def execute(filters=None):
 			GROUP BY project
 			""", {"start_date" : filters.start_date, "end_date" : filters.end_date, "project" : filters.project}, as_list=1))
 
-		col = ["Project",  "Date", "Activity", "Income", "Expense"]
-
+		col = get_columns()
+		
 		data = add_total_row(col, data)
 		return col, data;
+
+def get_columns():
+	columns = [
+		_("Project          ") + ":Link/Construction Project:150" , 
+		_("Date       ") +  ":Date" + ":150",
+		_("Activity Plan       ") + ":Link/Activity Planning:150",
+		_("Income      ") + ":Currency" + ":150",
+		_("Expense      ") + ":Currency" + ":150"
+	]
+	return columns
 
 def add_total_row(columns, result):
 	total_row = [""]*len(columns)
@@ -174,7 +184,7 @@ def add_total_row(columns, result):
 				total_row[i] = flt(total_row[i]) + flt(row[i])
 
 	
-	total_row[0] = "Total"
+	total_row[0] = "<b>Total"
 
 	result.append(total_row)
 	return result

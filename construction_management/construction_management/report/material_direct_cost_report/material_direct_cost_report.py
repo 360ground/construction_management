@@ -90,7 +90,7 @@ def add_total_row(columns, result):
 				total_row[i] = flt(total_row[i]) + flt(row[i])
 
 	
-	total_row[0] = "Total"
+	total_row[0] = "<b>Total"
 
 	result.append(total_row)
 	return result

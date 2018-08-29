@@ -14,7 +14,7 @@ import frappe.desk.reportview
 from frappe.permissions import get_role_permissions
 
 def execute(filters=None):
-	columns = ["Project", "Equipment Type", "Qty"]
+	columns = get_columns()
 	data = frappe.db.sql("""
 		SELECT project,equipment_type, count(*) AS qty FROM `tabEquipment Movement`
 		LEFT JOIN `tabEquipment Profile`
@@ -27,6 +27,13 @@ def execute(filters=None):
 	data = add_total_row(columns, data)
 	return columns, data
 
+def get_columns():
+	columns = [
+		_("Project          ") + ":Link/Construction Project:150" , 
+		_("Equipment Type       ") +  ":Data" + ":150",
+		_("Qty       ") + ":Data:150"
+	]
+	return columns
 
 def add_total_row(columns, result):
 	total_row = [""]*len(columns)
@@ -36,7 +43,7 @@ def add_total_row(columns, result):
 				total_row[i] = flt(total_row[i]) + flt(row[i])
 
 	
-	total_row[0] = "Total"
+	total_row[0] = "<b>Total"
 
 	result.append(total_row)
 	return result

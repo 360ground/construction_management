@@ -76,6 +76,27 @@ def get_data():
 				},
 				{
 					"type": "report",
+					"name": "Maintenance Report",
+					"doctype": "Activity Planning",
+					"is_query_report": True,
+					"label": _("Maintenance Report")
+				},
+				{
+					"type": "report",
+					"name": "Expense and Income Report",
+					"doctype": "Dailly Entry",
+					"is_query_report": True,
+					"label": _("Expense and Income Report")
+				},
+				{
+					"type": "report",
+					"name": "Tyres Report",
+					"doctype": "Dailly Entry",
+					"is_query_report": True,
+					"label": _("Tyres Report")
+				},
+				{
+					"type": "report",
 					"name": "Driver History",
 					"doctype": "Equipment Movement",
 					"is_query_report": True,
@@ -83,10 +104,10 @@ def get_data():
 				},
 				{
 					"type": "report",
-					"name": "Cost Report",
-					"doctype": "Dailly Entry",
+					"name": "HR Report",
+					"doctype": "HR Log",
 					"is_query_report": True,
-					"label": _("Cost Report")
+					"label": _("HR Report")
 				},
 				{
 					"type": "report",
