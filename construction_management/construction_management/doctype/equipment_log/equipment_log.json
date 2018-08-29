@@ -805,7 +805,8 @@
  "issingle": 0, 
  "istable": 0, 
  "max_attachments": 0, 
- "modified": "2018-08-29 11:03:44.757018", 
+
+ "modified": "2018-08-29 10:51:52.675129", 
  "modified_by": "Administrator", 
  "module": "Construction Management", 
  "name": "Equipment Log", 
