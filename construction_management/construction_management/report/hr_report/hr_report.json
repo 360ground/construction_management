@@ -1,0 +1,23 @@
+{
+ "add_total_row": 0, 
+ "apply_user_permissions": 1, 
+ "creation": "2018-08-27 16:34:38.897441", 
+ "disabled": 0, 
+ "docstatus": 0, 
+ "doctype": "Report", 
+ "idx": 0, 
+ "is_standard": "Yes", 
+ "modified": "2018-08-27 16:34:38.897441", 
+ "modified_by": "Administrator", 
+ "module": "Construction Management", 
+ "name": "HR Report", 
+ "owner": "Administrator", 
+ "ref_doctype": "HR Log", 
+ "report_name": "HR Report", 
+ "report_type": "Script Report", 
+ "roles": [
+  {
+   "role": "System Manager"
+  }
+ ]
+}

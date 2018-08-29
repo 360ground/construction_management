@@ -83,10 +83,10 @@ def get_data():
 				},
 				{
 					"type": "report",
-					"name": "Cost Report",
-					"doctype": "Dailly Entry",
+					"name": "HR Report",
+					"doctype": "HR Log",
 					"is_query_report": True,
-					"label": _("Cost Report")
+					"label": _("HR Report")
 				},
 				{
 					"type": "report",

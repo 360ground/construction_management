@@ -45,9 +45,6 @@ def get_columns():
 		_("Actual Income        ") + ":Currency" + ":150",
 		_("Income Variance         ") + ":Currency"+ ":150"
 	]
-
-
-
 	
 	return columns
 
@@ -61,7 +58,7 @@ def add_total_row(columns, result):
 				total_row[i] = flt(total_row[i]) + flt(row[i])
 
 	
-	total_row[0] = "Total"
+	total_row[0] = "<b>Total"
 
 
 	result.append(total_row)

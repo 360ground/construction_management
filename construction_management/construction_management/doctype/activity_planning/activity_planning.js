@@ -104,8 +104,9 @@ frappe.call({ method:"frappe.client.get_list",
 
         actual_income = rate_variation * ta;
         income_variance = estimated_income - actual_income;
-
-        
+        if (income_variance < 0){
+          frappe.alert("The project is at risk")
+        }
 
 
         frm.set_value('estimated_income', estimated_income);

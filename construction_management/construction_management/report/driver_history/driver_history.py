@@ -14,7 +14,7 @@ import frappe.desk.reportview
 from frappe.permissions import get_role_permissions
 
 def execute(filters=None):
-	columns = ["Driver", "Project", "Date", "Status"]
+	columns = get_columns()
 	data = frappe.db.sql("""
 		SELECT driver,project, date, status  FROM `tabEquipment Movement`
 			where status = IFNULL(%(status)s, status LIKE '') AND
@@ -22,10 +22,18 @@ def execute(filters=None):
 				  date >= IFNULL(%(date)s, date LIKE '')
 	""", {"project":filters.project, "status": filters.status, "date": filters.date}, as_list=1)
 	
-	data = add_total_row(columns, data)
+	# data = add_total_row(columns, data)
 	return columns, data
 
-	
+def get_columns():
+	columns = [
+		_("Driver          ") + ":Link/Employee:150" , 
+		_("Project       ") +  ":Link/Construction Project:150" ,
+		_("Date       ") + ":Date" + ":150", 
+		_("Status      ") + ":Data" + ":150"
+	]
+	return columns
+
 def add_total_row(columns, result):
 	total_row = [""]*len(columns)
 	for row in result:
@@ -34,7 +42,7 @@ def add_total_row(columns, result):
 				total_row[i] = flt(total_row[i]) + flt(row[i])
 
 	
-	total_row[0] = "Total"
+	total_row[0] = "<b>Total"
 
 	result.append(total_row)
 	return result
