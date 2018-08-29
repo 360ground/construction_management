@@ -41,9 +41,9 @@ def execute(filters=None):
  `tabEquipment Profile`.`owner`,
  `tabEquipment Log`.`report_date`,
  `cost`.`rate`,
- "-" as idle_hr,
+ 0 as idle_hr,
  ROUND((TIMESTAMPDIFF(minute,`tabEquipment Log Entry Planned`.`start_time`,`tabEquipment Log Entry Planned`.`end_time`))/60,2) as working_hr,
- "-" as down_hr,
+ 0 as down_hr,
  ROUND(`cost`.`rate`* (
 	((TIMESTAMPDIFF(minute,`tabEquipment Log Entry Planned`.`start_time`,`tabEquipment Log Entry Planned`.`end_time`))/60) ),2)
 	  FROM
@@ -71,9 +71,9 @@ def execute(filters=None):
    `tabEquipment Profile`.`owner`,
    `tabEquipment Log`.`report_date`,
    `cost`.`rate`,
-   "-" as idle_hr,
+   0 as idle_hr,
    ROUND((TIMESTAMPDIFF(minute,`tabEquipment Log Entry Unplanned`.`start_time`,`tabEquipment Log Entry Unplanned`.`end_time`))/60,2) as working_hr,
-   "-" as down_hr,
+   0 as down_hr,
 	ROUND(`cost`.`rate`* (
 	((TIMESTAMPDIFF(minute,`tabEquipment Log Entry Unplanned`.`start_time`,`tabEquipment Log Entry Unplanned`.`end_time`))/60) ),2)
 	  FROM
@@ -100,7 +100,7 @@ def execute(filters=None):
    `cost`.`rate`,
    IF(  STRCMP(`tabEquipment Status Entry`.`status`,"Payable Idle") = 0,(
 	ROUND(TIMESTAMPDIFF(minute,`tabEquipment Status Entry`.`start_time`,`tabEquipment Status Entry`.`end_time`)/60,2)),0) as idle_hr,
-	"-" as working_hr,
+	0 as working_hr,
 	IF(  STRCMP(`tabEquipment Status Entry`.`status`,"") = 0,(
 	ROUND(TIMESTAMPDIFF(minute,`tabEquipment Status Entry`.`start_time`,`tabEquipment Status Entry`.`end_time`)/60,2)),0) as down_hr,
 	`cost`.`rate`* ((IF(  STRCMP(`tabEquipment Status Entry`.`status`,"Payable Idle") = 0,(

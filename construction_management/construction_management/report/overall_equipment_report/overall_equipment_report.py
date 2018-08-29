@@ -47,16 +47,16 @@ Select * from
  `tabEquipment Log`.`report_date` as dat,
  `tabEquipment Profile`.`owner` as owner,
  `cost`.`rate` as rate,
- 0 as idle_hr,
- 0 as down_hr,
+sum(0) as idle_hr,
+ sum(0) as down_hr,
  sum(ROUND((TIMESTAMPDIFF(minute,`tabEquipment Log Entry Planned`.`start_time`,`tabEquipment Log Entry Planned`.`end_time`))/60,2)) as working_hr,
- 0 as qty,
+ sum(0) as qty,
  sum(0) as stdqty,
  0 as unitp,
  sum(0) as eff,
   ROUND(sum(`cost`.`rate`* (
 	((TIMESTAMPDIFF(minute,`tabEquipment Log Entry Planned`.`start_time`,`tabEquipment Log Entry Planned`.`end_time`))/60) )),2) as equipcost,
- 0 as total_cost
+ sum(0) as total_cost
 	  FROM
 	((`tabEquipment Log`
 	inner JOIN `tabEquipment Profile`             ON  `tabEquipment Profile`.`name`                        = `tabEquipment Log`.`equipment`)
@@ -80,9 +80,9 @@ union All
 		`tabMaterial Log`.`date` as dat,
 		`tabEquipment Profile`.`owner` as owner,
 		sum(0) as rate,
-		0 as idle_hr,
-		0 as down_hr,
-		0 as working_hr,
+		sum(0) as idle_hr,
+		sum(0) as down_hr,
+		sum(0) as working_hr,
 		Sum(`tabFuel Log Entry`.`qty`) as qty,
 		Round((`tabFuel Log Entry`.`odometer_reading_engine_hour`-`tabFuel Log Entry`.`previous_reading`)/`tabEquipment Profile`.`standard_fuel_consumption` ,2) as stdqty,
 		ROUND(`tabFuel Log Entry`.`unit_price`,2) as unitp,
@@ -114,16 +114,16 @@ SELECT
    `tabEquipment Log`.`report_date` as dat,
    `tabEquipment Profile`.`owner` as owner,
    `cost`.`rate` as rate,
-   0 as idle_hr,
- 	0 as down_hr,
+   sum(0) as idle_hr,
+ 	sum(0) as down_hr,
    ROUND((TIMESTAMPDIFF(minute,`tabEquipment Log Entry Unplanned`.`start_time`,`tabEquipment Log Entry Unplanned`.`end_time`))/60,2) as working_hr,
-    0 as qty,
+   sum(0) as qty,
 	 sum(0) as stdqty,
 	 0 as unitp,
  	sum(0) as eff,
 	ROUND(`cost`.`rate`* (
 	((TIMESTAMPDIFF(minute,`tabEquipment Log Entry Unplanned`.`start_time`,`tabEquipment Log Entry Unplanned`.`end_time`))/60) ),2)as equipcost,
-	0 as total_cost
+	sum(0) as total_cost
 	  FROM
 	((`tabEquipment Log`
 	inner JOIN `tabEquipment Profile`             ON  `tabEquipment Profile`.`name`                        = `tabEquipment Log`.`equipment`)
@@ -149,15 +149,15 @@ SELECT
 	ROUND(TIMESTAMPDIFF(minute,`tabEquipment Status Entry`.`start_time`,`tabEquipment Status Entry`.`end_time`)/60,2)),0)) as idle_hr,
 	sum(IF(  STRCMP(`tabEquipment Status Entry`.`status`,"") = 0,(
 	ROUND(TIMESTAMPDIFF(minute,`tabEquipment Status Entry`.`start_time`,`tabEquipment Status Entry`.`end_time`)/60,2)),0)) as down_hr,
-	0 as working_hr,
-	0 as qty,
+	sum(0) as working_hr,
+	sum(0) as qty,
 	sum(0) as stdqty,
  	0 as unitp,
 	 sum(0) as eff,
 	`cost`.`rate`* ((IF(  STRCMP(`tabEquipment Status Entry`.`status`,"Payable Idle") = 0,(
 	TIMESTAMPDIFF(minute,`tabEquipment Status Entry`.`start_time`,`tabEquipment Status Entry`.`end_time`)/60),0))
 	) as equipcost,
-	0 as total_cost
+	sum(0) as total_cost
    
 	  FROM
 	((`tabEquipment Log`
