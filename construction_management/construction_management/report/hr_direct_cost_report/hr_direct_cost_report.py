@@ -95,6 +95,31 @@ def execute(filters=None):
 
 		data = add_total_row(col, data)
 		return col, data
+def get_columnsa():
+	columns = [
+		_("Activity      ") +  ":Link/Activity Planning:150" ,
+		_("Date      ") +  ":Link/Item:150" ,
+		_("Role       ") + ":Data:100" , 
+		_("Qty       ") + ":Data:150",
+		_("Daily Cost Perperson       ") + ":Data:120",
+		_("Work Days       ") + ":Currency:150", 
+		_("Total Cost       ") + ":Currency:150"
+	]
+
+	
+	return columns
+
+def get_columnsb():
+	columns = [
+		_("Project      ") +  ":Link/Construction Project:150" ,
+		_("Plan      ") +  ":Data:150" ,
+		_("Qty       ") + ":Data:100" , 
+		_("Daily Cost Perperson       ") + ":Data:150",
+		_("Total Cost       ") + ":Currency:150"
+	]
+
+	
+	return columns
 
 def add_total_row(columns, result):
 	total_row = [""]*len(columns)
