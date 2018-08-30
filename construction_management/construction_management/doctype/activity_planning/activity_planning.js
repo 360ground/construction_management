@@ -135,9 +135,12 @@ frappe.call({ method:"frappe.client.get_list",
         actual_income = rate_variation * ta;
         income_variance = estimated_income - actual_income;
         if (income_variance < 0){
-          frappe.alert("The project is at risk")
+          console.log("The project is at risk")
+          actual_income = 0
         }
-
+        variance = 0; 
+        var contract_amount = cur_frm.doc.contract_quantity * cur_frm.doc.unit_rate
+        variance = contract_amount - cur_frm.doc.actual_price;
 
         frm.set_value('estimated_income', estimated_income);
         refresh_field('estimated_income');
@@ -145,6 +148,8 @@ frappe.call({ method:"frappe.client.get_list",
         refresh_field('actual_income');
         frm.set_value('income_variance', income_variance);
         refresh_field('income_variance');
+        frm.set_value('variance', variance);
+        refresh_field('variance');
        }
 });
 
@@ -158,16 +163,16 @@ frappe.ui.form.on("Activity Planning", {
     var contract_amount = frm.doc.contract_amount;
     var actual_price = frm.doc.actual_price;
     // if((typeof unit_rate !== 'undefined') && (typeof contract_quantity !== 'undefined')) {
-    var variance = Number(contract_amount) - Number(actual_price)
-    frm.set_value('variance', variance);
-    refresh_field('variance');
+    // var variance = Number(contract_amount) - Number(actual_price)
+    // frm.set_value('variance', variance);
+    // refresh_field('variance');
 
     if (cur_frm.doc.variance < 0) {
       cur_frm.doc.variance
       //to do change color to Red
       console.log("project is taking a lot of resource");
     }
-    // }
+
   }
 
 });
