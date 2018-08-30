@@ -53,7 +53,7 @@ plat,
 	sum(qty),
 	sum(stdqty),
  	unitp,
-	 AVG(eff),
+	 sum(eff),
 	sum(equipcost),
 	sum(total_cost)
 
