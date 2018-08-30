@@ -7,7 +7,6 @@ frappe.ui.form.on('Daily Entry', {
 	}
 });
 
-
 	cur_frm.set_query("activity", "activities", function(cur_frm, cdt, cdn) {
 		var d = locals[cdt][cdn];
 		// console.log( cur_frm.project)
@@ -17,3 +16,4 @@ frappe.ui.form.on('Daily Entry', {
 		  }
 		}
 	  })
+
