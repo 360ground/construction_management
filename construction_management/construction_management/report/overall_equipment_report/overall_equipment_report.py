@@ -54,6 +54,7 @@ plat,
 	sum(stdqty),
  	unitp,
 	 sum(eff),
+	 round((sum(working_hr)/(sum(down_hr)+sum(working_hr))) *100,2),
 	sum(equipcost),
 	sum(total_cost)
 
@@ -197,7 +198,7 @@ GROUP BY dat,plat
 
 			
 """,{"proj":proj, "act": activ,"plt": equip,"futyp": fuletype, "eqp": equip, "start_date": start_date, "end_date": end_date }, as_list=1)
- col = [ "Plate", "Date", "Ownership", "Rate(ETB/hr)",  "Idle Hr", "Down Hr", "Working Hr", "Actual (ltr.)", "Statndard (ltr.)","Rate(liter/hr.)","% Efficency","Total Working","Total Fuel Price" ]
+ col = [ "Plate", "Date", "Ownership", "Rate(ETB/hr)",  "Idle Hr", "Down Hr", "Working Hr", "Actual (ltr.)", "Statndard (ltr.)","Rate(liter/hr.)","% Efficency","% Availability","Total Working","Total Fuel Price" ]
  data = add_total_row(col, data)
  return columns, data
 
@@ -215,6 +216,7 @@ _("Actual (ltr.)") + ":150",
   _("Statndard (ltr.)") + ":170",
  _("Rate(liter/hr.)") + ":Currency:100", # _("Maintenance serial number") + ":data:100"
  _("% Efficency") + ":data:100",
+ _("% Availability") + ":data:100",
  _("Total Working") + ":Currency:100",
 	 _("Total Fuel Price") + ":Currency:100"
  ]
