@@ -216,6 +216,7 @@ def get_columns():
 		_("Statndard (ltr.)") + ":170",
 		_("Rate(liter/hr.)") + ":Currency:100", 
 		_("% Efficency") + ":data:100",
+		_("% Availability") + ":data:100",
 		_("Total Working") + ":Currency:100",
 		_("Total Fuel Price") + ":Currency:100"
 
