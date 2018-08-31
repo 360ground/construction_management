@@ -267,7 +267,7 @@
    "ignore_xss_filter": 0, 
    "in_filter": 0, 
    "in_global_search": 0, 
-   "in_list_view": 1, 
+   "in_list_view": 0, 
    "in_standard_filter": 0, 
    "label": "Contract Status", 
    "length": 0, 
@@ -296,7 +296,7 @@
  "issingle": 0, 
  "istable": 0, 
  "max_attachments": 0, 
- "modified": "2018-08-25 15:00:13.378728", 
+ "modified": "2018-08-31 11:39:38.735378", 
  "modified_by": "Administrator", 
  "module": "Construction Management", 
  "name": "Equipment Contract Table", 
@@ -344,7 +344,7 @@
    "write": 1
   }
  ], 
- "quick_entry": 1, 
+ "quick_entry": 0, 
  "read_only": 0, 
  "read_only_onload": 0, 
  "show_name_in_global_search": 0, 

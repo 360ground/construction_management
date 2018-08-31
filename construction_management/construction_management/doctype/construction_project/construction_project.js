@@ -16,7 +16,53 @@ frappe.ui.form.on('Construction Project', {
 	}
 });*/
 
+//////////////////
 
+
+
+/*let heatmap = new frappe.Chart("#heatmap", {
+	type: 'heatmap',
+	title: "Monthly Distribution",
+	data: {
+	dataPoints: {
+		'1524064033': 8, *//* ... *//*},
+						// object with timestamp-value pairs
+		start: startDate
+		end: endDate      // Date objects
+	},
+	countLabel: 'Level',
+	discreteDomains: 0  // default: 1
+	colors: ['#ebedf0', '#c0ddf9', '#73b3f3', '#3886e1', '#17459e'],
+				// Set of five incremental colors,
+				// preferably with a low-saturation color for zero data;
+				// def: ['#ebedf0', '#c6e48b', '#7bc96f', '#239a3b', '#196127']
+  });*/
+
+
+
+
+/*
+
+let data = {
+    dataPoints: {
+        "1426744959": 20,
+        "1463673055": 113,
+        "1476892421": 57,
+        // ...
+    },
+    start: startDate, // a JS date object
+    end: endDate
+}
+let chart = new Chart("#heatmap", {
+    type: 'heatmap',
+    data: data,
+});
+
+*/
+
+
+
+///////////////////
 
 frappe.ui.form.on("Construction Project", {
   expected_start_date: function(frm) {
