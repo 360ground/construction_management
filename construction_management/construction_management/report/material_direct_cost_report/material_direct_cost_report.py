@@ -51,7 +51,7 @@ def execute(filters=None):
 			
 			""", {"project" : filters.project,  "material": material ,"activity_planning": filters.activity_planning, "start_date": start_date, "end_date": end_date}, as_list=1)
 
-		col = ["Activity", "Type", "Unit", "Qty",  "Rate", "Cost" ]
+		col = get_columnsa()
 		data = add_total_row(col, data)
 		print(data)
 		return col, data
@@ -77,10 +77,36 @@ def execute(filters=None):
 			
 			""", {"project" : filters.project, "material": material ,"activity_planning": filters.activity_planning, "start_date": filters.start_date, "end_date": filters.end_date}, as_list=1)
 
-		col = ["Project", "Activity", "Type", "Unit", "Qty",  "Rate", "Cost" ]
+		col = get_columnsb()
 		data = add_total_row(col, data)
 		return col, data
 
+def get_columnsa():
+	columns = [
+		_("Activity      ") +  ":Link/Activity Planning:150" ,
+		_("Type      ") +  ":Link/Item:150" ,
+		_("Unit       ") + ":Data:100" , 
+		_("Qty       ") + ":Data:150",
+		_("Plate Number       ") + ":Data:120",
+		_("Cost       ") + ":Currency:150", 
+	]
+
+	
+	return columns
+
+def get_columnsb():
+	columns = [
+		_("Project      ") +  ":Link/Construction Project:150" ,
+		_("Activity      ") +  ":Link/Activity Planning:150" ,
+		_("Type      ") +  ":Data:150" ,
+		_("Unit       ") + ":Data:100" , 
+		_("Qty       ") + ":Data:150",
+		_("Rate       ") + ":Data:120",
+		_("Cost       ") + ":Currency:150", 
+	]
+
+	
+	return columns
 
 def add_total_row(columns, result):
 	total_row = [""]*len(columns)

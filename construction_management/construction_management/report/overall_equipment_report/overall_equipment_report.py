@@ -182,20 +182,22 @@ def execute(filters=None):
 
 def get_columns():
  columns = [
-	 _("Plate") + ":Data:150",
-	 _("Date") + ":Data:80",
- _("Ownership") + ":Data:75",
-	 _("Rate(ETB/hr)") + ":Currency:100" ,
- _("Idle Hr") + ":Data:70" ,
-	 _("Down Hr") + ":Data:80" ,
-  _("Working Hr") + ":Data:100" ,
-_("Actual (ltr.)") + ":150",
-  _("Statndard (ltr.)") + ":170",
- _("Rate(liter/hr.)") + ":Currency:100", # _("Maintenance serial number") + ":data:100"
- _("% Efficency") + ":data:100",
- _("% Availability") + ":data:100",
- _("Total Working") + ":Currency:100",
-	 _("Total Fuel Price") + ":Currency:100"
+
+		_("Plate") + ":Link/Equipment Profile:150",
+		_("Date") + ":Data:80",
+		_("Ownership") + ":Data:75",
+		_("Rate(ETB/hr)") + ":Currency:100" ,
+		_("Idle Hr") + ":Data:70" ,
+		_("Down Hr") + ":Data:80" ,
+		_("Working Hr") + ":Data:100" ,
+		_("Actual (ltr.)") + ":150",
+		_("Statndard (ltr.)") + ":170",
+		_("Rate(liter/hr.)") + ":Currency:100", 
+		_("% Efficency") + ":data:100",
+		_("% Availability") + ":data:100",
+		_("Total Working") + ":Currency:100",
+		_("Total Fuel Price") + ":Currency:100"
+
  ]
  return columns
 
