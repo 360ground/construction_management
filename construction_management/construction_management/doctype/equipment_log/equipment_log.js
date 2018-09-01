@@ -46,7 +46,9 @@ frappe.ui.form.on('Equipment Log', {
 			}
 		})
 	}
-})
+});
+
+
 
 frappe.ui.form.on('Equipment Log', {
 	type: function(frm) {
@@ -55,7 +57,7 @@ frappe.ui.form.on('Equipment Log', {
 				frm.toggle_display("equipment_planned_activity", false);
 				frm.toggle_display("equipment_entry_unplanned", false);
 				frm.toggle_display("equipment_unplanned_activity", false);
-				//frm.toggle_display("equipment_status", false);
+				frm.toggle_display("equipment_status", false);
 				frm.toggle_display("status_break", false);
 
 				// Machine display toggle_display
@@ -66,6 +68,8 @@ frappe.ui.form.on('Equipment Log', {
 				frm.toggle_display("machine_unplanned_activity", true);
 				frm.toggle_display("machine_total_planned", true);
 				frm.toggle_display("machine_total_unplanned", true);
+				frm.toggle_display("section_break2", true);
+				frm.toggle_display("machine_status", true);
 
 			}else{
 				frm.toggle_display("equipment_entry_planned", true);
@@ -83,6 +87,8 @@ frappe.ui.form.on('Equipment Log', {
 				frm.toggle_display("machine_unplanned_activity", false);
 				frm.toggle_display("machine_total_planned", false);
 				frm.toggle_display("machine_total_unplanned", false);
+				frm.toggle_display("section_break2", false);
+				frm.toggle_display("machine_status", false);
 			}
 	}
 });
