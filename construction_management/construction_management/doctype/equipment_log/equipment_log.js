@@ -55,7 +55,7 @@ frappe.ui.form.on('Equipment Log', {
 				frm.toggle_display("equipment_planned_activity", false);
 				frm.toggle_display("equipment_entry_unplanned", false);
 				frm.toggle_display("equipment_unplanned_activity", false);
-				frm.toggle_display("equipment_status", false);
+				//frm.toggle_display("equipment_status", false);
 				frm.toggle_display("status_break", false);
 
 				// Machine display toggle_display
