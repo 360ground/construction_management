@@ -113,6 +113,30 @@ frappe.ui.form.on('Material Log', {
            frappe.model.set_value(d.doctype, d.name, "odometer_reading_engine_hour", "");
 
            }
+           else{
+
+           frappe.call({
+            "method": "frappe.client.get",
+            args: {
+                doctype: "Equipment Profile",
+               fields :["standard_fuel_consumption"],
+                filters :{
+                  plate : plate
+                 }
+
+            },
+            callback: function (data) {
+           // console.log(data.message.standard_fuel_consumption)
+            //(d["previous_fuel"]/((d["odometer_reading_engine_hour"]-d["previous_reading"])/data.message.standard_fuel_consumption))*100
+            frappe.model.set_value(d.doctype, d.name, "efficency", (d["previous_fuel"]/((d["odometer_reading_engine_hour"]-d["previous_reading"])/data.message.standard_fuel_consumption))*100);
+
+             }
+
+
+            })
+
+
+           }
 
 
 
