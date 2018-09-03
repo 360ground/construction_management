@@ -2,6 +2,7 @@
 from __future__ import unicode_literals
 from frappe import _
 
+
 def get_data():
 	return [
 		{
@@ -134,54 +135,6 @@ def get_data():
 			]
 		},
 		{
-			"label": _("Bidding"),
-			"items": [
-				{
-					"type": "doctype",
-					"name": "Bid Opportunity",
-					"label": _("Bid Opportunity"),
-				},
-				{
-					"type": "doctype",
-					"name": "Site Visit Guide",
-					"label": _("Site Visit Guide"),
-					"hide_count": True
-				},
-				{
-					"type": "doctype",
-					"name": "Bid Preparation Activities",
-					"label": _("Bid Preparation Activities"),
-				},
-				{
-					"type": "doctype",
-					"name": "Technical Evaluation Checklist",
-					"label":_("Technical Evaluation Checklist"),
-					"hide_count": True
-				},
-				{
-					"type": "doctype",
-					"name": "Financial Evaluation Checklist",
-					"label":_("Financial Evaluation Checklist"),
-					"hide_count": True
-				},
-			]
-		},
-		{
-			"label": _("Contract & Claim"),
-			"items": [
-				{
-					"type": "doctype",
-					"name": "Claim",
-					"label": _("Claim"),
-				},
-				{
-					"type": "doctype",
-					"name": "Contractual Matter",
-					"label": _("Contractual Matter"),
-				},
-			]
-		},
-		{
 			"label": _("Human Resource"),
 			"items": [
 				{
@@ -245,9 +198,9 @@ def get_data():
 					"name": "Brake",
 					"label": _("Brake"),
 				}
-				
-				
-				
+
+
+
 				# {
 				# 	"type": "doctype",
 				# 	"name": "Equipment Request",
@@ -347,4 +300,55 @@ def get_data():
 			"label": _("Material & Stock"),
 			"items": []
 		},
+
+		{
+			"label": _("Bidding"),
+			"items": [
+				{
+					"type": "doctype",
+					"name": "Bid Opportunity",
+					"label": _("Bid Opportunity"),
+				},
+				{
+					"type": "doctype",
+					"name": "Site Visit Guide",
+					"label": _("Site Visit Guide"),
+					"hide_count": True
+				},
+				{
+					"type": "doctype",
+					"name": "Bid Preparation Activities",
+					"label": _("Bid Preparation Activities"),
+				},
+				{
+					"type": "doctype",
+					"name": "Technical Evaluation Checklist",
+					"label": _("Technical Evaluation Checklist"),
+					"hide_count": True
+				},
+				{
+					"type": "doctype",
+					"name": "Financial Evaluation Checklist",
+					"label": _("Financial Evaluation Checklist"),
+					"hide_count": True
+				},
+			]
+		},
+		{
+			"label": _("Contract & Claim"),
+			"items": [
+				{
+					"type": "doctype",
+					"name": "Claim",
+					"label": _("Claim"),
+				},
+				{
+					"type": "doctype",
+					"name": "Contractual Matter",
+					"label": _("Contractual Matter"),
+				},
+			]
+		},
+
+
 	]
