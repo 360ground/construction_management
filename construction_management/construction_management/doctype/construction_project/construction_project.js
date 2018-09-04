@@ -74,8 +74,6 @@ frappe.ui.form.on("Construction Project", {
 		  var time_diff = Math.abs(end.getTime() - start.getTime());
 		  var contract_duration = Math.ceil(time_diff / (1000 * 3600 * 24));
       frm.set_value('contract_duration',  contract_duration);
-      frm.set_value('remaining_date', contract_duration);
-        refresh_field('remaining_date');
       refresh_field('contract_duration');
     }
   }
@@ -98,8 +96,6 @@ frappe.ui.form.on("Construction Project", {
 		  var time_diff = Math.abs(end.getTime() - start.getTime());
 		  var contract_duration = Math.ceil(time_diff / (1000 * 3600 * 24));
       frm.set_value('contract_duration',  contract_duration);
-      frm.set_value('remaining_date', contract_duration);
-       refresh_field('remaining_date');
       refresh_field('contract_duration');
     }
   }
@@ -143,12 +139,13 @@ function fetch_activity_planning(frm) {
 		callback: function (data) {
       // console.log(data);
       var prog = 0;
+      var expense = 0;
       var prj_variance=cur_frm.doc.contract_amount;
       $.each(data.message, function (i,d){
         console.log(data.message[i]);
         var product = data.message[i].activity_progress * data.message[i].activity_weight / 100;
         prog += product;
-
+        expense += data.message[i].actual_price;
         prj_variance -= data.message[i].actual_price;
         console.log(product);
       })
@@ -158,6 +155,8 @@ function fetch_activity_planning(frm) {
       refresh_field('percent_completed');
       frm.set_value('project_variance', prj_variance);
       refresh_field('project_variance');
+      frm.set_value('expenses', expense);
+      refresh_field('expenses');
       
 
 		
