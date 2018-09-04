@@ -182,7 +182,6 @@ def execute(filters=None):
 
 def get_columns():
  columns = [
-
 		_("Plate") + ":Link/Equipment Profile:150",
 		_("Date") + ":Data:80",
 		_("Ownership") + ":Data:75",

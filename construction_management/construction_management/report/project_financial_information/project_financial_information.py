@@ -17,17 +17,20 @@ def execute(filters=None):
 	columns=get_columns()
 
 	data1  = frappe.db.sql("""
+
 		SELECT name, contract_amount, project_variance, expenses, percent_completed
- From `tabConstruction Project` """)
+ 		From `tabConstruction Project` """)
 
 
  	data2  = frappe.db.sql("""
 		SELECT project_variance, expenses, percent_completed
- From `tabConstruction Project`
- WHERE 
-WEEK (modified) = WEEK( current_date ) - 1  AND YEAR( modified) = YEAR( current_date ); """)
+		From `tabConstruction Project`
+		WHERE 
+		WEEK (modified) = WEEK( current_date ) - 1  AND YEAR( modified) = YEAR( current_date ); """)
 
 	data = (data1 + data2)
+
+
 
 	return columns, data
 
@@ -43,6 +46,7 @@ def get_columns():
 		_("Previous Profit/Loss(ETB)       ") + ":Currency" + ":200", 
 		_("Previous Expense (ETB)      ") + ":Currency" + ":200",
 		_("Previous Profit/Loss Margin     ") + ":Data" + ":200",
+
 	]
 	
 	return columns

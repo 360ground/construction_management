@@ -19,7 +19,9 @@ frappe.ui.form.on('HR Log', {
 //     });
 // });
 
-
+frappe.ui.form.on('HR Log', 'onload', function(frm){
+    frm.set_value("date", frappe.datetime.add_days(frappe.datetime.nowdate(), 0));
+})
 frappe.ui.form.on("HR Log Entry", {
   role: function(frm) {
   var project = frm.doc.project;
