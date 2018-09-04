@@ -57,7 +57,9 @@ frappe.ui.form.on('Material Log', {
 
 
 });
-
+frappe.ui.form.on('Material Log', 'onload', function(frm){
+    frm.set_value("date", frappe.datetime.add_days(frappe.datetime.nowdate(), 0));
+})
 
   frappe.ui.form.on("Fuel Log Entry", "odometer_reading_engine_hour", function(frm,cdt,cdn) {
     var d = locals[cdt][cdn];
@@ -69,7 +71,7 @@ frappe.ui.form.on('Material Log', {
     var latestoddo=0;
     var lastfuel=0;
 
-     frappe.call({
+    if(curoddo!=""){ frappe.call({
             "method": "frappe.client.get_list",
             args: {
                 doctype: "Fuel Log Entry",
@@ -109,8 +111,9 @@ frappe.ui.form.on('Material Log', {
             }
            if((curoddo-1) < (latestoddo-1))
            {
-            msgprint(" ","<i>Current Engine Hour \\ Odometer reading less than Previous Value\n<i> -\n"+latestoddo+"<i>- Please enter a valid data<i> ")
-            frappe.model.set_value(d.doctype, d.name, "odometer_reading_engine_hour", '');
+           msgprint("<i>Current Engine Hour \\ Odometer reading less than Previous Value\n<i> -\n"+latestoddo+"<i>- Please enter a valid data<i>","Error")
+           frappe.model.set_value(d.doctype, d.name, "odometer_reading_engine_hour", "");
+
            }
 
 
@@ -120,7 +123,7 @@ frappe.ui.form.on('Material Log', {
             }
 
 
-         } })
+         } })}
 
 
 

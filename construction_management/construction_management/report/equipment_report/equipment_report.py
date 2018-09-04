@@ -128,16 +128,15 @@ def execute(filters=None):
 
 def get_columns():
  columns = [
-     _("Equipment") + ":Data:150",
-  _("Project") + ":Link/Construction Project:150",
-  _("Ownership") + ":Data:75",
-
-  _("Date") + ":Data:90",
-  _("Unit Rate") + ":Currency:100" ,
-  _("Idle Hr") + ":Data:70" ,
-  _("Working Hr") + ":Data:100" ,
-  _("Down Hr") + ":Data:80" ,
-  _("Total Price") + ":Currency:130"
+	_("Equipment") + ":Link/Equipment Profile:150",
+	_("Project") + ":Link/Construction Project:150",
+	_("Ownership") + ":Data:75",
+	_("Date") + ":Data:90",
+	_("Unit Rate") + ":Currency:100" ,
+	_("Idle Hr") + ":Data:70" ,
+	_("Working Hr") + ":Data:100" ,
+	_("Down Hr") + ":Data:80" ,
+	_("Total Price") + ":Currency:130"
  ]
  return columns
 
