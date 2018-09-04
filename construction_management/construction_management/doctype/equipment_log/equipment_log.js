@@ -344,8 +344,8 @@ frappe.ui.form.on('Machine Log Entry Planned', {
         if((planned.length)>0){
         console.log(planned)
         for(var i=0;i<planned.length;i++)
-        {
-       /* console.log(cur_start_time)
+        {/*
+        console.log(cur_start_time)
         console.log(planned[i][0].start_time)
         console.log(planned[i][0].end_time)*/
         if(cur_start_time>=planned[i][0].start_time && cur_start_time<=planned[i][0].end_time ){
