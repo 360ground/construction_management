@@ -1022,9 +1022,7 @@
  "issingle": 0, 
  "istable": 0, 
  "max_attachments": 0, 
-
- "modified": "2018-08-28 16:11:56.164052", 
-
+ "modified": "2018-09-01 13:14:03.459980", 
  "modified_by": "Administrator", 
  "module": "Construction Management", 
  "name": "Activity Planning", 
@@ -1059,7 +1057,7 @@
  "show_name_in_global_search": 0, 
  "sort_field": "modified", 
  "sort_order": "DESC", 
- "title_field": "", 
+ "title_field": "activity_description", 
  "track_changes": 1, 
  "track_seen": 0
 }

@@ -1,12 +1,44 @@
 // Copyright (c) 2018, Zoorya Technologies and contributors
 // For license information, please see license.txt
 
+
+ frappe.ui.form.on('Equipment Status Entry', 'equipment_status_add', function(frm,cdt,cdn){
+   var d = locals[cdt][cdn];
+    /// var cur_start_time = d["start_time"];
+  // console.log(cur_start_time);
+   frappe.model.set_value(d.doctype, d.name, "duration", "0");
+  // frappe.model.set_value(d.doctype, d.name, "end_time", "");
+});
+
+frappe.ui.form.on("Equipment Status Entry", "end_time", function(frm,cdt,cdn) {
+    var d = locals[cdt][cdn];
+	var cur_start_time = d["start_time"];
+	var cur_end_time=d["end_time"];
+	console.log(cur_start_time);
+	console.log(cur_end_time);
+	if((typeof cur_start_time !== 'undefined') && (typeof cur_end_time !== 'undefined')) {
+	var time_diff = Math.abs(parseFloat(cur_end_time) - parseFloat(cur_start_time));
+	console.log(time_diff)
+	var durationC = Math.ceil(time_diff / (1000 * 3600 * 24));
+	frappe.model.set_value(d.doctype, d.name, "duration", time_diff);
+	}
+
+});
+
+
+
+
+
+
 frappe.ui.form.on('Equipment Log', {
 	refresh:function(frm){
-		frm.toggle_display("machine_entry_planned", false);
-		frm.toggle_display("machine_planned_activity", false);
 		frm.toggle_display("machine_entry_unplanned", false);
 		frm.toggle_display("machine_unplanned_activity", false);
+	
+		frm.toggle_display("machine_entry_planned", false);
+		frm.toggle_display("machine_planned_activity", false);
+		frm.toggle_display("section_break2", false);
+		frm.toggle_display("machine_status", false);
 	}
 })
 var planned= new Array();
@@ -250,7 +282,9 @@ frappe.ui.form.on('Equipment Log', {
 
 
 	}
-})
+});
+
+
 
 frappe.ui.form.on('Equipment Log', {
 	type: function(frm) {
@@ -270,6 +304,8 @@ frappe.ui.form.on('Equipment Log', {
 				frm.toggle_display("machine_unplanned_activity", true);
 				frm.toggle_display("machine_total_planned", true);
 				frm.toggle_display("machine_total_unplanned", true);
+				frm.toggle_display("section_break2", true);
+				frm.toggle_display("machine_status", true);
 
 			}else{
 				frm.toggle_display("equipment_entry_planned", true);
@@ -287,6 +323,8 @@ frappe.ui.form.on('Equipment Log', {
 				frm.toggle_display("machine_unplanned_activity", false);
 				frm.toggle_display("machine_total_planned", false);
 				frm.toggle_display("machine_total_unplanned", false);
+				frm.toggle_display("section_break2", false);
+				frm.toggle_display("machine_status", false);
 			}
 	}
 });
