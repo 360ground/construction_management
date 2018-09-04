@@ -16,21 +16,18 @@ def execute(filters=None):
 	columns, data, data1, data2 = [], [],[],[]
 	columns=get_columns()
 
-	data  = frappe.db.sql("""
+	data1  = frappe.db.sql("""
 		SELECT name, contract_amount, project_variance, expenses, percent_completed
  From `tabConstruction Project` """)
 
 
-#  	data2  = frappe.db.sql("""
-# 		SELECT project_variance, expenses, percent_completed
-#  From `tabConstruction Project`
-#  WHERE 
-# WEEK (modified) = WEEK( current_date ) - 1  AND YEAR( modified) = YEAR( current_date ); """)
+ 	data2  = frappe.db.sql("""
+		SELECT project_variance, expenses, percent_completed
+ From `tabConstruction Project`
+ WHERE 
+WEEK (modified) = WEEK( current_date ) - 1  AND YEAR( modified) = YEAR( current_date ); """)
 
-	# col = ["Project", "Activity Planning", "Contract Amount","Actual Expense", "Expense Variance", 
-	# "Estimated Income", "Actual Income", "Income Variance" ]
-
-	# data = data1.append(data2)
+	data = (data1 + data2)
 
 	return columns, data
 
@@ -39,13 +36,13 @@ def get_columns():
 	columns = [
 		_("Project          ") + ":Link/Construction Project:150" , 
 		_("Contract  ") + ":Currency" + ":150", 
-		_("Todate Profit/Loss(ETB)       ") + ":Currency" + ":150", 
+		_("Todate Profit/Loss(ETB)       ") + ":Currency" + ":200", 
 		_("Todate Expense (ETB)      ") + ":Currency" + ":150",
-		_("Todate Profit/Loss Margin     ") + ":Currency" + ":150",
+		_("Todate Profit/Loss Margin     ") + ":Data" + ":200",
 
-		# _("Previous Profit/Loss(ETB)       ") + ":Currency" + ":150", 
-		# _("Previous Expense (ETB)      ") + ":Currency" + ":150",
-		# _("Previous Profit/Loss Margin     ") + ":Currency" + ":150",
+		_("Previous Profit/Loss(ETB)       ") + ":Currency" + ":200", 
+		_("Previous Expense (ETB)      ") + ":Currency" + ":200",
+		_("Previous Profit/Loss Margin     ") + ":Data" + ":200",
 	]
 	
 	return columns
