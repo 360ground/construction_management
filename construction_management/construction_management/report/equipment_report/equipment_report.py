@@ -16,6 +16,9 @@ from frappe.permissions import get_role_permissions
 
 
 def execute(filters=None):
+ #print("\n\n+===============+\n\n")
+ #print("intest\n\n")
+ #print("+===============+\n\n")
  columns, data = [], []
  columns=get_columns()
  proj="%%"

@@ -13,12 +13,11 @@ frappe.ui.form.on("Equipment Contract Table", "contract_status",
     function(frm) {
 var x=0;
 var ActiveDocs="";
-        frappe.call({
+        if((cur_frm.doc.contract_status)=="Active"){frappe.call({
             "method": "frappe.client.get_list",
             args: {
                 doctype: "Equipment Contract Table",
                 fields :["contract_status","name"],
-                name: frm.doc.library_member,
                 filters :{
                   equipment_profile : cur_frm.doc.equipment_profile,
                    contract_status : "Active",
@@ -35,19 +34,37 @@ var ActiveDocs="";
 
 
                 if(ActiveDocs!=""){
-                msgprint(" ","<i>Please Deactivate Active Contracts<i> -\n"+ActiveDocs+"<i>- for Equipment<i> "+cur_frm.doc.equipment_profile)
+                msgprint("Please Deactivate Active Contracts -\n"+ActiveDocs+" - for Equipment "+cur_frm.doc.equipment_profile,"Active Contracts Found")
                 //show_alert(ActiveDocs', 5);
                  frappe.model.set_value(frm.doctype,
                     frm.docname, "contract_status","Inactive" );
 
-                }
-
-
-
-
-
-            }
-        })
+                } }})}
 
 
     });
+
+
+
+     frappe.ui.form.on('Equipment Contract Table', {
+	equipment_profile:function(frm){
+
+		frappe.call({
+			method: "frappe.client.get_value",
+			args:{
+				doctype: "Equipment Profile",
+				filters: {
+					name: frm.doc.equipment_profile
+				},
+				fieldname: ["plate"]
+			},
+			callback: function(r){
+				//console.log(r);
+				frm.set_value("plate", r.message.plate);
+
+			}
+		})
+
+
+	}
+})
