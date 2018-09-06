@@ -15,6 +15,10 @@ data = []
     #print(doc.name,"\n")
     #check_for_subscription(doc, method)
     #print("+===============+\n\n")
+def send_sms():
+        data.mess
+
+
 
 def check_for_subscription(doc, method):
     doc_name=doc.doctype
@@ -33,9 +37,18 @@ def check_for_subscription(doc, method):
         where `tabSMS Alert`.`document_type` = %(doctype)s
     """
 	  ,{"doctype":doc_name}, as_dict=1)
-    print("============================")
-    print("==== ",doc_name," =====")
-    print("==== ",data," =====")
-    print("============================")
     for r in data:
         print(r)
+        #print("##BOOLEAN ",frappe.safe_eval(r.condition, None, get_context(doc)))
+        #print("Sending SMS to : ",r.recipent_name," , ",r.phone_number)
+        if(frappe.safe_eval(r.condition, None, get_context(doc))):
+            send_sms(r.phone_number,r.message)
+
+
+def get_context(doc):
+	return {"doc": doc, "frappe.utils": frappe.utils}
+def send_sms(phone_number,message):
+    frappe.msgprint("Message sent to "+phone_number+" Message : \n"+message, "Text Message Sent")
+
+
+
