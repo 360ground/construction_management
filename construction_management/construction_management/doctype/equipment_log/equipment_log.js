@@ -31,6 +31,8 @@ frappe.ui.form.on('Equipment Log', {
 		frm.toggle_display("machine_planned_activity", false);
 		frm.toggle_display("machine_entry_unplanned", false);
 		frm.toggle_display("machine_unplanned_activity", false);
+		frm.toggle_display("machine_status", false);
+		frm.toggle_display("section_break2", false);
 	}
 })
 var planned= new Array();
@@ -300,6 +302,8 @@ frappe.ui.form.on('Equipment Log', {
 				frm.toggle_display("machine_unplanned_activity", true);
 				frm.toggle_display("machine_total_planned", true);
 				frm.toggle_display("machine_total_unplanned", true);
+				frm.toggle_display("machine_status", true);
+				frm.toggle_display("section_break2", true);
 
 			}else{
 				frm.toggle_display("equipment_entry_planned", true);
@@ -317,6 +321,8 @@ frappe.ui.form.on('Equipment Log', {
 				frm.toggle_display("machine_unplanned_activity", false);
 				frm.toggle_display("machine_total_planned", false);
 				frm.toggle_display("machine_total_unplanned", false);
+				frm.toggle_display("machine_status", false);
+				frm.toggle_display("section_break2", false);
 			}
 	}
 });
@@ -335,6 +341,7 @@ frappe.ui.form.on('Machine Log Entry Planned', {
      frappe.ui.form.on('Equipment Log Entry Planned', 'equipment_entry_planned_add', function(frm,cdt,cdn){
 	 var d = locals[cdt][cdn];
      var cur_start_time = d["start_time"];
+     var cur_end_time = d["end_time"];
 	// console.log(cur_start_time);
 	 //frappe.model.set_value(d.doctype, d.name, "start_time", "");
 	 frappe.model.set_value(d.doctype, d.name, "end_time", "");
@@ -343,6 +350,7 @@ frappe.ui.form.on('Machine Log Entry Planned', {
   frappe.ui.form.on("Equipment Log Entry Planned", "start_time", function(frm,cdt,cdn) {
     var d = locals[cdt][cdn];
     var cur_start_time = d["start_time"];
+    var cur_end_time = d["end_time"];
         if(cur_start_time!=""){
         frappe.model.set_value(d.doctype, d.name, "end_time", "");
 
@@ -353,6 +361,7 @@ frappe.ui.form.on('Machine Log Entry Planned', {
  frappe.ui.form.on("Equipment Log Entry Planned", "end_time", function(frm,cdt,cdn) {
     var d = locals[cdt][cdn];
     var cur_start_time = d["start_time"];
+    var cur_end_time = d["end_time"];
         if(cur_start_time!=""){
         frappe.model.set_value(d.doctype, d.name, "activity_planning", "");
 
@@ -364,6 +373,8 @@ frappe.ui.form.on('Machine Log Entry Planned', {
 
     var d = locals[cdt][cdn];
     var cur_start_time = d["start_time"];
+    var cur_end_time = d["end_time"];
+    var cur_end_time = d["end_time"];
      if(typeof(d["activity_planning"])!="undefined" && d["activity_planning"]!=""){
         if((planned.length)>0){
         console.log(planned)
@@ -372,7 +383,8 @@ frappe.ui.form.on('Machine Log Entry Planned', {
         console.log(cur_start_time)
         console.log(planned[i][0].start_time)
         console.log(planned[i][0].end_time)*/
-        if(cur_start_time>=planned[i][0].start_time && cur_start_time<=planned[i][0].end_time ){
+       // if(cur_start_time>=planned[i][0].start_time && cur_start_time<=planned[i][0].end_time )
+        if(cur_start_time<planned[i][0].end_time && planned[i][0].start_time<cur_end_time ){
 
         frappe.model.set_value(d.doctype, d.name, "start_time", "");
         msgprint("Existing Equipment log found Please check your start and end time Existing log Detail - Start time : "+planned[i][0].start_time+"\nEnd time : "+planned[i][0].end_time,"Duplicate log Entry")
@@ -386,7 +398,9 @@ frappe.ui.form.on('Machine Log Entry Planned', {
         /* console.log(cur_start_time)
         console.log(unplanned[i][0].start_time)
         console.log(unplanned[i][0].end_time)*/
-        if(cur_start_time>=unplanned[i][0].start_time && cur_start_time<=unplanned[i][0].end_time ){
+        //if(cur_start_time>=unplanned[i][0].start_time && cur_start_time<=unplanned[i][0].end_time ){
+       // (Timestamps[i].start < Timestamps[j].end) && (Timestamps[j].start < Timestamps[i].end)
+        if(cur_start_time<unplanned[i][0].end_time && unplanned[i][0].start_time<cur_end_time ){
 
         frappe.model.set_value(d.doctype, d.name, "start_time", "");
         msgprint("Existing Equipment log found Please check your start and end time Existing log Detail - Start time : "+unplanned[i][0].start_time+"\nEnd time : "+unplanned[i][0].end_time,"Duplicate log Entry")
@@ -397,7 +411,7 @@ frappe.ui.form.on('Machine Log Entry Planned', {
 
         for(var i=0;i<status.length;i++)
         {
-        if(cur_start_time>=status[i][0].start_time && cur_start_time<=status[i][0].end_time ){
+        if(cur_start_time<status[i][0].end_time && status[i][0].start_time<cur_end_time ){
         frappe.model.set_value(d.doctype, d.name, "start_time", "");
         msgprint("Existing Equipment log found Please check your start and end time Existing log Detail - Start time : "+status[i][0].start_time+"\nEnd time : "+status[i][0].end_time,"Duplicate log Entry")
         }
@@ -416,6 +430,7 @@ frappe.ui.form.on('Machine Log Entry Planned', {
 frappe.ui.form.on('Equipment Log Entry Unplanned', 'equipment_entry_unplanned_add', function(frm,cdt,cdn){
 	 var d = locals[cdt][cdn];
      var cur_start_time = d["start_time"];
+     var cur_end_time = d["end_time"];
 	// console.log(cur_start_time);
 	 //frappe.model.set_value(d.doctype, d.name, "start_time", "");
 	 frappe.model.set_value(d.doctype, d.name, "end_time", "");
@@ -424,6 +439,7 @@ frappe.ui.form.on('Equipment Log Entry Unplanned', 'equipment_entry_unplanned_ad
 frappe.ui.form.on("Equipment Log Entry Unplanned", "start_time", function(frm,cdt,cdn) {
     var d = locals[cdt][cdn];
     var cur_start_time = d["start_time"];
+    var cur_end_time = d["end_time"];
         if(cur_start_time!=""){
         frappe.model.set_value(d.doctype, d.name, "end_time", "");
 
@@ -434,6 +450,7 @@ frappe.ui.form.on("Equipment Log Entry Unplanned", "start_time", function(frm,cd
  frappe.ui.form.on("Equipment Log Entry Unplanned", "end_time", function(frm,cdt,cdn) {
     var d = locals[cdt][cdn];
     var cur_start_time = d["start_time"];
+    var cur_end_time = d["end_time"];
         if(cur_start_time!=""){
         frappe.model.set_value(d.doctype, d.name, "activity", "");
 
@@ -445,13 +462,14 @@ frappe.ui.form.on("Equipment Log Entry Unplanned", "start_time", function(frm,cd
 
     var d = locals[cdt][cdn];
     var cur_start_time = d["start_time"];
+    var cur_end_time = d["end_time"];
      if(typeof(d["activity"])!="undefined" && d["activity"]!=""){
            if(typeof(planned)!="undefined"){
 
         for(var i=0;i<planned.length;i++)
         {
 
-        if(cur_start_time>=planned[i][0].start_time && cur_start_time<=planned[i][0].end_time ){
+       if(cur_start_time<planned[i][0].end_time && planned[i][0].start_time<cur_end_time ){
 
         frappe.model.set_value(d.doctype, d.name, "start_time", "");
         msgprint("Existing Equipment log found Please check your start and end time Existing log Detail - Start time : "+planned[i][0].start_time+"\nEnd time : "+planned[i][0].end_time,"Duplicate log Entry")
@@ -462,7 +480,7 @@ frappe.ui.form.on("Equipment Log Entry Unplanned", "start_time", function(frm,cd
 
         for(var i=0;i<unplanned.length;i++)
         {
-        if(cur_start_time>=unplanned[i][0].start_time && cur_start_time<=unplanned[i][0].end_time ){
+        if(cur_start_time<unplanned[i][0].end_time && unplanned[i][0].start_time<cur_end_time ){
 
         frappe.model.set_value(d.doctype, d.name, "start_time", "");
         msgprint("Existing Equipment log found Please check your start and end time Existing log Detail - Start time : "+unplanned[i][0].start_time+"\nEnd time : "+unplanned[i][0].end_time,"Duplicate log Entry")
@@ -473,8 +491,8 @@ frappe.ui.form.on("Equipment Log Entry Unplanned", "start_time", function(frm,cd
 
         for(var i=0;i<status.length;i++)
         {
-        if(cur_start_time>=status[i][0].start_time && cur_start_time<=status[i][0].end_time ){
-        frappe.model.set_value(d.doctype, d.name, "start_time", "");
+        if(cur_start_time<status[i][0].end_time && status[i][0].start_time<cur_end_time ){
+         frappe.model.set_value(d.doctype, d.name, "start_time", "");
         msgprint("Existing Equipment log found Please check your start and end time Existing log Detail - Start time : "+status[i][0].start_time+"\nEnd time : "+status[i][0].end_time,"Duplicate log Entry")
         }
         }
@@ -491,6 +509,7 @@ frappe.ui.form.on("Equipment Log Entry Unplanned", "start_time", function(frm,cd
  frappe.ui.form.on('Equipment Status Entry', 'equipment_status_add', function(frm,cdt,cdn){
 	 var d = locals[cdt][cdn];
      var cur_start_time = d["start_time"];
+     var cur_end_time = d["end_time"];
 	// console.log(cur_start_time);
 	 //frappe.model.set_value(d.doctype, d.name, "start_time", "");
 	 frappe.model.set_value(d.doctype, d.name, "end_time", "");
@@ -498,6 +517,7 @@ frappe.ui.form.on("Equipment Log Entry Unplanned", "start_time", function(frm,cd
 frappe.ui.form.on("Equipment Status Entry", "start_time", function(frm,cdt,cdn) {
     var d = locals[cdt][cdn];
     var cur_start_time = d["start_time"];
+    var cur_end_time = d["end_time"];
         if(cur_start_time!=""){
         frappe.model.set_value(d.doctype, d.name, "end_time", "");
 
@@ -508,6 +528,7 @@ frappe.ui.form.on("Equipment Status Entry", "start_time", function(frm,cdt,cdn) 
  frappe.ui.form.on("Equipment Status Entry", "end_time", function(frm,cdt,cdn) {
     var d = locals[cdt][cdn];
     var cur_start_time = d["start_time"];
+    var cur_end_time = d["end_time"];
         if(cur_start_time!=""){
         frappe.model.set_value(d.doctype, d.name, "status", "");
 
@@ -519,13 +540,14 @@ frappe.ui.form.on("Equipment Status Entry", "start_time", function(frm,cdt,cdn) 
 
     var d = locals[cdt][cdn];
     var cur_start_time = d["start_time"];
+    var cur_end_time = d["end_time"];
      if(typeof(d["status"])!="undefined" && d["status"]!=""){
    if(typeof(planned)!="undefined"){
 
         for(var i=0;i<planned.length;i++)
         {
 
-        if(cur_start_time>=planned[i][0].start_time && cur_start_time<=planned[i][0].end_time ){
+       if(cur_start_time<planned[i][0].end_time && planned[i][0].start_time<cur_end_time ){
 
         frappe.model.set_value(d.doctype, d.name, "start_time", "");
         msgprint("Existing Equipment log found Please check your start and end time Existing log Detail - Start time : "+planned[i][0].start_time+"\nEnd time : "+planned[i][0].end_time,"Duplicate log Entry")
@@ -536,7 +558,7 @@ frappe.ui.form.on("Equipment Status Entry", "start_time", function(frm,cdt,cdn) 
 
         for(var i=0;i<unplanned.length;i++)
         {
-        if(cur_start_time>=unplanned[i][0].start_time && cur_start_time<=unplanned[i][0].end_time ){
+        if(cur_start_time<unplanned[i][0].end_time && unplanned[i][0].start_time<cur_end_time ){
 
         frappe.model.set_value(d.doctype, d.name, "start_time", "");
         msgprint("Existing Equipment log found Please check your start and end time Existing log Detail - Start time : "+unplanned[i][0].start_time+"\nEnd time : "+unplanned[i][0].end_time,"Duplicate log Entry")
@@ -547,7 +569,7 @@ frappe.ui.form.on("Equipment Status Entry", "start_time", function(frm,cdt,cdn) 
 
         for(var i=0;i<status.length;i++)
         {
-        if(cur_start_time>=status[i][0].start_time && cur_start_time<=status[i][0].end_time ){
+        if(cur_start_time<status[i][0].end_time && status[i][0].start_time<cur_end_time ){
         frappe.model.set_value(d.doctype, d.name, "start_time", "");
         msgprint("Existing Equipment log found Please check your start and end time Existing log Detail - Start time : "+status[i][0].start_time+"\nEnd time : "+status[i][0].end_time,"Duplicate log Entry")
         }
@@ -569,6 +591,7 @@ frappe.ui.form.on("Equipment Status Entry", "start_time", function(frm,cdt,cdn) 
      frappe.ui.form.on('Machine Log Entry Planned', 'machine_entry_planned_add', function(frm,cdt,cdn){
 	 var d = locals[cdt][cdn];
      var cur_start_time = d["start_time"];
+     var cur_end_time = d["end_time"];
 	// console.log(cur_start_time);
 	 //frappe.model.set_value(d.doctype, d.name, "start_time", "");
 	 frappe.model.set_value(d.doctype, d.name, "end_time", "");
@@ -577,6 +600,7 @@ frappe.ui.form.on("Equipment Status Entry", "start_time", function(frm,cdt,cdn) 
   frappe.ui.form.on("Machine Log Entry Planned", "start_time", function(frm,cdt,cdn) {
     var d = locals[cdt][cdn];
     var cur_start_time = d["start_time"];
+    var cur_end_time = d["end_time"];
         if(cur_start_time!=""){
         frappe.model.set_value(d.doctype, d.name, "end_time", "");
 
@@ -587,6 +611,7 @@ frappe.ui.form.on("Equipment Status Entry", "start_time", function(frm,cdt,cdn) 
  frappe.ui.form.on("Machine Log Entry Planned", "end_time", function(frm,cdt,cdn) {
     var d = locals[cdt][cdn];
     var cur_start_time = d["start_time"];
+    var cur_end_time = d["end_time"];
         if(cur_start_time!=""){
         frappe.model.set_value(d.doctype, d.name, "activity_planning", "");
 
@@ -600,6 +625,7 @@ frappe.ui.form.on('Equipment Log', 'onload', function(frm){
 
     var d = locals[cdt][cdn];
     var cur_start_time = d["start_time"];
+    var cur_end_time = d["end_time"];
     console.log(planned);
      if(typeof(d["activity_planning"])!="undefined" && d["activity_planning"]!=""){
         if(typeof(planned)!="undefined"){
@@ -607,7 +633,7 @@ frappe.ui.form.on('Equipment Log', 'onload', function(frm){
         for(var i=0;i<planned.length;i++)
         {
 
-        if(cur_start_time>=planned[i][0].start_time && cur_start_time<=planned[i][0].end_time ){
+        if(cur_start_time<planned[i][0].end_time && planned[i][0].start_time<cur_end_time ){
 
         frappe.model.set_value(d.doctype, d.name, "start_time", "");
         msgprint("Existing Equipment log found Please check your start and end time Existing log Detail - Start time : "+planned[i][0].start_time+"\nEnd time : "+planned[i][0].end_time,"Duplicate log Entry")
@@ -618,7 +644,7 @@ frappe.ui.form.on('Equipment Log', 'onload', function(frm){
 
         for(var i=0;i<unplanned.length;i++)
         {
-        if(cur_start_time>=unplanned[i][0].start_time && cur_start_time<=unplanned[i][0].end_time ){
+       if(cur_start_time<unplanned[i][0].end_time && unplanned[i][0].start_time<cur_end_time ){
 
         frappe.model.set_value(d.doctype, d.name, "start_time", "");
         msgprint("Existing Equipment log found Please check your start and end time Existing log Detail - Start time : "+unplanned[i][0].start_time+"\nEnd time : "+unplanned[i][0].end_time,"Duplicate log Entry")
@@ -629,7 +655,7 @@ frappe.ui.form.on('Equipment Log', 'onload', function(frm){
 
         for(var i=0;i<status.length;i++)
         {
-        if(cur_start_time>=status[i][0].start_time && cur_start_time<=status[i][0].end_time ){
+        if(cur_start_time<status[i][0].end_time && status[i][0].start_time<cur_end_time ){
         frappe.model.set_value(d.doctype, d.name, "start_time", "");
         msgprint("Existing Equipment log found Please check your start and end time Existing log Detail - Start time : "+status[i][0].start_time+"\nEnd time : "+status[i][0].end_time,"Duplicate log Entry")
         }
@@ -648,6 +674,7 @@ frappe.ui.form.on('Equipment Log', 'onload', function(frm){
 frappe.ui.form.on('Machine Log Entry Unplanned', 'machine_entry_unplanned_add', function(frm,cdt,cdn){
 	 var d = locals[cdt][cdn];
      var cur_start_time = d["start_time"];
+     var cur_end_time = d["end_time"];
 	// console.log(cur_start_time);
 	 //frappe.model.set_value(d.doctype, d.name, "start_time", "");
 	 frappe.model.set_value(d.doctype, d.name, "end_time", "");
@@ -656,6 +683,7 @@ frappe.ui.form.on('Machine Log Entry Unplanned', 'machine_entry_unplanned_add', 
 frappe.ui.form.on("Machine Log Entry Unplanned", "start_time", function(frm,cdt,cdn) {
     var d = locals[cdt][cdn];
     var cur_start_time = d["start_time"];
+    var cur_end_time = d["end_time"];
         if(cur_start_time!=""){
         frappe.model.set_value(d.doctype, d.name, "end_time", "");
 
@@ -666,6 +694,7 @@ frappe.ui.form.on("Machine Log Entry Unplanned", "start_time", function(frm,cdt,
  frappe.ui.form.on("Machine Log Entry Unplanned", "end_time", function(frm,cdt,cdn) {
     var d = locals[cdt][cdn];
     var cur_start_time = d["start_time"];
+    var cur_end_time = d["end_time"];
         if(cur_start_time!=""){
         frappe.model.set_value(d.doctype, d.name, "activity", "");
 
@@ -677,13 +706,14 @@ frappe.ui.form.on("Machine Log Entry Unplanned", "start_time", function(frm,cdt,
 
     var d = locals[cdt][cdn];
     var cur_start_time = d["start_time"];
+    var cur_end_time = d["end_time"];
      if(typeof(d["activity"])!="undefined" && d["activity"]!=""){
            if(typeof(planned)!="undefined"){
 
         for(var i=0;i<planned.length;i++)
         {
 
-        if(cur_start_time>=planned[i][0].start_time && cur_start_time<=planned[i][0].end_time ){
+        if(cur_start_time<planned[i][0].end_time && planned[i][0].start_time<cur_end_time ){
 
         frappe.model.set_value(d.doctype, d.name, "start_time", "");
         msgprint("Existing Equipment log found Please check your start and end time Existing log Detail - Start time : "+planned[i][0].start_time+"\nEnd time : "+planned[i][0].end_time,"Duplicate log Entry")
@@ -694,7 +724,7 @@ frappe.ui.form.on("Machine Log Entry Unplanned", "start_time", function(frm,cdt,
 
         for(var i=0;i<unplanned.length;i++)
         {
-        if(cur_start_time>=unplanned[i][0].start_time && cur_start_time<=unplanned[i][0].end_time ){
+        if(cur_start_time<unplanned[i][0].end_time && unplanned[i][0].start_time<cur_end_time ){
 
         frappe.model.set_value(d.doctype, d.name, "start_time", "");
         msgprint("Existing Equipment log found Please check your start and end time Existing log Detail - Start time : "+unplanned[i][0].start_time+"\nEnd time : "+unplanned[i][0].end_time,"Duplicate log Entry")
@@ -705,7 +735,7 @@ frappe.ui.form.on("Machine Log Entry Unplanned", "start_time", function(frm,cdt,
 
         for(var i=0;i<status.length;i++)
         {
-        if(cur_start_time>=status[i][0].start_time && cur_start_time<=status[i][0].end_time ){
+        if(cur_start_time<status[i][0].end_time && status[i][0].start_time<cur_end_time ){
         frappe.model.set_value(d.doctype, d.name, "start_time", "");
         msgprint("Existing Equipment log found Please check your start and end time Existing log Detail - Start time : "+status[i][0].start_time+"\nEnd time : "+status[i][0].end_time,"Duplicate log Entry")
         }
@@ -723,6 +753,7 @@ frappe.ui.form.on("Machine Log Entry Unplanned", "start_time", function(frm,cdt,
  frappe.ui.form.on('Equipment Status Entry', 'machine_status_add', function(frm,cdt,cdn){
 	 var d = locals[cdt][cdn];
      var cur_start_time = d["start_time"];
+     var cur_end_time = d["end_time"];
 	// console.log(cur_start_time);
 	 //frappe.model.set_value(d.doctype, d.name, "start_time", "");
 	 frappe.model.set_value(d.doctype, d.name, "end_time", "");
@@ -730,6 +761,7 @@ frappe.ui.form.on("Machine Log Entry Unplanned", "start_time", function(frm,cdt,
 frappe.ui.form.on("Equipment Status Entry", "start_time", function(frm,cdt,cdn) {
     var d = locals[cdt][cdn];
     var cur_start_time = d["start_time"];
+    var cur_end_time = d["end_time"];
         if(cur_start_time!=""){
         frappe.model.set_value(d.doctype, d.name, "end_time", "");
 
@@ -740,6 +772,7 @@ frappe.ui.form.on("Equipment Status Entry", "start_time", function(frm,cdt,cdn) 
  frappe.ui.form.on("Equipment Status Entry", "end_time", function(frm,cdt,cdn) {
     var d = locals[cdt][cdn];
     var cur_start_time = d["start_time"];
+    var cur_end_time = d["end_time"];
         if(cur_start_time!=""){
         frappe.model.set_value(d.doctype, d.name, "status", "");
 
@@ -751,13 +784,14 @@ frappe.ui.form.on("Equipment Status Entry", "start_time", function(frm,cdt,cdn) 
 
     var d = locals[cdt][cdn];
     var cur_start_time = d["start_time"];
+    var cur_end_time = d["end_time"];
      if(typeof(d["status"])!="undefined" && d["status"]!=""){
    if(typeof(planned)!="undefined"){
 
         for(var i=0;i<planned.length;i++)
         {
 
-        if(cur_start_time>=planned[i][0].start_time && cur_start_time<=planned[i][0].end_time ){
+        if(cur_start_time<planned[i][0].end_time && planned[i][0].start_time<cur_end_time ){
 
         frappe.model.set_value(d.doctype, d.name, "start_time", "");
         msgprint("Existing Equipment log found Please check your start and end time Existing log Detail - Start time : "+planned[i][0].start_time+"\nEnd time : "+planned[i][0].end_time,"Duplicate log Entry")
@@ -768,7 +802,7 @@ frappe.ui.form.on("Equipment Status Entry", "start_time", function(frm,cdt,cdn) 
 
         for(var i=0;i<unplanned.length;i++)
         {
-        if(cur_start_time>=unplanned[i][0].start_time && cur_start_time<=unplanned[i][0].end_time ){
+        if(cur_start_time<unplanned[i][0].end_time && unplanned[i][0].start_time<cur_end_time ){
 
         frappe.model.set_value(d.doctype, d.name, "start_time", "");
         msgprint("Existing Equipment log found Please check your start and end time Existing log Detail - Start time : "+unplanned[i][0].start_time+"\nEnd time : "+unplanned[i][0].end_time,"Duplicate log Entry")
@@ -779,8 +813,8 @@ frappe.ui.form.on("Equipment Status Entry", "start_time", function(frm,cdt,cdn) 
 
         for(var i=0;i<status.length;i++)
         {
-        if(cur_start_time>=status[i][0].start_time && cur_start_time<=status[i][0].end_time ){
-        frappe.model.set_value(d.doctype, d.name, "start_time", "");
+        if(cur_start_time<status[i][0].end_time && status[i][0].start_time<cur_end_time ){
+         frappe.model.set_value(d.doctype, d.name, "start_time", "");
         msgprint("Existing Equipment log found Please check your start and end time Existing log Detail - Start time : "+status[i][0].start_time+"\nEnd time : "+status[i][0].end_time,"Duplicate log Entry")
         }
         }
