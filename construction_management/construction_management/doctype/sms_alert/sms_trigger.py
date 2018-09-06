@@ -1,6 +1,8 @@
 from __future__ import unicode_literals
 import frappe
 from frappe import _
+
+from frappe.core.doctype.sms_settings.sms_settings import send_sms
 from frappe.utils import flt,cstr
 from frappe.modules import scrub, get_module_path
 from frappe.utils import flt, cint, get_html_format
@@ -15,8 +17,7 @@ data = []
     #print(doc.name,"\n")
     #check_for_subscription(doc, method)
     #print("+===============+\n\n")
-def send_sms():
-        data.mess
+
 
 
 
@@ -42,13 +43,12 @@ def check_for_subscription(doc, method):
         #print("##BOOLEAN ",frappe.safe_eval(r.condition, None, get_context(doc)))
         #print("Sending SMS to : ",r.recipent_name," , ",r.phone_number)
         if(frappe.safe_eval(r.condition, None, get_context(doc))):
-            send_sms(r.phone_number,r.message)
+            send_sms(["+251913008595","+251912724185"], cstr(r.message))
+            send_sms1("909",r.message)
+            #send_sms1(r.phone_number,r.message)
 
 
 def get_context(doc):
 	return {"doc": doc, "frappe.utils": frappe.utils}
-def send_sms(phone_number,message):
+def send_sms1(phone_number,message):
     frappe.msgprint("Message sent to "+phone_number+" Message : \n"+message, "Text Message Sent")
-
-
-
