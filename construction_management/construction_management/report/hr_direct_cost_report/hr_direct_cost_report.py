@@ -59,8 +59,8 @@ def execute(filters=None):
 			AND IF(ISNULL(%(start_date)s), `tabHR Log`.`date`  LIKE '', `tabHR Log`.`date` BETWEEN %(start_date)s AND %(end_date)s)
 			""", {"project" : filters.project, "activity_planning": filters.activity_planning, "start_date" : filters.start_date, "end_date" : filters.end_date}, as_list=1)
 
-		col = ["Activty", "Date", "Role", "Qty", "Daily Cost Perperson", "Work Days", "Total Cost" ]
-
+		# col = ["Activty", "Date", "Role", "Qty", "Daily Cost Perperson", "Work Days", "Total Cost" ]
+		col = get_columnsa()
 		data = add_total_row(col, data)
 		return col, data
 	else :
@@ -91,8 +91,8 @@ def execute(filters=None):
 			GROUP BY `tabHR Log`.`project`
 			""", {"project" : filters.project, "activity_planning": filters.activity_planning, "start_date" : filters.start_date, "end_date" : filters.end_date}, as_list=1)
 
-		col = ["Project", "Plan", "Qty", "Daily Cost Perperson", "Total Cost" ]		
-
+		# col = ["Project", "Plan", "Qty", "Daily Cost Perperson", "Total Cost" ]		
+		col =get_columnsb()
 		data = add_total_row(col, data)
 		return col, data
 def get_columnsa():
