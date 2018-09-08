@@ -44,7 +44,7 @@ def execute(filters=None):
 		ROUND(`tabFuel Log Entry`.`qty`*`tabFuel Log Entry`.`unit_price`,2) AS total_cost
 		FROM 
 		(`tabFuel Log Entry` 
-		INNER JOIN  tabMaterial Log` ON `tabMaterial Log`.`name` = `tabFuel Log Entry`.`parent`
+		INNER JOIN  `tabMaterial Log` ON `tabMaterial Log`.`name` = `tabFuel Log Entry`.`parent`
 		INNER JOIN `tabEquipment Profile` ON `tabEquipment Profile`.`name` = `tabFuel Log Entry`.`plate`)
     WHERE 
 	  `tabFuel Log Entry`.`plate` LIKE IFNULL(%(eqp)s, `tabFuel Log Entry`.`plate` LIKE '') 
