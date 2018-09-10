@@ -15,52 +15,58 @@ from frappe.permissions import get_role_permissions
 def execute(filters=None):
 	columns, data = [], []
 	columns=get_columns()
-
-	columns, data = [], []
-	columns=get_columns()
 	plate_number="%%"
 	if(filters.get("plate_number")):
 		plate_number = filters.get("plate_number")
 
+
 	data  = frappe.db.sql("""
-		SELECT `tabSpare part and Lubricant Used`.`data_1`,`tabEquipment Log`.`driver`, 
-		`tabEquipment Profile`.`name`, `tabSpare part and Lubricant Used`.`change_date`, 
-		`tabSpare part and Lubricant Used`.`qty`,`tabRepair Request`.`plate_number`, 
-		`tabEquipment Profile`.`model`, ROUND(`tabSpare part and Lubricant Used`.`cost`,2),
-		`tabEquipment Profile`.`owner`,`tabSpare part and Lubricant Used`.`note`
-FROM `tabSpare part and Lubricant Used`
+		SELECT `tabTyre Replacement`.`data_1`,`tabTyre Replacement`.`activity`,`tabEquipment Log`.`driver`, `tabEmployee`.`employee_name`,
+		`tabTyre Replacement`.`tyre_type`, `tabTyre Replacement`.`previous_serial_number`,
+		`tabTyre Replacement`.`serial_number`, `tabTyre Replacement`.`previous_reading`,
+		`tabTyre Replacement`.`odometer_engine_reading`,
+		`tabEquipment Profile`.`name`, `tabTyre Replacement`.`change_date`, 
+		`tabRepair Request`.`plate_number`, 
+		`tabEquipment Profile`.`model`, ROUND(`tabTyre Replacement`.`cost`,2),
+		`tabEquipment Profile`.`owner`,`tabTyre Replacement`.`note`
+		FROM `tabTyre Replacement`
 		LEFT JOIN `tabRepair Request`
-		ON `tabRepair Request`.`name`= `tabSpare part and Lubricant Used`.`parent`
+		ON `tabRepair Request`.`name`= `tabTyre Replacement`.`parent`
 		LEFT JOIN `tabEquipment Log`
 		ON `tabEquipment Log`.`equipment` = `tabRepair Request`.`plate_number`	
 		LEFT JOIN `tabEquipment Profile`
 		ON `tabEquipment Log`.`equipment` = `tabEquipment Profile`.`plate` 
-		WHERE `tabSpare part and Lubricant Used`.`data_1`="Tyre"
-		AND 
+		LEFT JOIN `tabEmployee`
+		ON `tabEmployee`.`name` = `tabEquipment Log`.`driver`
+		WHERE
 		model = IFNULL(%(model)s, model LIKE '') 
 		 AND
 		driver = IFNULL(%(driver)s, driver LIKE'')
 		AND
 		plate_number LIKE IFNULL(%(plate_number)s, plate_number LIKE '')
 		 AND
-		`tabSpare part and Lubricant Used`.`change_date` between %(from_date)s and %(to_date)s
-		
-		"""
-		,{"model":filters.model, "driver": filters.driver, "plate_number": plate_number,"from_date": filters.from_date, "to_date": filters.to_date }, as_list=1)
-	
-	col = ["Tyre", "Driver", "Equipment","Change Date", "Qty","Plate", "Model", "Total Price","Ownership", "Note", ]
-	data = add_total_row(col, data)
-		
+		`tabTyre Replacement`.`change_date` between %(from_date)s and %(to_date)s
+		""",{"model":filters.model, "driver": filters.driver, "plate_number": plate_number,"from_date": filters.from_date, "to_date": filters.to_date }, as_list=1)
+ 
+	data = add_total_row(columns, data)
+	print(data)
+
 	return columns, data
 
 
 def get_columns():
 	columns = [
 		_("Tyre      ")  + ":Link/Item:150" ,
+		_("Activity      ")  + ":Link/Activity Planning:150" ,
 		_("Driver      ")  + ":Link/Employee:150" ,
+		_("Driver Name       ")  + ":data:150" ,
+		_("Tyre Type       ")  + ":data:150" ,
+		_("Previous Serial Number") + ":data:150",
+		_("Serial Number ") + ":data:150",
+		_("Previous Reading ") + ":data:150",
+		_("Odometer ") + ":data:150",
 		_("Equipment      ")  + ":Link/Construction Project:150",
 		_("Change Date       ") + ":date:100" , 
-		_("Qty       ") + ":data:100",
 		_("Plate       ") + ":data:100",
 		_("Model       ")  + ":Link/Model:100",
 		_("Total Price       ") + ":Currency:150",
