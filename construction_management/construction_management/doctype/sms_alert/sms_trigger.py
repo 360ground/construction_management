@@ -63,6 +63,7 @@ def check_for_subscription(doc, method):
                     tmpmsg=r.message
                 sms_tmp=sms_tobesent(r.name,tmpmsg ,r.phone_number)
                 mesage_quee.append(sms_tmp)
+                del  sms_tmp
 
             else:
                 #print()
@@ -77,27 +78,49 @@ def check_for_subscription(doc, method):
                             tmpmsg=r.message
                         sms_tmp=sms_tobesent(r.name,tmpmsg,r.phone_number)
                         mesage_quee.append(sms_tmp)
+                        del  sms_tmp
         #print("\n\n\nsize of quee ",len(mesage_quee)," counter ",counter," tot len ",len(data),"\n\n\n")
         #frappe.msgprint("size of quee "+len(mesage_quee)+" counter "+counter, "Text Message Sent")
         chk=counter+1
         if (chk == len(data)) & (len(mesage_quee)>0) :
             #print("\n\n\n IN Condition \n\n")
             incount=0
+            #tempsms=send_msg_obj(mesage_quee)
+            #tempsms.send_now()
+            #del tempsms
             for que in mesage_quee:
                 send_sms(que.recipents, cstr(que.message))
+                # print("\n\n###################\n\n")
+                # print("no of recipents ",''.join(que.recipents)," message ",que.message)
+                # print("\n\n###################\n\n")
+                del que.recipents[0:(len(que.recipents))]
                 #print("\n\n\nin for\n\n\n ",que.message)
                 #frappe.msgprint("Message sent to "+" Message : ")
 
             global mesage_quee
-            mesage_quee=[]
-                #send_sms1(que.recipents,que.message)
+            # print("\n\n###################\n\n")
+            # print("Size of MESSAGE QUEE BD ",len(mesage_quee))
+            # print("\n\n###################\n\n")
+            del mesage_quee[0:(len(mesage_quee))]
+            del data[0:(len(data))]
+            # print("\n\n###################\n\n")
+            # print("size of MESSAGE QUEE AD ",len(mesage_quee))
+            # print("\n\n###################\n\n")
+            #     #send_sms1(que.recipents,que.message)
                 #send_telesign_sms(que.recipents,que.message)
                 #send_sms(que.recipents, cstr(que.message))
 
         counter=counter+1
     counter=0
 
-
+# class send_msg_obj:
+#     tmp_msg_quee=[]
+#     def __init__(self, que):
+#         self.tmp_msg_quee = que
+#     def send_now(self):
+#         for que in self.tmp_msg_quee:
+#                 send_sms(que.recipents, cstr(que.message))
+#
 
 def get_context(doc):
 	return {"doc": doc, "frappe.utils": frappe.utils}
