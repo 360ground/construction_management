@@ -149,3 +149,15 @@ frappe.ui.form.on("Repair Request", {
 
 
 });
+
+frappe.ui.form.on("Tyre Replacement", "odometer_engine_reading", function (frm, cdt, cdn) {
+	var d = locals[cdt][cdn];
+	var cur_reading = d["odometer_engine_reading"];
+	var pre_reading = d["previous_reading"];
+	console.log(cur_reading);
+	console.log(pre_reading);
+	if (d["tyre_type"] == "Replacement Tyre") {
+		var duration = cur_reading - pre_reading;
+		frappe.model.set_value(d.doctype, d.name, "previous_tyre_used_for", duration);
+	}
+});
