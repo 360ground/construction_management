@@ -18,7 +18,7 @@ def execute(filters=None):
 
 	data  = frappe.db.sql("""
 		SELECT `tabActivity Planning`.project, `tabActivity Planning`.name, 
-		ROUND(`tabActivity Planning`.`contract_amount`,2), ROUND(`tabActivity Planning`.`actual_price`,2) , 
+		ROUND(`tabActivity Planning`.`contract_amount`,2), ROUND(`tabActivity Planning`.`actual_price`,2) , ROUND(`tabActivity Planning`.`actual_price` * 12.5 ,2),
 		ROUND(`tabActivity Planning`.variance, 2), ROUND(`tabActivity Planning`.estimated_income,2),
 		ROUND(`tabActivity Planning`.actual_income,2), ROUND(`tabActivity Planning`.income_variance,2) FROM `tabActivity Planning`  
 		WHERE 
@@ -40,6 +40,7 @@ def get_columns():
 		_("Activity Planning       ") +  ":Link/Activity Planning:150" ,
 		_("Contract Amount       ") + ":Currency" + ":150", 
 		_("Actual Expense      ") + ":Currency" + ":150",
+		_("Overhead Cost       ") + ":Currency" + ":150", 
 		_("Expense Variance      ") + ":Currency" + ":150",
 		_("Estimated Income     ") + ":Currency" + ":150",
 		_("Actual Income        ") + ":Currency" + ":150",
