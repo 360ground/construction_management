@@ -282,6 +282,48 @@ frappe.ui.form.on('Equipment Log', {
     }
 })
 
+
+///
+frappe.ui.form.on('Equipment Log', {
+    equipment_contract: function (frm) {
+
+        frappe.call({
+            method: "frappe.client.get_list",
+            args: {
+                doctype: "Equipment Log",
+                filters: {
+                    report_date: frm.doc.report_date,
+                    equipment_contract: frm.doc.equipment_contract
+
+                },
+                fieldname: ["driver"]
+            },
+            callback: function (r) {
+                //console.log(r);
+                frm.set_value("driver", r.message.driver);
+                if(r.message.length>0)
+                {msgprint("Existing Equipment log found on this date fot this equipment : "+r.message[0].name , "Duplicate log Entry")
+                frm.set_value("equipment_contract", "");}
+            }
+        })
+
+
+    }
+})
+
+///
+
+
+
+frappe.ui.form.on('Equipment Log', {
+    report_date: function (frm) {
+        frm.set_value("equipment_contract", "");
+        
+
+
+    }
+})
+
 frappe.ui.form.on('Equipment Log', {
     type: function (frm) {
         if (frm.doc.type === "Machine") {
