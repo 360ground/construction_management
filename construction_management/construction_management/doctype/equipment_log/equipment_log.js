@@ -499,6 +499,7 @@ frappe.ui.form.on("Equipment Log Entry Unplanned", "activity", function (frm, cd
 });
 
 //Equip Status
+//to commit
 frappe.ui.form.on('Equipment Status Entry', 'equipment_status_add', function (frm, cdt, cdn) {
     var d = locals[cdt][cdn];
     var cur_start_time = d["start_time"];
