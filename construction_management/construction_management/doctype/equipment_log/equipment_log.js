@@ -651,9 +651,7 @@ frappe.ui.form.on("Machine Log Entry Planned", "end_time", function (frm, cdt, c
     }
 
 });
-frappe.ui.form.on('Equipment Log', 'onload', function (frm) {
-    frm.set_value("report_date", frappe.datetime.add_days(frappe.datetime.nowdate(), 0));
-})
+
 frappe.ui.form.on("Machine Log Entry Planned", "activity_planning", function (frm, cdt, cdn) {
 
     var d = locals[cdt][cdn];
