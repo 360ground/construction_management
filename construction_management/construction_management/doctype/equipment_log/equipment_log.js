@@ -286,7 +286,8 @@ frappe.ui.form.on('Equipment Log', {
 ///
 frappe.ui.form.on('Equipment Log', {
     equipment_contract: function (frm) {
-
+            if(frm.doc.equipment_contract!=""){
+        console.log("++"+typeof(frm.doc.equipment_contract))
         frappe.call({
             method: "frappe.client.get_list",
             args: {
@@ -306,7 +307,7 @@ frappe.ui.form.on('Equipment Log', {
                 frm.set_value("equipment_contract", "");}
             }
         })
-
+    }
 
     }
 })
