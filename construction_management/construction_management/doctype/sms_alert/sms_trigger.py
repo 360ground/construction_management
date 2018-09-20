@@ -34,7 +34,7 @@ class sms_tobesent:
         self.recipents.append(recipent)
 mesage_quee=[]
 def check_for_subscription(doc, method):
-    # doc_name=doc.doctype
+    doc_name=doc.doctype
     # data=frappe.db.sql("""
     #     select  
     #     `tabSMS Alert`.`name`,
