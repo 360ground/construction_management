@@ -27,12 +27,24 @@ frappe.ui.form.on("Equipment Status Entry", "end_time", function (frm, cdt, cdn)
 
 frappe.ui.form.on('Equipment Log', {
     refresh: function (frm) {
+
+        if(frm.doc.type != "Machine"){
+            
         frm.toggle_display("machine_entry_planned", false);
         frm.toggle_display("machine_planned_activity", false);
         frm.toggle_display("machine_entry_unplanned", false);
         frm.toggle_display("machine_unplanned_activity", false);
         frm.toggle_display("machine_status", false);
         frm.toggle_display("section_break2", false);
+        }
+        else{
+            frm.toggle_display("equipment_entry_planned", false);
+            frm.toggle_display("equipment_planned_activity", false);
+            frm.toggle_display("equipment_entry_unplanned", false);
+            frm.toggle_display("equipment_unplanned_activity", false);
+            frm.toggle_display("equipment_status", false);
+            frm.toggle_display("status_break", false);
+        }
     }
 })
 var planned = new Array();
