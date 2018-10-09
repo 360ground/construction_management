@@ -64,13 +64,13 @@ def execute(filters=None):
 def get_columns():
  columns = [
         _("Plate No.") + ":Link/Equipment Profile:150",
-        _("Actual Fuel in lit.") + ":150",
-        _("Standard Fuel in lit.") + ":150",
-        _("Purchase Date") + ":data:100",
-        _("Model") + ":data:100",
-        _("Owner") + ":data:100",
+        _("Actual Fuel in lit.") + ":Data:150",
+        _("Standard Fuel in lit.") + ":Data:150",
+        _("Purchase Date") + ":Data:100",
+        _("Model") + ":Data:100",
+        _("Owner") + ":Data:100",
         _("Unit Price") + ":Currency:100",
-        _("% Efficency") + ":data:100",
+        _("% Efficency") + ":Data:100",
         _("Total Price") + ":Currency:100"
  ]
  return columns
