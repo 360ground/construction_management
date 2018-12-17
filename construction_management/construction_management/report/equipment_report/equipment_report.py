@@ -21,9 +21,10 @@ def execute(filters=None):
  #print("+===============+\n\n")
  columns, data = [], []
  columns=get_columns()
- proj="%%"
+
  activ="%%"
  equip="%%"
+ proj="%%"
  if(filters.get("project")):
  		 proj = filters.get("project")
  if(filters.get("activity")):
