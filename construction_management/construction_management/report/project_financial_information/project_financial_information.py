@@ -41,11 +41,7 @@ def get_columns():
 		_("Contract  ") + ":Currency" + ":150", 
 		_("Todate Profit/Loss(ETB)       ") + ":Currency" + ":200", 
 		_("Todate Expense (ETB)      ") + ":Currency" + ":150",
-		_("Todate Profit/Loss Margin     ") + ":Data" + ":200",
-
-		_("Previous Profit/Loss(ETB)       ") + ":Currency" + ":200", 
-		_("Previous Expense (ETB)      ") + ":Currency" + ":200",
-		_("Previous Profit/Loss Margin     ") + ":Data" + ":200",
+		_("Todate Profit/Loss Margin     ") + ":Data" + ":200"
 
 	]
 	
