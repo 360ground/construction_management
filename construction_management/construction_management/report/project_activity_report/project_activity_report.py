@@ -85,14 +85,13 @@ def execute(filters=None):
 				(SELECT IFNULL(SUM(
 					CASE
 				    	WHEN `tabEquipment Profile`.`owner` = "Beaka" THEN 
-				    		(`tabEquipment Cost Entry`.`total_cost_hr` * HOUR(TIMEDIFF(`end_time`, `start_time`)))+
-				    		(`range` / `tabEquipment Cost Entry`.`std_fuel_consumption`)+
+				    		( (select rate From `tabEquipment Contract Table` where (`tabEquipment Contract Table`.`contract_status`="Active" And `tabEquipment Contract Table`.`plate`="B280067")) 
+							 * HOUR(TIMEDIFF(`end_time`, `start_time`)))+
 				    		(`tabEquipment Cost Entry`.`overhead_cost` * HOUR(TIMEDIFF(`end_time`, `start_time`)))
 				    	ELSE 
-				    		((`tabSupplier Quotation Table`.`total_cost_hr`-  
-				    		(`tabSupplier Quotation Table`.`total_cost_hr`*`tabSupplier Quotation Table`.`discount`/100))*
-				    		HOUR(TIMEDIFF(`end_time`, `start_time`)))+
-				    		(`range` / `tabSupplier Quotation Table`.`std_fuel_consumption`)
+				    		((select rate From `tabEquipment Contract Table` where (`tabEquipment Contract Table`.`contract_status`="Active" And `tabEquipment Contract Table`.`plate`="B280067")) 
+							 *
+				    		HOUR(TIMEDIFF(`end_time`, `start_time`)))
 					END) , 0) AS equipment_cost
 				FROM `tabEquipment Log`
 				LEFT JOIN `tabEquipment Profile` ON `tabEquipment Profile`.`name` = `tabEquipment Log`.`equipment`
