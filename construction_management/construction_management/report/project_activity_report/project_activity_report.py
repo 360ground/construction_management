@@ -84,8 +84,8 @@ def execute(filters=None):
 				
 				(SELECT IFNULL(SUM(
 					CASE
-				    	WHEN `tabEquipment Profile`.`owner` = "Beaka" THEN 
-				    		( (select rate From `tabEquipment Contract Table` where (`tabEquipment Contract Table`.`contract_status`="Active" And `tabEquipment Contract Table`.`plate`="B280067")) 
+				    	WHEN `tabEquipment Profile`.`owner` = "Own" THEN 
+				    		( (select rate From `tabEquipment Contract Table` where (`tabEquipment Contract Table`.`contract_status`="Active" And `tabEquipment Contract Table`.`plate`=`tabEquipment Profile`.`plate`)) 
 							 * HOUR(TIMEDIFF(`end_time`, `start_time`)))+
 				    		(`tabEquipment Cost Entry`.`overhead_cost` * HOUR(TIMEDIFF(`end_time`, `start_time`)))
 				    	ELSE 
@@ -345,7 +345,7 @@ def add_total_row(columns, result):
 	#
 	# 			(SELECT IFNULL(SUM(
 	# 				CASE
-	# 			    	WHEN `tabEquipment Profile`.`owner` = "Beaka" THEN
+	# 			    	WHEN `tabEquipment Profile`.`owner` = "Own" THEN
 	# 			    		(`tabEquipment Cost Entry`.`total_cost_hr` * HOUR(TIMEDIFF(`end_time`, `start_time`)))+
 	# 			    		(`range` / `tabEquipment Cost Entry`.`std_fuel_consumption`)+
 	# 			    		(`tabEquipment Cost Entry`.`overhead_cost` * HOUR(TIMEDIFF(`end_time`, `start_time`)))
