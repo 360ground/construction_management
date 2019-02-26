@@ -203,7 +203,7 @@ def get_data():
 				{
 					"type": "doctype",
 					"name": "Brake",
-					"label": _("Brake"),
+					"label": _("Horse Power"),
 				}
 
 
