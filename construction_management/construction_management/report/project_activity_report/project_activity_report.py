@@ -84,15 +84,14 @@ def execute(filters=None):
 				
 				(SELECT IFNULL(SUM(
 					CASE
-				    	WHEN `tabEquipment Profile`.`owner` = "Beaka" THEN 
-				    		(`tabEquipment Cost Entry`.`total_cost_hr` * HOUR(TIMEDIFF(`end_time`, `start_time`)))+
-				    		(`range` / `tabEquipment Cost Entry`.`std_fuel_consumption`)+
+				    	WHEN `tabEquipment Profile`.`owner` = "Own" THEN 
+				    		( (select rate From `tabEquipment Contract Table` where (`tabEquipment Contract Table`.`contract_status`="Active" And `tabEquipment Contract Table`.`plate`=`tabEquipment Profile`.`plate`)) 
+							 * HOUR(TIMEDIFF(`end_time`, `start_time`)))+
 				    		(`tabEquipment Cost Entry`.`overhead_cost` * HOUR(TIMEDIFF(`end_time`, `start_time`)))
 				    	ELSE 
-				    		((`tabSupplier Quotation Table`.`total_cost_hr`-  
-				    		(`tabSupplier Quotation Table`.`total_cost_hr`*`tabSupplier Quotation Table`.`discount`/100))*
-				    		HOUR(TIMEDIFF(`end_time`, `start_time`)))+
-				    		(`range` / `tabSupplier Quotation Table`.`std_fuel_consumption`)
+				    		((select rate From `tabEquipment Contract Table` where (`tabEquipment Contract Table`.`contract_status`="Active" And `tabEquipment Contract Table`.`plate`="B280067")) 
+							 *
+				    		HOUR(TIMEDIFF(`end_time`, `start_time`)))
 					END) , 0) AS equipment_cost
 				FROM `tabEquipment Log`
 				LEFT JOIN `tabEquipment Profile` ON `tabEquipment Profile`.`name` = `tabEquipment Log`.`equipment`
@@ -118,7 +117,7 @@ def execute(filters=None):
 
 
 
-		col = ["Date", "Planning", "Activity", "Unit", "Rate", "Contract Amt", "Contract Qty",  "Done Qty", "Daily Load Avg", "Remaining Qty", "Income", "Expense"]
+		col = ["Date", "Planning", "Activity", "Unit", "Rate", "Planned Amount", "Planned Qty",  "Executed Qty", "Daily Load Avg", "Remaining Qty", "Income", "Expense"]
 		data = add_total_row(col, data)
 		return col, data;
 	# else:
@@ -346,7 +345,7 @@ def add_total_row(columns, result):
 	#
 	# 			(SELECT IFNULL(SUM(
 	# 				CASE
-	# 			    	WHEN `tabEquipment Profile`.`owner` = "Beaka" THEN
+	# 			    	WHEN `tabEquipment Profile`.`owner` = "Own" THEN
 	# 			    		(`tabEquipment Cost Entry`.`total_cost_hr` * HOUR(TIMEDIFF(`end_time`, `start_time`)))+
 	# 			    		(`range` / `tabEquipment Cost Entry`.`std_fuel_consumption`)+
 	# 			    		(`tabEquipment Cost Entry`.`overhead_cost` * HOUR(TIMEDIFF(`end_time`, `start_time`)))

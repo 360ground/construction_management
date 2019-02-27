@@ -21,7 +21,13 @@ frappe.query_reports["Fuel Report"] = {
             "label": __("Plate"),
             "fieldtype": "Link",
             "options": "Equipment Profile"
-		},
+            },
+            {
+                  "fieldname":"ownership",
+                  "label": __("Ownership"),
+                  "fieldtype": "Select",
+                  "options": "Own\nRent"
+            },
 		{
             "fieldname":"start_date",
             "label": __("Start Date"),
