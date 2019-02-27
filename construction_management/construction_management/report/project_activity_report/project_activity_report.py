@@ -117,7 +117,7 @@ def execute(filters=None):
 
 
 
-		col = ["Date", "Planning", "Activity", "Unit", "Rate", "Contract Amt", "Contract Qty",  "Done Qty", "Daily Load Avg", "Remaining Qty", "Income", "Expense"]
+		col = ["Date", "Planning", "Activity", "Unit", "Rate", "Planned Amount", "Planned Qty",  "Executed Qty", "Daily Load Avg", "Remaining Qty", "Income", "Expense"]
 		data = add_total_row(col, data)
 		return col, data;
 	# else:
