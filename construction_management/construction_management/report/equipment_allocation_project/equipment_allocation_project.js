@@ -10,12 +10,6 @@ frappe.query_reports["Equipment Allocation Project"] = {
 			"fieldtype": "Link",
 			"options": "Construction Project",
 			"default": frappe.defaults.get_user_default("project")
-		},
-		{
-			 "fieldname":"equipment_type",
-			 "label": __("Equipment Type"),
-			 "fieldtype": "Link",
-			 "options": "Type",
-		},
+		}
 	]
 }
