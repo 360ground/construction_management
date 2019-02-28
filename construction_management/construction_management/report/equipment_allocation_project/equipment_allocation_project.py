@@ -17,12 +17,14 @@ def execute(filters=None):
 	columns = get_columns()
 	data = frappe.db.sql("""
 
-		SELECT 
+			SELECT 
 				`tabEquipment Log`.`project`,
+				`tabEquipment Log`.`type`,
 				COUNT(DISTINCT `tabEquipment Log`.`equipment`)	
 				FROM `tabEquipment Log`
 				WHERE `tabEquipment Log`.`project` = IFNULL(%(project)s,  `tabEquipment Log`.`project` LIKE '')
-		GROUP BY `tabEquipment Log`.`project`
+			GROUP BY `tabEquipment Log`.`project`,`tabEquipment Log`.`type`
+
 	""", {"project":filters.project , "equipment_type": filters.equipment_type}, as_list=1);
 	
 	
@@ -31,6 +33,7 @@ def execute(filters=None):
 def get_columns():
 	columns = [
 		_("Project          ") + ":Link/Construction Project:150" , 
+		_("Type       ") + ":Data:150",
 		_("Qty       ") + ":Data:150"
 	]
 	return columns
