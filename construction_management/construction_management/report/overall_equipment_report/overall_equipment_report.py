@@ -36,8 +36,7 @@ def execute(filters=None):
  end_date = "%%"
  if(filters.get("end_date")):
         end_date = filters.get("end_date")
- data= frappe.db.sql("""
-    Select
+ data= frappe.db.sql(""" Select
     plat,
     dat,
     owner,
@@ -53,7 +52,10 @@ def execute(filters=None):
     sum(equipcost),
     sum(total_cost)
     from
-        ((SELECT 
+        (
+
+        (
+        SELECT
         `tabEquipment Log`.`equipment` as plat,
         `tabEquipment Log`.`report_date` as dat,
         `tabEquipment Profile`.`owner` as owner,
@@ -73,48 +75,24 @@ def execute(filters=None):
         inner JOIN `tabEquipment Profile`             ON  `tabEquipment Profile`.`name`                        = `tabEquipment Log`.`equipment`)
         left JOIN (select * From `tabEquipment Contract Table` where `tabEquipment Contract Table`.`contract_status`="Active" ) as cost      ON  `cost`.`equipment_profile` = `tabEquipment Log`.`equipment`)
         inner JOIN `tabEquipment Log Entry Planned`   ON  `tabEquipment Log Entry Planned`.`parent` 		  	= `tabEquipment Log`.`name`
-        WHERE 
-        `tabEquipment Log`.`project` LIKE IFNULL(%(proj)s, `tabEquipment Log`.`project` LIKE '') 
+        WHERE
+        `tabEquipment Log`.`project` LIKE IFNULL(%(proj)s, `tabEquipment Log`.`project` LIKE '')
         AND
         `tabEquipment Log Entry Planned`.`activity_planning` LIKE IFNULL(%(act)s, `tabEquipment Log Entry Planned`.`activity_planning` LIKE '')
         AND
         `tabEquipment Log`.`equipment` LIKE IFNULL(%(eqp)s, `tabEquipment Log`.`equipment` LIKE'')
         AND
         IF(ISNULL(%(start_date)s), `tabEquipment Log`.`report_date`  LIKE "%%", `tabEquipment Log`.`report_date` BETWEEN %(start_date)s AND %(end_date)s)
-        
-        GROUP BY dat,plat)
+
+        GROUP BY dat,plat
+        )
+
+
     union All
-        (SELECT 
-        `tabFuel Log Entry`.`plate` as plat,
-        `tabMaterial Log`.`date` as dat,
-        `tabEquipment Profile`.`owner` as owner,
-        sum(0) as rate,
-        sum(0) as idle_hr,
-        sum(0) as down_hr,
-        sum(0) as working_hr,
-        Sum(`tabFuel Log Entry`.`qty`) as qty,
-        Round((sum(`tabFuel Log Entry`.`odometer_reading_engine_hour`-`tabFuel Log Entry`.`previous_reading`)/`tabEquipment Profile`.`standard_fuel_consumption`) ,2) as stdqty,
-        ROUND(`tabFuel Log Entry`.`unit_price`,2) as unitp,
-        Round(AVG((`tabFuel Log Entry`.`previous_fuel`/((`tabFuel Log Entry`.`odometer_reading_engine_hour`-`tabFuel Log Entry`.`previous_reading`)/`tabEquipment Profile`.`standard_fuel_consumption`))*100),2) as eff,
-        0 as equipcost,
-        ROUND(sum(`tabFuel Log Entry`.`qty`*`tabFuel Log Entry`.`unit_price`),2) AS total_cost
-        FROM 
-        (`tabFuel Log Entry` 
-        INNER JOIN `tabMaterial Log` ON `tabMaterial Log`.`name` = `tabFuel Log Entry`.`parent`
-        INNER JOIN `tabEquipment Profile` ON `tabEquipment Profile`.`name` = `tabFuel Log Entry`.`plate`)
-        
-        WHERE 
-        `tabFuel Log Entry`.`plate` LIKE IFNULL(%(eqp)s, `tabFuel Log Entry`.`plate` LIKE '') 
-        AND
-        `tabEquipment Profile`.`plate` LIKE IFNULL(%(plt)s, `tabEquipment Profile`.`plate` LIKE '')
-        AND
-        `tabEquipment Profile`.`fuel` LIKE IFNULL(%(futyp)s, `tabEquipment Profile`.`fuel` LIKE'')
-        AND
-        IF(ISNULL(%(start_date)s), `tabMaterial Log`.`date`  LIKE "%%", `tabMaterial Log`.`date` BETWEEN %(start_date)s AND %(end_date)s)
-        
-        GROUP BY dat,plat)
-    union All
-        (SELECT 
+
+
+        (
+        SELECT
         `tabEquipment Log`.`equipment` as plat,
         `tabEquipment Log`.`report_date` as dat,
         `tabEquipment Profile`.`owner` as owner,
@@ -134,15 +112,21 @@ def execute(filters=None):
         inner JOIN `tabEquipment Profile`             ON  `tabEquipment Profile`.`name`                        = `tabEquipment Log`.`equipment`)
         left JOIN (select * From `tabEquipment Contract Table` where `tabEquipment Contract Table`.`contract_status`="Active" ) as cost      ON  `cost`.`equipment_profile` = `tabEquipment Log`.`equipment`)
         inner JOIN `tabEquipment Log Entry Unplanned` ON  `tabEquipment Log Entry Unplanned`.`parent`		 = `tabEquipment Log`.`name`
-        WHERE 
-        `tabEquipment Log`.`project` LIKE IFNULL(%(proj)s, `tabEquipment Log`.`project` LIKE '') 
+        WHERE
+        `tabEquipment Log`.`project` LIKE IFNULL(%(proj)s, `tabEquipment Log`.`project` LIKE '')
         AND
         `tabEquipment Log`.`equipment` LIKE IFNULL(%(eqp)s, `tabEquipment Log`.`equipment` LIKE'')
         AND
         IF(ISNULL(%(start_date)s), `tabEquipment Log`.`report_date`  LIKE "%%", `tabEquipment Log`.`report_date` BETWEEN %(start_date)s AND %(end_date)s)
-        GROUP BY dat,plat)
+        GROUP BY dat,plat
+        )
+
+
     union all
-        (SELECT 
+
+
+        (
+        SELECT
         `tabEquipment Log`.`equipment` as plat,
         `tabEquipment Log`.`report_date` as dat,
         `tabEquipment Profile`.`owner` as owner,
@@ -165,13 +149,126 @@ def execute(filters=None):
         inner JOIN `tabEquipment Profile`             ON  `tabEquipment Profile`.`name`                        = `tabEquipment Log`.`equipment`)
         left JOIN (select * From `tabEquipment Contract Table` where `tabEquipment Contract Table`.`contract_status`="Active" ) as cost      ON  `cost`.`equipment_profile` = `tabEquipment Log`.`equipment`)
         inner JOIN `tabEquipment Status Entry`        ON  `tabEquipment Status Entry`.`parent` 				 = `tabEquipment Log`.`name`
-        WHERE 
-        `tabEquipment Log`.`project` LIKE IFNULL(%(proj)s, `tabEquipment Log`.`project` LIKE '') 
+        WHERE
+        `tabEquipment Log`.`project` LIKE IFNULL(%(proj)s, `tabEquipment Log`.`project` LIKE '')
         AND
         `tabEquipment Log`.`equipment` LIKE IFNULL(%(eqp)s, `tabEquipment Log`.`equipment` LIKE'')
         AND
         IF(ISNULL(%(start_date)s), `tabEquipment Log`.`report_date`  LIKE "%%", `tabEquipment Log`.`report_date` BETWEEN %(start_date)s AND %(end_date)s)
-        GROUP BY dat,plat) ) 
+        GROUP BY dat,plat
+        )
+
+
+    union All
+
+
+        (
+        SELECT
+        `tabFuel Log Entry`.`plate` as plat,
+        `tabMaterial Log`.`date` as dat,
+        `tabEquipment Profile`.`owner` as owner,
+        sum(0) as rate,
+        sum(0) as idle_hr,
+        sum(0) as down_hr,
+        sum(0) as working_hr,
+        Sum(`tabFuel Log Entry`.`qty`) as qty,
+        Round((sum(`tabFuel Log Entry`.`odometer_reading_engine_hour`-`tabFuel Log Entry`.`previous_reading`)/`tabEquipment Profile`.`standard_fuel_consumption`) ,2) as stdqty,
+        ROUND(`tabFuel Log Entry`.`unit_price`,2) as unitp,
+        Round(AVG((`tabFuel Log Entry`.`previous_fuel`/((`tabFuel Log Entry`.`odometer_reading_engine_hour`-`tabFuel Log Entry`.`previous_reading`)/`tabEquipment Profile`.`standard_fuel_consumption`))*100),2) as eff,
+        0 as equipcost,
+        ROUND(sum(`tabFuel Log Entry`.`qty`*`tabFuel Log Entry`.`unit_price`),2) AS total_cost
+        FROM
+        (`tabFuel Log Entry`
+        INNER JOIN `tabMaterial Log` ON `tabMaterial Log`.`name` = `tabFuel Log Entry`.`parent`
+        INNER JOIN `tabEquipment Profile` ON `tabEquipment Profile`.`name` = `tabFuel Log Entry`.`plate`)
+
+        WHERE
+        `tabFuel Log Entry`.`plate` LIKE IFNULL(%(eqp)s, `tabFuel Log Entry`.`plate` LIKE '')
+        AND
+        `tabEquipment Profile`.`plate` LIKE IFNULL(%(plt)s, `tabEquipment Profile`.`plate` LIKE '')
+        AND
+        `tabEquipment Profile`.`fuel` LIKE IFNULL(%(futyp)s, `tabEquipment Profile`.`fuel` LIKE'')
+        AND
+        IF(ISNULL(%(start_date)s), `tabMaterial Log`.`date`  LIKE "%%", `tabMaterial Log`.`date` BETWEEN %(start_date)s AND %(end_date)s)
+
+        GROUP BY dat,plat
+
+        )
+        
+        union All
+        
+        (
+                SELECT
+                `tabEquipment Log`.`equipment` as plat,
+                `tabEquipment Log`.`report_date` as dat,
+                `tabEquipment Profile`.`owner` as owner,
+                `cost`.`rate` as rate,
+                sum(0) as idle_hr,
+                sum(0) as down_hr,
+                sum(ROUND((TIMESTAMPDIFF(minute,`tabMachine Log Entry Planned`.`start_time`,`tabMachine Log Entry Planned`.`end_time`))/60,2)) as working_hr,
+                sum(0) as qty,
+                sum(0) as stdqty,
+                0 as unitp,
+                sum(0) as eff,
+                ROUND(sum(`cost`.`rate`* (
+                ((TIMESTAMPDIFF(minute,`tabMachine Log Entry Planned`.`start_time`,`tabMachine Log Entry Planned`.`end_time`))/60) )),2) as equipcost,
+                sum(0) as total_cost
+                FROM
+                ((`tabEquipment Log`
+                inner JOIN `tabEquipment Profile`             ON  `tabEquipment Profile`.`name`                        = `tabEquipment Log`.`equipment`)
+                left JOIN (select * From `tabEquipment Contract Table` where `tabEquipment Contract Table`.`contract_status`="Active" ) as cost      ON  `cost`.`equipment_profile` = `tabEquipment Log`.`equipment`)
+                inner JOIN `tabMachine Log Entry Planned`   ON  `tabMachine Log Entry Planned`.`parent` 		  	= `tabEquipment Log`.`name`
+                WHERE
+                `tabEquipment Log`.`project` LIKE IFNULL(%(proj)s, `tabEquipment Log`.`project` LIKE '')
+                AND
+                `tabMachine Log Entry Planned`.`activity_planning` LIKE IFNULL(%(act)s, `tabMachine Log Entry Planned`.`activity_planning` LIKE '')
+                AND
+                `tabEquipment Log`.`equipment` LIKE IFNULL(%(eqp)s, `tabEquipment Log`.`equipment` LIKE'')
+                AND
+                IF(ISNULL(%(start_date)s), `tabEquipment Log`.`report_date`  LIKE "%%", `tabEquipment Log`.`report_date` BETWEEN %(start_date)s AND %(end_date)s)
+        
+                GROUP BY dat,plat
+                )
+        
+        
+            union All
+        
+        
+                (
+                SELECT
+                `tabEquipment Log`.`equipment` as plat,
+                `tabEquipment Log`.`report_date` as dat,
+                `tabEquipment Profile`.`owner` as owner,
+                `cost`.`rate` as rate,
+                sum(0) as idle_hr,
+                sum(0) as down_hr,
+                ROUND((TIMESTAMPDIFF(minute,`tabMachine Log Entry Unplanned`.`start_time`,`tabMachine Log Entry Unplanned`.`end_time`))/60,2) as working_hr,
+                sum(0) as qty,
+                sum(0) as stdqty,
+                0 as unitp,
+                sum(0) as eff,
+                ROUND(`cost`.`rate`* (
+                ((TIMESTAMPDIFF(minute,`tabMachine Log Entry Unplanned`.`start_time`,`tabMachine Log Entry Unplanned`.`end_time`))/60) ),2)as equipcost,
+                sum(0) as total_cost
+                FROM
+                ((`tabEquipment Log`
+                inner JOIN `tabEquipment Profile`             ON  `tabEquipment Profile`.`name`                        = `tabEquipment Log`.`equipment`)
+                left JOIN (select * From `tabEquipment Contract Table` where `tabEquipment Contract Table`.`contract_status`="Active" ) as cost      ON  `cost`.`equipment_profile` = `tabEquipment Log`.`equipment`)
+                inner JOIN `tabMachine Log Entry Unplanned` ON  `tabMachine Log Entry Unplanned`.`parent`		 = `tabEquipment Log`.`name`
+                WHERE
+                `tabEquipment Log`.`project` LIKE IFNULL(%(proj)s, `tabEquipment Log`.`project` LIKE '')
+                AND
+                `tabEquipment Log`.`equipment` LIKE IFNULL(%(eqp)s, `tabEquipment Log`.`equipment` LIKE'')
+                AND
+                IF(ISNULL(%(start_date)s), `tabEquipment Log`.`report_date`  LIKE "%%", `tabEquipment Log`.`report_date` BETWEEN %(start_date)s AND %(end_date)s)
+                GROUP BY dat,plat
+                )
+        
+        
+           
+
+
+        )
     as table1
     GROUP BY dat,plat
 """,{"proj":proj, "act": activ,"plt": equip,"futyp": fuletype, "eqp": equip, "start_date": start_date, "end_date": end_date }, as_list=1)
