@@ -45,9 +45,9 @@ def execute(filters=None):
     sum(down_hr),
     sum(working_hr),
     sum(qty),
-    sum(stdqty),
+    stdqty,
     unitp,
-    sum(eff),
+    avg(eff),
     round((sum(working_hr)/(sum(down_hr)+sum(working_hr))) *100,2),
     sum(equipcost),
     sum(total_cost)
@@ -157,43 +157,6 @@ def execute(filters=None):
         IF(ISNULL(%(start_date)s), `tabEquipment Log`.`report_date`  LIKE "%%", `tabEquipment Log`.`report_date` BETWEEN %(start_date)s AND %(end_date)s)
         GROUP BY dat,plat
         )
-
-
-    union All
-
-
-        (
-        SELECT
-        `tabFuel Log Entry`.`plate` as plat,
-        `tabMaterial Log`.`date` as dat,
-        `tabEquipment Profile`.`owner` as owner,
-        sum(0) as rate,
-        sum(0) as idle_hr,
-        sum(0) as down_hr,
-        sum(0) as working_hr,
-        Sum(`tabFuel Log Entry`.`qty`) as qty,
-        Round((sum(`tabFuel Log Entry`.`odometer_reading_engine_hour`-`tabFuel Log Entry`.`previous_reading`)/`tabEquipment Profile`.`standard_fuel_consumption`) ,2) as stdqty,
-        ROUND(`tabFuel Log Entry`.`unit_price`,2) as unitp,
-        Round(AVG((`tabFuel Log Entry`.`previous_fuel`/((`tabFuel Log Entry`.`odometer_reading_engine_hour`-`tabFuel Log Entry`.`previous_reading`)/`tabEquipment Profile`.`standard_fuel_consumption`))*100),2) as eff,
-        0 as equipcost,
-        ROUND(sum(`tabFuel Log Entry`.`qty`*`tabFuel Log Entry`.`unit_price`),2) AS total_cost
-        FROM
-        (`tabFuel Log Entry`
-        INNER JOIN `tabMaterial Log` ON `tabMaterial Log`.`name` = `tabFuel Log Entry`.`parent`
-        INNER JOIN `tabEquipment Profile` ON `tabEquipment Profile`.`name` = `tabFuel Log Entry`.`plate`)
-
-        WHERE
-        `tabFuel Log Entry`.`plate` LIKE IFNULL(%(eqp)s, `tabFuel Log Entry`.`plate` LIKE '')
-        AND
-        `tabEquipment Profile`.`plate` LIKE IFNULL(%(plt)s, `tabEquipment Profile`.`plate` LIKE '')
-        AND
-        `tabEquipment Profile`.`fuel` LIKE IFNULL(%(futyp)s, `tabEquipment Profile`.`fuel` LIKE'')
-        AND
-        IF(ISNULL(%(start_date)s), `tabMaterial Log`.`date`  LIKE "%%", `tabMaterial Log`.`date` BETWEEN %(start_date)s AND %(end_date)s)
-
-        GROUP BY dat,plat
-
-        )
         
         union All
         
@@ -264,7 +227,41 @@ def execute(filters=None):
                 GROUP BY dat,plat
                 )
         
-        
+         union All
+
+
+        (
+        SELECT
+        `tabFuel Log Entry`.`plate` as plat,
+        `tabMaterial Log`.`date` as dat,
+        `tabEquipment Profile`.`owner` as owner,
+        sum(0) as rate,
+        sum(0) as idle_hr,
+        sum(0) as down_hr,
+        sum(0) as working_hr,
+        Sum(`tabFuel Log Entry`.`qty`) as qty,
+        `tabEquipment Profile`.`standard_fuel_consumption` as stdqty,
+        ROUND(`tabFuel Log Entry`.`unit_price`,2) as unitp,
+        Round(AVG( ((`tabEquipment Profile`.`standard_fuel_consumption`)/((`tabFuel Log Entry`.`qty`/(`tabFuel Log Entry`.`odometer_reading_engine_hour`-`tabFuel Log Entry`.`previous_reading`))))*100) ,2) as eff,
+        0 as equipcost,
+        ROUND(sum(`tabFuel Log Entry`.`qty`*`tabFuel Log Entry`.`unit_price`),2) AS total_cost
+        FROM
+        (`tabFuel Log Entry`
+        INNER JOIN `tabMaterial Log` ON `tabMaterial Log`.`name` = `tabFuel Log Entry`.`parent`
+        INNER JOIN `tabEquipment Profile` ON `tabEquipment Profile`.`name` = `tabFuel Log Entry`.`plate`)
+
+        WHERE
+        `tabFuel Log Entry`.`plate` LIKE IFNULL(%(eqp)s, `tabFuel Log Entry`.`plate` LIKE '')
+        AND
+        `tabEquipment Profile`.`plate` LIKE IFNULL(%(plt)s, `tabEquipment Profile`.`plate` LIKE '')
+        AND
+        `tabEquipment Profile`.`fuel` LIKE IFNULL(%(futyp)s, `tabEquipment Profile`.`fuel` LIKE'')
+        AND
+        IF(ISNULL(%(start_date)s), `tabMaterial Log`.`date`  LIKE "%%", `tabMaterial Log`.`date` BETWEEN %(start_date)s AND %(end_date)s)
+
+        GROUP BY dat,plat
+
+        )
            
 
 
