@@ -44,7 +44,7 @@ def execute(filters=None):
 		`tabEquipment Profile`.`model`,
 		`tabEquipment Profile`.`owner`,
 		ROUND(`tabFuel Log Entry`.`unit_price`,2),
-		ROUND ((100 * ((2 * `tabEquipment Profile`.`standard_fuel_consumption`)-(`tabFuel Log Entry`.`qty`/(`tabFuel Log Entry`.`odometer_reading_engine_hour`-`tabFuel Log Entry`.`previous_reading`))))/(`tabEquipment Profile`.`standard_fuel_consumption`) , 2),
+		ROUND ( ((`tabEquipment Profile`.`standard_fuel_consumption`)/((`tabFuel Log Entry`.`qty`/(`tabFuel Log Entry`.`odometer_reading_engine_hour`-`tabFuel Log Entry`.`previous_reading`))))*100 , 2),
         ROUND(`tabFuel Log Entry`.`qty`*`tabFuel Log Entry`.`unit_price`,2) AS total_cost
 		FROM 
 		(`tabFuel Log Entry` 
