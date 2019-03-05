@@ -45,14 +45,16 @@ def execute(filters=None):
     sum(down_hr),
     sum(working_hr),
     sum(qty),
-    stdqty,
-    unitp,
+    sum(stdqty),
+    sum(unitp),
     avg(eff),
     round((sum(working_hr)/(sum(down_hr)+sum(working_hr))) *100,2),
     (sum(working_hr)+sum(idle_hr))*rate,
     sum(total_cost)
     from
         (
+
+
 
         (
         SELECT
@@ -226,10 +228,8 @@ def execute(filters=None):
                 IF(ISNULL(%(start_date)s), `tabEquipment Log`.`report_date`  LIKE "%%", `tabEquipment Log`.`report_date` BETWEEN %(start_date)s AND %(end_date)s)
                 GROUP BY dat,plat
                 )
-        
-         union All
-
-
+        union All
+         
         (
         SELECT
         `tabFuel Log Entry`.`plate` as plat,
