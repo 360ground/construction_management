@@ -172,7 +172,7 @@ def execute(filters=None):
 				INNER JOIN `tabItem` ON `tabItem`.`name` = `tabMaterial Log Entry`.`item`
 				WHERE `tabMaterial Log Entry`.`activity`= plan AND 
 				`tabMaterial Log`.`date`=  report_date AND 
-				`tabMaterial Log`.`project` like IFNULL('%%',  `tabMaterial Log`.`project` LIKE '%%'))
+				`tabMaterial Log`.`project` = IFNULL(%(project)s,  `tabMaterial Log`.`project` LIKE '%%'))
 
 			FROM `tabDaily Entry` 
 			INNER JOIN `tabActivity Entry` ON `tabActivity Entry`.`parent` = `tabDaily Entry`.`name`
