@@ -30,7 +30,8 @@ def execute(filters=None):
 	if(project!=""):
 		data = []
 		data = frappe.db.sql("""
-			SELECT `tabDaily Entry`.`date` as report_date, 
+			SELECT 
+			`tabDaily Entry`.`date` as report_date, 
 			`tabActivity Planning`.`name` as plan, 
 			`tabActivity Item`.`activity`, 
 			`tabActivity Item`.`unit`, 
@@ -79,34 +80,99 @@ def execute(filters=None):
 				FROM `tabHR Log Entry`
 				INNER JOIN `tabHR Log` ON `tabHR Log Entry`.`parent` = `tabHR Log`.`name`
 				INNER JOIN `tabActivity Planning` ON `tabActivity Planning`.`name` = `tabHR Log Entry`.`activity`
-				INNER JOIN `tabHuman Resource Request` ON `tabHR Log Entry`.`role` = `tabHuman Resource Request`.`name`
-				WHERE `tabHR Log`.`date` = report_date AND `tabHR Log`.`project` = IFNULL(%(project)s,  `tabHR Log`.`project` LIKE '') +
+				INNER JOIN `tabHuman Resource Request` ON `tabHR Log Entry`.`role` = `tabHuman Resource Request`.`designation`
+				WHERE `tabHR Log`.`date` = report_date AND `tabHR Log`.`project` = IFNULL(%(project)s,  `tabHR Log`.`project` LIKE '')) +
 				
 				(SELECT IFNULL(SUM(
 					CASE
 				    	WHEN `tabEquipment Profile`.`owner` = "Own" THEN 
 				    		( (select rate From `tabEquipment Contract Table` where (`tabEquipment Contract Table`.`contract_status`="Active" And `tabEquipment Contract Table`.`plate`=`tabEquipment Profile`.`plate`)) 
-							 * HOUR(TIMEDIFF(`end_time`, `start_time`)))+
-				    		(`tabEquipment Cost Entry`.`overhead_cost` * HOUR(TIMEDIFF(`end_time`, `start_time`)))
+							 * HOUR(TIMEDIFF(`end_time`, `start_time`)))
 				    	ELSE 
-				    		((select rate From `tabEquipment Contract Table` where (`tabEquipment Contract Table`.`contract_status`="Active" And `tabEquipment Contract Table`.`plate`="B280067")) 
+				    		((select rate From `tabEquipment Contract Table` where (`tabEquipment Contract Table`.`contract_status`="Active" And `tabEquipment Contract Table`.`plate` like "%%")) 
 							 *
 				    		HOUR(TIMEDIFF(`end_time`, `start_time`)))
 					END) , 0) AS equipment_cost
 				FROM `tabEquipment Log`
 				LEFT JOIN `tabEquipment Profile` ON `tabEquipment Profile`.`name` = `tabEquipment Log`.`equipment`
 				LEFT JOIN `tabEquipment Cost Entry` ON `tabEquipment Profile`.`name` = `tabEquipment Cost Entry`.`parent`
-				LEFT JOIN `tabSupplier Quotation Table` ON `tabSupplier Quotation Table`.`equipment` = `tabEquipment Profile`.`name`
 				LEFT JOIN `tabEquipment Log Entry Planned` ON `tabEquipment Log Entry Planned`.`parent` = `tabEquipment Log`.`name`
-				WHERE `tabEquipment Cost Entry`.`date` = (SELECT `date` FROM `tabEquipment Cost Entry` WHERE `date`<= report_date ORDER BY `date` DESC LIMIT 1)
-				AND `tabEquipment Log Entry Planned`.`activity_planning` = plan AND `tabEquipment Log`.`report_date` = report_date)) +
-
+				WHERE 
+				
+				 `tabEquipment Log Entry Planned`.`activity_planning` = plan 
+				 AND 
+				 `tabEquipment Log`.`report_date` = report_date )
+				
+				+
+				(SELECT IFNULL(SUM(
+					CASE
+				    	WHEN `tabEquipment Profile`.`owner` = "Own" THEN 
+				    		( (select rate From `tabEquipment Contract Table` where (`tabEquipment Contract Table`.`contract_status`="Active" And `tabEquipment Contract Table`.`plate`=`tabEquipment Profile`.`plate`)) 
+							 * HOUR(TIMEDIFF(`end_time`, `start_time`)))
+				    	ELSE 
+				    		((select rate From `tabEquipment Contract Table` where (`tabEquipment Contract Table`.`contract_status`="Active" And `tabEquipment Contract Table`.`plate` like "%%")) 
+							 *
+				    		HOUR(TIMEDIFF(`end_time`, `start_time`)))
+					END) , 0) AS equipment_cost
+				FROM `tabEquipment Log`
+				LEFT JOIN `tabEquipment Profile` ON `tabEquipment Profile`.`name` = `tabEquipment Log`.`equipment`
+				LEFT JOIN `tabEquipment Cost Entry` ON `tabEquipment Profile`.`name` = `tabEquipment Cost Entry`.`parent`
+				LEFT JOIN `tabEquipment Log Entry Unplanned` ON `tabEquipment Log Entry Unplanned`.`parent` = `tabEquipment Log`.`name`
+				WHERE 
+				
+				 `tabEquipment Log Entry Unplanned`.`activity` = plan 
+				 AND 
+				 `tabEquipment Log`.`report_date` = report_date )
+				+
+				(SELECT IFNULL(SUM(
+					CASE
+				    	WHEN `tabEquipment Profile`.`owner` = "Own" THEN 
+				    		( (select rate From `tabEquipment Contract Table` where (`tabEquipment Contract Table`.`contract_status`="Active" And `tabEquipment Contract Table`.`plate`=`tabEquipment Profile`.`plate`)) 
+							 * HOUR(TIMEDIFF(`end_time`, `start_time`)))
+				    	ELSE 
+				    		((select rate From `tabEquipment Contract Table` where (`tabEquipment Contract Table`.`contract_status`="Active" And `tabEquipment Contract Table`.`plate` like "%%")) 
+							 *
+				    		HOUR(TIMEDIFF(`end_time`, `start_time`)))
+					END) , 0) AS equipment_cost
+				FROM `tabEquipment Log`
+				LEFT JOIN `tabEquipment Profile` ON `tabEquipment Profile`.`name` = `tabEquipment Log`.`equipment`
+				LEFT JOIN `tabEquipment Cost Entry` ON `tabEquipment Profile`.`name` = `tabEquipment Cost Entry`.`parent`
+				LEFT JOIN `tabMachine Log Entry Unplanned` ON `tabMachine Log Entry Unplanned`.`parent` = `tabEquipment Log`.`name`
+				WHERE 
+				
+				 `tabMachine Log Entry Unplanned`.`activity` = plan 
+				 AND 
+				 `tabEquipment Log`.`report_date` = report_date )
+				+
+			
+				(SELECT IFNULL(SUM(
+					CASE
+				    	WHEN `tabEquipment Profile`.`owner` = "Own" THEN 
+				    		( (select rate From `tabEquipment Contract Table` where (`tabEquipment Contract Table`.`contract_status`="Active" And `tabEquipment Contract Table`.`plate`=`tabEquipment Profile`.`plate`)) 
+							 * HOUR(TIMEDIFF(`end_time`, `start_time`)))
+				    	ELSE 
+				    		((select rate From `tabEquipment Contract Table` where (`tabEquipment Contract Table`.`contract_status`="Active" And `tabEquipment Contract Table`.`plate` like "%%")) 
+							 *
+				    		HOUR(TIMEDIFF(`end_time`, `start_time`)))
+					END) , 0) AS equipment_cost
+				FROM `tabEquipment Log`
+				LEFT JOIN `tabEquipment Profile` ON `tabEquipment Profile`.`name` = `tabEquipment Log`.`equipment`
+				LEFT JOIN `tabEquipment Cost Entry` ON `tabEquipment Profile`.`name` = `tabEquipment Cost Entry`.`parent`
+				LEFT JOIN `tabMachine Log Entry Planned` ON `tabMachine Log Entry Planned`.`parent` = `tabEquipment Log`.`name`
+				WHERE 
+				
+				 `tabMachine Log Entry Planned`.`activity_planning` = plan 
+				 AND 
+				 `tabEquipment Log`.`report_date` = report_date )
++
 				(SELECT IFNULL(SUM(`tabMaterial Log Entry`.`qty` * `tabItem`.`standard_rate`), 0) AS material_cost
 				FROM `tabMaterial Log Entry`
 				INNER JOIN `tabActivity Planning` ON `tabMaterial Log Entry`.`activity` = `tabActivity Planning`.`name`
 				INNER JOIN `tabMaterial Log` ON `tabMaterial Log`.`name` = `tabMaterial Log Entry`.`parent`
 				INNER JOIN `tabItem` ON `tabItem`.`name` = `tabMaterial Log Entry`.`item`
-				WHERE `tabMaterial Log Entry`.`activity` = plan AND `tabMaterial Log`.`date` = report_date AND `tabMaterial Log`.`project` = IFNULL(%(project)s,  `tabMaterial Log`.`project` LIKE ''))
+				WHERE `tabMaterial Log Entry`.`activity`= plan AND 
+				`tabMaterial Log`.`date`=  report_date AND 
+				`tabMaterial Log`.`project` like IFNULL('%%',  `tabMaterial Log`.`project` LIKE '%%'))
 
 			FROM `tabDaily Entry` 
 			INNER JOIN `tabActivity Entry` ON `tabActivity Entry`.`parent` = `tabDaily Entry`.`name`
