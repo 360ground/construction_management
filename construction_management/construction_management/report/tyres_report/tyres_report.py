@@ -21,11 +21,18 @@ def execute(filters=None):
 
 
 	data  = frappe.db.sql("""
-		SELECT `tabTyre Replacement`.`data_1`,`tabTyre Replacement`.`activity`,`tabEquipment Log`.`driver`, `tabEmployee`.`employee_name`,
-		`tabTyre Replacement`.`tyre_type`, `tabTyre Replacement`.`previous_serial_number`,
-		`tabTyre Replacement`.`serial_number`, `tabTyre Replacement`.`previous_reading`,
-		`tabTyre Replacement`.`odometer_engine_reading`,`tabTyre Replacement`.`previous_tyre_used_for`,
-		`tabEquipment Profile`.`name`, `tabTyre Replacement`.`change_date`, 
+		SELECT `tabTyre Replacement`.`data_1`,
+		`tabTyre Replacement`.`activity`,
+		`tabEquipment Log`.`driver`,
+		 `tabEmployee`.`employee_name`,
+		`tabTyre Replacement`.`tyre_type`, 
+		`tabTyre Replacement`.`previous_serial_number`,
+		`tabTyre Replacement`.`serial_number`, 
+		`tabTyre Replacement`.`previous_reading`,
+		`tabTyre Replacement`.`odometer_engine_reading`,
+		`tabTyre Replacement`.`previous_tyre_used_for`,
+		`tabEquipment Profile`.`name`, 
+		`tabTyre Replacement`.`change_date`, 
 		`tabRepair Request`.`plate_number`, 
 		`tabEquipment Profile`.`model`, ROUND(`tabTyre Replacement`.`cost`,2),
 		`tabEquipment Profile`.`owner`,`tabTyre Replacement`.`note`
@@ -46,6 +53,8 @@ def execute(filters=None):
 		plate_number LIKE IFNULL(%(plate_number)s, plate_number LIKE '')
 		 AND
 		`tabTyre Replacement`.`change_date` between %(from_date)s and %(to_date)s
+		group by (driver)
+
 		""",{"model":filters.model, "driver": filters.driver, "plate_number": plate_number,"from_date": filters.from_date, "to_date": filters.to_date }, as_list=1)
  
 	data = add_total_row(columns, data)
