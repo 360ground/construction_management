@@ -4,12 +4,7 @@
 
 frappe.query_reports["Tyres Report"] = {
 	"filters": [
-		{
-			"fieldname":"model",
-			"label":__("Model"),
-			"fieldtype": "Link",
-			"options": "Model"
-		},
+		
 		{
 			"fieldname":"driver",
 			"label":__("Driver"),
@@ -22,7 +17,7 @@ frappe.query_reports["Tyres Report"] = {
 		{
 			"fieldname":"plate_number",
 			"label":__("Plate"),
-			"fieldtype": "Data",
+			"fieldtype": "Link",
 			"options": "Equipment Profile"
 		},
 		{
