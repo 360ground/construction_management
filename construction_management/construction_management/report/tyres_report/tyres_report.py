@@ -46,8 +46,7 @@ def execute(filters=None):
 		LEFT JOIN `tabEmployee`
 		ON `tabEmployee`.`name` = `tabEquipment Log`.`driver`
 		WHERE
-		model = IFNULL(%(model)s, model LIKE '') 
-		 AND
+		
 		driver = IFNULL(%(driver)s, driver LIKE'')
 		AND
 		plate_number LIKE IFNULL(%(plate_number)s, plate_number LIKE '')
