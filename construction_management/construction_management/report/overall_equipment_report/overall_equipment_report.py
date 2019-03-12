@@ -47,7 +47,7 @@ def execute(filters=None):
     sum(qty),
     sum(stdqty),
     sum(unitp),
-    avg(eff),
+    sum(eff),
     round((sum(working_hr)/(sum(down_hr)+sum(working_hr))) *100,2),
     (sum(working_hr)+sum(idle_hr))*rate,
     sum(total_cost)
