@@ -38,7 +38,7 @@ def get_columns():
 	columns = [
 		_("Project          ") + ":Link/Construction Project:150" , 
 		_("Activity Planning       ") +  ":Link/Activity Planning:150" ,
-		_("Contract Amount       ") + ":Currency" + ":150", 
+		_("Planned Amounts       ") + ":Currency" + ":150", 
 		_("Actual Expense      ") + ":Currency" + ":150",
 		_("Overhead Cost       ") + ":Currency" + ":150", 
 		_("Expense Variance      ") + ":Currency" + ":150",
