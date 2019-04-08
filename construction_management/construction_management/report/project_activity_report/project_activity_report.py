@@ -31,14 +31,23 @@ def execute(filters=None):
 		data = []
 		data = frappe.db.sql("""
 			SELECT 
+			
 			`tabDaily Entry`.`date` as report_date, 
+			
 			`tabActivity Planning`.`name` as plan, 
+			
 			`tabActivity Item`.`activity`, 
+			
 			`tabActivity Item`.`unit`, 
-			`tabActivity Item`.`unit_rate`, 
+			
+			`tabActivity Item`.`unit_rate`,
+			 
 			`contract_amount`, 
+			
 			`contract_quantity`,
+			
 				`tabActivity Entry`.`amout`,
+				
 
 				(SELECT SUM(`tabActivity Entry`.`amout`)
 				FROM `tabDaily Entry`
@@ -65,6 +74,7 @@ def execute(filters=None):
 				INNER JOIN `tabActivity Item` ON `tabActivity Item`.`name` = `tabActivity Planning`.`activity`
 				WHERE IF(ISNULL(%(start_date)s), `tabDaily Entry`.`date` < report_date, `tabDaily Entry`.`date` BETWEEN %(start_date)s AND report_date) AND `tabDaily Entry`.`project` = IFNULL(%(project)s,  `tabDaily Entry`.`project` LIKE '') 
 				AND `tabActivity Planning`.`name` = plan),
+				
 
 				`tabActivity Item`.`unit_rate`* `tabActivity Entry`.`amout`,
 
