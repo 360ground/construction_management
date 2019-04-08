@@ -175,14 +175,21 @@ def execute(filters=None):
 				 AND 
 				 `tabEquipment Log`.`report_date` = report_date )
 +
-				(SELECT IFNULL(SUM(`tabMaterial Log Entry`.`qty` * `tabItem`.`standard_rate`), 0) AS material_cost
+				(SELECT IFNULL(SUM(`tabMaterial Log Entry`.`qty` * `tabMaterial Log Entry`.`unit_price`), 0) AS material_cost
 				FROM `tabMaterial Log Entry`
-				INNER JOIN `tabActivity Planning` ON `tabMaterial Log Entry`.`activity` = `tabActivity Planning`.`name`
 				INNER JOIN `tabMaterial Log` ON `tabMaterial Log`.`name` = `tabMaterial Log Entry`.`parent`
-				INNER JOIN `tabItem` ON `tabItem`.`name` = `tabMaterial Log Entry`.`item`
 				WHERE `tabMaterial Log Entry`.`activity`= plan AND 
 				`tabMaterial Log`.`date`=  report_date AND 
-				`tabMaterial Log`.`project` = IFNULL(%(project)s,  `tabMaterial Log`.`project` LIKE '%%'))
+				`tabMaterial Log Entry`.`activity` = plan )
+				+
+				(SELECT IFNULL(SUM(`tabFuel Log Entry`.`qty` * `tabFuel Log Entry`.`unit_price`), 0) AS fuel_cost
+				FROM `tabFuel Log Entry`
+				INNER JOIN `tabMaterial Log` ON `tabMaterial Log`.`name` = `tabFuel Log Entry`.`parent`
+				WHERE `tabFuel Log Entry`.`activity`= plan AND 
+				`tabMaterial Log`.`date`=  report_date AND 
+				`tabFuel Log Entry`.`activity` = plan )
+				
+				
 
 			FROM `tabDaily Entry` 
 			INNER JOIN `tabActivity Entry` ON `tabActivity Entry`.`parent` = `tabDaily Entry`.`name`

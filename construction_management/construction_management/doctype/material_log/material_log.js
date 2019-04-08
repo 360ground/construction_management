@@ -49,6 +49,31 @@ frappe.ui.form.on('Material Log', {
             frappe.model.set_value(d.doctype, d.name, "unit_price", unitprice);
 } })}}) } })
 
+});
+
+
+///
+
+frappe.ui.form.on("Material Log Entry", "item", function(frm,cdt,cdn) {
+   // alert("triggered")
+    var d = locals[cdt][cdn];
+    var item = d["item"];
+    var unitprice;
+
+//
+    frappe.call({
+        "method": "frappe.client.get",
+        args: {
+            doctype: "Item Price",
+            filters:{'item_code': item}
+        },
+        callback: function (data3) {
+           // alert(JSON.stringify("fetch data "+data3))
+            unitprice=data3.message.price_list_rate;
+            //console.log("Unit Price Is "+unitprice);
+            frappe.model.set_value(d.doctype, d.name, "unit_price", unitprice);
+        } })
+
 
 
 
@@ -57,6 +82,11 @@ frappe.ui.form.on('Material Log', {
 
 
 });
+
+///
+
+
+
 frappe.ui.form.on('Material Log', 'onload', function(frm){
     frm.set_value("date", frappe.datetime.add_days(frappe.datetime.nowdate(), 0));
 })

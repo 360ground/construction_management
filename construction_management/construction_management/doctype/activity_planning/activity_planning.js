@@ -102,7 +102,7 @@ frappe.call({ method:"frappe.client.get_list",
     limit_page_length: 5
   },
       callback: function(res){ 
-        alert('calculating'+cur_frm.doc.name)
+        //alert('calculating'+cur_frm.doc.name)
         console.log(res);
         total_act = 0;
         $.each(res.message, function (i, d) {
