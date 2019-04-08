@@ -50,6 +50,7 @@ frappe.ui.form.on('Equipment Log', {
 var planned = new Array();
 var unplanned = new Array();
 var status = new Array();
+var machinerate = 0
 frappe.ui.form.on("Equipment Log", "equipment_contract",
     function (frm) {
 
@@ -60,7 +61,7 @@ frappe.ui.form.on("Equipment Log", "equipment_contract",
                     "method": "frappe.client.get_list",
                     args: {
                         doctype: "Equipment Contract Table",
-                        fields: ["equipment_profile"],
+                        fields: ["equipment_profile","rate"],
                         filters: {
                             name: frm.doc.equipment_contract
                         }
@@ -68,6 +69,8 @@ frappe.ui.form.on("Equipment Log", "equipment_contract",
 
                     },
                     callback: function (data) {
+                        //alert(JSON.stringify(data))
+                        machinerate=data.rate
                         // console.log(data.message[0].equipment_profile)
                         frappe.model.set_value(frm.doctype, frm.docname, "equipment", data.message[0].equipment_profile);
                         if (frm.doc.type == "Machine") {
