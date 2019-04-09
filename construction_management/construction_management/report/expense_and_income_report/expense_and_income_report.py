@@ -17,18 +17,137 @@ def execute(filters=None):
 	columns=get_columns()
 
 	data  = frappe.db.sql("""
-		SELECT `tabActivity Planning`.project, `tabActivity Planning`.name, 
-		ROUND(`tabActivity Planning`.`contract_amount`,2), ROUND(`tabActivity Planning`.`actual_price`,2) , ROUND(`tabActivity Planning`.`actual_price` * 12.5 ,2),
-		ROUND(`tabActivity Planning`.variance, 2), ROUND(`tabActivity Planning`.estimated_income,2),
-		ROUND(`tabActivity Planning`.actual_income,2), ROUND(`tabActivity Planning`.income_variance,2) FROM `tabActivity Planning`  
+
+		SELECT 
+		`tabActivity Planning`.project, `tabActivity Planning`.name  as plan, 
+		
+		ROUND(`tabActivity Planning`.`contract_amount`,2),
+		 
+		((SELECT IFNULL(SUM( 
+				CASE 
+					WHEN (`tabHuman Resource Request`.`monthly_salary` != 0 ) THEN  
+						(`tabHuman Resource Request`.`monthly_salary`/30) * `tabHR Log Entry`.`qty`
+					ELSE 
+						`tabHuman Resource Request`.`daily_payment` * `tabHR Log Entry`.`qty`
+				END), 0) AS hr_cost
+				FROM `tabHR Log Entry`
+				INNER JOIN `tabHR Log` ON `tabHR Log Entry`.`parent` = `tabHR Log`.`name`
+				INNER JOIN `tabActivity Planning` ON `tabActivity Planning`.`name` = `tabHR Log Entry`.`activity`
+				INNER JOIN `tabHuman Resource Request` ON `tabHR Log Entry`.`role` = `tabHuman Resource Request`.`designation`
+				WHERE  `tabHR Log`.`project` = IFNULL(%(project)s,  `tabHR Log`.`project` LIKE '')) +
+				
+				(SELECT IFNULL(SUM(
+					CASE
+				    	WHEN `tabEquipment Profile`.`owner` = "Own" THEN 
+				    		( (select rate From `tabEquipment Contract Table` where (`tabEquipment Contract Table`.`contract_status`="Active" And `tabEquipment Contract Table`.`plate`=`tabEquipment Profile`.`plate`)) 
+							 * HOUR(TIMEDIFF(`end_time`, `start_time`)))
+				    	ELSE 
+				    		((select rate From `tabEquipment Contract Table` where (`tabEquipment Contract Table`.`contract_status`="Active" And `tabEquipment Contract Table`.`plate` like "%%")) 
+							 *
+				    		HOUR(TIMEDIFF(`end_time`, `start_time`)))
+					END) , 0) AS equipment_cost
+				FROM `tabEquipment Log`
+				LEFT JOIN `tabEquipment Profile` ON `tabEquipment Profile`.`name` = `tabEquipment Log`.`equipment`
+				LEFT JOIN `tabEquipment Cost Entry` ON `tabEquipment Profile`.`name` = `tabEquipment Cost Entry`.`parent`
+				LEFT JOIN `tabEquipment Log Entry Planned` ON `tabEquipment Log Entry Planned`.`parent` = `tabEquipment Log`.`name`
+				WHERE 
+				
+				 `tabEquipment Log Entry Planned`.`activity_planning` = plan 
+				  )
+				
+				+
+				(SELECT IFNULL(SUM(
+					CASE
+				    	WHEN `tabEquipment Profile`.`owner` = "Own" THEN 
+				    		( (select rate From `tabEquipment Contract Table` where (`tabEquipment Contract Table`.`contract_status`="Active" And `tabEquipment Contract Table`.`plate`=`tabEquipment Profile`.`plate`)) 
+							 * HOUR(TIMEDIFF(`end_time`, `start_time`)))
+				    	ELSE 
+				    		((select rate From `tabEquipment Contract Table` where (`tabEquipment Contract Table`.`contract_status`="Active" And `tabEquipment Contract Table`.`plate` like "%%")) 
+							 *
+				    		HOUR(TIMEDIFF(`end_time`, `start_time`)))
+					END) , 0) AS equipment_cost
+				FROM `tabEquipment Log`
+				LEFT JOIN `tabEquipment Profile` ON `tabEquipment Profile`.`name` = `tabEquipment Log`.`equipment`
+				LEFT JOIN `tabEquipment Cost Entry` ON `tabEquipment Profile`.`name` = `tabEquipment Cost Entry`.`parent`
+				LEFT JOIN `tabEquipment Log Entry Unplanned` ON `tabEquipment Log Entry Unplanned`.`parent` = `tabEquipment Log`.`name`
+				WHERE 
+				
+				 `tabEquipment Log Entry Unplanned`.`activity` = plan 
+				  )
+				+
+				(SELECT IFNULL(SUM(
+					CASE
+				    	WHEN `tabEquipment Profile`.`owner` = "Own" THEN 
+				    		( (select rate From `tabEquipment Contract Table` where (`tabEquipment Contract Table`.`contract_status`="Active" And `tabEquipment Contract Table`.`plate`=`tabEquipment Profile`.`plate`)) 
+							 * HOUR(TIMEDIFF(`end_time`, `start_time`)))
+				    	ELSE 
+				    		((select rate From `tabEquipment Contract Table` where (`tabEquipment Contract Table`.`contract_status`="Active" And `tabEquipment Contract Table`.`plate` like "%%")) 
+							 *
+				    		HOUR(TIMEDIFF(`end_time`, `start_time`)))
+					END) , 0) AS equipment_cost
+				FROM `tabEquipment Log`
+				LEFT JOIN `tabEquipment Profile` ON `tabEquipment Profile`.`name` = `tabEquipment Log`.`equipment`
+				LEFT JOIN `tabEquipment Cost Entry` ON `tabEquipment Profile`.`name` = `tabEquipment Cost Entry`.`parent`
+				LEFT JOIN `tabMachine Log Entry Unplanned` ON `tabMachine Log Entry Unplanned`.`parent` = `tabEquipment Log`.`name`
+				WHERE 
+				
+				 `tabMachine Log Entry Unplanned`.`activity` = plan 
+				 )
+				+
+			
+				(SELECT IFNULL(SUM(
+					CASE
+				    	WHEN `tabEquipment Profile`.`owner` = "Own" THEN 
+				    		( (select rate From `tabEquipment Contract Table` where (`tabEquipment Contract Table`.`contract_status`="Active" And `tabEquipment Contract Table`.`plate`=`tabEquipment Profile`.`plate`)) 
+							 * HOUR(TIMEDIFF(`end_time`, `start_time`)))
+				    	ELSE 
+				    		((select rate From `tabEquipment Contract Table` where (`tabEquipment Contract Table`.`contract_status`="Active" And `tabEquipment Contract Table`.`plate` like "%%")) 
+							 *
+				    		HOUR(TIMEDIFF(`end_time`, `start_time`)))
+					END) , 0) AS equipment_cost
+				FROM `tabEquipment Log`
+				LEFT JOIN `tabEquipment Profile` ON `tabEquipment Profile`.`name` = `tabEquipment Log`.`equipment`
+				LEFT JOIN `tabEquipment Cost Entry` ON `tabEquipment Profile`.`name` = `tabEquipment Cost Entry`.`parent`
+				LEFT JOIN `tabMachine Log Entry Planned` ON `tabMachine Log Entry Planned`.`parent` = `tabEquipment Log`.`name`
+				WHERE 
+				
+				 `tabMachine Log Entry Planned`.`activity_planning` = plan 
+				  )
++
+				(SELECT IFNULL(SUM(`tabMaterial Log Entry`.`qty` * `tabMaterial Log Entry`.`unit_price`), 0) AS material_cost
+				FROM `tabMaterial Log Entry`
+				INNER JOIN `tabMaterial Log` ON `tabMaterial Log`.`name` = `tabMaterial Log Entry`.`parent`
+				WHERE `tabMaterial Log Entry`.`activity`= plan AND 
+				`tabMaterial Log Entry`.`activity` = plan )
+				+
+				(SELECT IFNULL(SUM(`tabFuel Log Entry`.`qty` * `tabFuel Log Entry`.`unit_price`), 0) AS fuel_cost
+				FROM `tabFuel Log Entry`
+				INNER JOIN `tabMaterial Log` ON `tabMaterial Log`.`name` = `tabFuel Log Entry`.`parent`
+				WHERE `tabFuel Log Entry`.`activity`= plan AND 
+				
+				`tabFuel Log Entry`.`activity` = plan )) as expense, 
+		
+		ROUND(1 * 12.5 ,2),
+		
+		
+		ROUND(`tabActivity Planning`.estimated_income,2),
+		
+		ROUND((select SUM(`tabActivity Planning`.unit_rate * `tabActivity Entry`.`amout` )
+		from 
+		`tabActivity Planning`
+		INNER JOIN `tabActivity Entry` ON `tabActivity Entry`.`activity` = `tabActivity Planning`.`name`
+		WHERE `tabActivity Entry`.`activity`= plan
+		),2)
+		
+		FROM `tabActivity Planning`  
 		WHERE 
 			project = IFNULL(%(project)s, project LIKE '') 
 		 AND
 			name = IFNULL(%(name)s, name LIKE'')"""
 		,{"project":filters.project, "name": filters.name}, as_list=1)
 
-	col = ["Project", "Activity Planning", "Contract Amount","Actual Expense", "Expense Variance", 
-	"Estimated Income", "Actual Income", "Income Variance" ]
+	col = ["Project", "Activity Planning", "Contract Amount","Actual Expense","Overhead Cost",
+	"Estimated Income", "Actual Income" ]
 	data = add_total_row(col, data)
 
 	return columns, data
@@ -40,11 +159,10 @@ def get_columns():
 		_("Activity Planning       ") +  ":Link/Activity Planning:150" ,
 		_("Planned Amounts       ") + ":Currency" + ":150", 
 		_("Actual Expense      ") + ":Currency" + ":150",
-		_("Overhead Cost       ") + ":Currency" + ":150", 
-		_("Expense Variance      ") + ":Currency" + ":150",
+		_("Overhead Cost       ") + ":Currency" + ":150",
 		_("Estimated Income     ") + ":Currency" + ":150",
-		_("Actual Income        ") + ":Currency" + ":150",
-		_("Income Variance         ") + ":Currency"+ ":150"
+		_("Actual Income        ") + ":Currency" + ":150"
+
 	]
 	
 	return columns
@@ -55,8 +173,7 @@ def add_total_row(columns, result):
 	total_row = [""]*len(columns)
 	for row in result:
 		for i, col in enumerate(columns):
-			if isinstance(row[i], long) or isinstance(row[i], float):
-				total_row[i] = flt(total_row[i]) + flt(row[i])
+			total_row[i] = flt(total_row[i]) + flt(row[i])
 
 	
 	total_row[0] = "<b>Total"
