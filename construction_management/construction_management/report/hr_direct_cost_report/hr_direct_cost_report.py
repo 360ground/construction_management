@@ -41,16 +41,13 @@ def execute(filters=None):
 					`tabHuman Resource Request`.`daily_payment`
 			END),
 
-			(SELECT COUNT( DISTINCT `tabHR Log`.`date`)
-			FROM `tabHR Log Entry`
-			INNER JOIN `tabHR Log` ON `tabHR Log`.`name` = `tabHR Log Entry`.`parent`
-			WHERE `tabHR Log`.`project` = IFNULL(%(project)s,  `tabHR Log`.`project` LIKE '') AND `tabHR Log Entry`.`activity` = `plan`),
+			30,
 
 			(CASE 
 				WHEN (`tabHuman Resource Request`.`monthly_salary` != 0 ) THEN  
-					(`tabHuman Resource Request`.`monthly_salary`/30) * `tabHR Log Entry`.`qty`
+					(`tabHuman Resource Request`.`monthly_salary`) * `tabHR Log Entry`.`qty`
 				ELSE 
-					`tabHuman Resource Request`.`daily_payment` * `tabHR Log Entry`.`qty`
+					`tabHuman Resource Request`.`monthly_salary` * `tabHR Log Entry`.`qty`
 			END)
 				
 			FROM `tabHR Log Entry`
@@ -58,8 +55,11 @@ def execute(filters=None):
 			INNER JOIN `tabActivity Planning` ON `tabActivity Planning`.`name` = `tabHR Log Entry`.`activity`
 			INNER JOIN `tabHuman Resource Request` ON `tabHR Log Entry`.`role` = `tabHuman Resource Request`.`designation`
 			INNER JOIN `tabDesignation` ON `tabHuman Resource Request`.`designation` = `tabDesignation`.`name`
-			WHERE `tabHR Log`.`project` = IFNULL(%(project)s,  `tabHR Log`.`project` LIKE '') AND `tabHR Log Entry`.`activity` = IFNULL(%(activity_planning)s,  `tabHR Log`.`project` LIKE '') 
+			WHERE 
+			`tabHuman Resource Request`.`parent` = `tabHR Log`.`project` AND
+			`tabHR Log`.`project` = IFNULL(%(project)s,  `tabHR Log`.`project` LIKE '') AND `tabHR Log Entry`.`activity` = IFNULL(%(activity_planning)s,  `tabHR Log`.`project` LIKE '') 
 			AND IF(ISNULL(%(start_date)s), `tabHR Log`.`date`  LIKE '', `tabHR Log`.`date` BETWEEN %(start_date)s AND %(end_date)s)
+			GROUP BY (designation & report_date)
 			""", {"project" : filters.project, "activity_planning": filters.activity_planning, "start_date" : filters.start_date, "end_date" : filters.end_date}, as_list=1)
 
 		# col = ["Activty", "Date", "Role", "Qty", "Daily Cost Perperson", "Work Days", "Total Cost" ]
@@ -71,7 +71,7 @@ def execute(filters=None):
 			SELECT 
 			`tabHR Log`.`project`, 
 			`tabActivity Planning`.`name` AS `plan` , 
-			SUM(`tabHR Log Entry`.`qty`),
+			`tabHR Log Entry`.`qty`,
 			SUM((CASE 
 				WHEN (`tabHuman Resource Request`.`monthly_salary` != 0 ) THEN  
 					(`tabHuman Resource Request`.`monthly_salary`/30)
@@ -81,9 +81,9 @@ def execute(filters=None):
 
 			SUM((CASE 
 				WHEN (`tabHuman Resource Request`.`monthly_salary` != 0 ) THEN  
-					(`tabHuman Resource Request`.`monthly_salary`/30) * `tabHR Log Entry`.`qty`
+					(`tabHuman Resource Request`.`monthly_salary`) * `tabHR Log Entry`.`qty`
 				ELSE 
-					`tabHuman Resource Request`.`daily_payment` * `tabHR Log Entry`.`qty`
+					`tabHuman Resource Request`.`monthly_salary` * `tabHR Log Entry`.`qty`
 			END))
 				
 			FROM `tabHR Log Entry`
@@ -93,6 +93,8 @@ def execute(filters=None):
 			INNER JOIN `tabDesignation` ON `tabHuman Resource Request`.`designation` = `tabDesignation`.`name`
 			WHERE `tabHR Log`.`project` = IFNULL(%(project)s,  `tabHR Log`.`project` LIKE '') AND `tabHR Log Entry`.`activity` = IFNULL(%(activity_planning)s,  `tabHR Log`.`project` LIKE '')
 			AND IF(ISNULL(%(start_date)s), `tabHR Log`.`date`  LIKE '', `tabHR Log`.`date` BETWEEN %(start_date)s AND %(end_date)s)
+			AND
+			`tabHuman Resource Request`.`parent` = `tabHR Log`.`project`
 			GROUP BY `tabHR Log`.`project`
 			""", {"project" : filters.project, "activity_planning": filters.activity_planning, "start_date" : filters.start_date, "end_date" : filters.end_date}, as_list=1)
 
@@ -107,10 +109,10 @@ def get_columnsa():
 	columns = [
 		_("Activity      ") +  ":Link/Activity Planning:150" ,
 		_("Date      ") +  ":Link/Item:150" ,
-		_("Role       ") + ":Data:100" , 
+		_("Role       ") + ":Data:100" ,
 		_("Qty       ") + ":Data:150",
 		_("Daily Cost Perperson       ") + ":Data:120",
-		_("Work Days       ") + ":Currency:150", 
+		_("Work Days       ") + ":Data:150",
 		_("Total Cost       ") + ":Currency:150"
 	]
 
