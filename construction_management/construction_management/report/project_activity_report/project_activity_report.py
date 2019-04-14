@@ -89,7 +89,7 @@ def execute(filters=None):
 				And 
 				`tabHuman Resource Request`.`parent` = IFNULL(%(project)s,  `tabHuman Resource Request`.`parent` LIKE '')
 				AND `tabHuman Resource Request`.`parent` = `tabDaily Entry`.`project`
-				GROUP BY `tabHuman Resource Request`.`parent`,`tabHuman Resource Request`.`designation`
+				GROUP BY `tabHuman Resource Request`.`parent`
 				)+
 				
 				(SELECT IFNULL(SUM(
