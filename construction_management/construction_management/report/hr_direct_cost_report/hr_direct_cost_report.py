@@ -71,7 +71,7 @@ def execute(filters=None):
 			SELECT 
 			`tabHR Log`.`project`, 
 			`tabActivity Planning`.`name` AS `plan` , 
-			`tabHR Log Entry`.`qty`,
+			sum(`tabHR Log Entry`.`qty`),
 			SUM((CASE 
 				WHEN (`tabHuman Resource Request`.`monthly_salary` != 0 ) THEN  
 					(`tabHuman Resource Request`.`monthly_salary`/30)
