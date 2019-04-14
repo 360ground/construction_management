@@ -80,18 +80,17 @@ def execute(filters=None):
 
 
 
-				(SELECT IFNULL(SUM( 
-				CASE 
-					WHEN (`tabHuman Resource Request`.`monthly_salary` != 0 ) THEN  
-						(`tabHuman Resource Request`.`monthly_salary`/30) * `tabHR Log Entry`.`qty`
-					ELSE 
-						`tabHuman Resource Request`.`daily_payment` * `tabHR Log Entry`.`qty`
-				END), 0) AS hr_cost
+				(SELECT IFNULL(SUM( (`tabHuman Resource Request`.`monthly_salary`* `tabHR Log Entry`.`qty`) ), 0) AS hr_cost
 				FROM `tabHR Log Entry`
 				INNER JOIN `tabHR Log` ON `tabHR Log Entry`.`parent` = `tabHR Log`.`name`
 				INNER JOIN `tabActivity Planning` ON `tabActivity Planning`.`name` = `tabHR Log Entry`.`activity`
 				INNER JOIN `tabHuman Resource Request` ON `tabHR Log Entry`.`role` = `tabHuman Resource Request`.`designation`
-				WHERE `tabHR Log`.`date` = report_date AND `tabHR Log`.`project` = IFNULL(%(project)s,  `tabHR Log`.`project` LIKE '')) +
+				WHERE  `tabHR Log`.`date` = report_date AND `tabHR Log`.`project` = IFNULL(%(project)s,  `tabHR Log`.`project` LIKE '')
+				And 
+				`tabHuman Resource Request`.`parent` = IFNULL(%(project)s,  `tabHuman Resource Request`.`parent` LIKE '')
+				AND `tabHuman Resource Request`.`parent` = `tabDaily Entry`.`project`
+				GROUP BY `tabHuman Resource Request`.`parent`,`tabHuman Resource Request`.`designation`
+				)+
 				
 				(SELECT IFNULL(SUM(
 					CASE
