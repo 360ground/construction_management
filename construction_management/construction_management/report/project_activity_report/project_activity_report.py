@@ -89,6 +89,7 @@ def execute(filters=None):
 				And 
 				`tabHuman Resource Request`.`parent` = IFNULL(%(project)s,  `tabHuman Resource Request`.`parent` LIKE '')
 				AND `tabHuman Resource Request`.`parent` = `tabDaily Entry`.`project`
+				AND `tabHR Log Entry`.`activity` = plan
 				GROUP BY `tabHuman Resource Request`.`parent`
 				)+
 				
@@ -199,6 +200,9 @@ def execute(filters=None):
 
 
 
+		print("=================")
+		print(data)
+		print("=================")
 		col = ["Date", "Planning", "Activity", "Unit", "Rate", "Planned Amount", "Planned Qty",  "Executed Qty", "Daily Load Avg", "Remaining Qty", "Income", "Expense"]
 		data = add_total_row(col, data)
 		return col, data;
