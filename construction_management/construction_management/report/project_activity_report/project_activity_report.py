@@ -80,7 +80,7 @@ def execute(filters=None):
 
 
 
-				(SELECT IFNULL(SUM( (`tabHuman Resource Request`.`monthly_salary`* `tabHR Log Entry`.`qty`) ), 0) AS hr_cost
+				(SELECT IFNULL((SELECT IFNULL(SUM( (`tabHuman Resource Request`.`monthly_salary`* `tabHR Log Entry`.`qty`) ), 0) AS hr_cost
 				FROM `tabHR Log Entry`
 				INNER JOIN `tabHR Log` ON `tabHR Log Entry`.`parent` = `tabHR Log`.`name`
 				INNER JOIN `tabActivity Planning` ON `tabActivity Planning`.`name` = `tabHR Log Entry`.`activity`
@@ -91,9 +91,9 @@ def execute(filters=None):
 				AND `tabHuman Resource Request`.`parent` = `tabDaily Entry`.`project`
 				AND `tabHR Log Entry`.`activity` = plan
 				GROUP BY `tabHuman Resource Request`.`parent`
-				)+
+				),0))+
 				
-				(SELECT IFNULL(SUM(
+				(SELECT IFNULL((SELECT IFNULL(SUM(
 					CASE
 				    	WHEN `tabEquipment Profile`.`owner` = "Own" THEN 
 				    		( (select rate From `tabEquipment Contract Table` where (`tabEquipment Contract Table`.`contract_status`="Active" And `tabEquipment Contract Table`.`plate`=`tabEquipment Profile`.`plate`)) 
@@ -111,10 +111,10 @@ def execute(filters=None):
 				
 				 `tabEquipment Log Entry Planned`.`activity_planning` = plan 
 				 AND 
-				 `tabEquipment Log`.`report_date` = report_date )
+				 `tabEquipment Log`.`report_date` = report_date ),0))
 				
 				+
-				(SELECT IFNULL(SUM(
+				(SELECT IFNULL((SELECT IFNULL(SUM(
 					CASE
 				    	WHEN `tabEquipment Profile`.`owner` = "Own" THEN 
 				    		( (select rate From `tabEquipment Contract Table` where (`tabEquipment Contract Table`.`contract_status`="Active" And `tabEquipment Contract Table`.`plate`=`tabEquipment Profile`.`plate`)) 
@@ -132,9 +132,9 @@ def execute(filters=None):
 				
 				 `tabEquipment Log Entry Unplanned`.`activity` = plan 
 				 AND 
-				 `tabEquipment Log`.`report_date` = report_date )
+				 `tabEquipment Log`.`report_date` = report_date ),0))
 				+
-				(SELECT IFNULL(SUM(
+				(SELECT IFNULL((SELECT IFNULL(SUM(
 					CASE
 				    	WHEN `tabEquipment Profile`.`owner` = "Own" THEN 
 				    		( (select rate From `tabEquipment Contract Table` where (`tabEquipment Contract Table`.`contract_status`="Active" And `tabEquipment Contract Table`.`plate`=`tabEquipment Profile`.`plate`)) 
@@ -152,10 +152,10 @@ def execute(filters=None):
 				
 				 `tabMachine Log Entry Unplanned`.`activity` = plan 
 				 AND 
-				 `tabEquipment Log`.`report_date` = report_date )
+				 `tabEquipment Log`.`report_date` = report_date ),0))
 				+
 			
-				(SELECT IFNULL(SUM(
+				(SELECT IFNULL((SELECT IFNULL(SUM(
 					CASE
 				    	WHEN `tabEquipment Profile`.`owner` = "Own" THEN 
 				    		( (select rate From `tabEquipment Contract Table` where (`tabEquipment Contract Table`.`contract_status`="Active" And `tabEquipment Contract Table`.`plate`=`tabEquipment Profile`.`plate`)) 
@@ -173,21 +173,21 @@ def execute(filters=None):
 				
 				 `tabMachine Log Entry Planned`.`activity_planning` = plan 
 				 AND 
-				 `tabEquipment Log`.`report_date` = report_date )
+				 `tabEquipment Log`.`report_date` = report_date ),0))
 +
-				(SELECT IFNULL(SUM(`tabMaterial Log Entry`.`qty` * `tabMaterial Log Entry`.`unit_price`), 0) AS material_cost
+				(SELECT IFNULL((SELECT IFNULL(SUM(`tabMaterial Log Entry`.`qty` * `tabMaterial Log Entry`.`unit_price`), 0) AS material_cost
 				FROM `tabMaterial Log Entry`
 				INNER JOIN `tabMaterial Log` ON `tabMaterial Log`.`name` = `tabMaterial Log Entry`.`parent`
 				WHERE `tabMaterial Log Entry`.`activity`= plan AND 
 				`tabMaterial Log`.`date`=  report_date AND 
-				`tabMaterial Log Entry`.`activity` = plan )
+				`tabMaterial Log Entry`.`activity` = plan ),0))
 				+
-				(SELECT IFNULL(SUM(`tabFuel Log Entry`.`qty` * `tabFuel Log Entry`.`unit_price`), 0) AS fuel_cost
+				(SELECT IFNULL((SELECT IFNULL(SUM(`tabFuel Log Entry`.`qty` * `tabFuel Log Entry`.`unit_price`), 0) AS fuel_cost
 				FROM `tabFuel Log Entry`
 				INNER JOIN `tabMaterial Log` ON `tabMaterial Log`.`name` = `tabFuel Log Entry`.`parent`
 				WHERE `tabFuel Log Entry`.`activity`= plan AND 
 				`tabMaterial Log`.`date`=  report_date AND 
-				`tabFuel Log Entry`.`activity` = plan )
+				`tabFuel Log Entry`.`activity` = plan ),0))
 				
 				
 
