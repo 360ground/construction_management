@@ -131,13 +131,7 @@ def get_data():
 					"is_query_report": True,
 					"label": _("HR Direct Cost Report")
 				},
-				{
-					"type": "report",
-					"name": "Project Financial Information",
-					"doctype": "Construction Project",
-					"is_query_report": True,
-					"label": _("Project Financial Information")
-				},
+
 
 			]
 		},
