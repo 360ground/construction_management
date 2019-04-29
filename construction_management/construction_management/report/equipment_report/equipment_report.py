@@ -48,6 +48,7 @@ def execute(filters=None):
  0 as idle_hr,
  ROUND((TIMESTAMPDIFF(minute,`tabEquipment Log Entry Planned`.`start_time`,`tabEquipment Log Entry Planned`.`end_time`))/60,2) as working_hr,
  0 as down_hr,
+ ROUND(`tabEquipment Log Entry Planned`.`productivity`,2)  as prod,
  ROUND(`cost`.`rate`* (
 	((TIMESTAMPDIFF(minute,`tabEquipment Log Entry Planned`.`start_time`,`tabEquipment Log Entry Planned`.`end_time`))/60) ),2)
 	  FROM
@@ -78,6 +79,7 @@ def execute(filters=None):
    0 as idle_hr,
    ROUND((TIMESTAMPDIFF(minute,`tabEquipment Log Entry Unplanned`.`start_time`,`tabEquipment Log Entry Unplanned`.`end_time`))/60,2) as working_hr,
    0 as down_hr,
+   ROUND(`tabEquipment Log Entry Unplanned`.`productivity`,2) as prod,
 	ROUND(`cost`.`rate`* (
 	((TIMESTAMPDIFF(minute,`tabEquipment Log Entry Unplanned`.`start_time`,`tabEquipment Log Entry Unplanned`.`end_time`))/60) ),2)
 	  FROM
@@ -107,6 +109,7 @@ def execute(filters=None):
 	0 as working_hr,
 	IF(  STRCMP(`tabEquipment Status Entry`.`status`,"Down") = 0,(
 	ROUND(TIMESTAMPDIFF(minute,`tabEquipment Status Entry`.`start_time`,`tabEquipment Status Entry`.`end_time`)/60,2)),0) as down_hr,
+	0  as prod,
 	`cost`.`rate`* ((IF(  STRCMP(`tabEquipment Status Entry`.`status`,"Payable Idle") = 0,(
 	TIMESTAMPDIFF(minute,`tabEquipment Status Entry`.`start_time`,`tabEquipment Status Entry`.`end_time`)/60),0))
 	)
@@ -141,6 +144,7 @@ def execute(filters=None):
  0 as idle_hr,
  ROUND((TIMESTAMPDIFF(minute,`tabMachine Log Entry Planned`.`start_time`,`tabMachine Log Entry Planned`.`end_time`))/60,2) as working_hr,
  0 as down_hr,
+ ROUND(`tabMachine Log Entry Planned`.`productivity`,2)  as prod ,
  ROUND(`cost`.`rate`* (
 	((TIMESTAMPDIFF(minute,`tabMachine Log Entry Planned`.`start_time`,`tabMachine Log Entry Planned`.`end_time`))/60) ),2)
 	  FROM
@@ -171,6 +175,7 @@ def execute(filters=None):
    0 as idle_hr,
    ROUND((TIMESTAMPDIFF(minute,`tabMachine Log Entry Unplanned`.`start_time`,`tabMachine Log Entry Unplanned`.`end_time`))/60,2) as working_hr,
    0 as down_hr,
+   ROUND(`tabMachine Log Entry Unplanned`.`productivity`,2) as prod,
 	ROUND(`cost`.`rate`* (
 	((TIMESTAMPDIFF(minute,`tabMachine Log Entry Unplanned`.`start_time`,`tabMachine Log Entry Unplanned`.`end_time`))/60) ),2)
 	  FROM
@@ -188,7 +193,7 @@ def execute(filters=None):
 
 	
 	 """,{"proj":proj, "act": activ, "eqp": equip, "start_date": start_date, "end_date": end_date }, as_list=1)
- col = ["Equipment","Project", "Plate",  "Date",   "Unit Rate", "Idle Hr", "Working Hr", "Down Hr", "Total Price" ]
+ col = ["Equipment","Project", "Plate",  "Date",   "Unit Rate", "Idle Hr", "Working Hr", "Down Hr","Productivity", "Total Price" ]
  data = add_total_row(col, data)
  return columns, data
 
@@ -203,6 +208,7 @@ def get_columns():
 	_("Idle Hr") + ":Data:70" ,
 	_("Working Hr") + ":Data:100" ,
 	_("Down Hr") + ":Data:80" ,
+	_("Productivity %") + ":Data:130" ,
 	_("Total Price") + ":Currency:130"
  ]
  return columns
