@@ -94,15 +94,12 @@ def execute(filters=None):
 				),0))+
 				
 				(SELECT IFNULL((SELECT IFNULL(SUM(
-					CASE
-				    	WHEN `tabEquipment Profile`.`owner` = "Own" THEN 
+					
+				    	
 				    		( (select rate From `tabEquipment Contract Table` where (`tabEquipment Contract Table`.`contract_status`="Active" And `tabEquipment Contract Table`.`plate`=`tabEquipment Profile`.`plate`)) 
 							 * HOUR(TIMEDIFF(`end_time`, `start_time`)))
-				    	ELSE 
-				    		((select rate From `tabEquipment Contract Table` where (`tabEquipment Contract Table`.`contract_status`="Active" And `tabEquipment Contract Table`.`plate` like "%%")) 
-							 *
-				    		HOUR(TIMEDIFF(`end_time`, `start_time`)))
-					END) , 0) AS equipment_cost
+				    	
+					) , 0) AS equipment_cost
 				FROM `tabEquipment Log`
 				LEFT JOIN `tabEquipment Profile` ON `tabEquipment Profile`.`name` = `tabEquipment Log`.`equipment`
 				LEFT JOIN `tabEquipment Cost Entry` ON `tabEquipment Profile`.`name` = `tabEquipment Cost Entry`.`parent`
@@ -115,15 +112,12 @@ def execute(filters=None):
 				
 				+
 				(SELECT IFNULL((SELECT IFNULL(SUM(
-					CASE
-				    	WHEN `tabEquipment Profile`.`owner` = "Own" THEN 
+					
 				    		( (select rate From `tabEquipment Contract Table` where (`tabEquipment Contract Table`.`contract_status`="Active" And `tabEquipment Contract Table`.`plate`=`tabEquipment Profile`.`plate`)) 
 							 * HOUR(TIMEDIFF(`end_time`, `start_time`)))
-				    	ELSE 
-				    		((select rate From `tabEquipment Contract Table` where (`tabEquipment Contract Table`.`contract_status`="Active" And `tabEquipment Contract Table`.`plate` like "%%")) 
-							 *
-				    		HOUR(TIMEDIFF(`end_time`, `start_time`)))
-					END) , 0) AS equipment_cost
+				    	
+				    	
+					) , 0) AS equipment_cost
 				FROM `tabEquipment Log`
 				LEFT JOIN `tabEquipment Profile` ON `tabEquipment Profile`.`name` = `tabEquipment Log`.`equipment`
 				LEFT JOIN `tabEquipment Cost Entry` ON `tabEquipment Profile`.`name` = `tabEquipment Cost Entry`.`parent`
@@ -135,15 +129,13 @@ def execute(filters=None):
 				 `tabEquipment Log`.`report_date` = report_date ),0))
 				+
 				(SELECT IFNULL((SELECT IFNULL(SUM(
-					CASE
-				    	WHEN `tabEquipment Profile`.`owner` = "Own" THEN 
+					
+				    	 
 				    		( (select rate From `tabEquipment Contract Table` where (`tabEquipment Contract Table`.`contract_status`="Active" And `tabEquipment Contract Table`.`plate`=`tabEquipment Profile`.`plate`)) 
 							 * HOUR(TIMEDIFF(`end_time`, `start_time`)))
-				    	ELSE 
-				    		((select rate From `tabEquipment Contract Table` where (`tabEquipment Contract Table`.`contract_status`="Active" And `tabEquipment Contract Table`.`plate` like "%%")) 
-							 *
-				    		HOUR(TIMEDIFF(`end_time`, `start_time`)))
-					END) , 0) AS equipment_cost
+				    	 
+				    	
+					) , 0) AS equipment_cost
 				FROM `tabEquipment Log`
 				LEFT JOIN `tabEquipment Profile` ON `tabEquipment Profile`.`name` = `tabEquipment Log`.`equipment`
 				LEFT JOIN `tabEquipment Cost Entry` ON `tabEquipment Profile`.`name` = `tabEquipment Cost Entry`.`parent`
@@ -156,15 +148,12 @@ def execute(filters=None):
 				+
 			
 				(SELECT IFNULL((SELECT IFNULL(SUM(
-					CASE
-				    	WHEN `tabEquipment Profile`.`owner` = "Own" THEN 
+					
 				    		( (select rate From `tabEquipment Contract Table` where (`tabEquipment Contract Table`.`contract_status`="Active" And `tabEquipment Contract Table`.`plate`=`tabEquipment Profile`.`plate`)) 
 							 * HOUR(TIMEDIFF(`end_time`, `start_time`)))
-				    	ELSE 
-				    		((select rate From `tabEquipment Contract Table` where (`tabEquipment Contract Table`.`contract_status`="Active" And `tabEquipment Contract Table`.`plate` like "%%")) 
-							 *
-				    		HOUR(TIMEDIFF(`end_time`, `start_time`)))
-					END) , 0) AS equipment_cost
+				    	 
+				    	
+					) , 0) AS equipment_cost
 				FROM `tabEquipment Log`
 				LEFT JOIN `tabEquipment Profile` ON `tabEquipment Profile`.`name` = `tabEquipment Log`.`equipment`
 				LEFT JOIN `tabEquipment Cost Entry` ON `tabEquipment Profile`.`name` = `tabEquipment Cost Entry`.`parent`
