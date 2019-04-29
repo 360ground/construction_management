@@ -50,7 +50,7 @@ def execute(filters=None):
 				(SELECT IFNULL((SELECT IFNULL(SUM(
 					
 				    		( (select rate From `tabEquipment Contract Table` where (`tabEquipment Contract Table`.`contract_status`="Active" And `tabEquipment Contract Table`.`plate`=`tabEquipment Profile`.`plate`)) 
-							 * (MINUTE(TIMEDIFF(`end_time`, `start_time`))/60))
+							 * (HOUR(TIMEDIFF(`end_time`, `start_time`)) + (MINUTE(TIMEDIFF(`end_time`, `start_time`)))/100 ))
 				    	 
 				    		) , 0) AS equipment_cost
 				FROM `tabEquipment Log`
@@ -66,7 +66,7 @@ def execute(filters=None):
 				(SELECT IFNULL((SELECT IFNULL(SUM(
 					
 				    		( (select rate From `tabEquipment Contract Table` where (`tabEquipment Contract Table`.`contract_status`="Active" And `tabEquipment Contract Table`.`plate`=`tabEquipment Profile`.`plate`)) 
-							 * (MINUTE(TIMEDIFF(`end_time`, `start_time`))/60))
+							 * (HOUR(TIMEDIFF(`end_time`, `start_time`)) + (MINUTE(TIMEDIFF(`end_time`, `start_time`)))/100 ))
 				    	) , 0) AS equipment_cost
 				FROM `tabEquipment Log`
 				LEFT JOIN `tabEquipment Profile` ON `tabEquipment Profile`.`name` = `tabEquipment Log`.`equipment`
@@ -80,7 +80,7 @@ def execute(filters=None):
 				(SELECT IFNULL((SELECT IFNULL(SUM(
 					
 				    		( (select rate From `tabEquipment Contract Table` where (`tabEquipment Contract Table`.`contract_status`="Active" And `tabEquipment Contract Table`.`plate`=`tabEquipment Profile`.`plate`)) 
-							 * (MINUTE(TIMEDIFF(`end_time`, `start_time`))/60))
+							 * (HOUR(TIMEDIFF(`end_time`, `start_time`)) + (MINUTE(TIMEDIFF(`end_time`, `start_time`)))/100 ))
 				    	) , 0) AS equipment_cost
 				FROM `tabEquipment Log`
 				LEFT JOIN `tabEquipment Profile` ON `tabEquipment Profile`.`name` = `tabEquipment Log`.`equipment`
@@ -95,7 +95,7 @@ def execute(filters=None):
 				(SELECT IFNULL((SELECT IFNULL(SUM(
 					
 				    		( (select rate From `tabEquipment Contract Table` where (`tabEquipment Contract Table`.`contract_status`="Active" And `tabEquipment Contract Table`.`plate`=`tabEquipment Profile`.`plate`)) 
-							 * (MINUTE(TIMEDIFF(`end_time`, `start_time`))/60))
+							 * (HOUR(TIMEDIFF(`end_time`, `start_time`)) + (MINUTE(TIMEDIFF(`end_time`, `start_time`)))/100 ))
 				    	) , 0) AS equipment_cost
 				FROM `tabEquipment Log`
 				LEFT JOIN `tabEquipment Profile` ON `tabEquipment Profile`.`name` = `tabEquipment Log`.`equipment`
@@ -139,7 +139,7 @@ def execute(filters=None):
 				(SELECT IFNULL((SELECT IFNULL(SUM(
 					
 				    		( (select rate From `tabEquipment Contract Table` where (`tabEquipment Contract Table`.`contract_status`="Active" And `tabEquipment Contract Table`.`plate`=`tabEquipment Profile`.`plate`)) 
-							 * (MINUTE(TIMEDIFF(`end_time`, `start_time`))/60))
+							 * (HOUR(TIMEDIFF(`end_time`, `start_time`)) + (MINUTE(TIMEDIFF(`end_time`, `start_time`)))/100 ))
 				    	) , 0) AS equipment_cost
 				FROM `tabEquipment Log`
 				LEFT JOIN `tabEquipment Profile` ON `tabEquipment Profile`.`name` = `tabEquipment Log`.`equipment`
@@ -154,7 +154,7 @@ def execute(filters=None):
 				(SELECT IFNULL((SELECT IFNULL(SUM(
 					
 				    		( (select rate From `tabEquipment Contract Table` where (`tabEquipment Contract Table`.`contract_status`="Active" And `tabEquipment Contract Table`.`plate`=`tabEquipment Profile`.`plate`)) 
-							 * (MINUTE(TIMEDIFF(`end_time`, `start_time`))/60))
+							 * (HOUR(TIMEDIFF(`end_time`, `start_time`)) + (MINUTE(TIMEDIFF(`end_time`, `start_time`)))/100 ))
 				    	) , 0) AS equipment_cost
 				FROM `tabEquipment Log`
 				LEFT JOIN `tabEquipment Profile` ON `tabEquipment Profile`.`name` = `tabEquipment Log`.`equipment`
@@ -168,7 +168,7 @@ def execute(filters=None):
 				(SELECT IFNULL((SELECT IFNULL(SUM(
 					
 				    		( (select rate From `tabEquipment Contract Table` where (`tabEquipment Contract Table`.`contract_status`="Active" And `tabEquipment Contract Table`.`plate`=`tabEquipment Profile`.`plate`)) 
-							 * (MINUTE(TIMEDIFF(`end_time`, `start_time`))/60))
+							 * (HOUR(TIMEDIFF(`end_time`, `start_time`)) + (MINUTE(TIMEDIFF(`end_time`, `start_time`)))/100 ))
 				    	) , 0) AS equipment_cost
 				FROM `tabEquipment Log`
 				LEFT JOIN `tabEquipment Profile` ON `tabEquipment Profile`.`name` = `tabEquipment Log`.`equipment`
@@ -183,7 +183,7 @@ def execute(filters=None):
 				(SELECT IFNULL((SELECT IFNULL(SUM(
 					
 				    		( (select rate From `tabEquipment Contract Table` where (`tabEquipment Contract Table`.`contract_status`="Active" And `tabEquipment Contract Table`.`plate`=`tabEquipment Profile`.`plate`)) 
-							 * (MINUTE(TIMEDIFF(`end_time`, `start_time`))/60))
+							 * (HOUR(TIMEDIFF(`end_time`, `start_time`)) + (MINUTE(TIMEDIFF(`end_time`, `start_time`)))/100 ))
 				    	) , 0) AS equipment_cost
 				FROM `tabEquipment Log`
 				LEFT JOIN `tabEquipment Profile` ON `tabEquipment Profile`.`name` = `tabEquipment Log`.`equipment`
@@ -230,7 +230,7 @@ def execute(filters=None):
 				(SELECT IFNULL((SELECT IFNULL(SUM(
 					
 				    		( (select rate From `tabEquipment Contract Table` where (`tabEquipment Contract Table`.`contract_status`="Active" And `tabEquipment Contract Table`.`plate`=`tabEquipment Profile`.`plate`)) 
-							 * (MINUTE(TIMEDIFF(`end_time`, `start_time`))/60))
+							 * (HOUR(TIMEDIFF(`end_time`, `start_time`)) + (MINUTE(TIMEDIFF(`end_time`, `start_time`)))/100 ))
 				    	) , 0) AS equipment_cost
 				FROM `tabEquipment Log`
 				LEFT JOIN `tabEquipment Profile` ON `tabEquipment Profile`.`name` = `tabEquipment Log`.`equipment`
@@ -245,7 +245,7 @@ def execute(filters=None):
 				(SELECT IFNULL((SELECT IFNULL(SUM(
 					
 				    		( (select rate From `tabEquipment Contract Table` where (`tabEquipment Contract Table`.`contract_status`="Active" And `tabEquipment Contract Table`.`plate`=`tabEquipment Profile`.`plate`)) 
-							 * (MINUTE(TIMEDIFF(`end_time`, `start_time`))/60))
+							 * (HOUR(TIMEDIFF(`end_time`, `start_time`)) + (MINUTE(TIMEDIFF(`end_time`, `start_time`)))/100 ))
 				    	) , 0) AS equipment_cost
 				FROM `tabEquipment Log`
 				LEFT JOIN `tabEquipment Profile` ON `tabEquipment Profile`.`name` = `tabEquipment Log`.`equipment`
@@ -259,7 +259,7 @@ def execute(filters=None):
 				(SELECT IFNULL((SELECT IFNULL(SUM(
 					
 				    		( (select rate From `tabEquipment Contract Table` where (`tabEquipment Contract Table`.`contract_status`="Active" And `tabEquipment Contract Table`.`plate`=`tabEquipment Profile`.`plate`)) 
-							 * (MINUTE(TIMEDIFF(`end_time`, `start_time`))/60))
+							 * (HOUR(TIMEDIFF(`end_time`, `start_time`)) + (MINUTE(TIMEDIFF(`end_time`, `start_time`)))/100 ))
 				    ) , 0) AS equipment_cost
 				FROM `tabEquipment Log`
 				LEFT JOIN `tabEquipment Profile` ON `tabEquipment Profile`.`name` = `tabEquipment Log`.`equipment`
@@ -274,7 +274,7 @@ def execute(filters=None):
 				(SELECT IFNULL((SELECT IFNULL(SUM(
 					
 				    		( (select rate From `tabEquipment Contract Table` where (`tabEquipment Contract Table`.`contract_status`="Active" And `tabEquipment Contract Table`.`plate`=`tabEquipment Profile`.`plate`)) 
-							 * (MINUTE(TIMEDIFF(`end_time`, `start_time`))/60))
+							 * (HOUR(TIMEDIFF(`end_time`, `start_time`)) + (MINUTE(TIMEDIFF(`end_time`, `start_time`)))/100 ))
 				    	) , 0) AS equipment_cost
 				FROM `tabEquipment Log`
 				LEFT JOIN `tabEquipment Profile` ON `tabEquipment Profile`.`name` = `tabEquipment Log`.`equipment`
@@ -318,7 +318,7 @@ def execute(filters=None):
 				(SELECT IFNULL((SELECT IFNULL(SUM(
 					
 				    		( (select rate From `tabEquipment Contract Table` where (`tabEquipment Contract Table`.`contract_status`="Active" And `tabEquipment Contract Table`.`plate`=`tabEquipment Profile`.`plate`)) 
-							 * (MINUTE(TIMEDIFF(`end_time`, `start_time`))/60))
+							 * (HOUR(TIMEDIFF(`end_time`, `start_time`)) + (MINUTE(TIMEDIFF(`end_time`, `start_time`)))/100 ))
 				    	) , 0) AS equipment_cost
 				FROM `tabEquipment Log`
 				LEFT JOIN `tabEquipment Profile` ON `tabEquipment Profile`.`name` = `tabEquipment Log`.`equipment`
@@ -333,7 +333,7 @@ def execute(filters=None):
 				(SELECT IFNULL((SELECT IFNULL(SUM(
 					
 				    		( (select rate From `tabEquipment Contract Table` where (`tabEquipment Contract Table`.`contract_status`="Active" And `tabEquipment Contract Table`.`plate`=`tabEquipment Profile`.`plate`)) 
-							 * (MINUTE(TIMEDIFF(`end_time`, `start_time`))/60))
+							 * (HOUR(TIMEDIFF(`end_time`, `start_time`)) + (MINUTE(TIMEDIFF(`end_time`, `start_time`)))/100 ))
 				    	) , 0) AS equipment_cost
 				FROM `tabEquipment Log`
 				LEFT JOIN `tabEquipment Profile` ON `tabEquipment Profile`.`name` = `tabEquipment Log`.`equipment`
@@ -347,7 +347,7 @@ def execute(filters=None):
 				(SELECT IFNULL((SELECT IFNULL(SUM(
 					
 				    		( (select rate From `tabEquipment Contract Table` where (`tabEquipment Contract Table`.`contract_status`="Active" And `tabEquipment Contract Table`.`plate`=`tabEquipment Profile`.`plate`)) 
-							 * (MINUTE(TIMEDIFF(`end_time`, `start_time`))/60))
+							 * (HOUR(TIMEDIFF(`end_time`, `start_time`)) + (MINUTE(TIMEDIFF(`end_time`, `start_time`)))/100 ))
 				    	) , 0) AS equipment_cost
 				FROM `tabEquipment Log`
 				LEFT JOIN `tabEquipment Profile` ON `tabEquipment Profile`.`name` = `tabEquipment Log`.`equipment`
@@ -362,7 +362,7 @@ def execute(filters=None):
 				(SELECT IFNULL((SELECT IFNULL(SUM(
 					
 				    		( (select rate From `tabEquipment Contract Table` where (`tabEquipment Contract Table`.`contract_status`="Active" And `tabEquipment Contract Table`.`plate`=`tabEquipment Profile`.`plate`)) 
-							 * (MINUTE(TIMEDIFF(`end_time`, `start_time`))/60))
+							 * (HOUR(TIMEDIFF(`end_time`, `start_time`)) + (MINUTE(TIMEDIFF(`end_time`, `start_time`)))/100 ))
 				    	) , 0) AS equipment_cost
 				FROM `tabEquipment Log`
 				LEFT JOIN `tabEquipment Profile` ON `tabEquipment Profile`.`name` = `tabEquipment Log`.`equipment`
