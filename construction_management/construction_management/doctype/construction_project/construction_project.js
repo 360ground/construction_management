@@ -4,11 +4,25 @@
 frappe.ui.form.on('Construction Project', {
 	refresh: function(frm) {
 
-    fetch_activity_planning(frm);
+    //fetch_activity_planning(frm);
+        var contract_duration = frm.doc.contract_duration;
+        var expected_end_date = frm.doc.expected_end_date;
+        var start = new Date().getTime();
+        var end =  new Date(expected_end_date.replace( /(\d{2})-(\d{2})-(\d{4})/, "$2/$1/$3"));
+        var time_diff = Math.abs(end.getTime() - start);
+        var time_diff_days = Math.ceil(time_diff / (1000 * 3600 * 24))
+        var prog = ((contract_duration-time_diff_days)*100)/contract_duration
+        frm.set_value('percent_completed',  prog);
+
+
 
 
 	}
 });
+
+function calculateprogress(){
+
+}
 
 /*frappe.ui.form.on('Construction Project', {
 	contract_amount: function(frm) {
@@ -122,7 +136,7 @@ frappe.ui.form.on("Human Resource Request", "daily_payment", function(frm,cdt,cd
     }
 });
 
-function fetch_activity_planning(frm) {
+/*function fetch_activity_planning(frm) {
 	//get all equipment movement
 
 	frappe.call({
@@ -162,4 +176,4 @@ function fetch_activity_planning(frm) {
 		
 		}
 	});
-}
+}*/
