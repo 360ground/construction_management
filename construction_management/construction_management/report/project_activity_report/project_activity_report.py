@@ -63,8 +63,12 @@ def execute(filters=None):
 			INNER JOIN `tabActivity Planning` ON `tabManpower Activity Planning`.`parent` = `tabActivity Planning`.`name`
 			INNER JOIN `tabActivity Entry` ON `tabActivity Entry`.`activity` = `tabActivity Planning`.`name`
 			INNER JOIN `tabDaily Entry` ON `tabActivity Entry`.`parent` = `tabDaily Entry`.`name`
-			WHERE `tabDaily Entry`.`date` = report_date AND `tabDaily Entry`.`project` = %(project)s)
-
+			WHERE `tabDaily Entry`.`date` = report_date AND `tabDaily Entry`.`project` = %(project)s),
+			
+			'0',
+			'0',
+			'0',
+			'0'	
 
 		FROM `tabDaily Entry` 
 		INNER JOIN `tabActivity Entry` ON `tabActivity Entry`.`parent` = `tabDaily Entry`.`name`
@@ -75,5 +79,5 @@ def execute(filters=None):
 
 
 
-	col = ["Date", "Planning", "Activity", "Unit", "Rate", "Contract Amt", "Contract Qty", "Planned Amt", "Done Qty", "Daily Load Avg", "Daily Load", "Remaining Qty", "Income", "Expense"]
+	col = ["Date", "Planning", "Activity", "Unit", "Rate", "Contract Amt", "Contract Qty", "Planned Amt", "Done Qty", "Daily Load Avg", "Daily Load", "Remaining Qty", "Income", "Expense", "Planned time & cost", "Current time & cost", "Expected(Remaining) time & cost", "Efficency rating"]
 	return col, data
