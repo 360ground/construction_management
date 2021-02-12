@@ -173,11 +173,13 @@
    "label": "Fuel type"
   },
   {
+   "depends_on": "eval:doc.fuel_type==\"Electricity\"",
    "fieldname": "colour",
    "fieldtype": "Data",
    "label": "Colour"
   },
   {
+   "depends_on": "eval:doc.fuel_type==\"Electricity\"",
    "fieldname": "fuel_uom",
    "fieldtype": "Data",
    "label": "Fuel UOM"
@@ -214,7 +216,7 @@
   }
  ],
  "links": [],
- "modified": "2021-02-10 19:28:22.897667",
+ "modified": "2021-02-11 21:39:20.307048",
  "modified_by": "Administrator",
  "module": "Construction Management",
  "name": "Equipment",
