@@ -134,10 +134,10 @@ function table_fetch_movement(frm) {
 	});
 }
 
-driver_project = [];
+var driver_project = [];
 
 function table_fetch_maintenanace(frm) {
-
+	
 	//get all maintenanace module
 	frappe.call({
 		method: 'frappe.client.get_list',
