@@ -114,9 +114,8 @@
   },
   {
    "fieldname": "color",
-   "fieldtype": "Select",
+   "fieldtype": "Color",
    "label": "Color",
-   "options": "Red\nBlack\nBlue\nGreen\nOrange",
    "reqd": 1
   },
   {
@@ -409,7 +408,7 @@
  ],
  "is_submittable": 1,
  "links": [],
- "modified": "2021-02-15 20:35:16.555032",
+ "modified": "2021-02-15 22:32:03.373301",
  "modified_by": "Administrator",
  "module": "Construction Management",
  "name": "Equipment Profile",
