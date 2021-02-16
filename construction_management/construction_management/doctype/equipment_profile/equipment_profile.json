@@ -110,7 +110,6 @@
    "in_list_view": 1,
    "label": "Plate",
    "reqd": 1,
-   "search_index": 1,
    "unique": 1
   },
   {
@@ -410,7 +409,7 @@
  ],
  "is_submittable": 1,
  "links": [],
- "modified": "2021-02-14 23:19:44.504787",
+ "modified": "2021-02-15 20:35:16.555032",
  "modified_by": "Administrator",
  "module": "Construction Management",
  "name": "Equipment Profile",
@@ -429,7 +428,6 @@
    "write": 1
   }
  ],
- "quick_entry": 1,
  "search_fields": "model",
  "sort_field": "modified",
  "sort_order": "DESC",
