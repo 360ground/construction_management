@@ -106,9 +106,10 @@
   },
   {
    "fieldname": "plate",
-   "fieldtype": "Data",
+   "fieldtype": "Link",
    "in_list_view": 1,
    "label": "Plate",
+   "options": "Plate Number",
    "reqd": 1,
    "unique": 1
   },
@@ -408,7 +409,7 @@
  ],
  "is_submittable": 1,
  "links": [],
- "modified": "2021-02-15 22:32:03.373301",
+ "modified": "2021-02-16 10:36:45.725578",
  "modified_by": "Administrator",
  "module": "Construction Management",
  "name": "Equipment Profile",
