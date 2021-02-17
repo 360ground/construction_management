@@ -13,6 +13,7 @@
   "standard_fuel_consumption",
   "column_break_5",
   "photo",
+  "image_view",
   "maker",
   "section_break_7",
   "transmission",
@@ -171,11 +172,18 @@
    "options": "Model",
    "print_hide": 1,
    "read_only": 1
+  },
+  {
+   "fieldname": "image_view",
+   "fieldtype": "Image",
+   "options": "photo",
+   "read_only": 1,
+   "width": "300px"
   }
  ],
  "is_submittable": 1,
  "links": [],
- "modified": "2021-02-15 20:52:50.331891",
+ "modified": "2021-02-16 20:46:28.656973",
  "modified_by": "Administrator",
  "module": "Construction Management",
  "name": "Model",
