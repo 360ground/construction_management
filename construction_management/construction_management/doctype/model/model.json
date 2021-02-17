@@ -103,8 +103,7 @@
    "fieldname": "tyres",
    "fieldtype": "Link",
    "label": "Tyres",
-   "options": "Tyres",
-   "reqd": 1
+   "options": "Tyres"
   },
   {
    "fieldname": "undercarriage",
@@ -177,12 +176,13 @@
    "fieldname": "image_view",
    "fieldtype": "Image",
    "options": "photo",
-   "read_only": 1
+   "read_only": 1,
+   "width": "300px"
   }
  ],
  "is_submittable": 1,
  "links": [],
- "modified": "2021-02-16 20:46:28.656973",
+ "modified": "2021-02-17 09:19:00.887078",
  "modified_by": "Administrator",
  "module": "Construction Management",
  "name": "Model",
