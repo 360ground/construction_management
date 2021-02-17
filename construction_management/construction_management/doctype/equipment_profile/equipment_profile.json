@@ -16,6 +16,7 @@
   "owner",
   "column_break_5",
   "photo",
+  "image_view",
   "section_break_10",
   "equipment_type",
   "fuel_tank",
@@ -405,11 +406,18 @@
    "options": "Equipment Profile",
    "print_hide": 1,
    "read_only": 1
+  },
+  {
+   "fieldname": "image_view",
+   "fieldtype": "Image",
+   "options": "photo",
+   "read_only": 1,
+   "width": "300px"
   }
  ],
  "is_submittable": 1,
  "links": [],
- "modified": "2021-02-16 10:36:45.725578",
+ "modified": "2021-02-16 20:42:42.880692",
  "modified_by": "Administrator",
  "module": "Construction Management",
  "name": "Equipment Profile",
