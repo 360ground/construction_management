@@ -386,7 +386,7 @@
  "issingle": 0, 
  "istable": 0, 
  "max_attachments": 0, 
- "modified": "2018-02-27 15:15:57.612028", 
+ "modified": "2018-08-17 14:53:39.436998", 
  "modified_by": "Administrator", 
  "module": "Construction Management", 
  "name": "Sparepart Request", 
@@ -420,7 +420,7 @@
  "show_name_in_global_search": 0, 
  "sort_field": "modified", 
  "sort_order": "DESC", 
- "title_field": "plate", 
+ "title_field": "", 
  "track_changes": 1, 
  "track_seen": 0
 }
