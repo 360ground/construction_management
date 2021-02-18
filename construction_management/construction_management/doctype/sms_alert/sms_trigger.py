@@ -11,7 +11,6 @@ from frappe.utils import flt, cint, get_html_format
 from frappe.translate import send_translations
 import frappe.desk.reportview
 from frappe.permissions import get_role_permissions
-
 data = []
 customerid = ""
 apikey = ""
@@ -37,8 +36,11 @@ class sms_tobesent:
         self.recipents.append(recipent)
 
 
+mesage_quee = []
+
+
 def check_for_subscription(doc, method):
-    mesage_quee = []
+    global mesage_quee
     doc_name = doc.doctype
     data = frappe.db.sql("""
         select  
@@ -103,7 +105,6 @@ def check_for_subscription(doc, method):
                 #print("\n\n\nin for\n\n\n ",que.message)
                 #frappe.msgprint("Message sent to "+" Message : ")
 
-            global mesage_quee
             # print("\n\n###################\n\n")
             # print("Size of MESSAGE QUEE BD ",len(mesage_quee))
             # print("\n\n###################\n\n")
