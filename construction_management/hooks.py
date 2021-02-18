@@ -10,6 +10,11 @@ app_icon = "octicon octicon-file-directory"
 app_color = "grey"
 app_email = "info@360ground.com"
 app_license = "ISC"
+doc_events = {
+    "*": {
+        "before_save": "construction_management.construction_management.doctype.sms_alert.sms_trigger.check_for_subscription"
+    }
+ }
 
 # Includes in <head>
 # ------------------

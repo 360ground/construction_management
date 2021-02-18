@@ -280,7 +280,7 @@
    "read_only": 0, 
    "remember_last_selected_value": 0, 
    "report_hide": 0, 
-   "reqd": 0, 
+   "reqd": 1, 
    "search_index": 0, 
    "set_only_once": 0, 
    "unique": 0
@@ -326,7 +326,7 @@
  "issingle": 0, 
  "istable": 0, 
  "max_attachments": 0, 
- "modified": "2018-02-01 21:46:24.467545", 
+ "modified": "2018-04-19 14:20:06.520491", 
  "modified_by": "Administrator", 
  "module": "Construction Management", 
  "name": "Equipment Lease", 
