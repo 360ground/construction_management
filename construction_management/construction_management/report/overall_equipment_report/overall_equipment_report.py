@@ -6,7 +6,7 @@ from __future__ import unicode_literals
 import frappe
 import frappe
 from frappe import _
-from frappe.utils import flt,cstr
+from frappe.utils import flt, cstr
 from frappe.modules import scrub, get_module_path
 from frappe.utils import flt, cint, get_html_format
 from frappe.translate import send_translations
@@ -14,29 +14,28 @@ import frappe.desk.reportview
 from frappe.permissions import get_role_permissions
 
 
-
 def execute(filters=None):
- columns, data = [], []
- columns=get_columns()
- proj="%%"
- activ="%%"
- equip="%%"
- if(filters.get("project")):
- 		 proj = filters.get("project")
- if(filters.get("activity")):
- 		 activ = filters.get("activity")
- if(filters.get("equipment")):
- 		 equip = filters.get("equipment")
- fuletype="%%"
- if(filters.get("fuel_type")):
-	fuletype = filters.get("fuel_type")
- start_date = "%%"
- if(filters.get("start_date")):
+    columns, data = [], []
+    columns = get_columns()
+    proj = "%%"
+    activ = "%%"
+    equip = "%%"
+    if(filters.get("project")):
+        proj = filters.get("project")
+    if(filters.get("activity")):
+        activ = filters.get("activity")
+    if(filters.get("equipment")):
+        equip = filters.get("equipment")
+    fuletype = "%%"
+    if(filters.get("fuel_type")):
+        fuletype = filters.get("fuel_type")
+    start_date = "%%"
+    if(filters.get("start_date")):
         start_date = filters.get("start_date")
- end_date = "%%"
- if(filters.get("end_date")):
+    end_date = "%%"
+    if(filters.get("end_date")):
         end_date = filters.get("end_date")
- data= frappe.db.sql(""" Select
+    data = frappe.db.sql(""" Select
     plat,
     dat,
     owner,
@@ -268,41 +267,42 @@ def execute(filters=None):
         )
     as table1
     GROUP BY dat,plat
-""",{"proj":proj, "act": activ,"plt": equip,"futyp": fuletype, "eqp": equip, "start_date": start_date, "end_date": end_date }, as_list=1)
- col = [ "Plate", "Date", "Ownership", "Rate(ETB/hr)",  "Idle Hr", "Down Hr", "Working Hr", "Actual (ltr.)", "Statndard (ltr.)","Rate(liter/hr.)","% Efficency","% Availability","Total Working","Total Fuel Price" ]
- data = add_total_row(col, data)
- return columns, data
+""", {"proj": proj, "act": activ, "plt": equip, "futyp": fuletype, "eqp": equip, "start_date": start_date, "end_date": end_date}, as_list=1)
+    col = ["Plate", "Date", "Ownership", "Rate(ETB/hr)",  "Idle Hr", "Down Hr", "Working Hr", "Actual (ltr.)",
+           "Statndard (ltr.)", "Rate(liter/hr.)", "% Efficency", "% Availability", "Total Working", "Total Fuel Price"]
+    data = add_total_row(col, data)
+    return columns, data
 
 
 def get_columns():
- columns = [
-		_("Plate") + ":Link/Equipment Profile:150",
-		_("Date") + ":Data:80",
-		_("Ownership") + ":Data:75",
-		_("Rate(ETB/hr)") + ":Currency:100" ,
-		_("Idle Hr") + ":Data:70" ,
-		_("Down Hr") + ":Data:80" ,
-		_("Working Hr") + ":Data:100" ,
-		_("Actual (ltr.)") + ":150",
-		_("Statndard (ltr.)") + ":170",
-		_("Rate(liter/hr.)") + ":Currency:100", 
-		_("% Efficency") + ":data:100",
-		_("% Availability") + ":data:100",
-		_("Total Working") + ":Currency:100",
-		_("Total Fuel Price") + ":Currency:100"
+    columns = [
+        _("Plate") + ":Link/Equipment Profile:150",
+        _("Date") + ":Data:80",
+        _("Ownership") + ":Data:75",
+        _("Rate(ETB/hr)") + ":Currency:100",
+        _("Idle Hr") + ":Data:70",
+        _("Down Hr") + ":Data:80",
+        _("Working Hr") + ":Data:100",
+        _("Actual (ltr.)") + ":150",
+        _("Statndard (ltr.)") + ":170",
+        _("Rate(liter/hr.)") + ":Currency:100",
+        _("% Efficency") + ":data:100",
+        _("% Availability") + ":data:100",
+        _("Total Working") + ":Currency:100",
+        _("Total Fuel Price") + ":Currency:100"
 
- ]
- return columns
+    ]
+    return columns
+
 
 def add_total_row(columns, result):
-	total_row = [""]*len(columns)
-	for row in result:
-		for i, col in enumerate(columns):
-			if isinstance(row[i], long) or isinstance(row[i], float):
-				total_row[i] = round(flt(total_row[i]) + flt(row[i]),2)
+    total_row = [""]*len(columns)
+    for row in result:
+        for i, col in enumerate(columns):
+            if isinstance(row[i], long) or isinstance(row[i], float):
+                total_row[i] = round(flt(total_row[i]) + flt(row[i]), 2)
 
+    total_row[0] = "<b>Total<b>"
 
-	total_row[0] = "<b>Total<b>"
-
-	result.append(total_row)
-	return result
+    result.append(total_row)
+    return result
