@@ -5,37 +5,42 @@ import frappe
 from frappe import _
 
 from frappe.core.doctype.sms_settings.sms_settings import send_sms
-from frappe.utils import flt,cstr
+from frappe.utils import flt, cstr
 from frappe.modules import scrub, get_module_path
 from frappe.utils import flt, cint, get_html_format
 from frappe.translate import send_translations
 import frappe.desk.reportview
 from frappe.permissions import get_role_permissions
-data = []
-customerid=""
-apikey=""
-messagetype="MKT"
 
-#def send_telesign_sms(recipents,message):
-    #for r in recipents:
-        #response=messaging.message(r,message,messagetype)
-        #print(response)
+data = []
+customerid = ""
+apikey = ""
+messagetype = "MKT"
+
+# def send_telesign_sms(recipents,message):
+# for r in recipents:
+# response=messaging.message(r,message,messagetype)
+# print(response)
 
 
 class sms_tobesent:
-    name=""
-    message=""
-    recipents=[]
-    def __init__(self, name, message,recipent):
+    name = ""
+    message = ""
+    recipents = []
+
+    def __init__(self, name, message, recipent):
         self.name = name
         self.message = message
         self.recipents.append(recipent)
-    def add_recipent(self,recipent):
+
+    def add_recipent(self, recipent):
         self.recipents.append(recipent)
-mesage_quee=[]
+
+
 def check_for_subscription(doc, method):
-    doc_name=doc.doctype
-    data=frappe.db.sql("""
+    mesage_quee = []
+    doc_name = doc.doctype
+    data = frappe.db.sql("""
         select  
         `tabSMS Alert`.`name`,
         `tabSMS Alert`.`owner`,
@@ -48,45 +53,46 @@ def check_for_subscription(doc, method):
         from(`tabSMS Alert`
         inner join `tabSMS Recipient` ON `tabSMS Alert`.`name` = `tabSMS Recipient`.`parent`)
         where `tabSMS Alert`.`document_type` = %(doctype)s
-    """
-	  ,{"doctype":doc_name}, as_dict=1)
-    counter=0
+    """, {"doctype": doc_name}, as_dict=1)
+    counter = 0
 
     for r in data:
         if(frappe.safe_eval(r.condition, None, get_context(doc))):
-            if len(mesage_quee)==0:
-                #print()
-                tmpmsg=r.message
+            if len(mesage_quee) == 0:
+                # print()
+                tmpmsg = r.message
                 try:
-                    tmpmsg=frappe.safe_eval(r.message, None, get_context(doc))
-                except :
-                    tmpmsg=r.message
-                sms_tmp=sms_tobesent(r.name,tmpmsg ,r.phone_number)
+                    tmpmsg = frappe.safe_eval(
+                        r.message, None, get_context(doc))
+                except:
+                    tmpmsg = r.message
+                sms_tmp = sms_tobesent(r.name, tmpmsg, r.phone_number)
                 mesage_quee.append(sms_tmp)
-                del  sms_tmp
+                del sms_tmp
 
             else:
-                #print()
+                # print()
                 for msgs in mesage_quee:
                     if msgs.name == r.name:
                         msgs.add_recipent(r.phone_number)
                     else:
-                        tmpmsg=r.message
+                        tmpmsg = r.message
                         try:
-                            tmpmsg=frappe.safe_eval(r.message, None, get_context(doc))
-                        except :
-                            tmpmsg=r.message
-                        sms_tmp=sms_tobesent(r.name,tmpmsg,r.phone_number)
+                            tmpmsg = frappe.safe_eval(
+                                r.message, None, get_context(doc))
+                        except:
+                            tmpmsg = r.message
+                        sms_tmp = sms_tobesent(r.name, tmpmsg, r.phone_number)
                         mesage_quee.append(sms_tmp)
-                        del  sms_tmp
+                        del sms_tmp
         #print("\n\n\nsize of quee ",len(mesage_quee)," counter ",counter," tot len ",len(data),"\n\n\n")
         #frappe.msgprint("size of quee "+len(mesage_quee)+" counter "+counter, "Text Message Sent")
-        chk=counter+1
-        if (chk == len(data)) & (len(mesage_quee)>0) :
+        chk = counter+1
+        if (chk == len(data)) & (len(mesage_quee) > 0):
             #print("\n\n\n IN Condition \n\n")
-            incount=0
-            #tempsms=send_msg_obj(mesage_quee)
-            #tempsms.send_now()
+            incount = 0
+            # tempsms=send_msg_obj(mesage_quee)
+            # tempsms.send_now()
             #del tempsms
             for que in mesage_quee:
                 send_sms(que.recipents, cstr(que.message))
@@ -107,11 +113,11 @@ def check_for_subscription(doc, method):
             # print("size of MESSAGE QUEE AD ",len(mesage_quee))
             # print("\n\n###################\n\n")
             #     #send_sms1(que.recipents,que.message)
-                #send_telesign_sms(que.recipents,que.message)
-                #send_sms(que.recipents, cstr(que.message))
+            # send_telesign_sms(que.recipents,que.message)
+            #send_sms(que.recipents, cstr(que.message))
 
-        counter=counter+1
-    counter=0
+        counter = counter+1
+    counter = 0
 
 # class send_msg_obj:
 #     tmp_msg_quee=[]
@@ -122,9 +128,8 @@ def check_for_subscription(doc, method):
 #                 send_sms(que.recipents, cstr(que.message))
 #
 
+
 def get_context(doc):
-	return {"doc": doc, "frappe.utils": frappe.utils}
-#def send_sms1(phone_number,message):
+    return {"doc": doc, "frappe.utils": frappe.utils}
+# def send_sms1(phone_number,message):
     #frappe.msgprint("Message sent to "+''.join(phone_number)+" Message : \n"+message, "Text Message Sent")
-
-
