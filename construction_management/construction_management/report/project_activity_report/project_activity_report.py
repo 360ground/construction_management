@@ -163,7 +163,8 @@ def execute(filters=None):
 				
 				 `tabMachine Log Entry Planned`.`activity_planning` = plan 
 				 AND 
-				 `tabEquipment Log`.`report_date` = report_date ),0)) +
+				 `tabEquipment Log`.`report_date` = report_date ),0))
++
 				(SELECT IFNULL((SELECT IFNULL(SUM(`tabMaterial Log Entry`.`qty` * `tabMaterial Log Entry`.`unit_price`), 0) AS material_cost
 				FROM `tabMaterial Log Entry`
 				INNER JOIN `tabMaterial Log` ON `tabMaterial Log`.`name` = `tabMaterial Log Entry`.`parent`
@@ -450,7 +451,3 @@ def add_total_row(columns, result):
     # 		INNER JOIN `tabActivity Item` ON `tabActivity Item`.`name` = `tabActivity Planning`.`activity`
     # 		WHERE IF(ISNULL(%(start_date)s), `tabDaily Entry`.`date`  LIKE '', `tabDaily Entry`.`date` BETWEEN %(start_date)s AND %(end_date)s) AND `tabDaily Entry`.`project` = IFNULL(%(project)s,  `tabDaily Entry`.`project` LIKE '')
     #
-
-    # col = ["Date", "Planning", "Activity", "Unit", "Rate", "Contract Amt", "Contract Qty", "Planned Amt", "Done Qty", "Daily Load Avg", "Daily Load",
-    #        "Remaining Qty", "Income", "Expense", "Planned time & cost", "Current time & cost", "Expected(Remaining) time & cost", "Efficency rating"]
-    # return col, data
