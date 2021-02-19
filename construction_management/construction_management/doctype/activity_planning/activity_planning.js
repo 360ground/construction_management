@@ -23,6 +23,29 @@ frappe.ui.form.on("Activity Planning", {
       refresh_field("daily_load");
     }
   },
+  activity: function (frm) {
+    console.log("Value Changed for Activity Field LOL YaY");
+    console.log(frm.doc.activity);
+    frappe.call({
+      method: "frappe.client.get_list",
+      args: {
+        doctype: "Activity Item",
+        fields: ["unit", "unit_rate"],
+        filters: {
+          name: frm.doc.activity,
+        },
+      },
+      callback: function (data) {
+        if (data) {
+          data = data.message[0];
+          if (data) {
+            frm.set_value("unit", data.unit);
+            frm.set_value("unit_rate", data.unit_rate);
+          }
+        }
+      },
+    });
+  },
 });
 
 frappe.ui.form.on("Activity Planning", {
