@@ -3,7 +3,6 @@
 
 frappe.ui.form.on("Activity Planning", {
   refresh: function (frm) {
-    console.log("Load the things here ");
     table_fetch_activities(frm);
     fetch_contract_value(frm);
   },
@@ -24,8 +23,6 @@ frappe.ui.form.on("Activity Planning", {
     }
   },
   activity: function (frm) {
-    console.log("Value Changed for Activity Field LOL YaY");
-    console.log(frm.doc.activity);
     frappe.call({
       method: "frappe.client.get_list",
       args: {
@@ -91,7 +88,6 @@ frappe.ui.form.on(
         },
       },
       callback: function (data) {
-        //console.log(data.message[0].equipment_profile)
         frappe.model.set_value(
           d.doctype,
           d.name,
@@ -105,7 +101,6 @@ frappe.ui.form.on(
 
 frappe.ui.form.on("Activity Planning", {
   unit_rate: function (frm) {
-    console.log("we are here.....");
     var unit_rate = frm.doc.unit_rate;
     var contract_quantity = frm.doc.contract_quantity;
 
@@ -123,7 +118,6 @@ frappe.ui.form.on("Activity Planning", {
 var total_act = 0;
 
 function table_fetch_activities(frm) {
-  console.log("lets fetch some sheet");
   frappe.call({
     method: "frappe.client.get_list",
     args: {
@@ -136,8 +130,6 @@ function table_fetch_activities(frm) {
       limit_page_length: 5,
     },
     callback: function (res) {
-      console.log("oh come on this is sheet...");
-      console.log(res);
       total_act = 0;
       $.each(res.message, function (i, d) {
         total_act += res.message[i].amout;
@@ -149,13 +141,6 @@ function table_fetch_activities(frm) {
           ? 1
           : cur_frm.doc.contract_quantity) * 100;
       total_act = total_act * cur_frm.doc.working_unit_rate;
-
-      console.log("---------------------------");
-      console.log("total_act: ", total_act);
-      console.log("contract_quality: ", cur_frm.doc.contract_quantity);
-      console.log("working unit rate", cur_frm.doc.working_unit_rate);
-      console.log("activity progress", activity_progress);
-      console.log("---------------------------");
 
       frm.set_value("actual_price", total_act);
       refresh_field("actual_price");
@@ -174,7 +159,6 @@ function table_fetch_activities(frm) {
       actual_income = rate_variation * ta;
       income_variance = estimated_income - actual_income;
       if (income_variance < 0) {
-        console.log("The project is at risk");
         actual_income = 0;
       }
       var variance = 0;
@@ -243,11 +227,8 @@ function fetch_contract_value(frm) {
       fieldname: [],
     },
     callback: function (data) {
-      console.log("contract_amount: ", cur_frm.doc.contract_amount);
-      console.log("data: ", data);
       var weight =
         (cur_frm.doc.contract_amount / data.message[0].contract_amount) * 100;
-      console.log("Set Activity Weight: ", weight);
       frm.set_value("activity_weight", weight);
       refresh_field("activity_weight");
     },
