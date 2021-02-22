@@ -40,7 +40,8 @@
   "last_carbon_check",
   "doors",
   "maintenance_and_accident_history",
-  "equipment_expense_options"
+  "equipment_expense_options",
+  "amended_from"
  ],
  "fields": [
   {
@@ -213,10 +214,20 @@
    "fieldtype": "Select",
    "label": "Equipment Expense Options",
    "options": "Hr\nKm"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Equipment",
+   "print_hide": 1,
+   "read_only": 1
   }
  ],
+ "is_submittable": 1,
  "links": [],
- "modified": "2021-02-11 21:39:20.307048",
+ "modified": "2021-02-22 15:09:15.974155",
  "modified_by": "Administrator",
  "module": "Construction Management",
  "name": "Equipment",

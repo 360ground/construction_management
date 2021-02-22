@@ -14,7 +14,8 @@
   "description_section",
   "description",
   "group",
-  "activity_group"
+  "activity_group",
+  "amended_from"
  ],
  "fields": [
   {
@@ -74,10 +75,20 @@
    "fieldtype": "Link",
    "label": "Activity Group",
    "options": "Activity Item Group"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Activity Item",
+   "print_hide": 1,
+   "read_only": 1
   }
  ],
+ "is_submittable": 1,
  "links": [],
- "modified": "2021-02-22 14:35:07.351260",
+ "modified": "2021-02-22 15:00:08.600801",
  "modified_by": "Administrator",
  "module": "Construction Management",
  "name": "Activity Item",
