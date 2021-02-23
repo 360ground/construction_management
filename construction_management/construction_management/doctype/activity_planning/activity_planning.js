@@ -6,6 +6,30 @@ frappe.ui.form.on("Activity Planning", {
     table_fetch_activities(frm);
     fetch_contract_value(frm);
   },
+  activity: function (frm) {
+    console.log("Value Changed for Activity Field LOL YaY");
+    console.log(frm.doc.activity);
+    frappe.call({
+      method: "frappe.client.get_list",
+      args: {
+        doctype: "Activity Item",
+        fields: ["unit", "unit_rate", "activity"],
+        filters: {
+          name: frm.doc.activity,
+        },
+      },
+      callback: function (data) {
+        if (data) {
+          data = data.message[0];
+          if (data) {
+            frm.set_value("activity_description", data.activity);
+            frm.set_value("unit", data.unit);
+            frm.set_value("unit_rate", data.unit_rate);
+          }
+        }
+      },
+    });
+  },
 });
 
 frappe.ui.form.on("Activity Planning", {
@@ -21,27 +45,6 @@ frappe.ui.form.on("Activity Planning", {
       frm.set_value("daily_load", daily_load);
       refresh_field("daily_load");
     }
-  },
-  activity: function (frm) {
-    frappe.call({
-      method: "frappe.client.get_list",
-      args: {
-        doctype: "Activity Item",
-        fields: ["unit", "unit_rate"],
-        filters: {
-          name: frm.doc.activity,
-        },
-      },
-      callback: function (data) {
-        if (data) {
-          data = data.message[0];
-          if (data) {
-            frm.set_value("unit", data.unit);
-            frm.set_value("unit_rate", data.unit_rate);
-          }
-        }
-      },
-    });
   },
 });
 
@@ -88,6 +91,7 @@ frappe.ui.form.on(
         },
       },
       callback: function (data) {
+        //console.log(data.message[0].equipment_profile)
         frappe.model.set_value(
           d.doctype,
           d.name,
@@ -116,12 +120,10 @@ frappe.ui.form.on("Activity Planning", {
 });
 
 var total_act = 0;
-
 function table_fetch_activities(frm) {
   frappe.call({
     method: "frappe.client.get_list",
     args: {
-      parent: "Daily Entry",
       doctype: "Activity Entry",
       fields: ["activity", "amout"],
       filters: {
@@ -130,28 +132,32 @@ function table_fetch_activities(frm) {
       limit_page_length: 5,
     },
     callback: function (res) {
+      //alert('calculating'+cur_frm.doc.name)
+      console.log(res);
       total_act = 0;
       $.each(res.message, function (i, d) {
+        console.log(res.message[i].amout);
         total_act += res.message[i].amout;
       });
-      var ta = total_act;
-      var activity_progress = 0;
-      activity_progress =
-        (total_act / cur_frm.doc.contract_quantity == 0
-          ? 1
-          : cur_frm.doc.contract_quantity) * 100;
-      total_act = total_act * cur_frm.doc.working_unit_rate;
+      
+      console.log(total_act);
+      ta = total_act;
+      activity_progress = 0;
 
+      activity_progress = total_act / cur_frm.doc.contract_quantity;
+      activity_progress = activity_progress * 100;
+
+      total_act = total_act * cur_frm.doc.working_unit_rate;
       frm.set_value("actual_price", total_act);
       refresh_field("actual_price");
 
       frm.set_value("activity_progress", activity_progress);
       refresh_field("activity_progress");
 
-      var estimated_income = 0;
-      var actual_income = 0;
-      var income_variance = 0;
-      var rate_variation = 0;
+      estimated_income = 0;
+      actual_income = 0;
+      income_variance = 0;
+      rate_variation = 0;
 
       rate_variation = cur_frm.doc.unit_rate - cur_frm.doc.working_unit_rate;
       estimated_income = rate_variation * cur_frm.doc.contract_quantity;
@@ -159,9 +165,10 @@ function table_fetch_activities(frm) {
       actual_income = rate_variation * ta;
       income_variance = estimated_income - actual_income;
       if (income_variance < 0) {
+        console.log("The project is at risk");
         actual_income = 0;
       }
-      var variance = 0;
+      variance = 0;
       var contract_amount =
         cur_frm.doc.contract_quantity * cur_frm.doc.unit_rate;
       variance = contract_amount - cur_frm.doc.actual_price;
@@ -227,6 +234,9 @@ function fetch_contract_value(frm) {
       fieldname: [],
     },
     callback: function (data) {
+      console.log(
+        cur_frm.doc.contract_amount / data.message[0].contract_amount
+      );
       var weight =
         (cur_frm.doc.contract_amount / data.message[0].contract_amount) * 100;
       frm.set_value("activity_weight", weight);
