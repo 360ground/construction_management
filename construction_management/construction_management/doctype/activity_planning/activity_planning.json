@@ -38,7 +38,8 @@
   "section_break_36",
   "estimated_income",
   "actual_income",
-  "income_variance"
+  "income_variance",
+  "amended_from"
  ],
  "fields": [
   {
@@ -235,10 +236,20 @@
    "fieldtype": "Currency",
    "label": "income_variance",
    "print_hide": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Activity Planning",
+   "print_hide": 1,
+   "read_only": 1
   }
  ],
+ "is_submittable": 1,
  "links": [],
- "modified": "2021-02-19 19:24:36.708557",
+ "modified": "2021-02-22 14:33:13.793473",
  "modified_by": "Administrator",
  "module": "Construction Management",
  "name": "Activity Planning",
