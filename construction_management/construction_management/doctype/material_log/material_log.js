@@ -2,8 +2,7 @@
 // For license information, please see license.txt
 
 frappe.ui.form.on("Material Log", {
-  validate: function (frm) {
-  },
+  validate: function (frm) {},
 });
 
 frappe.ui.form.on("Fuel Log Entry", "plate", function (frm, cdt, cdn) {
@@ -55,19 +54,22 @@ frappe.ui.form.on("Fuel Log Entry", "plate", function (frm, cdt, cdn) {
 
 frappe.ui.form.on("Material Log Entry", "activity", function (frm, cdt, cdn) {
   var doc = locals[cdt][cdn];
-
+  var doc = locals[cdt][cdn];
+  var activity = doc["activity"];
+  console.log("act: ", activity);
   frappe.call({
-    method: "frappe.client.get_list",
+    method: "frappe.client.get_value",
     args: {
       doctype: "Activity Planning",
-      fields: ["activity_description"],
+      fieldname: ["activity_description"],
       filters: {
-        name: frm.doc.activity,
+        name: activity,
       },
     },
     callback: function (data) {
+      console.log("act dics fuck: ", data);
       if (data) {
-        data = data.message[1];
+        data = data.message;
         if (data) {
           frappe.model.set_value(
             doc.doctype,
@@ -82,23 +84,50 @@ frappe.ui.form.on("Material Log Entry", "activity", function (frm, cdt, cdn) {
 });
 
 frappe.ui.form.on("Material Log Entry", "item", function (frm, cdt, cdn) {
-  var d = locals[cdt][cdn];
-  var item = d["item"];
+  var doc = locals[cdt][cdn];
+  var item = doc["item"];
   var unitprice;
 
   frappe.call({
-    method: "frappe.client.get",
+    method: "frappe.client.get_value",
     args: {
       doctype: "Item Price",
       filters: { item_code: item },
+      fieldname: ["price_list_rate"],
     },
-    callback: function (data3) {
-      unitprice = data3.message.price_list_rate;
-      frappe.model.set_value(d.doctype, d.name, "unit_price", unitprice);
+    callback: function (data) {
+      data = data.message;
+      if (data.price_list_rate) {
+        unitprice = data.price_list_rate;
+        frappe.model.set_value(doc.doctype, doc.name, "unit_price", unitprice);
+      } else {
+        frappe.new_doc("Item Price")
+        frappe.show_alert({
+          message:__("The Item you selcect doesn't have Item Price, Create one for it in the dialog"),
+          indicator:'orange'
+        }, 10);
+      }
     },
   });
 
-  frappe.model.set_value(d.doctype, d.name, "unit_price", 800);
+  frappe.call({
+    method: "frappe.client.get_value",
+    args: {
+      doctype: "Item",
+      fieldname: ["stock_uom"],
+      filters: {
+        name: item,
+      },
+    },
+    callback: function (data) {
+      if (data) {
+        data = data.message;
+        if (data.stock_uom) {
+          frappe.model.set_value(doc.doctype, doc.name, "unit", data.stock_uom);
+        }
+      }
+    },
+  });
 });
 
 frappe.ui.form.on("Material Log", "onload", function (frm) {
