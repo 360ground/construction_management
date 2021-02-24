@@ -11,7 +11,7 @@ frappe.ui.form.on("Activity Planning", {
       method: "frappe.client.get_list",
       args: {
         doctype: "Activity Item",
-        fields: ["unit", "unit_rate", "activity"],
+        fields: ["unit", "unit_rate", "description"],
         filters: {
           name: frm.doc.activity,
         },
@@ -20,7 +20,7 @@ frappe.ui.form.on("Activity Planning", {
         if (data) {
           data = data.message[0];
           if (data) {
-            frm.set_value("activity_description", data.activity);
+            frm.set_value("activity_description", data.description);
             frm.set_value("unit", data.unit);
             frm.set_value("unit_rate", data.unit_rate);
           }

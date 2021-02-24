@@ -62,7 +62,8 @@
   {
    "fieldname": "description",
    "fieldtype": "Small Text",
-   "label": "Description"
+   "label": "Description",
+   "reqd": 1
   },
   {
    "collapsible": 1,
@@ -88,7 +89,7 @@
  ],
  "is_submittable": 1,
  "links": [],
- "modified": "2021-02-22 15:00:08.600801",
+ "modified": "2021-02-24 09:35:41.258458",
  "modified_by": "Administrator",
  "module": "Construction Management",
  "name": "Activity Item",
