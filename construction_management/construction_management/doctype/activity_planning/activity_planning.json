@@ -76,7 +76,7 @@
    "fieldtype": "Read Only",
    "in_list_view": 1,
    "label": "Activity Description",
-   "options": "activity.activity"
+   "options": "activity.description"
   },
   {
    "fieldname": "activity_supervisor",
@@ -249,7 +249,7 @@
  ],
  "is_submittable": 1,
  "links": [],
- "modified": "2021-02-22 14:33:13.793473",
+ "modified": "2021-02-24 09:36:08.816391",
  "modified_by": "Administrator",
  "module": "Construction Management",
  "name": "Activity Planning",

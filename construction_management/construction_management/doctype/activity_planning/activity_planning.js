@@ -7,13 +7,11 @@ frappe.ui.form.on("Activity Planning", {
     fetch_contract_value(frm);
   },
   activity: function (frm) {
-    console.log("Value Changed for Activity Field LOL YaY");
-    console.log(frm.doc.activity);
     frappe.call({
       method: "frappe.client.get_list",
       args: {
         doctype: "Activity Item",
-        fields: ["unit", "unit_rate", "activity"],
+        fields: ["unit", "unit_rate", "description"],
         filters: {
           name: frm.doc.activity,
         },
@@ -22,7 +20,7 @@ frappe.ui.form.on("Activity Planning", {
         if (data) {
           data = data.message[0];
           if (data) {
-            frm.set_value("activity_description", data.activity);
+            frm.set_value("activity_description", data.description);
             frm.set_value("unit", data.unit);
             frm.set_value("unit_rate", data.unit_rate);
           }
@@ -91,7 +89,6 @@ frappe.ui.form.on(
         },
       },
       callback: function (data) {
-        //console.log(data.message[0].equipment_profile)
         frappe.model.set_value(
           d.doctype,
           d.name,
@@ -132,14 +129,13 @@ function table_fetch_activities(frm) {
       limit_page_length: 5,
     },
     callback: function (res) {
-      //alert('calculating'+cur_frm.doc.name)
       console.log(res);
       total_act = 0;
       $.each(res.message, function (i, d) {
         console.log(res.message[i].amout);
         total_act += res.message[i].amout;
       });
-      
+
       console.log(total_act);
       ta = total_act;
       activity_progress = 0;
@@ -170,7 +166,7 @@ function table_fetch_activities(frm) {
       }
       variance = 0;
       var contract_amount =
-        cur_frm.doc.contract_quantity * cur_frm.doc.unit_rate;
+      cur_frm.doc.contract_quantity * cur_frm.doc.unit_rate;
       variance = contract_amount - cur_frm.doc.actual_price;
 
       frm.set_value("estimated_income", estimated_income);
@@ -184,6 +180,7 @@ function table_fetch_activities(frm) {
     },
   });
 }
+
 // actual_price  variance  contract_amount
 frappe.ui.form.on("Activity Planning", {
   actual_price: function (frm) {
