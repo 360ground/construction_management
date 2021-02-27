@@ -19,6 +19,7 @@
   "image_view",
   "section_break_10",
   "equipment_type",
+  "fuel_type",
   "fuel_tank",
   "column_break_13",
   "model_name",
@@ -352,7 +353,7 @@
   },
   {
    "fieldname": "project_history",
-   "fieldtype": "Table",
+   "fieldtype": "Link",
    "label": "Project History",
    "options": "Project History"
   },
@@ -363,7 +364,7 @@
   },
   {
    "fieldname": "maintenance_history",
-   "fieldtype": "Table",
+   "fieldtype": "Link",
    "label": "Maintenance History",
    "options": "Maintenance History"
   },
@@ -412,11 +413,16 @@
    "fieldtype": "Image",
    "options": "photo",
    "read_only": 1
+  },
+  {
+   "fieldname": "fuel_type",
+   "fieldtype": "Read Only",
+   "label": "Equipment Fuel type"
   }
  ],
  "is_submittable": 1,
  "links": [],
- "modified": "2021-02-16 20:42:42.880692",
+ "modified": "2021-02-27 15:43:49.664511",
  "modified_by": "Administrator",
  "module": "Construction Management",
  "name": "Equipment Profile",
