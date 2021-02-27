@@ -4,7 +4,6 @@
 frappe.ui.form.on("Activity Planning", {
   refresh: function (frm) {
     table_fetch_activities(frm);
-    fetch_contract_value(frm);
   },
   activity: function (frm) {
     frappe.call({
@@ -28,6 +27,12 @@ frappe.ui.form.on("Activity Planning", {
       },
     });
   },
+  contract_quantity: function (frm) {
+    fetch_contract_value(frm);
+  },
+  custom_contract_amount: function (frm) {
+    fetch_contract_value(frm)
+  }
 });
 
 frappe.ui.form.on("Activity Planning", {
@@ -166,7 +171,7 @@ function table_fetch_activities(frm) {
       }
       variance = 0;
       var contract_amount =
-      cur_frm.doc.contract_quantity * cur_frm.doc.unit_rate;
+        cur_frm.doc.contract_quantity * cur_frm.doc.unit_rate;
       variance = contract_amount - cur_frm.doc.actual_price;
 
       frm.set_value("estimated_income", estimated_income);
@@ -219,25 +224,39 @@ frappe.ui.form.on(
 );
 
 function fetch_contract_value(frm) {
-  //get all equipment movement
-  frappe.call({
-    method: "frappe.client.get_list",
-    args: {
-      doctype: "Construction Project",
-      fields: "contract_amount",
-      filters: {
-        name: cur_frm.doc.project,
+  console.log("so we are here and what ever...");
+
+  if (cur_frm.doc.is_custom_contract_amount) {
+    console.log('con_amt: ', cur_frm.doc.contract_amount)
+    console.log('cus_con_amt:' , cur_frm.doc.custom_contract_amount || 1)
+    console.log('calc: ', (cur_frm.doc.contract_amount / cur_frm.doc.custom_contract_amount || 1) * 100)
+    var weight =
+      (cur_frm.doc.contract_amount / cur_frm.doc.custom_contract_amount || 1) * 100;
+      console.log(weight)
+    frm.set_value("activity_weight", weight);
+    refresh_field("activity_weight");
+  } else {
+    //get all equipment movement
+    frappe.call({
+      method: "frappe.client.get_list",
+      args: {
+        doctype: "Construction Project",
+        fields: "contract_amount",
+        filters: {
+          name: cur_frm.doc.project,
+        },
+        fieldname: [],
       },
-      fieldname: [],
-    },
-    callback: function (data) {
-      console.log(
-        cur_frm.doc.contract_amount / data.message[0].contract_amount
-      );
-      var weight =
-        (cur_frm.doc.contract_amount / data.message[0].contract_amount) * 100;
-      frm.set_value("activity_weight", weight);
-      refresh_field("activity_weight");
-    },
-  });
+      callback: function (data) {
+        console.log('con_amt: ', cur_frm.doc.contract_amount)
+        console.log('cus_con_amt:' , data.message[0].contract_amount)
+        console.log('calc: ', (cur_frm.doc.contract_amount / data.message[0].contract_amount) * 100)
+    
+        var weight =
+          (cur_frm.doc.contract_amount / data.message[0].contract_amount || 1) * 100;
+        frm.set_value("activity_weight", weight);
+        refresh_field("activity_weight");
+      },
+    });
+  }
 }

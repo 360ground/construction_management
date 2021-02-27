@@ -23,6 +23,8 @@
   "amount_column",
   "contract_quantity",
   "contract_amount",
+  "is_custom_contract_amount",
+  "custom_contract_amount",
   "section_break_26",
   "actual_price",
   "variance",
@@ -245,11 +247,24 @@
    "options": "Activity Planning",
    "print_hide": 1,
    "read_only": 1
+  },
+  {
+   "depends_on": "eval:doc.is_custom_contract_amount == true;",
+   "fieldname": "custom_contract_amount",
+   "fieldtype": "Currency",
+   "label": "Custom contract amount",
+   "mandatory_depends_on": "eval:doc.is_custom_contract_amount == true;"
+  },
+  {
+   "default": "0",
+   "fieldname": "is_custom_contract_amount",
+   "fieldtype": "Check",
+   "label": "check to change the default activity weight contract amount"
   }
  ],
  "is_submittable": 1,
  "links": [],
- "modified": "2021-02-24 09:36:08.816391",
+ "modified": "2021-02-27 14:44:21.856607",
  "modified_by": "Administrator",
  "module": "Construction Management",
  "name": "Activity Planning",
