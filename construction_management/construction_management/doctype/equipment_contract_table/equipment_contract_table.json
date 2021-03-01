@@ -1,6 +1,6 @@
 {
  "actions": [],
- "autoname": "Contract.#######",
+ "autoname": "format:{contract_status}-{equipment_profile}-{####}",
  "creation": "2018-08-17 11:21:07.290123",
  "doctype": "DocType",
  "editable_grid": 1,
@@ -15,7 +15,8 @@
   "remark",
   "photo",
   "location",
-  "contract_status"
+  "contract_status",
+  "amended_from"
  ],
  "fields": [
   {
@@ -77,16 +78,27 @@
    "label": "Contract Status",
    "options": "Active\nInactive",
    "reqd": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Equipment Contract Table",
+   "print_hide": 1,
+   "read_only": 1
   }
  ],
+ "is_submittable": 1,
  "istable": 1,
  "links": [],
- "modified": "2021-02-22 15:11:40.516690",
+ "modified": "2021-03-01 15:10:50.406096",
  "modified_by": "Administrator",
  "module": "Construction Management",
  "name": "Equipment Contract Table",
  "owner": "Administrator",
  "permissions": [],
+ "quick_entry": 1,
  "sort_field": "modified",
  "sort_order": "DESC",
  "title_field": "plate",
