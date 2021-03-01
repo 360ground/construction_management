@@ -47,9 +47,9 @@
   },
   {
    "fieldname": "equipment_contract",
-   "fieldtype": "Table",
+   "fieldtype": "Link",
    "label": "Equipment Contract/Plate",
-   "options": "Equipment Contract Table",
+   "options": "Equipment Contract",
    "reqd": 1
   },
   {
@@ -200,7 +200,7 @@
  ],
  "is_submittable": 1,
  "links": [],
- "modified": "2021-02-27 17:25:47.489800",
+ "modified": "2021-03-01 14:17:03.855460",
  "modified_by": "Administrator",
  "module": "Construction Management",
  "name": "Equipment Log",
