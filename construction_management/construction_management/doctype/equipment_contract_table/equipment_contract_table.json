@@ -29,15 +29,18 @@
    "search_index": 1
   },
   {
+   "fetch_from": "equipment_profile.plate",
    "fieldname": "plate",
    "fieldtype": "Read Only",
    "label": "Plate",
    "reqd": 1
   },
   {
+   "fetch_from": "equipment_profile.equipment_type",
    "fieldname": "unit",
-   "fieldtype": "Data",
-   "label": "Unit"
+   "fieldtype": "Read Only",
+   "label": "Unit",
+   "read_only": 1
   },
   {
    "fieldname": "column_break_5",
@@ -92,7 +95,7 @@
  "is_submittable": 1,
  "istable": 1,
  "links": [],
- "modified": "2021-03-01 15:10:50.406096",
+ "modified": "2021-03-03 16:13:17.976842",
  "modified_by": "Administrator",
  "module": "Construction Management",
  "name": "Equipment Contract Table",
