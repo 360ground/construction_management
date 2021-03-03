@@ -1,6 +1,6 @@
 {
  "actions": [],
- "autoname": "field:plate",
+ "autoname": "format:{model_name}{######}",
  "creation": "2018-01-18 02:49:45.494272",
  "doctype": "DocType",
  "editable_grid": 1,
@@ -108,10 +108,9 @@
   },
   {
    "fieldname": "plate",
-   "fieldtype": "Link",
+   "fieldtype": "Data",
    "in_list_view": 1,
    "label": "Plate",
-   "options": "Plate Number",
    "reqd": 1,
    "unique": 1
   },
@@ -162,7 +161,8 @@
   {
    "fieldname": "model_name",
    "fieldtype": "Read Only",
-   "label": "Model Name"
+   "label": "Model Name",
+   "unique": 1
   },
   {
    "collapsible": 1,
@@ -422,7 +422,7 @@
  ],
  "is_submittable": 1,
  "links": [],
- "modified": "2021-02-27 15:43:49.664511",
+ "modified": "2021-03-03 16:47:32.151479",
  "modified_by": "Administrator",
  "module": "Construction Management",
  "name": "Equipment Profile",
