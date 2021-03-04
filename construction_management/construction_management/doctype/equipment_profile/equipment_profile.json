@@ -1,6 +1,6 @@
 {
  "actions": [],
- "autoname": "format:{model_name}{######}",
+ "autoname": "format:{model}-{MM}-{####}",
  "creation": "2018-01-18 02:49:45.494272",
  "doctype": "DocType",
  "editable_grid": 1,
@@ -90,7 +90,7 @@
    "in_list_view": 1,
    "label": "Model",
    "options": "Model",
-   "reqd": 1
+   "unique": 1
   },
   {
    "fieldname": "country_of_origin",
@@ -111,7 +111,6 @@
    "fieldtype": "Data",
    "in_list_view": 1,
    "label": "Plate",
-   "reqd": 1,
    "unique": 1
   },
   {
@@ -422,7 +421,7 @@
  ],
  "is_submittable": 1,
  "links": [],
- "modified": "2021-03-03 16:47:32.151479",
+ "modified": "2021-03-04 06:08:09.346022",
  "modified_by": "Administrator",
  "module": "Construction Management",
  "name": "Equipment Profile",
