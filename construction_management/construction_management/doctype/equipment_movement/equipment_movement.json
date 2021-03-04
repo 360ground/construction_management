@@ -1,5 +1,4 @@
 {
- "actions": [],
  "autoname": "EQUIPMENTMVV.#####",
  "creation": "2018-02-01 10:07:00.999094",
  "doctype": "DocType",
@@ -51,8 +50,9 @@
   },
   {
    "fieldname": "location",
-   "fieldtype": "Data",
+   "fieldtype": "Link",
    "label": "Location",
+   "options": "Location",
    "reqd": 1
   },
   {
@@ -71,8 +71,7 @@
   }
  ],
  "is_submittable": 1,
- "links": [],
- "modified": "2021-02-22 15:21:43.902629",
+ "modified": "2021-03-04 12:11:35.371301",
  "modified_by": "Administrator",
  "module": "Construction Management",
  "name": "Equipment Movement",
