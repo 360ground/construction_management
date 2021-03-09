@@ -173,7 +173,7 @@ def execute(filters=None):
 			IF(ISNULL(%(start_date)s), `tabEquipment Log`.`report_date`  LIKE "%%", `tabEquipment Log`.`report_date` BETWEEN %(start_date)s AND %(end_date)s)
 	 """, {"proj": proj, "act": activ, "eqp": equip, "start_date": start_date, "end_date": end_date}, as_list=1)
     col = ["Equipment", "Project", "Plate",  "Date",   "Unit Rate", "Idle Hr", "Working Hr", "Down Hr", "Productivity", "Total Price"]
-    # data = add_total_row(col, data)
+    data = add_total_row(col, data)
     return columns, data
 
 
@@ -193,14 +193,16 @@ def get_columns():
     return columns
 
 
-# def add_total_row(columns, result):
-#     total_row = [""]*len(columns)
-#     for row in result:
-#         for i, col in enumerate(columns):
-#             if isinstance(row[i], long) or isinstance(row[i], float):
-#                 total_row[i] = flt(total_row[i]) + flt(row[i])
+def add_total_row(columns, result):
+    total_row = [""]*len(columns)
+    for row in result:
+        for i, col in enumerate(columns):
+            if isinstance(row[i], long) or isinstance(row[i], float):
+                total_row[i] = flt(total_row[i]) + flt(row[i])
 
-#     total_row[0] = "<b>Total<b>"
-
-#     result.append(total_row)
-#     return result
+    total_row[0] = "<b>Total<b>"
+    result.append(total_row)
+	print('-----------------------------DEBUG TRACE----------------------')
+	print('result: ', result)
+	
+    return result
