@@ -135,7 +135,7 @@ def add_total_row(columns, result):
 	total_row = [""]*len(columns)
 	for row in result:
 		for i, col in enumerate(columns):
-			if isinstance(row[i], long) or isinstance(row[i], float):
+			if isinstance(row[i], int) or isinstance(row[i], float):
 				total_row[i] = flt(total_row[i]) + flt(row[i])
 
 	
