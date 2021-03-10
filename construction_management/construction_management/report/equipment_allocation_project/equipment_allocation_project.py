@@ -16,12 +16,11 @@ from frappe.permissions import get_role_permissions
 def execute(filters=None):
 	columns = get_columns()
 	data = frappe.db.sql("""
-
 			SELECT 
 				`tabEquipment Log`.`project`,
 				`tabEquipment Log`.`type`,
 				COUNT(DISTINCT `tabEquipment Log`.`equipment`)	
-				FROM `tabEquipment Log`
+			FROM `tabEquipment Log`
 				WHERE `tabEquipment Log`.`project` = IFNULL(%(project)s,  `tabEquipment Log`.`project` LIKE '')
 			GROUP BY `tabEquipment Log`.`project`,`tabEquipment Log`.`type`
 
@@ -42,7 +41,7 @@ def add_total_row(columns, result):
 	total_row = [""]*len(columns)
 	for row in result:
 		for i, col in enumerate(columns):
-			if isinstance(row[i], long) or isinstance(row[i], float):
+			if isinstance(row[i], int) or isinstance(row[i], float):
 				total_row[i] = flt(total_row[i]) + flt(row[i])
 
 	

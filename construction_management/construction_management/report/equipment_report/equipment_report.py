@@ -21,7 +21,7 @@ def execute(filters=None):
     activ = "%%"
     equip = "%%"
     proj = "%%"
-    
+
     if(filters.get("project")):
         proj = filters.get("project")
     if(filters.get("activity")):
@@ -34,7 +34,7 @@ def execute(filters=None):
     end_date = "%%"
     if(filters.get("end_date")):
         end_date = filters.get("end_date")
-        
+
     data = frappe.db.sql("""
    		SELECT 
 		`tabEquipment Log`.`equipment`,
@@ -172,7 +172,8 @@ def execute(filters=None):
 			AND
 			IF(ISNULL(%(start_date)s), `tabEquipment Log`.`report_date`  LIKE "%%", `tabEquipment Log`.`report_date` BETWEEN %(start_date)s AND %(end_date)s)
 	 """, {"proj": proj, "act": activ, "eqp": equip, "start_date": start_date, "end_date": end_date}, as_list=1)
-    col = ["Equipment", "Project", "Plate",  "Date",   "Unit Rate", "Idle Hr", "Working Hr", "Down Hr", "Productivity", "Total Price"]
+    col = ["Equipment", "Project", "Plate",  "Date",   "Unit Rate",
+           "Idle Hr", "Working Hr", "Down Hr", "Productivity", "Total Price"]
     data = add_total_row(col, data)
     return columns, data
 
@@ -197,7 +198,7 @@ def add_total_row(columns, result):
     total_row = [""]*len(columns)
     for row in result:
         for i, col in enumerate(columns):
-            if isinstance(row[i], long) or isinstance(row[i], float):
+            if isinstance(row[i], int) or isinstance(row[i], float):
                 total_row[i] = flt(total_row[i]) + flt(row[i])
 
     total_row[0] = "<b>Total<b>"

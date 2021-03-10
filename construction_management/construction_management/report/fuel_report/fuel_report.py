@@ -3,9 +3,8 @@
 
 from __future__ import unicode_literals
 import frappe
-import frappe
 from frappe import _
-from frappe.utils import flt,cstr
+from frappe.utils import flt, cstr
 from frappe.modules import scrub, get_module_path
 from frappe.utils import flt, cint, get_html_format
 from frappe.translate import send_translations
@@ -15,17 +14,17 @@ from frappe.permissions import get_role_permissions
 
 def execute(filters=None):
     columns, data = [], []
-    columns=get_columns()
-    equip="%%"
+    columns = get_columns()
+    equip = "%%"
     if(filters.get("equipment")):
         equip = filters.get("equipment")
-    ownership="%%"
+    ownership = "%%"
     if(filters.get("ownership")):
         ownership = filters.get("ownership")
-    plate="%%"
+    plate = "%%"
     if(filters.get("plate")):
         plate = filters.get("plate")
-    fuletype="%%"
+    fuletype = "%%"
     if(filters.get("fuel_type")):
         fuletype = filters.get("fuel_type")
     start_date = "%%"
@@ -34,8 +33,9 @@ def execute(filters=None):
     end_date = "%%"
     if(filters.get("end_date")):
         end_date = filters.get("end_date")
-    data= frappe.db.sql("""
-	  	SELECT 
+
+    data = frappe.db.sql("""
+    SELECT 
 		`tabFuel Log Entry`.`plate`,
         `tabFuel Log Entry`.`qty`,
 		ROUND((`tabFuel Log Entry`.`qty`/(`tabFuel Log Entry`.`odometer_reading_engine_hour`-`tabFuel Log Entry`.`previous_reading`)),2) as actual,
@@ -61,16 +61,18 @@ def execute(filters=None):
 	  AND
 	  IF(ISNULL(%(start_date)s), `tabMaterial Log`.`date`  LIKE "%%", `tabMaterial Log`.`date` BETWEEN %(start_date)s AND %(end_date)s)
 
-	  """
-	  ,{"eqp":equip, "plt": plate, "futyp": fuletype, "owner": ownership,"start_date": start_date, "end_date": end_date}, as_list=1)
-    col = ["Plate No.","Quantity in Lit.", "Actual Consumption per HR.","Standard Consumption per HR." ,"Purchase Date", "Model", "Owner", "Unit Price",  "% Efficency", "Total Price" ]
+    """, {"eqp": equip, "plt": plate, "futyp": fuletype, "owner": ownership, "start_date": start_date, "end_date": end_date}, as_list=1)
+
+    col = ["Plate No.", "Quantity", "Actual Consumption per HR.", "Standard Consumption per HR.",
+           "Purchase Date", "Model", "Owner", "Unit Price",  "% Efficency", "Total Price"]
     data = add_total_row(col, data)
     return columns, data
 
+
 def get_columns():
- columns = [
+    columns = [
         _("Plate No.") + ":Link/Equipment Profile:150",
-        _("Quantity in Lit.") + ":Data:130",
+        _("Quantity") + ":Data:130",
         _("Actual Consumption per HR.") + ":Data:180",
         _("Standard Consumption per HR.") + ":Data:180",
         _("Purchase Date") + ":Data:100",
@@ -79,17 +81,18 @@ def get_columns():
         _("Unit Price") + ":Currency:100",
         _("% Efficency") + ":Data:100",
         _("Total Price") + ":Currency:100"
- ]
- return columns
+    ]
+    return columns
+
 
 def add_total_row(columns, result):
-	total_row = [""]*len(columns)
-	for row in result:
-            for i, col in enumerate(columns):
-                if (i !=1) & (i !=9) :
-                    continue
-                total_row[i] = flt(total_row[i]) + flt(row[i])
-	total_row[0] = "<b>Total<b>"
+    total_row = [""]*len(columns)
+    for row in result:
+        for i, col in enumerate(columns):
+            if (i != 1) & (i != 9):
+                continue
+            total_row[i] = flt(total_row[i]) + flt(row[i])
+    total_row[0] = "<b>Total<b>"
 
-	result.append(total_row)
-	return result
+    result.append(total_row)
+    return result
