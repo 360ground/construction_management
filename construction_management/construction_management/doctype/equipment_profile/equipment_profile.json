@@ -1,6 +1,5 @@
 {
- "actions": [],
- "autoname": "format:{model}-{MM}-{####}",
+ "autoname": "format:{model}-{MM}-{plate}",
  "creation": "2018-01-18 02:49:45.494272",
  "doctype": "DocType",
  "editable_grid": 1,
@@ -420,8 +419,7 @@
   }
  ],
  "is_submittable": 1,
- "links": [],
- "modified": "2021-03-04 07:47:20.319232",
+ "modified": "2021-03-10 06:22:56.585098",
  "modified_by": "Administrator",
  "module": "Construction Management",
  "name": "Equipment Profile",
@@ -438,7 +436,6 @@
    "read": 1,
    "report": 1,
    "role": "System Manager",
-   "select": 1,
    "set_user_permissions": 1,
    "share": 1,
    "submit": 1,
@@ -455,7 +452,6 @@
    "read": 1,
    "report": 1,
    "role": "Administrator",
-   "select": 1,
    "set_user_permissions": 1,
    "share": 1,
    "submit": 1,
