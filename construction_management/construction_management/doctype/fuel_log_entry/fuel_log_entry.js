@@ -45,3 +45,4 @@ frappe.ui.form.on("Fuel Log Entry", {
 frappe.ui.form.on("Fuel Log Entry", "on_submit", function (frm, cdt, cdn) {
   //    alert("On submit");
 });
+

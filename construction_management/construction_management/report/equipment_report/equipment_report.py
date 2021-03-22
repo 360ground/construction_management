@@ -205,3 +205,5 @@ def add_total_row(columns, result):
 
     result.append(total_row)
     return result
+
+

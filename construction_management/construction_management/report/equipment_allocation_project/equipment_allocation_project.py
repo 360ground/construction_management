@@ -19,7 +19,7 @@ def execute(filters=None):
 			SELECT 
 				`tabEquipment Log`.`project`,
 				`tabEquipment Log`.`type`,
-				COUNT(DISTINCT `tabEquipment Log`.`equipment`)	
+                                COUNT(DISTINCT `tabEquipment Log`.`equipment_contract`)
 			FROM `tabEquipment Log`
 				WHERE `tabEquipment Log`.`project` = IFNULL(%(project)s,  `tabEquipment Log`.`project` LIKE '')
 			GROUP BY `tabEquipment Log`.`project`,`tabEquipment Log`.`type`

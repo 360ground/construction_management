@@ -52,6 +52,7 @@
    "reqd": 1
   },
   {
+   "fetch_from": "equipment_contract.equipment_contract.equipment_profile",
    "fieldname": "equipment",
    "fieldtype": "Read Only",
    "label": "Equipment Profile"
@@ -197,7 +198,7 @@
   }
  ],
  "is_submittable": 1,
- "modified": "2021-03-04 11:23:19.445810",
+ "modified": "2021-03-15 08:32:37.352022",
  "modified_by": "Administrator",
  "module": "Construction Management",
  "name": "Equipment Log",

@@ -1,5 +1,4 @@
 {
- "actions": [],
  "autoname": "format:{contract_status}-{equipment_profile}-{####}",
  "creation": "2018-08-17 11:21:07.290123",
  "doctype": "DocType",
@@ -93,9 +92,7 @@
   }
  ],
  "is_submittable": 1,
- "istable": 1,
- "links": [],
- "modified": "2021-03-03 16:13:17.976842",
+ "modified": "2021-03-12 09:07:43.783556",
  "modified_by": "Administrator",
  "module": "Construction Management",
  "name": "Equipment Contract Table",

@@ -99,9 +99,9 @@ def execute(filters=None):
 			""", {"project" : filters.project, "activity_planning": filters.activity_planning, "start_date" : filters.start_date, "end_date" : filters.end_date}, as_list=1)
 
 		# col = ["Project", "Plan", "Qty", "Daily Cost Perperson", "Total Cost" ]
-		print("###############")	
+		print("###############################")	
 		print(data)	
-		print("###############")		
+		print("###############################")
 		col =get_columnsb()
 		data = add_total_row(col, data)
 		return col, data
@@ -143,5 +143,6 @@ def add_total_row(columns, result):
 
 	result.append(total_row)
 	return result
+
 
 

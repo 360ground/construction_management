@@ -18,8 +18,10 @@
   "image_view",
   "section_break_10",
   "equipment_type",
-  "fuel_type",
   "fuel_tank",
+  "fuel_column",
+  "fuel",
+  "fuel_type",
   "column_break_13",
   "model_name",
   "section_break_14",
@@ -415,11 +417,21 @@
   {
    "fieldname": "fuel_type",
    "fieldtype": "Read Only",
+   "label": "Unit"
+  },
+  {
+   "fieldname": "fuel_column",
+   "fieldtype": "Column Break",
+   "label": "Fuel"
+  },
+  {
+   "fieldname": "fuel",
+   "fieldtype": "Data",
    "label": "Equipment Fuel type"
   }
  ],
  "is_submittable": 1,
- "modified": "2021-03-10 06:22:56.585098",
+ "modified": "2021-03-12 06:38:14.093400",
  "modified_by": "Administrator",
  "module": "Construction Management",
  "name": "Equipment Profile",
