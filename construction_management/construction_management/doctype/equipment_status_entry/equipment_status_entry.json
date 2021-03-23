@@ -1,0 +1,58 @@
+{
+ "actions": [],
+ "autoname": "EQUIPMENTSTATUSTNTRY.#####",
+ "creation": "2018-02-08 15:32:53.548957",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "start_time",
+  "end_time",
+  "status",
+  "duration"
+ ],
+ "fields": [
+  {
+   "fieldname": "start_time",
+   "fieldtype": "Time",
+   "in_list_view": 1,
+   "label": "Start Time",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "end_time",
+   "fieldtype": "Time",
+   "in_list_view": 1,
+   "label": "End Time",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "options": "Mobilization\nPayable Idle\nNon-Payable Idle\nDown",
+   "reqd": 1
+  },
+  {
+   "fieldname": "duration",
+   "fieldtype": "Data",
+   "label": "Duration"
+  }
+ ],
+ "istable": 1,
+ "links": [],
+ "modified": "2021-02-22 15:17:34.659368",
+ "modified_by": "Administrator",
+ "module": "Construction Management",
+ "name": "Equipment Status Entry",
+ "owner": "Administrator",
+ "permissions": [],
+ "quick_entry": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "track_changes": 1
+}

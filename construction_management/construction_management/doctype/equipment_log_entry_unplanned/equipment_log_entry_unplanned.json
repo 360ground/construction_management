@@ -1,0 +1,116 @@
+{
+ "actions": [],
+ "creation": "2018-02-07 13:31:40.887657",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "start_time",
+  "end_time",
+  "activity",
+  "haulage_distance",
+  "done_amount",
+  "station",
+  "offset",
+  "range",
+  "trip",
+  "is_loading",
+  "rate",
+  "productivity"
+ ],
+ "fields": [
+  {
+   "fieldname": "start_time",
+   "fieldtype": "Time",
+   "in_list_view": 1,
+   "label": "Start Time",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "end_time",
+   "fieldtype": "Time",
+   "in_list_view": 1,
+   "label": "End Time",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "activity",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Activity",
+   "options": "Activity Planning",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "haulage_distance",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Haulage Distance",
+   "options": "0.5\n1\n1.5\n2\n2.5\n3\n3.5\n4\n5\n7\n10\n15",
+   "reqd": 1
+  },
+  {
+   "fieldname": "done_amount",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Done Quantity"
+  },
+  {
+   "fieldname": "station",
+   "fieldtype": "Data",
+   "label": "Station",
+   "search_index": 1
+  },
+  {
+   "fieldname": "offset",
+   "fieldtype": "Data",
+   "label": "Offset",
+   "search_index": 1
+  },
+  {
+   "fieldname": "range",
+   "fieldtype": "Data",
+   "label": "Range",
+   "search_index": 1
+  },
+  {
+   "fieldname": "trip",
+   "fieldtype": "Data",
+   "label": "Trip",
+   "search_index": 1
+  },
+  {
+   "fieldname": "is_loading",
+   "fieldtype": "Select",
+   "label": "Is Loading?",
+   "options": "\nLoading\nUnloading",
+   "search_index": 1
+  },
+  {
+   "fieldname": "rate",
+   "fieldtype": "Read Only",
+   "label": "Rate"
+  },
+  {
+   "fieldname": "productivity",
+   "fieldtype": "Read Only",
+   "label": "Productivity",
+   "reqd": 1
+  }
+ ],
+ "istable": 1,
+ "links": [],
+ "modified": "2021-02-22 15:16:19.858589",
+ "modified_by": "Administrator",
+ "module": "Construction Management",
+ "name": "Equipment Log Entry Unplanned",
+ "owner": "Administrator",
+ "permissions": [],
+ "quick_entry": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "track_changes": 1
+}

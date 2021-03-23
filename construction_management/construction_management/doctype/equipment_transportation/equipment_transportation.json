@@ -1,0 +1,97 @@
+{
+ "actions": [],
+ "autoname": "TRQ.####",
+ "creation": "2018-01-17 18:57:57.133930",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "equipment_request",
+  "column_break_2",
+  "section_break_4",
+  "no_of_days",
+  "column_break",
+  "hrs",
+  "column_break_10",
+  "text_editor",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "equipment_request",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Equipment Request",
+   "options": "Equipment Request"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "section_break_4",
+   "fieldtype": "Section Break",
+   "label": "Duration of Transportation"
+  },
+  {
+   "fieldname": "no_of_days",
+   "fieldtype": "Data",
+   "label": "No Of Days"
+  },
+  {
+   "fieldname": "column_break",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "hrs",
+   "fieldtype": "Data",
+   "label": "Hrs"
+  },
+  {
+   "fieldname": "column_break_10",
+   "fieldtype": "Column Break",
+   "label": "Truck Loaded With"
+  },
+  {
+   "fieldname": "text_editor",
+   "fieldtype": "Text",
+   "label": "Details"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Equipment Transportation",
+   "print_hide": 1,
+   "read_only": 1
+  }
+ ],
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2021-02-22 15:22:37.632695",
+ "modified_by": "Administrator",
+ "module": "Construction Management",
+ "name": "Equipment Transportation",
+ "name_case": "UPPER CASE",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "quick_entry": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "title_field": "equipment_request",
+ "track_changes": 1
+}

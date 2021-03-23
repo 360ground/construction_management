@@ -1,0 +1,317 @@
+{
+ "actions": [],
+ "autoname": "Bid.####",
+ "creation": "2018-01-11 13:42:06.345912",
+ "doctype": "DocType",
+ "document_type": "Document",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "new_opportunity",
+  "name_series",
+  "opportunity_form",
+  "data_4",
+  "status",
+  "source_s",
+  "source",
+  "floating_date",
+  "closing_date",
+  "bid_document_price",
+  "column_break_9",
+  "company",
+  "tender_number",
+  "remark_and_requirments_for_bid",
+  "project_details",
+  "region",
+  "project_duration",
+  "column_break_21",
+  "contract_delivery",
+  "column_break_23",
+  "payment_type",
+  "request_and_approval",
+  "request_employee",
+  "requested_date",
+  "column_break_30",
+  "checked_employee",
+  "checked_date",
+  "column_break_33",
+  "approved_employee",
+  "approved_date",
+  "followup",
+  "followup_tab",
+  "section_break_38",
+  "responsible",
+  "column_break_36",
+  "expected_end_date",
+  "column_break_42",
+  "table_38",
+  "qualification_criteria",
+  "table_47",
+  "bid_result",
+  "table_49",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "new_opportunity",
+   "fieldtype": "Section Break",
+   "label": "New Opportunity"
+  },
+  {
+   "fieldname": "name_series",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Series",
+   "no_copy": 1,
+   "options": "OPTY-",
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "opportunity_form",
+   "fieldtype": "Select",
+   "label": "Opportunity Form",
+   "options": "Real estate\nRoad",
+   "reqd": 1
+  },
+  {
+   "fieldname": "data_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Open\nQuotation\nConverted\nLost\nReplied\nClose",
+   "reqd": 1
+  },
+  {
+   "fieldname": "source_s",
+   "fieldtype": "Section Break",
+   "label": "Source"
+  },
+  {
+   "fieldname": "source",
+   "fieldtype": "Link",
+   "label": "Source",
+   "options": "Lead Source"
+  },
+  {
+   "fieldname": "floating_date",
+   "fieldtype": "Date",
+   "label": "Floating Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "closing_date",
+   "fieldtype": "Date",
+   "label": "Closing Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "bid_document_price",
+   "fieldtype": "Currency",
+   "label": "Bid Document Price"
+  },
+  {
+   "fieldname": "column_break_9",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Customer",
+   "reqd": 1
+  },
+  {
+   "fieldname": "tender_number",
+   "fieldtype": "Int",
+   "label": "Tender Number"
+  },
+  {
+   "fieldname": "remark_and_requirments_for_bid",
+   "fieldtype": "Small Text",
+   "label": "Remark and requirments for bid"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "project_details",
+   "fieldtype": "Section Break",
+   "label": "Project Details"
+  },
+  {
+   "fieldname": "region",
+   "fieldtype": "Select",
+   "label": "Region ",
+   "options": "\nAfar\nHarar\nOromiyaa\nTigray\nAmhara\nBG\nSNNP\nSomali\nAdiss Abeba\nDire Dawa"
+  },
+  {
+   "fieldname": "project_duration",
+   "fieldtype": "Int",
+   "label": "Project duration"
+  },
+  {
+   "fieldname": "column_break_21",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "contract_delivery",
+   "fieldtype": "Date",
+   "label": "Contract Delivery"
+  },
+  {
+   "fieldname": "column_break_23",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "payment_type",
+   "fieldtype": "Select",
+   "label": "Payment type",
+   "options": "\nCash\nCheck"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "request_and_approval",
+   "fieldtype": "Section Break",
+   "label": "Request and Approval"
+  },
+  {
+   "fieldname": "request_employee",
+   "fieldtype": "Link",
+   "label": "Requested by",
+   "options": "Employee"
+  },
+  {
+   "fieldname": "requested_date",
+   "fieldtype": "Date",
+   "label": "Requested Date"
+  },
+  {
+   "fieldname": "column_break_30",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "checked_employee",
+   "fieldtype": "Link",
+   "label": "Checked by ",
+   "options": "Employee"
+  },
+  {
+   "fieldname": "checked_date",
+   "fieldtype": "Date",
+   "label": "Checked Date"
+  },
+  {
+   "fieldname": "column_break_33",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "approved_employee",
+   "fieldtype": "Link",
+   "label": "Approved by ",
+   "options": "Employee"
+  },
+  {
+   "fieldname": "approved_date",
+   "fieldtype": "Date",
+   "label": "Approved Date"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "followup",
+   "fieldtype": "Section Break",
+   "label": "Followup"
+  },
+  {
+   "fieldname": "followup_tab",
+   "fieldtype": "Table",
+   "options": "Follow up"
+  },
+  {
+   "fieldname": "section_break_38",
+   "fieldtype": "Section Break",
+   "label": "Pre Bid Activities"
+  },
+  {
+   "fieldname": "responsible",
+   "fieldtype": "Link",
+   "label": "Responsible ",
+   "options": "Employee"
+  },
+  {
+   "fieldname": "column_break_36",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "expected_end_date",
+   "fieldtype": "Date",
+   "label": "Expected End Date"
+  },
+  {
+   "fieldname": "column_break_42",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "table_38",
+   "fieldtype": "Table",
+   "options": "Pre Bid Activities"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "qualification_criteria",
+   "fieldtype": "Section Break",
+   "label": "Qualification Criteria"
+  },
+  {
+   "fieldname": "table_47",
+   "fieldtype": "Table",
+   "options": "Qualification Criteria"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "bid_result",
+   "fieldtype": "Section Break",
+   "label": "Bid Result"
+  },
+  {
+   "fieldname": "table_49",
+   "fieldtype": "Table",
+   "options": "Bid Result"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Bid Opportunity",
+   "print_hide": 1,
+   "read_only": 1
+  }
+ ],
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2021-02-22 15:03:08.870005",
+ "modified_by": "Administrator",
+ "module": "Construction Management",
+ "name": "Bid Opportunity",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "search_fields": "opportunity_form",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "title_field": "opportunity_form",
+ "track_changes": 1
+}

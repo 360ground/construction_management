@@ -1,0 +1,56 @@
+{
+ "actions": [],
+ "autoname": "field:tyres",
+ "creation": "2018-01-15 23:33:50.222174",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "tyres",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "tyres",
+   "fieldtype": "Data",
+   "label": "Tyres",
+   "unique": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Tyres",
+   "print_hide": 1,
+   "read_only": 1
+  }
+ ],
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2021-02-22 15:39:59.003418",
+ "modified_by": "Administrator",
+ "module": "Construction Management",
+ "name": "Tyres",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "quick_entry": 1,
+ "show_name_in_global_search": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "title_field": "tyres",
+ "track_changes": 1
+}

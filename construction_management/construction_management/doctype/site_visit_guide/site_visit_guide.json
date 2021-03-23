@@ -1,0 +1,77 @@
+{
+ "actions": [],
+ "autoname": "SVG-.#####",
+ "creation": "2018-01-26 13:21:42.814510",
+ "doctype": "DocType",
+ "document_type": "Document",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "section0",
+  "activities",
+  "bid_opportunity_section",
+  "bid_opportunity",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "section0",
+   "fieldtype": "Section Break",
+   "label": "Activities"
+  },
+  {
+   "fieldname": "activities",
+   "fieldtype": "Table",
+   "label": "Activities",
+   "options": "Site Visit Guide Activity"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "bid_opportunity_section",
+   "fieldtype": "Section Break",
+   "label": "Bid Opportunity"
+  },
+  {
+   "fieldname": "bid_opportunity",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Bid Opportunity",
+   "options": "Bid Opportunity",
+   "reqd": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Site Visit Guide",
+   "print_hide": 1,
+   "read_only": 1
+  }
+ ],
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2021-02-22 15:36:27.667653",
+ "modified_by": "Administrator",
+ "module": "Construction Management",
+ "name": "Site Visit Guide",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "quick_entry": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "track_changes": 1
+}

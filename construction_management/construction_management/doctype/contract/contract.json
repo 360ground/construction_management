@@ -1,0 +1,68 @@
+{
+ "actions": [],
+ "autoname": "field:equipment_lease",
+ "creation": "2018-01-17 18:52:36.515380",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "equipment_lease",
+  "contract",
+  "supplier_contract",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "equipment_lease",
+   "fieldtype": "Link",
+   "label": "Equipment Lease",
+   "options": "Equipment Lease",
+   "unique": 1
+  },
+  {
+   "fieldname": "contract",
+   "fieldtype": "Section Break",
+   "label": "Contract"
+  },
+  {
+   "fieldname": "supplier_contract",
+   "fieldtype": "Table",
+   "label": "Supplier Contract",
+   "options": "Supplier Contract"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Contract",
+   "print_hide": 1,
+   "read_only": 1
+  }
+ ],
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2021-02-22 15:07:23.188307",
+ "modified_by": "Administrator",
+ "module": "Construction Management",
+ "name": "Contract",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "quick_entry": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "track_changes": 1
+}

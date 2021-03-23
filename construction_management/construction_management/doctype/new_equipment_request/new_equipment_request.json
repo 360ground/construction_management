@@ -1,0 +1,236 @@
+{
+ "actions": [],
+ "autoname": "field:equipment_type",
+ "creation": "2018-01-17 18:45:57.615109",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "project",
+  "equipment_type",
+  "urgency",
+  "expected_on",
+  "qty",
+  "col_br222",
+  "eq_image2",
+  "eq_brand",
+  "eq_engine",
+  "pro_year",
+  "ss_br",
+  "purpose_and_remark",
+  "section_break_9",
+  "requested_by",
+  "date11",
+  "attachment_here_12",
+  "column_break_13",
+  "checked_by",
+  "date15",
+  "attachment_here_16",
+  "column_break",
+  "approved_by",
+  "date_19",
+  "attachment_here_20",
+  "section_break_21",
+  "advance_payment",
+  "column_break_23",
+  "date",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Project",
+   "options": "Construction Project",
+   "reqd": 1
+  },
+  {
+   "fieldname": "equipment_type",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Equipment Type",
+   "options": "Equipment Profile",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "urgency",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Urgency",
+   "options": "High\nMedium\nLow",
+   "reqd": 1
+  },
+  {
+   "fieldname": "expected_on",
+   "fieldtype": "Datetime",
+   "in_list_view": 1,
+   "label": "Expected On",
+   "reqd": 1
+  },
+  {
+   "fieldname": "qty",
+   "fieldtype": "Data",
+   "label": "Quantity",
+   "reqd": 1
+  },
+  {
+   "fieldname": "col_br222",
+   "fieldtype": "Column Break",
+   "label": "Equipment Summary"
+  },
+  {
+   "fieldname": "eq_image2",
+   "fieldtype": "Attach Image"
+  },
+  {
+   "fieldname": "eq_brand",
+   "fieldtype": "Read Only",
+   "label": "Brand"
+  },
+  {
+   "fieldname": "eq_engine",
+   "fieldtype": "Read Only",
+   "label": "Engine",
+   "read_only": 1
+  },
+  {
+   "fieldname": "pro_year",
+   "fieldtype": "Read Only",
+   "label": "Production Year",
+   "read_only": 1
+  },
+  {
+   "fieldname": "ss_br",
+   "fieldtype": "Section Break",
+   "label": "Purpose & Remark"
+  },
+  {
+   "fieldname": "purpose_and_remark",
+   "fieldtype": "Text Editor"
+  },
+  {
+   "fieldname": "section_break_9",
+   "fieldtype": "Section Break",
+   "label": "Request & Approval"
+  },
+  {
+   "fieldname": "requested_by",
+   "fieldtype": "Link",
+   "label": "Requested By",
+   "options": "Employee",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "date11",
+   "fieldtype": "Date",
+   "label": "Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "attachment_here_12",
+   "fieldtype": "Attach",
+   "label": "Attachment Here"
+  },
+  {
+   "fieldname": "column_break_13",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "checked_by",
+   "fieldtype": "Link",
+   "label": "Checked By",
+   "options": "Employee",
+   "reqd": 1
+  },
+  {
+   "fieldname": "date15",
+   "fieldtype": "Date",
+   "label": "Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "attachment_here_16",
+   "fieldtype": "Attach",
+   "label": "Attachment Here"
+  },
+  {
+   "fieldname": "column_break",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "approved_by",
+   "fieldtype": "Link",
+   "label": "Approved By",
+   "options": "Employee",
+   "reqd": 1
+  },
+  {
+   "fieldname": "date_19",
+   "fieldtype": "Date",
+   "label": "Date ",
+   "reqd": 1
+  },
+  {
+   "fieldname": "attachment_here_20",
+   "fieldtype": "Attach",
+   "label": "Attachment Here"
+  },
+  {
+   "fieldname": "section_break_21",
+   "fieldtype": "Section Break",
+   "label": "Payment"
+  },
+  {
+   "fieldname": "advance_payment",
+   "fieldtype": "Currency",
+   "label": "Advance Payment"
+  },
+  {
+   "fieldname": "column_break_23",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "date",
+   "fieldtype": "Date",
+   "label": "Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "New Equipment Request",
+   "print_hide": 1,
+   "read_only": 1
+  }
+ ],
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2021-02-22 15:28:22.045566",
+ "modified_by": "Administrator",
+ "module": "Construction Management",
+ "name": "New Equipment Request",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "quick_entry": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "track_changes": 1
+}

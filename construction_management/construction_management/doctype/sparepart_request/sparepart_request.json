@@ -1,0 +1,125 @@
+{
+ "actions": [],
+ "autoname": "SPR.####",
+ "creation": "2018-01-15 15:42:30.356857",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "data_1",
+  "plate",
+  "table_2",
+  "review_and_approval",
+  "requested_by",
+  "requested_date",
+  "column_break_7",
+  "reviewed_by",
+  "reviewed_date",
+  "column_break_10",
+  "approved_by",
+  "approved_date",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "data_1",
+   "fieldtype": "Section Break",
+   "label": "Spare part request form"
+  },
+  {
+   "fieldname": "plate",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Plate ",
+   "options": "Equipment Profile",
+   "reqd": 1
+  },
+  {
+   "fieldname": "table_2",
+   "fieldtype": "Table",
+   "options": "Spare part request form"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "review_and_approval",
+   "fieldtype": "Section Break",
+   "label": "Review and approval"
+  },
+  {
+   "fieldname": "requested_by",
+   "fieldtype": "Link",
+   "label": "Requested by",
+   "options": "Employee"
+  },
+  {
+   "fieldname": "requested_date",
+   "fieldtype": "Date",
+   "label": "Requested Date"
+  },
+  {
+   "fieldname": "column_break_7",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "reviewed_by",
+   "fieldtype": "Link",
+   "label": "Reviewed by ",
+   "options": "Employee"
+  },
+  {
+   "fieldname": "reviewed_date",
+   "fieldtype": "Date",
+   "label": "Reviewed Date"
+  },
+  {
+   "fieldname": "column_break_10",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "approved_by",
+   "fieldtype": "Link",
+   "label": "Approved by",
+   "options": "Employee"
+  },
+  {
+   "fieldname": "approved_date",
+   "fieldtype": "Date",
+   "label": "Approved Date"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Sparepart Request",
+   "print_hide": 1,
+   "read_only": 1
+  }
+ ],
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2021-02-22 15:37:55.715372",
+ "modified_by": "Administrator",
+ "module": "Construction Management",
+ "name": "Sparepart Request",
+ "name_case": "UPPER CASE",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "quick_entry": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "track_changes": 1
+}

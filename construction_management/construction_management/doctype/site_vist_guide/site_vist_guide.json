@@ -1,0 +1,81 @@
+{
+ "actions": [],
+ "creation": "2018-01-09 10:08:39.048378",
+ "doctype": "DocType",
+ "document_type": "Document",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "task_id",
+  "responsible_repsonsible",
+  "expected_date",
+  "file_attachment",
+  "edit_task",
+  "note",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "task_id",
+   "fieldtype": "Link",
+   "hidden": 1,
+   "label": "Task ID",
+   "no_copy": 1,
+   "options": "Task",
+   "remember_last_selected_value": 1
+  },
+  {
+   "fieldname": "responsible_repsonsible",
+   "fieldtype": "Link",
+   "label": "Responsible ",
+   "options": "Employee"
+  },
+  {
+   "columns": 2,
+   "fieldname": "expected_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "End Date"
+  },
+  {
+   "fieldname": "file_attachment",
+   "fieldtype": "Attach",
+   "label": "File attachment"
+  },
+  {
+   "depends_on": "task_id",
+   "fieldname": "edit_task",
+   "fieldtype": "Button",
+   "label": "Check Task"
+  },
+  {
+   "columns": 3,
+   "default": "Open",
+   "fieldname": "note",
+   "fieldtype": "Long Text",
+   "in_list_view": 1,
+   "label": "Note",
+   "no_copy": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Site Vist Guide",
+   "print_hide": 1,
+   "read_only": 1
+  }
+ ],
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2021-02-22 15:36:58.375313",
+ "modified_by": "Administrator",
+ "module": "Construction Management",
+ "name": "Site Vist Guide",
+ "owner": "Administrator",
+ "permissions": [],
+ "quick_entry": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC"
+}

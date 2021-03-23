@@ -1,0 +1,93 @@
+{
+ "actions": [],
+ "creation": "2018-01-15 14:53:13.864493",
+ "doctype": "DocType",
+ "document_type": "Document",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "source_project",
+  "source",
+  "client",
+  "consultant",
+  "tasks_section",
+  "tasks",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "source_project",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Source Project",
+   "options": "Construction Project",
+   "reqd": 1
+  },
+  {
+   "fieldname": "source",
+   "fieldtype": "Select",
+   "label": "Source",
+   "options": "\nSource Client\nSource Consultant"
+  },
+  {
+   "fieldname": "client",
+   "fieldtype": "Link",
+   "label": "Source Client",
+   "options": "Customer"
+  },
+  {
+   "fieldname": "consultant",
+   "fieldtype": "Link",
+   "label": "Source Consultant",
+   "options": "Supplier"
+  },
+  {
+   "fieldname": "tasks_section",
+   "fieldtype": "Section Break",
+   "label": "Tasks",
+   "options": "Task"
+  },
+  {
+   "fieldname": "tasks",
+   "fieldtype": "Table",
+   "label": "Tasks",
+   "options": "Contractual Matter Task"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Contractual Matter",
+   "print_hide": 1,
+   "read_only": 1
+  }
+ ],
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2021-02-22 15:07:39.255309",
+ "modified_by": "Administrator",
+ "module": "Construction Management",
+ "name": "Contractual Matter",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "quick_entry": 1,
+ "search_fields": "source_project",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "title_field": "source_project",
+ "track_changes": 1
+}

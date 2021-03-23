@@ -1,0 +1,299 @@
+{
+ "autoname": "ACTIVITYPLAN.#####",
+ "creation": "2017-12-14 19:08:30.788982",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "project",
+  "activity",
+  "start_date",
+  "working_days",
+  "break_date",
+  "activity_description",
+  "activity_supervisor",
+  "supervisor_name",
+  "end_date",
+  "daily_work_hour",
+  "activity_progress",
+  "amount_section",
+  "unit",
+  "unit_rate",
+  "working_unit_rate",
+  "amount_column",
+  "contract_quantity",
+  "contract_amount",
+  "is_custom_contract_amount",
+  "custom_contract_amount",
+  "section_break_26",
+  "actual_price",
+  "variance",
+  "column_break_29",
+  "daily_load",
+  "activity_weight",
+  "equipment_section",
+  "equipment_planning",
+  "manpower_section",
+  "manpower",
+  "material_section",
+  "material",
+  "section_break_36",
+  "estimated_income",
+  "actual_income",
+  "income_variance",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "label": "Project",
+   "options": "Construction Project",
+   "reqd": 1
+  },
+  {
+   "fieldname": "activity",
+   "fieldtype": "Link",
+   "label": "Activity",
+   "options": "Activity Item",
+   "reqd": 1
+  },
+  {
+   "fieldname": "start_date",
+   "fieldtype": "Date",
+   "label": "Start Date"
+  },
+  {
+   "fieldname": "working_days",
+   "fieldtype": "Data",
+   "label": "Working Days",
+   "reqd": 1
+  },
+  {
+   "fieldname": "break_date",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "activity_description",
+   "fieldtype": "Read Only",
+   "in_list_view": 1,
+   "label": "Activity Description",
+   "options": "activity.description"
+  },
+  {
+   "fetch_from": "Employee.first_name",
+   "fieldname": "activity_supervisor",
+   "fieldtype": "Link",
+   "label": "Activity Supervisor ",
+   "options": "Employee"
+  },
+  {
+   "fieldname": "end_date",
+   "fieldtype": "Date",
+   "label": "End Date"
+  },
+  {
+   "fieldname": "daily_work_hour",
+   "fieldtype": "Data",
+   "label": "Daily Work Hour"
+  },
+  {
+   "fieldname": "activity_progress",
+   "fieldtype": "Percent",
+   "in_list_view": 1,
+   "label": "Activity Progress",
+   "read_only": 1
+  },
+  {
+   "fieldname": "amount_section",
+   "fieldtype": "Section Break",
+   "label": "Amount"
+  },
+  {
+   "fetch_from": "activity.unit",
+   "fieldname": "unit",
+   "fieldtype": "Read Only",
+   "label": "Unit",
+   "options": "activity.unit",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "fetch_from": "activity.unit_rate",
+   "fieldname": "unit_rate",
+   "fieldtype": "Read Only",
+   "label": "External Unit Rate",
+   "options": "activity.unit_rate",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "default": "0.0",
+   "fieldname": "working_unit_rate",
+   "fieldtype": "Float",
+   "label": "Internal Unit Rate"
+  },
+  {
+   "fieldname": "amount_column",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0.0",
+   "fieldname": "contract_quantity",
+   "fieldtype": "Float",
+   "label": "Contract Quantity",
+   "reqd": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "contract_amount",
+   "fieldtype": "Currency",
+   "label": "Contract Amount",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "section_break_26",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "actual_price",
+   "fieldtype": "Currency",
+   "label": "Expense(ETB)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "variance",
+   "fieldtype": "Currency",
+   "label": "Profit/Loss(ETB)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_29",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "daily_load",
+   "fieldtype": "Int",
+   "label": "Planned Daily Load",
+   "read_only": 1
+  },
+  {
+   "fieldname": "activity_weight",
+   "fieldtype": "Percent",
+   "in_list_view": 1,
+   "label": "Activity Weight",
+   "read_only": 1
+  },
+  {
+   "fieldname": "equipment_section",
+   "fieldtype": "Section Break",
+   "label": "Equipment"
+  },
+  {
+   "fieldname": "equipment_planning",
+   "fieldtype": "Table",
+   "label": "Equipment Planning",
+   "options": "Equipment Activity Planning"
+  },
+  {
+   "fieldname": "manpower_section",
+   "fieldtype": "Section Break",
+   "label": "Manpower"
+  },
+  {
+   "fieldname": "manpower",
+   "fieldtype": "Table",
+   "label": "Manpower",
+   "options": "Manpower Activity Planning"
+  },
+  {
+   "fieldname": "material_section",
+   "fieldtype": "Section Break",
+   "label": "Material"
+  },
+  {
+   "fieldname": "material",
+   "fieldtype": "Table",
+   "label": "Material",
+   "options": "Material Activity Planning"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "section_break_36",
+   "fieldtype": "Section Break",
+   "label": "  "
+  },
+  {
+   "fieldname": "estimated_income",
+   "fieldtype": "Currency",
+   "label": "estimated_income",
+   "print_hide": 1
+  },
+  {
+   "fieldname": "actual_income",
+   "fieldtype": "Currency",
+   "label": "actual_income",
+   "print_hide": 1
+  },
+  {
+   "fieldname": "income_variance",
+   "fieldtype": "Currency",
+   "label": "income_variance",
+   "print_hide": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Activity Planning",
+   "print_hide": 1,
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval:doc.is_custom_contract_amount == true;",
+   "fieldname": "custom_contract_amount",
+   "fieldtype": "Currency",
+   "label": "Custom contract amount"
+  },
+  {
+   "default": "0",
+   "fieldname": "is_custom_contract_amount",
+   "fieldtype": "Check",
+   "label": "check to change the default activity weight contract amount"
+  },
+  {
+   "fetch_from": "activity_supervisor.first_name",
+   "fieldname": "supervisor_name",
+   "fieldtype": "Data",
+   "label": "Supervisor Name",
+   "read_only": 1
+  }
+ ],
+ "is_submittable": 1,
+ "modified": "2021-03-12 07:03:49.847905",
+ "modified_by": "Administrator",
+ "module": "Construction Management",
+ "name": "Activity Planning",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "quick_entry": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "title_field": "activity_description",
+ "track_changes": 1
+}

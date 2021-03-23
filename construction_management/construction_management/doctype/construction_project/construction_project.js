@@ -1,0 +1,196 @@
+// Copyright (c) 2017, Zoorya Technologies and contributors
+// For license information, please see license.txt
+
+frappe.ui.form.on("Construction Project", {
+  refresh: function (frm) {
+    //fetch_activity_planning(frm);
+    var contract_duration = +frm.doc.contract_duration;
+    var expected_end_date = frm.doc.expected_end_date;
+    var start = new Date().getTime();
+    var end = new Date(
+      expected_end_date.replace(/(\d{2})-(\d{2})-(\d{4})/, "$2/$1/$3")
+    );
+    var time_diff = Math.abs(end.getTime() - start);
+    var time_diff_days = Math.ceil(time_diff / (1000 * 3600 * 24));
+    var prog = ((contract_duration - time_diff_days) * 100) / contract_duration;
+    if (isNaN(prog)) frm.set_value("percent_completed", prog);
+    else frm.set_value("percent_completed", 0);
+  },
+});
+
+
+frappe.ui.form.on("Construction Project", "validate", function(frm) {
+	if (frm.doc.actual_end_date < frm.doc.actual_start_date) {
+		msgprint(__("Actual end date should be grater than actual start date!"));
+		validated = false;
+	}
+});
+
+
+function calculateprogress() {} /* ... */ /*},
+  // object with timestamp-value pairs
+  start: startDate
+  end: endDate      // Date objects
+	},
+	countLabel: 'Level',
+	discreteDomains: 0  // default: 1
+	colors: ['#ebedf0', '#c0ddf9', '#73b3f3', '#3886e1', '#17459e'],
+				// Set of five incremental colors,
+				// preferably with a low-saturation color for zero data;
+				// def: ['#ebedf0', '#c6e48b', '#7bc96f', '#239a3b', '#196127']
+  });*/ /*
+
+let data = {
+    dataPoints: {
+        "1426744959": 20,
+        "1463673055": 113,
+        "1476892421": 57,
+        // ...
+    },
+    start: startDate, // a JS date object
+    end: endDate
+}
+let chart = new Chart("#heatmap", {
+    type: 'heatmap',
+    data: data,
+});
+
+*/ ///////////////////
+
+/*frappe.ui.form.on('Construction Project', {
+	contract_amount: function(frm) {
+    var cont_amnt=frm.doctype.contract_amount;
+	}
+});*/
+
+//////////////////
+
+/*let heatmap = new frappe.Chart("#heatmap", {
+	type: 'heatmap',
+	title: "Monthly Distribution",
+	data: {
+	dataPoints: {
+		'1524064033': 8, */
+frappe.ui.form.on(
+  "Construction Project",
+  {
+    expected_start_date: function (frm) {
+      var expected_start_date = frm.doc.expected_start_date;
+      var expected_end_date = frm.doc.expected_end_date;
+      b;
+      if (
+        typeof expected_start_date !== "undefined" &&
+        typeof expected_end_date !== "undefined"
+      ) {
+        var start = new Date(
+          expected_start_date.replace(/(\d{2})-(\d{2})-(\d{4})/, "$2/$1/$3")
+        );
+        var end = new Date(
+          expected_end_date.replace(/(\d{2})-(\d{2})-(\d{4})/, "$2/$1/$3")
+        );
+        var time_diff = Math.abs(end.getTime() - start.getTime());
+        var contract_duration = Math.ceil(time_diff / (1000 * 3600 * 24));
+        frm.set_value("contract_duration", contract_duration);
+        refresh_field("contract_duration");
+      }
+    },
+  }
+);
+var globaldailyentries = 0;
+var globalactiveactivites = 0;
+var totalentry = 0;
+
+frappe.ui.form.on("Construction Project", {
+  expected_end_date: function (frm) {
+    var expected_start_date = frm.doc.expected_start_date;
+    var expected_end_date = frm.doc.expected_end_date;
+    if (
+      typeof expected_start_date !== "undefined" &&
+      typeof expected_end_date !== "undefined"
+    ) {
+      var start = new Date(
+        expected_start_date.replace(/(\d{2})-(\d{2})-(\d{4})/, "$2/$1/$3")
+      );
+      var end = new Date(
+        expected_end_date.replace(/(\d{2})-(\d{2})-(\d{4})/, "$2/$1/$3")
+      );
+      var time_diff = Math.abs(end.getTime() - start.getTime());
+      var contract_duration = Math.ceil(time_diff / (1000 * 3600 * 24));
+      frm.set_value("contract_duration", contract_duration);
+      refresh_field("contract_duration");
+    }
+  },
+  // console.log("========  GNA CALL ==========");
+  //calculatevariance(frm);
+});
+
+frappe.ui.form.on(
+  "Human Resource Request",
+  "monthly_salary",
+  function (frm, cdt, cdn) {
+    var d = locals[cdt][cdn];
+    var monthly_salary = d["monthly_salary"];
+    if (typeof monthly_salary !== "undefined") {
+      var daily_payment = monthly_salary / 30;
+      frappe.model.set_value(d.doctype, d.name, "daily_payment", daily_payment);
+    }
+  }
+);
+
+frappe.ui.form.on(
+  "Human Resource Request",
+  "daily_payment",
+  function (frm, cdt, cdn) {
+    var d = locals[cdt][cdn];
+    var daily_payment = d["daily_payment"];
+    if (typeof daily_payment !== "undefined") {
+      var monthly_salary = daily_payment * 30;
+      frappe.model.set_value(
+        d.doctype,
+        d.name,
+        "monthly_salary",
+        monthly_salary
+      );
+    }
+  }
+);
+
+/*function fetch_activity_planning(frm) {
+	//get all equipment movement
+
+	frappe.call({
+		method: 'frappe.client.get_list',
+		args: {
+			doctype: "Activity Planning",
+			"fields": "activity_progress, activity_weight, actual_price",
+			filters: {
+				project: cur_frm.doc.project_name
+			},
+			fieldname: [
+        ]
+		},
+		callback: function (data) {
+      // console.log(data);
+      var prog = 0;
+      var expense = 0;
+      var prj_variance=cur_frm.doc.contract_amount;
+      $.each(data.message, function (i,d){
+        console.log(data.message[i]);
+        var product = data.message[i].activity_progress * data.message[i].activity_weight / 100;
+        prog += product;
+        expense += data.message[i].actual_price;
+        prj_variance -= data.message[i].actual_price;
+        console.log(product);
+      })
+      console.log(prog);
+      console.log("variance " + prj_variance);
+      frm.set_value('percent_completed', prog);
+      refresh_field('percent_completed');
+      frm.set_value('project_variance', prj_variance);
+      refresh_field('project_variance');
+      frm.set_value('expenses', expense);
+      refresh_field('expenses');
+		}
+	});
+}*/
+

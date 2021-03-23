@@ -1,0 +1,211 @@
+{
+ "actions": [],
+ "autoname": "field:model_name",
+ "creation": "2018-01-15 23:38:36.019520",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "section_break_1",
+  "equipment_type",
+  "model_name",
+  "engine_description",
+  "standard_fuel_consumption",
+  "column_break_5",
+  "photo",
+  "image_view",
+  "maker",
+  "section_break_7",
+  "transmission",
+  "steering",
+  "tyres",
+  "undercarriage",
+  "data_14",
+  "brake",
+  "column_break_13",
+  "cab",
+  "carriage_internal_dimensions",
+  "steel_thickness_of_carriage",
+  "hydraulic_lift_of_carriage",
+  "fuel_tank",
+  "section_break_19",
+  "additional_specification_20",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "section_break_1",
+   "fieldtype": "Section Break",
+   "label": "Model"
+  },
+  {
+   "fieldname": "equipment_type",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Equipment type",
+   "options": "Equipment Type",
+   "reqd": 1
+  },
+  {
+   "fieldname": "model_name",
+   "fieldtype": "Data",
+   "in_standard_filter": 1,
+   "label": "Model Name",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "engine_description",
+   "fieldtype": "Data",
+   "label": "Engine Description "
+  },
+  {
+   "fieldname": "standard_fuel_consumption",
+   "fieldtype": "Data",
+   "label": "Standard Fuel Consumption"
+  },
+  {
+   "fieldname": "column_break_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "photo",
+   "fieldtype": "Attach Image",
+   "label": "Photo"
+  },
+  {
+   "fieldname": "maker",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Maker",
+   "options": "Maker",
+   "reqd": 1
+  },
+  {
+   "fieldname": "section_break_7",
+   "fieldtype": "Section Break",
+   "label": "Specification"
+  },
+  {
+   "fieldname": "transmission",
+   "fieldtype": "Link",
+   "label": "Transmission",
+   "options": "Transmission"
+  },
+  {
+   "fieldname": "steering",
+   "fieldtype": "Link",
+   "label": "Steering",
+   "options": "Steering",
+   "reqd": 1
+  },
+  {
+   "fieldname": "tyres",
+   "fieldtype": "Link",
+   "label": "Tyres",
+   "options": "Tyres"
+  },
+  {
+   "fieldname": "undercarriage",
+   "fieldtype": "Date",
+   "label": "Undercarriage",
+   "options": "Undercarriage"
+  },
+  {
+   "fieldname": "data_14",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "brake",
+   "fieldtype": "Link",
+   "label": "Brake",
+   "options": "Brake",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_13",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "cab",
+   "fieldtype": "Data",
+   "label": "Cab"
+  },
+  {
+   "fieldname": "carriage_internal_dimensions",
+   "fieldtype": "Data",
+   "label": "Carriage Internal Dimensions"
+  },
+  {
+   "fieldname": "steel_thickness_of_carriage",
+   "fieldtype": "Data",
+   "label": "Steel Thickness of Carriage"
+  },
+  {
+   "fieldname": "hydraulic_lift_of_carriage",
+   "fieldtype": "Data",
+   "label": "Hydraulic Lift of Carriage"
+  },
+  {
+   "fieldname": "fuel_tank",
+   "fieldtype": "Data",
+   "label": "Fuel Tank"
+  },
+  {
+   "fieldname": "section_break_19",
+   "fieldtype": "Section Break",
+   "label": "Additional Specification"
+  },
+  {
+   "fieldname": "additional_specification_20",
+   "fieldtype": "Table",
+   "label": "Additional Specification",
+   "options": "Additional Specification",
+   "search_index": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Model",
+   "print_hide": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "image_view",
+   "fieldtype": "Image",
+   "options": "photo",
+   "read_only": 1,
+   "width": "300px"
+  }
+ ],
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2021-02-17 09:19:00.887078",
+ "modified_by": "Administrator",
+ "module": "Construction Management",
+ "name": "Model",
+ "name_case": "Title Case",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "search_fields": "model_name, equipment_type, maker",
+ "show_name_in_global_search": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "title_field": "model_name",
+ "track_changes": 1
+}

@@ -1,0 +1,253 @@
+{
+ "actions": [],
+ "creation": "2017-12-14 21:45:47.264581",
+ "doctype": "DocType",
+ "document_type": "Setup",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "make",
+  "model",
+  "production_year",
+  "data_3",
+  "equipment_types",
+  "photo",
+  "section_break_4",
+  "details",
+  "operator_or_driver_assigned",
+  "odometer_value",
+  "transmission_type",
+  "data_11",
+  "acquistion_data",
+  "location",
+  "column_break_9",
+  "engin",
+  "chasssis_no",
+  "vehical_value",
+  "section_break_12",
+  "insurance_details",
+  "policy_no",
+  "column_break_17",
+  "start_date",
+  "end_date",
+  "section_break_18",
+  "additional_details",
+  "fuel_type",
+  "colour",
+  "fuel_uom",
+  "column_break_29",
+  "wheels",
+  "last_carbon_check",
+  "doors",
+  "maintenance_and_accident_history",
+  "equipment_expense_options",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "make",
+   "fieldtype": "Select",
+   "label": "Country of Make"
+  },
+  {
+   "fieldname": "model",
+   "fieldtype": "Select",
+   "label": "Model"
+  },
+  {
+   "fieldname": "production_year",
+   "fieldtype": "Data",
+   "label": "Production Year"
+  },
+  {
+   "fieldname": "data_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "equipment_types",
+   "fieldtype": "Data",
+   "label": "Equipment Types"
+  },
+  {
+   "fieldname": "photo",
+   "fieldtype": "Image",
+   "label": "Photo"
+  },
+  {
+   "fieldname": "section_break_4",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "details",
+   "fieldtype": "Heading",
+   "label": "Details"
+  },
+  {
+   "fieldname": "operator_or_driver_assigned",
+   "fieldtype": "Link",
+   "label": "Operator or Driver Assigned",
+   "options": "Employee"
+  },
+  {
+   "fieldname": "odometer_value",
+   "fieldtype": "Int",
+   "label": "Odometer Value "
+  },
+  {
+   "fieldname": "transmission_type",
+   "fieldtype": "Data",
+   "label": "Transmission Type"
+  },
+  {
+   "fieldname": "data_11",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "acquistion_data",
+   "fieldtype": "Data",
+   "label": "Acquistion Data"
+  },
+  {
+   "fieldname": "location",
+   "fieldtype": "Date",
+   "label": "Current Location "
+  },
+  {
+   "fieldname": "column_break_9",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "engin",
+   "fieldtype": "Data",
+   "label": "Engine Power"
+  },
+  {
+   "fieldname": "chasssis_no",
+   "fieldtype": "Data",
+   "label": "Chasssis No"
+  },
+  {
+   "fieldname": "vehical_value",
+   "fieldtype": "Data",
+   "label": "Vehical Value"
+  },
+  {
+   "fieldname": "section_break_12",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "insurance_details",
+   "fieldtype": "Heading",
+   "label": "Insurance Details"
+  },
+  {
+   "fieldname": "policy_no",
+   "fieldtype": "Data",
+   "label": "Policy no"
+  },
+  {
+   "fieldname": "column_break_17",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "start_date",
+   "fieldtype": "Data",
+   "label": "Start date"
+  },
+  {
+   "fieldname": "end_date",
+   "fieldtype": "Data",
+   "label": "End date"
+  },
+  {
+   "fieldname": "section_break_18",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "additional_details",
+   "fieldtype": "Heading",
+   "label": "Additional details"
+  },
+  {
+   "fieldname": "fuel_type",
+   "fieldtype": "Data",
+   "label": "Fuel type"
+  },
+  {
+   "depends_on": "eval:doc.fuel_type==\"Electricity\"",
+   "fieldname": "colour",
+   "fieldtype": "Data",
+   "label": "Colour"
+  },
+  {
+   "depends_on": "eval:doc.fuel_type==\"Electricity\"",
+   "fieldname": "fuel_uom",
+   "fieldtype": "Data",
+   "label": "Fuel UOM"
+  },
+  {
+   "fieldname": "column_break_29",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "wheels",
+   "fieldtype": "Data",
+   "label": "Wheels"
+  },
+  {
+   "fieldname": "last_carbon_check",
+   "fieldtype": "Data",
+   "label": "Last carbon check"
+  },
+  {
+   "fieldname": "doors",
+   "fieldtype": "Data",
+   "label": "Doors"
+  },
+  {
+   "fieldname": "maintenance_and_accident_history",
+   "fieldtype": "Data",
+   "label": " Maintenance and accident history"
+  },
+  {
+   "fieldname": "equipment_expense_options",
+   "fieldtype": "Select",
+   "label": "Equipment Expense Options",
+   "options": "Hr\nKm"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Equipment",
+   "print_hide": 1,
+   "read_only": 1
+  }
+ ],
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2021-02-22 15:09:15.974155",
+ "modified_by": "Administrator",
+ "module": "Construction Management",
+ "name": "Equipment",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "quick_entry": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "track_changes": 1
+}

@@ -1,0 +1,56 @@
+{
+ "actions": [],
+ "autoname": " plate_number",
+ "creation": "2018-01-24 15:42:22.721957",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "plate_number",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "plate_number",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Plate Number",
+   "reqd": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Plate Number",
+   "print_hide": 1,
+   "read_only": 1
+  }
+ ],
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2021-02-22 15:29:17.358868",
+ "modified_by": "Administrator",
+ "module": "Construction Management",
+ "name": "Plate Number",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "quick_entry": 1,
+ "search_fields": "plate_number",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "title_field": "plate_number",
+ "track_changes": 1
+}

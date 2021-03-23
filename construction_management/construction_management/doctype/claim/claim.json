@@ -1,0 +1,131 @@
+{
+ "actions": [],
+ "autoname": "CLAIM.######",
+ "creation": "2018-01-15 14:06:55.892350",
+ "doctype": "DocType",
+ "document_type": "Document",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "section_break_1",
+  "project",
+  "claim_type",
+  "event_date",
+  "notice_date",
+  "column_break_6",
+  "contractual_provision",
+  "claim_photo",
+  "section_break_9",
+  "letters",
+  "section_break_11",
+  "activities",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "section_break_1",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "label": "Project",
+   "options": "Construction Project",
+   "reqd": 1
+  },
+  {
+   "fieldname": "claim_type",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Claim Type",
+   "options": "Claim Type",
+   "reqd": 1
+  },
+  {
+   "fieldname": "event_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Event Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "notice_date",
+   "fieldtype": "Date",
+   "label": "Notice Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_6",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "contractual_provision",
+   "fieldtype": "Small Text",
+   "label": "Contractual Provision"
+  },
+  {
+   "fieldname": "claim_photo",
+   "fieldtype": "Attach Image",
+   "label": "Claim Photo"
+  },
+  {
+   "fieldname": "section_break_9",
+   "fieldtype": "Section Break",
+   "label": "Letters"
+  },
+  {
+   "fieldname": "letters",
+   "fieldtype": "Table",
+   "label": "Letters",
+   "options": "Claim Letter"
+  },
+  {
+   "fieldname": "section_break_11",
+   "fieldtype": "Section Break",
+   "label": "Activities"
+  },
+  {
+   "fieldname": "activities",
+   "fieldtype": "Table",
+   "label": "Activities",
+   "options": "Claim Activity"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Claim",
+   "print_hide": 1,
+   "read_only": 1
+  }
+ ],
+ "image_field": "claim_photo",
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2021-02-22 15:05:41.169294",
+ "modified_by": "Administrator",
+ "module": "Construction Management",
+ "name": "Claim",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "quick_entry": 1,
+ "search_fields": "project, claim_type",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "title_field": "project",
+ "track_changes": 1
+}

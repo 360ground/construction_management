@@ -1,0 +1,56 @@
+{
+ "actions": [],
+ "autoname": "field:steering",
+ "creation": "2018-01-15 23:35:26.099230",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "steering",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "steering",
+   "fieldtype": "Data",
+   "label": "Steering",
+   "unique": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Steering",
+   "print_hide": 1,
+   "read_only": 1
+  }
+ ],
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2021-02-22 15:38:06.964957",
+ "modified_by": "Administrator",
+ "module": "Construction Management",
+ "name": "Steering",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "quick_entry": 1,
+ "show_name_in_global_search": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "title_field": "steering",
+ "track_changes": 1
+}

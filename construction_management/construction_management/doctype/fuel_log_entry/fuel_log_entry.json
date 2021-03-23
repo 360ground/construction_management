@@ -1,0 +1,79 @@
+{
+ "autoname": "FUELLOG.#####",
+ "creation": "2018-02-14 16:40:23.627483",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "plate",
+  "qty",
+  "unit_price",
+  "note",
+  "amended_from",
+  "previous_reading",
+  "odometer_reading_engine_hour"
+ ],
+ "fields": [
+  {
+   "fieldname": "plate",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Plate",
+   "options": "Equipment Profile",
+   "search_index": 1
+  },
+  {
+   "fieldname": "qty",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Qty",
+   "search_index": 1
+  },
+  {
+   "fieldname": "note",
+   "fieldtype": "Text",
+   "label": "Note"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Fuel Log Entry",
+   "print_hide": 1,
+   "read_only": 1
+  },
+  {
+   "default": "Litre",
+   "fieldname": "unit_price",
+   "fieldtype": "Read Only",
+   "in_list_view": 1,
+   "label": "Unit",
+   "options": "plate",
+   "search_index": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "odometer_reading_engine_hour",
+   "fieldtype": "Data",
+   "label": "Odometer Reading"
+  },
+  {
+   "fieldname": "previous_reading",
+   "fieldtype": "Data",
+   "label": "Odometer Previous Reading"
+  }
+ ],
+ "is_submittable": 1,
+ "istable": 1,
+ "modified": "2021-03-12 06:35:06.459469",
+ "modified_by": "Administrator",
+ "module": "Construction Management",
+ "name": "Fuel Log Entry",
+ "owner": "Administrator",
+ "permissions": [],
+ "quick_entry": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "track_changes": 1
+}

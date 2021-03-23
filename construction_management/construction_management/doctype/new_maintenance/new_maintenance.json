@@ -1,0 +1,98 @@
+{
+ "actions": [],
+ "creation": "2018-01-18 05:29:49.161312",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "column_break",
+  "equipment",
+  "breakdown_date",
+  "section_break_4",
+  "symptoms",
+  "section_break_6",
+  "maintenance_activity",
+  "performed_maintenance",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "column_break",
+   "fieldtype": "Column Break",
+   "label": "New Maintenance"
+  },
+  {
+   "fieldname": "equipment",
+   "fieldtype": "Link",
+   "label": "Equipment",
+   "options": "Equipment"
+  },
+  {
+   "fieldname": "breakdown_date",
+   "fieldtype": "Date",
+   "label": "Breakdown Date"
+  },
+  {
+   "fieldname": "section_break_4",
+   "fieldtype": "Section Break",
+   "label": "Symptoms"
+  },
+  {
+   "fieldname": "symptoms",
+   "fieldtype": "Table",
+   "label": "Symptoms",
+   "options": "Symptoms"
+  },
+  {
+   "fieldname": "section_break_6",
+   "fieldtype": "Section Break",
+   "label": "Maintenance Activity"
+  },
+  {
+   "fieldname": "maintenance_activity",
+   "fieldtype": "Table",
+   "label": "Maintenance Activity",
+   "options": "Maintenance Activity"
+  },
+  {
+   "fieldname": "performed_maintenance",
+   "fieldtype": "Table",
+   "label": "Performed Maintenance",
+   "options": "Performed Maintenance"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "New Maintenance",
+   "print_hide": 1,
+   "read_only": 1
+  }
+ ],
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2021-02-22 15:28:35.070652",
+ "modified_by": "Administrator",
+ "module": "Construction Management",
+ "name": "New Maintenance",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "quick_entry": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "track_changes": 1
+}

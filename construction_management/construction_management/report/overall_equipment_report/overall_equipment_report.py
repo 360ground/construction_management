@@ -1,0 +1,127 @@
+# Copyright (c) 2013, Zoorya Technologies and contributors
+# For license information, please see license.txt
+
+
+from __future__ import unicode_literals
+import frappe
+import frappe
+from frappe import _
+from frappe.utils import flt, cstr
+from frappe.modules import scrub, get_module_path
+from frappe.utils import flt, cint, get_html_format
+from frappe.translate import send_translations
+import frappe.desk.reportview
+from frappe.permissions import get_role_permissions
+
+
+def execute(filters=None):
+    columns, data = [], []
+    columns = get_columns()
+    proj = "%%"
+    activ = "%%"
+    equip = "%%"
+    if(filters.get("project")):
+        proj = filters.get("project")
+    if(filters.get("activity")):
+        activ = filters.get("activity")
+    if(filters.get("equipment")):
+        equip = filters.get("equipment")
+    fuletype = "%%"
+    if(filters.get("fuel_type")):
+        fuletype = filters.get("fuel_type")
+    start_date = "%%"
+    if(filters.get("start_date")):
+        start_date = filters.get("start_date")
+    end_date = "%%"
+    if(filters.get("end_date")):
+        end_date = filters.get("end_date")
+    data = frappe.db.sql("""
+    SELECT
+        plat,
+        dat,
+        owner,
+        rate,
+        sum(idle_hr),
+        sum(down_hr),
+        sum(working_hr),
+        sum(qty),
+        sum(stdqty),
+        sum(unitp),
+        sum(eff),
+        round((sum(working_hr)/(sum(down_hr)+sum(working_hr)+sum(idle_hr))) *100,2),
+        (sum(working_hr)+sum(idle_hr))*rate,
+        sum(total_cost)
+        FROM((
+            SELECT
+            `tabEquipment Log`.`equipment` as plat,
+            `tabEquipment Log`.`report_date` as dat,
+            `tabEquipment Profile`.`owner` as owner,
+            `cost`.`rate` as rate,
+            sum(0) as idle_hr,
+            sum(0) as down_hr,
+            sum(ROUND((TIMESTAMPDIFF(minute,`tabEquipment Log Entry Planned`.`start_time`,`tabEquipment Log Entry Planned`.`end_time`))/60,2)) as working_hr,
+            sum(0) as qty,
+            sum(0) as stdqty,
+            0 as unitp,
+            sum(0) as eff,
+            ROUND(sum(`cost`.`rate`* (
+            ((TIMESTAMPDIFF(minute,`tabEquipment Log Entry Planned`.`start_time`,`tabEquipment Log Entry Planned`.`end_time`))/60) )),2) as equipcost,
+            sum(0) as total_cost
+            FROM
+            ((`tabEquipment Log`
+            inner JOIN `tabEquipment Profile`             ON  `tabEquipment Profile`.`name`                        = `tabEquipment Log`.`equipment`)
+            left JOIN (select * From `tabEquipment Contract Table` where `tabEquipment Contract Table`.`contract_status`="Active" ) as cost      ON  `cost`.`equipment_profile` = `tabEquipment Log`.`equipment`)
+            inner JOIN `tabEquipment Log Entry Planned`   ON  `tabEquipment Log Entry Planned`.`parent` 		  	= `tabEquipment Log`.`name`
+            WHERE
+            `tabEquipment Log`.`project` LIKE IFNULL(%(proj)s, `tabEquipment Log`.`project` LIKE '')
+            AND
+            `tabEquipment Log Entry Planned`.`activity_planning` LIKE IFNULL(%(act)s, `tabEquipment Log Entry Planned`.`activity_planning` LIKE '')
+            AND
+            `tabEquipment Log`.`equipment` LIKE IFNULL(%(eqp)s, `tabEquipment Log`.`equipment` LIKE'')
+            AND
+            IF(ISNULL(%(start_date)s), `tabEquipment Log`.`report_date`  LIKE "%%", `tabEquipment Log`.`report_date` BETWEEN %(start_date)s AND %(end_date)s)
+
+            GROUP BY dat,plat
+        ))
+        as table1
+        GROUP BY dat,plat
+    """, {"proj": proj, "act": activ, "plt": equip, "futyp": fuletype, "eqp": equip, "start_date": start_date, "end_date": end_date}, as_list=1)
+    
+    col = ["Plate", "Date", "Ownership", "Rate(ETB/hr)",  "Idle Hr", "Down Hr", "Working Hr", "Actual (ltr.)","Statndard (ltr.)", "Rate(liter/hr.)", "% Efficency", "% Availability", "Total Working", "Total Fuel Price"]
+    data = add_total_row(col, data)
+    return columns, data
+
+
+def get_columns():
+    columns = [
+        _("Plate") + ":Link/Equipment Profile:150",
+        _("Date") + ":Data:80",
+        _("Ownership") + ":Data:75",
+        _("Rate(ETB/hr)") + ":Currency:100",
+        _("Idle Hr") + ":Data:70",
+        _("Down Hr") + ":Data:80",
+        _("Working Hr") + ":Data:100",
+        _("Actual (ltr.)") + ":150",
+        _("Statndard (ltr.)") + ":170",
+        _("Rate(liter/hr.)") + ":Currency:100",
+        _("% Efficency") + ":data:100",
+        _("% Availability") + ":data:100",
+        _("Total Working") + ":Currency:100",
+        _("Total Fuel Price") + ":Currency:100"
+
+    ]
+    return columns
+
+
+def add_total_row(columns, result):
+    total_row = [""]*len(columns)
+    for row in result:
+        for i, col in enumerate(columns):
+            if isinstance(row[i], int) or isinstance(row[i], float):
+                total_row[i] = round(flt(total_row[i]) + flt(row[i]), 2)
+
+    total_row[0] = "<b>Total<b>"
+
+    result.append(total_row)
+    return result
+

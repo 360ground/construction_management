@@ -1,0 +1,478 @@
+{
+ "autoname": "format:{model}-{MM}-{plate}",
+ "creation": "2018-01-18 02:49:45.494272",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "document_status",
+  "section_break_1",
+  "model",
+  "country_of_origin",
+  "supplier",
+  "plate",
+  "color",
+  "owner",
+  "column_break_5",
+  "photo",
+  "image_view",
+  "section_break_10",
+  "equipment_type",
+  "fuel_tank",
+  "fuel_column",
+  "fuel",
+  "fuel_type",
+  "column_break_13",
+  "model_name",
+  "section_break_14",
+  "engine",
+  "maker",
+  "transmission",
+  "steering",
+  "cab",
+  "column_break_17",
+  "rim_tyres",
+  "brake",
+  "carriage_internal_dimensions",
+  "steel_thickness_of_carriage",
+  "hydraulic_lift_of_carriage",
+  "section_break_7",
+  "status",
+  "acquisition_year",
+  "data_15",
+  "purchase_value",
+  "speedo_meter_reading",
+  "running_cost",
+  "total_cost_hr",
+  "overhead_cost",
+  "column_break_35",
+  "operating_cost",
+  "interest_rate_cost",
+  "salvage_value",
+  "column_break_39",
+  "insurance",
+  "standard_fuel_consumption",
+  "section_break_41",
+  "costing",
+  "section_break_43",
+  "insurance_information",
+  "section_break_47",
+  "read_only_1",
+  "column_break_44",
+  "total_insurance",
+  "section_break_28",
+  "project_history",
+  "section_break_30",
+  "maintenance_history",
+  "section_break_55",
+  "read_only_56",
+  "column_break_57",
+  "total_maintenance",
+  "section_break_34",
+  "driver_history",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "document_status",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "in_list_view": 1,
+   "label": "Equipment Status"
+  },
+  {
+   "fieldname": "section_break_1",
+   "fieldtype": "Section Break",
+   "label": "New Equipment + Plate"
+  },
+  {
+   "fieldname": "model",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Model",
+   "options": "Model",
+   "unique": 1
+  },
+  {
+   "fieldname": "country_of_origin",
+   "fieldtype": "Link",
+   "label": "Country of Origin (Make)",
+   "options": "Country",
+   "reqd": 1
+  },
+  {
+   "fieldname": "supplier",
+   "fieldtype": "Link",
+   "label": "Supplier",
+   "options": "Supplier",
+   "reqd": 1
+  },
+  {
+   "fieldname": "plate",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Plate",
+   "unique": 1
+  },
+  {
+   "fieldname": "color",
+   "fieldtype": "Color",
+   "label": "Color",
+   "reqd": 1
+  },
+  {
+   "default": "Rent",
+   "fieldname": "owner",
+   "fieldtype": "Select",
+   "label": "Owner",
+   "options": "Own\nRent",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_5",
+   "fieldtype": "Column Break",
+   "label": "Equipment Detail"
+  },
+  {
+   "fieldname": "photo",
+   "fieldtype": "Attach Image",
+   "label": "photo"
+  },
+  {
+   "fieldname": "section_break_10",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "equipment_type",
+   "fieldtype": "Read Only",
+   "in_list_view": 1,
+   "label": "Equipment Type",
+   "read_only": 1
+  },
+  {
+   "fieldname": "fuel_tank",
+   "fieldtype": "Read Only",
+   "label": "Fuel Tank"
+  },
+  {
+   "fieldname": "column_break_13",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "model_name",
+   "fieldtype": "Read Only",
+   "label": "Model Name",
+   "unique": 1
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "section_break_14",
+   "fieldtype": "Section Break",
+   "label": "More"
+  },
+  {
+   "fieldname": "engine",
+   "fieldtype": "Read Only",
+   "label": "Engine Description"
+  },
+  {
+   "fieldname": "maker",
+   "fieldtype": "Read Only",
+   "label": "Maker(Brand)"
+  },
+  {
+   "fieldname": "transmission",
+   "fieldtype": "Read Only",
+   "label": "Transmission"
+  },
+  {
+   "fieldname": "steering",
+   "fieldtype": "Read Only",
+   "label": "Steering"
+  },
+  {
+   "fieldname": "cab",
+   "fieldtype": "Read Only",
+   "label": "Cab"
+  },
+  {
+   "fieldname": "column_break_17",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "rim_tyres",
+   "fieldtype": "Read Only",
+   "label": "Rim/Tyres"
+  },
+  {
+   "fieldname": "brake",
+   "fieldtype": "Read Only",
+   "label": "Brake"
+  },
+  {
+   "fieldname": "carriage_internal_dimensions",
+   "fieldtype": "Read Only",
+   "label": "Carriage Internal Dimensions"
+  },
+  {
+   "fieldname": "steel_thickness_of_carriage",
+   "fieldtype": "Read Only",
+   "label": "Steel Thickness of Carriage"
+  },
+  {
+   "fieldname": "hydraulic_lift_of_carriage",
+   "fieldtype": "Read Only",
+   "label": "Hydraulic Lift of Carriage"
+  },
+  {
+   "fieldname": "section_break_7",
+   "fieldtype": "Section Break",
+   "label": "Purchase Details"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Used\nNew",
+   "reqd": 1
+  },
+  {
+   "fieldname": "acquisition_year",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Acquisition Year",
+   "options": "Year",
+   "reqd": 1
+  },
+  {
+   "fieldname": "data_15",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "purchase_value",
+   "fieldtype": "Currency",
+   "label": "Purchase Value"
+  },
+  {
+   "fieldname": "speedo_meter_reading",
+   "fieldtype": "Int",
+   "label": "Speedo Meter Reading"
+  },
+  {
+   "fieldname": "running_cost",
+   "fieldtype": "Section Break",
+   "label": "Running Cost"
+  },
+  {
+   "fieldname": "total_cost_hr",
+   "fieldtype": "Currency",
+   "label": "Total Cost/Hr"
+  },
+  {
+   "fieldname": "overhead_cost",
+   "fieldtype": "Currency",
+   "label": "Overhead Cost(hourly)"
+  },
+  {
+   "fieldname": "column_break_35",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "operating_cost",
+   "fieldtype": "Currency",
+   "label": "Operating Cost"
+  },
+  {
+   "fieldname": "interest_rate_cost",
+   "fieldtype": "Currency",
+   "label": "Interest Rate Cost"
+  },
+  {
+   "fieldname": "salvage_value",
+   "fieldtype": "Currency",
+   "label": "Salvage Value(Currency)"
+  },
+  {
+   "fieldname": "column_break_39",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "insurance",
+   "fieldtype": "Data",
+   "label": "Insurance"
+  },
+  {
+   "fieldname": "standard_fuel_consumption",
+   "fieldtype": "Data",
+   "label": "Standard Fuel Consumption"
+  },
+  {
+   "fieldname": "section_break_41",
+   "fieldtype": "Section Break",
+   "label": "Costing"
+  },
+  {
+   "fieldname": "costing",
+   "fieldtype": "Table",
+   "options": "Equipment Cost Entry"
+  },
+  {
+   "fieldname": "section_break_43",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "insurance_information",
+   "fieldtype": "Table",
+   "label": "Insurance Information",
+   "options": "Insurance Information"
+  },
+  {
+   "fieldname": "section_break_47",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "read_only_1",
+   "fieldtype": "Currency",
+   "hidden": 1,
+   "print_hide": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_44",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "total_insurance",
+   "fieldtype": "Data",
+   "label": "Total Insurance(Sum of Above)"
+  },
+  {
+   "fieldname": "section_break_28",
+   "fieldtype": "Section Break",
+   "label": "Project History"
+  },
+  {
+   "fieldname": "project_history",
+   "fieldtype": "Link",
+   "label": "Project History",
+   "options": "Project History"
+  },
+  {
+   "fieldname": "section_break_30",
+   "fieldtype": "Section Break",
+   "label": "Maintenance History"
+  },
+  {
+   "fieldname": "maintenance_history",
+   "fieldtype": "Link",
+   "label": "Maintenance History",
+   "options": "Maintenance History"
+  },
+  {
+   "fieldname": "section_break_55",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "read_only_56",
+   "fieldtype": "Currency",
+   "hidden": 1,
+   "print_hide": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_57",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "total_maintenance",
+   "fieldtype": "Currency",
+   "label": "Total Maintenance (sum of above)"
+  },
+  {
+   "fieldname": "section_break_34",
+   "fieldtype": "Section Break",
+   "label": "Driver History"
+  },
+  {
+   "fieldname": "driver_history",
+   "fieldtype": "Table",
+   "label": "Driver History",
+   "options": "Driver History Table"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Equipment Profile",
+   "print_hide": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "image_view",
+   "fieldtype": "Image",
+   "options": "photo",
+   "read_only": 1
+  },
+  {
+   "fieldname": "fuel_type",
+   "fieldtype": "Read Only",
+   "label": "Unit"
+  },
+  {
+   "fieldname": "fuel_column",
+   "fieldtype": "Column Break",
+   "label": "Fuel"
+  },
+  {
+   "fieldname": "fuel",
+   "fieldtype": "Data",
+   "label": "Equipment Fuel type"
+  }
+ ],
+ "is_submittable": 1,
+ "modified": "2021-03-12 06:38:14.093400",
+ "modified_by": "Administrator",
+ "module": "Construction Management",
+ "name": "Equipment Profile",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "set_user_permissions": 1,
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Administrator",
+   "set_user_permissions": 1,
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  }
+ ],
+ "search_fields": "model",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "title_field": "plate",
+ "track_changes": 1
+}

@@ -1,0 +1,241 @@
+{
+ "autoname": "EQUIPMENTLOG.#####",
+ "creation": "2018-01-31 22:52:11.554792",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "report_date",
+  "equipment_contract",
+  "equipment",
+  "driver",
+  "column_break_5",
+  "type",
+  "equipment_planned_activity",
+  "equipment_entry_planned",
+  "equipment_unplanned_activity",
+  "equipment_entry_unplanned",
+  "status_break",
+  "equipment_status",
+  "machine_planned_activity",
+  "machine_entry_planned",
+  "section_break_15",
+  "html_15",
+  "column_break_16",
+  "machine_total_planned",
+  "machine_unplanned_activity",
+  "machine_entry_unplanned",
+  "section_break_19",
+  "html_21",
+  "column_break_22",
+  "machine_total_unplanned",
+  "section_break2",
+  "machine_status",
+  "project_section",
+  "project",
+  "data_18",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "report_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Report Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "equipment_contract",
+   "fieldtype": "Link",
+   "label": "Equipment Contract/Plate",
+   "options": "Equipment Contract",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "equipment_contract.equipment_contract.equipment_profile",
+   "fieldname": "equipment",
+   "fieldtype": "Read Only",
+   "label": "Equipment Profile"
+  },
+  {
+   "fieldname": "driver",
+   "fieldtype": "Read Only",
+   "label": "Driver"
+  },
+  {
+   "fieldname": "column_break_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "type",
+   "fieldtype": "Select",
+   "label": "Select Type",
+   "options": "Truck & Service\nMachine"
+  },
+  {
+   "fieldname": "equipment_planned_activity",
+   "fieldtype": "Section Break",
+   "label": "Truck Planned Activity"
+  },
+  {
+   "fieldname": "equipment_entry_planned",
+   "fieldtype": "Table",
+   "label": "Truck Entry Planned",
+   "options": "Equipment Log Entry Planned"
+  },
+  {
+   "fieldname": "equipment_unplanned_activity",
+   "fieldtype": "Section Break",
+   "label": "Truck Unplanned Activity"
+  },
+  {
+   "fieldname": "equipment_entry_unplanned",
+   "fieldtype": "Table",
+   "label": "Truck Entry Unplanned",
+   "options": "Equipment Log Entry Unplanned"
+  },
+  {
+   "fieldname": "status_break",
+   "fieldtype": "Section Break",
+   "label": "Truck Status"
+  },
+  {
+   "fieldname": "equipment_status",
+   "fieldtype": "Table",
+   "options": "Equipment Status Entry"
+  },
+  {
+   "fieldname": "machine_planned_activity",
+   "fieldtype": "Section Break",
+   "label": "Machine Planned Activity"
+  },
+  {
+   "fieldname": "machine_entry_planned",
+   "fieldtype": "Table",
+   "label": "Machine Entry Planned",
+   "options": "Machine Log Entry Planned"
+  },
+  {
+   "fieldname": "section_break_15",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "html_15",
+   "fieldtype": "HTML"
+  },
+  {
+   "fieldname": "column_break_16",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "machine_total_planned",
+   "fieldtype": "Read Only",
+   "label": "Total Work Done"
+  },
+  {
+   "fieldname": "machine_unplanned_activity",
+   "fieldtype": "Section Break",
+   "label": "Machine Unplanned Activity"
+  },
+  {
+   "fieldname": "machine_entry_unplanned",
+   "fieldtype": "Table",
+   "label": "Machine Entry Unplanned",
+   "options": "Machine Log Entry Unplanned"
+  },
+  {
+   "fieldname": "section_break_19",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "html_21",
+   "fieldtype": "HTML"
+  },
+  {
+   "fieldname": "column_break_22",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "machine_total_unplanned",
+   "fieldtype": "Read Only",
+   "label": "Total Work Done"
+  },
+  {
+   "fieldname": "section_break2",
+   "fieldtype": "Section Break",
+   "label": "Machine Status"
+  },
+  {
+   "fieldname": "machine_status",
+   "fieldtype": "Table",
+   "options": "Equipment Status Entry"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "project_section",
+   "fieldtype": "Section Break",
+   "label": "Project"
+  },
+  {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "label": "Project",
+   "options": "Construction Project",
+   "reqd": 1
+  },
+  {
+   "fieldname": "data_18",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Equipment Log",
+   "print_hide": 1,
+   "read_only": 1
+  }
+ ],
+ "is_submittable": 1,
+ "modified": "2021-03-15 08:32:37.352022",
+ "modified_by": "Administrator",
+ "module": "Construction Management",
+ "name": "Equipment Log",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Administrator",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  }
+ ],
+ "search_fields": "project",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "title_field": "project",
+ "track_changes": 1
+}
