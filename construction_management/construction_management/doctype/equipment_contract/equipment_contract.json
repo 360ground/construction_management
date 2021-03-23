@@ -10,6 +10,7 @@
   "date",
   "section_break_4",
   "equipment_contract",
+  "equipment_profile",
   "section_break_6",
   "data",
   "column_break_8",
@@ -97,10 +98,16 @@
    "fieldname": "equipment_contract",
    "fieldtype": "Link",
    "options": "Equipment Contract Table"
+  },
+  {
+   "fetch_from": "equipment_contract.equipment_profile",
+   "fieldname": "equipment_profile",
+   "fieldtype": "Read Only",
+   "label": "Equipment Profile"
   }
  ],
  "is_submittable": 1,
- "modified": "2021-03-15 08:30:41.158206",
+ "modified": "2021-03-23 22:44:42.700213",
  "modified_by": "Administrator",
  "module": "Construction Management",
  "name": "Equipment Contract",

@@ -1,12 +1,10 @@
 {
- "actions": [],
- "autoname": "field:equipment_request",
+ "autoname": "format:Lease-{equi_type}-{project}-{####}",
  "creation": "2018-01-17 18:48:30.931212",
  "doctype": "DocType",
  "editable_grid": 1,
  "engine": "InnoDB",
  "field_order": [
-  "equipment_request",
   "col_br",
   "project",
   "equi_type",
@@ -19,42 +17,35 @@
  ],
  "fields": [
   {
-   "fieldname": "equipment_request",
-   "fieldtype": "Link",
-   "in_list_view": 1,
-   "label": "Equipment Request",
-   "options": "Equipment Request",
-   "reqd": 1,
-   "unique": 1
-  },
-  {
    "fieldname": "col_br",
-   "fieldtype": "Column Break",
+   "fieldtype": "Section Break",
    "label": "Request Detail"
   },
   {
    "fieldname": "project",
-   "fieldtype": "Read Only",
-   "label": "Project"
+   "fieldtype": "Link",
+   "label": "Project",
+   "options": "Project"
   },
   {
    "fieldname": "equi_type",
-   "fieldtype": "Read Only",
+   "fieldtype": "Data",
    "label": "Equipment Type"
   },
   {
    "fieldname": "urgency",
-   "fieldtype": "Read Only",
-   "label": "Urgency "
+   "fieldtype": "Select",
+   "label": "Urgency ",
+   "options": "High\nMedium\nLow"
   },
   {
    "fieldname": "quantity",
-   "fieldtype": "Read Only",
+   "fieldtype": "Int",
    "label": "Quantity"
   },
   {
    "fieldname": "approved",
-   "fieldtype": "Read Only",
+   "fieldtype": "Data",
    "label": "Approved By"
   },
   {
@@ -80,8 +71,7 @@
   }
  ],
  "is_submittable": 1,
- "links": [],
- "modified": "2021-02-22 15:15:11.372179",
+ "modified": "2021-03-23 23:52:42.675346",
  "modified_by": "Administrator",
  "module": "Construction Management",
  "name": "Equipment Lease",

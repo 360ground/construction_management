@@ -305,7 +305,7 @@
   {
    "fieldname": "standard_fuel_consumption",
    "fieldtype": "Data",
-   "label": "Standard Fuel Consumption"
+   "label": "Standard Fuel Consumption (distance traveled per ltr))"
   },
   {
    "fieldname": "section_break_41",
@@ -432,7 +432,7 @@
   }
  ],
  "is_submittable": 1,
- "modified": "2021-03-23 21:52:42.143897",
+ "modified": "2021-03-23 23:12:46.269653",
  "modified_by": "Administrator",
  "module": "Construction Management",
  "name": "Equipment Profile",
