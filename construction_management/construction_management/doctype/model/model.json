@@ -1,5 +1,4 @@
 {
- "actions": [],
  "autoname": "field:model_name",
  "creation": "2018-01-15 23:38:36.019520",
  "doctype": "DocType",
@@ -8,6 +7,7 @@
  "field_order": [
   "section_break_1",
   "equipment_type",
+  "unit_type",
   "model_name",
   "engine_description",
   "standard_fuel_consumption",
@@ -178,11 +178,16 @@
    "options": "photo",
    "read_only": 1,
    "width": "300px"
+  },
+  {
+   "fetch_from": "equipment_type.unit",
+   "fieldname": "unit_type",
+   "fieldtype": "Read Only",
+   "label": "Unit"
   }
  ],
  "is_submittable": 1,
- "links": [],
- "modified": "2021-02-17 09:19:00.887078",
+ "modified": "2021-03-23 21:52:06.015721",
  "modified_by": "Administrator",
  "module": "Construction Management",
  "name": "Model",
