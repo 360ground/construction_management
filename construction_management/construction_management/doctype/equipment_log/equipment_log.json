@@ -52,12 +52,13 @@
    "reqd": 1
   },
   {
-   "fetch_from": "equipment_contract.equipment_contract.equipment_profile",
+   "fetch_from": "equipment_contract.equipment_profile",
    "fieldname": "equipment",
    "fieldtype": "Read Only",
    "label": "Equipment Profile"
   },
   {
+   "fetch_from": "equipment.driver_history[0]",
    "fieldname": "driver",
    "fieldtype": "Read Only",
    "label": "Driver"
@@ -198,7 +199,7 @@
   }
  ],
  "is_submittable": 1,
- "modified": "2021-03-15 08:32:37.352022",
+ "modified": "2021-03-23 22:52:25.207238",
  "modified_by": "Administrator",
  "module": "Construction Management",
  "name": "Equipment Log",
