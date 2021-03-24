@@ -15,6 +15,14 @@
  ],
  "fields": [
   {
+   "fieldname": "activity",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Activity",
+   "options": "Activity Planning",
+   "search_index": 1
+  },
+  {
    "fieldname": "plate",
    "fieldtype": "Link",
    "in_list_view": 1,
