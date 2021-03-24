@@ -92,8 +92,8 @@ def add_total_row(columns, result):
             if (i != 1) & (i != 9):
                 continue
             total_row[i] = flt(total_row[i]) + flt(row[i])
-    total_row[0] = "<b>Total<b>"
-
-    result.append(total_row)
+    total_row[0] = "<b>Total</b>"
+    if(len(result)>0):
+    	result.append(total_row)
     return result
 

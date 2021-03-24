@@ -1,5 +1,5 @@
 {
- "autoname": "format:{#######}-{model}-{plate}",
+ "autoname": "format:{model}-{MM}-{plate}",
  "creation": "2018-01-18 02:49:45.494272",
  "doctype": "DocType",
  "editable_grid": 1,
@@ -18,11 +18,11 @@
   "image_view",
   "section_break_10",
   "equipment_type",
-  "fuel_column",
   "fuel_tank",
+  "fuel_column",
   "fuel",
-  "column_break_13",
   "fuel_type",
+  "column_break_13",
   "model_name",
   "section_break_14",
   "engine",
@@ -45,6 +45,7 @@
   "running_cost",
   "total_cost_hr",
   "overhead_cost",
+  "hourly_standard",
   "column_break_35",
   "operating_cost",
   "interest_rate_cost",
@@ -109,11 +110,10 @@
   },
   {
    "fieldname": "plate",
-   "fieldtype": "Link",
+   "fieldtype": "Data",
    "in_list_view": 1,
    "label": "Plate",
-   "options": "Plate Number",
-   "reqd": 1
+   "unique": 1
   },
   {
    "fieldname": "color",
@@ -305,7 +305,7 @@
   {
    "fieldname": "standard_fuel_consumption",
    "fieldtype": "Data",
-   "label": "Standard Fuel Consumption (distance traveled per ltr))"
+   "label": "Standard Fuel Consumption"
   },
   {
    "fieldname": "section_break_41",
@@ -416,23 +416,29 @@
    "read_only": 1
   },
   {
-   "fetch_from": "model.unit_type",
    "fieldname": "fuel_type",
    "fieldtype": "Read Only",
    "label": "Unit"
   },
   {
    "fieldname": "fuel_column",
-   "fieldtype": "Column Break"
+   "fieldtype": "Column Break",
+   "label": "Fuel"
   },
   {
    "fieldname": "fuel",
    "fieldtype": "Data",
    "label": "Equipment Fuel type"
+  },
+  {
+   "fieldname": "hourly_standard",
+   "fieldtype": "Currency",
+   "label": "Hourly Standard",
+   "reqd": 1
   }
  ],
  "is_submittable": 1,
- "modified": "2021-03-23 23:12:46.269653",
+ "modified": "2021-03-24 22:09:37.130787",
  "modified_by": "Administrator",
  "module": "Construction Management",
  "name": "Equipment Profile",
@@ -449,22 +455,6 @@
    "read": 1,
    "report": 1,
    "role": "System Manager",
-   "set_user_permissions": 1,
-   "share": 1,
-   "submit": 1,
-   "write": 1
-  },
-  {
-   "amend": 1,
-   "cancel": 1,
-   "create": 1,
-   "delete": 1,
-   "email": 1,
-   "export": 1,
-   "print": 1,
-   "read": 1,
-   "report": 1,
-   "role": "Administrator",
    "set_user_permissions": 1,
    "share": 1,
    "submit": 1,

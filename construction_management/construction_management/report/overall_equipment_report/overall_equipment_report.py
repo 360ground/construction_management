@@ -120,8 +120,8 @@ def add_total_row(columns, result):
             if isinstance(row[i], int) or isinstance(row[i], float):
                 total_row[i] = round(flt(total_row[i]) + flt(row[i]), 2)
 
-    total_row[0] = "<b>Total<b>"
-
-    result.append(total_row)
+    total_row[0] = "<b>Total</b>"
+    if(len(result)>0):
+    	result.append(total_row)
     return result
 
