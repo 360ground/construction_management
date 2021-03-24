@@ -71,7 +71,7 @@ def get_data():
 				{
 					"type": "report",
 					"name": "Project Activity Report",
-					"doctype": "Dailly Entry",
+					"doctype": "Daily Entry",
 					"is_query_report": True,
 					"label": _("Project Activity Report")
 				},
@@ -85,14 +85,14 @@ def get_data():
 				{
 					"type": "report",
 					"name": "Expense and Income Report",
-					"doctype": "Dailly Entry",
+					"doctype": "Daily Entry",
 					"is_query_report": True,
 					"label": _("Expense and Income Report")
 				},
 				{
 					"type": "report",
 					"name": "Tyres Report",
-					"doctype": "Dailly Entry",
+					"doctype": "Daily Entry",
 					"is_query_report": True,
 					"label": _("Tyres Report")
 				},
@@ -113,7 +113,7 @@ def get_data():
 				{
 					"type": "report",
 					"name": "Activity Vs Resource",
-					"doctype": "Dailly Entry",
+					"doctype": "Daily Entry",
 					"is_query_report": True,
 					"label": _("Activity Vs Resource")
 				},
