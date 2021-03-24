@@ -52,7 +52,7 @@
    "reqd": 1
   },
   {
-   "fetch_from": "equipment_contract.equipment_profile",
+   "fetch_from": "equipment_contract.equipment_contract.equipment_profile",
    "fieldname": "equipment",
    "fieldtype": "Read Only",
    "label": "Equipment Profile"

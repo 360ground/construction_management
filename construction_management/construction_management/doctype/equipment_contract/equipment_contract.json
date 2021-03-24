@@ -95,6 +95,7 @@
    "read_only": 1
   },
   {
+   "label": "Contract Table",
    "fieldname": "equipment_contract",
    "fieldtype": "Link",
    "options": "Equipment Contract Table"
