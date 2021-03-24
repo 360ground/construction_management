@@ -162,7 +162,29 @@ frappe.ui.form.on(
 		method: 'frappe.client.get_list',
 		args: {
 			doctype: "Activity Planning",
-			"fields": "activity_progress, activity_weight, actual_price",
+			"permissions": [
+  {
+   "amend": 0, 
+   "apply_user_permissions": 0, 
+   "cancel": 1, 
+   "create": 1, 
+   "delete": 1, 
+   "email": 1, 
+   "export": 1, 
+   "if_owner": 0, 
+   "import": 0, 
+   "permlevel": 0, 
+   "print": 1, 
+   "read": 1, 
+   "report": 1, 
+   "role": "System Manager", 
+   "set_user_permissions": 0, 
+   "share": 1, 
+   "submit": 1, 
+   "write": 1
+  }
+], 
+"fields": "activity_progress, activity_weight, actual_price",
 			filters: {
 				project: cur_frm.doc.project_name
 			},
