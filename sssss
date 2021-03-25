@@ -1,0 +1,993 @@
+[1mdiff --git a/construction_management/construction_management/doctype/equipment_request/equipment_request.json b/construction_management/construction_management/doctype/equipment_request/equipment_request.json[m
+[1mindex 4975c7c..8994340 100644[m
+[1m--- a/construction_management/construction_management/doctype/equipment_request/equipment_request.json[m
+[1m+++ b/construction_management/construction_management/doctype/equipment_request/equipment_request.json[m
+[36m@@ -1,792 +1,201 @@[m
+ {[m
+[31m- "allow_copy": 0, [m
+[31m- "allow_guest_to_view": 0, [m
+[31m- "allow_import": 0, [m
+[31m- "allow_rename": 0, [m
+[31m- "autoname": "ER.####", [m
+[31m- "beta": 0, [m
+[31m- "creation": "2018-02-02 14:50:58.369012", [m
+[31m- "custom": 0, [m
+[31m- "docstatus": 0, [m
+[31m- "doctype": "DocType", [m
+[31m- "document_type": "", [m
+[31m- "editable_grid": 1, [m
+[31m- "engine": "InnoDB", [m
+[32m+[m[32m "autoname": "ER.####",[m
+[32m+[m[32m "creation": "2018-02-02 14:50:58.369012",[m
+[32m+[m[32m "doctype": "DocType",[m
+[32m+[m[32m "editable_grid": 1,[m
+[32m+[m[32m "engine": "InnoDB",[m
+[32m+[m[32m "field_order": [[m
+[32m+[m[32m  "project",[m
+[32m+[m[32m  "urgency",[m
+[32m+[m[32m  "column_break",[m
+[32m+[m[32m  "date",[m
+[32m+[m[32m  "expected_on",[m
+[32m+[m[32m  "section_break_6",[m
+[32m+[m[32m  "equipment_type_table",[m
+[32m+[m[32m  "section_break_8",[m
+[32m+[m[32m  "requested_by",[m
+[32m+[m[32m  "full_name_1",[m
+[32m+[m[32m  "requested_date",[m
+[32m+[m[32m  "attachment_1",[m
+[32m+[m[32m  "column_break_11",[m
+[32m+[m[32m  "checked_by",[m
+[32m+[m[32m  "full_name_2",[m
+[32m+[m[32m  "checked_date",[m
+[32m+[m[32m  "attachment_2",[m
+[32m+[m[32m  "column_break_12",[m
+[32m+[m[32m  "approved_by",[m
+[32m+[m[32m  "full_name_3",[m
+[32m+[m[32m  "approved_date",[m
+[32m+[m[32m  "attachment_3",[m
+[32m+[m[32m  "amended_from",[m
+[32m+[m[32m  "document_status"[m
+[32m+[m[32m ],[m
+[32m+[m[32m "fields": [[m
+[32m+[m[32m  {[m
+[32m+[m[32m   "fieldname": "project",[m
+[32m+[m[32m   "fieldtype": "Link",[m
+[32m+[m[32m   "in_list_view": 1,[m
+[32m+[m[32m   "label": "Project",[m
+[32m+[m[32m   "options": "Construction Project",[m
+[32m+[m[32m   "reqd": 1[m
+[32m+[m[32m  },[m
+[32m+[m[32m  {[m
+[32m+[m[32m   "fieldname": "urgency",[m
+[32m+[m[32m   "fieldtype": "Select",[m
+[32m+[m[32m   "label": "Urgency",[m
+[32m+[m[32m   "options": "High\nMedium\nLow",[m
+[32m+[m[32m   "reqd": 1[m
+[32m+[m[32m  },[m
+[32m+[m[32m  {[m
+[32m+[m[32m   "fieldname": "column_break",[m
+[32m+[m[32m   "fieldtype": "Column Break"[m
+[32m+[m[32m  },[m
+[32m+[m[32m  {[m
+[32m+[m[32m   "fieldname": "date",[m
+[32m+[m[32m   "fieldtype": "Date",[m
+[32m+[m[32m   "label": "Date"[m
+[32m+[m[32m  },[m
+[32m+[m[32m  {[m
+[32m+[m[32m   "fieldname": "expected_on",[m
+[32m+[m[32m   "fieldtype": "Date",[m
+[32m+[m[32m   "in_list_view": 1,[m
+[32m+[m[32m   "label": "Expected On",[m
+[32m+[m[32m   "reqd": 1[m
+[32m+[m[32m  },[m
+[32m+[m[32m  {[m
+[32m+[m[32m   "fieldname": "section_break_6",[m
+[32m+[m[32m   "fieldtype": "Section Break"[m
+[32m+[m[32m  },[m
+[32m+[m[32m  {[m
+[32m+[m[32m   "fieldname": "equipment_type_table",[m
+[32m+[m[32m   "fieldtype": "Table",[m
+[32m+[m[32m   "label": "Equipment Type Table",[m
+[32m+[m[32m   "options": "Equipment Type Table"[m
+[32m+[m[32m  },[m
+[32m+[m[32m  {[m
+[32m+[m[32m   "fieldname": "section_break_8",[m
+[32m+[m[32m   "fieldtype": "Section Break",[m
+[32m+[m[32m   "label": "Request & Approval"[m
+[32m+[m[32m  },[m
+[32m+[m[32m  {[m
+[32m+[m[32m   "fieldname": "requested_by",[m
+[32m+[m[32m   "fieldtype": "Link",[m
+[32m+[m[32m   "label": "Requested By",[m
+[32m+[m[32m   "options": "Employee"[m
+[32m+[m[32m  },[m
+[32m+[m[32m  {[m
+[32m+[m[32m   "fieldname": "full_name_1",[m
+[32m+[m[32m   "fieldtype": "Data",[m
+[32m+[m[32m   "label": "Employee Name",[m
+[32m+[m[32m   "read_only": 1[m
+[32m+[m[32m  },[m
+[32m+[m[32m  {[m
+[32m+[m[32m   "fieldname": "requested_date",[m
+[32m+[m[32m   "fieldtype": "Date",[m
+[32m+[m[32m   "label": "Requested Date"[m
+[32m+[m[32m  },[m
+[32m+[m[32m  {[m
+[32m+[m[32m   "fieldname": "attachment_1",[m
+[32m+[m[32m   "fieldtype": "Attach",[m
+[32m+[m[32m   "label": "Attachment Here"[m
+[32m+[m[32m  },[m
+[32m+[m[32m  {[m
+[32m+[m[32m   "fieldname": "column_break_11",[m
+[32m+[m[32m   "fieldtype": "Column Break"[m
+[32m+[m[32m  },[m
+[32m+[m[32m  {[m
+[32m+[m[32m   "fieldname": "checked_by",[m
+[32m+[m[32m   "fieldtype": "Link",[m
+[32m+[m[32m   "label": "Checked By",[m
+[32m+[m[32m   "options": "Employee"[m
+[32m+[m[32m  },[m
+[32m+[m[32m  {[m
+[32m+[m[32m   "fieldname": "full_name_2",[m
+[32m+[m[32m   "fieldtype": "Data",[m
+[32m+[m[32m   "label": "Employee Name",[m
+[32m+[m[32m   "read_only": 1[m
+[32m+[m[32m  },[m
+[32m+[m[32m  {[m
+[32m+[m[32m   "fieldname": "checked_date",[m
+[32m+[m[32m   "fieldtype": "Date",[m
+[32m+[m[32m   "label": "Checked Date"[m
+[32m+[m[32m  },[m
+[32m+[m[32m  {[m
+[32m+[m[32m   "fieldname": "attachment_2",[m
+[32m+[m[32m   "fieldtype": "Attach",[m
+[32m+[m[32m   "label": "Attachment Here"[m
+[32m+[m[32m  },[m
+[32m+[m[32m  {[m
+[32m+[m[32m   "fieldname": "column_break_12",[m
+[32m+[m[32m   "fieldtype": "Column Break"[m
+[32m+[m[32m  },[m
+[32m+[m[32m  {[m
+[32m+[m[32m   "fieldname": "approved_by",[m
+[32m+[m[32m   "fieldtype": "Link",[m
+[32m+[m[32m   "label": "Approved By",[m
+[32m+[m[32m   "options": "Employee"[m
+[32m+[m[32m  },[m
+[32m+[m[32m  {[m
+[32m+[m[32m   "fieldname": "full_name_3",[m
+[32m+[m[32m   "fieldtype": "Data",[m
+[32m+[m[32m   "label": "Employee Name",[m
+[32m+[m[32m   "read_only": 1[m
+[32m+[m[32m  },[m
+[32m+[m[32m  {[m
+[32m+[m[32m   "fieldname": "approved_date",[m
+[32m+[m[32m   "fieldtype": "Date",[m
+[32m+[m[32m   "label": "Approved Date"[m
+[32m+[m[32m  },[m
+[32m+[m[32m  {[m
+[32m+[m[32m   "fieldname": "attachment_3",[m
+[32m+[m[32m   "fieldtype": "Attach",[m
+[32m+[m[32m   "label": "Attachment Here"[m
+[32m+[m[32m  },[m
+[32m+[m[32m  {[m
+[32m+[m[32m   "fieldname": "amended_from",[m
+[32m+[m[32m   "fieldtype": "Link",[m
+[32m+[m[32m   "label": "Amended From",[m
+[32m+[m[32m   "no_copy": 1,[m
+[32m+[m[32m   "options": "Equipment Request",[m
+[32m+[m[32m   "print_hide": 1,[m
+[32m+[m[32m   "read_only": 1[m
+[32m+[m[32m  },[m
+[32m+[m[32m  {[m
+[32m+[m[32m   "fieldname": "document_status",[m
+[32m+[m[32m   "fieldtype": "Data",[m
+[32m+[m[32m   "hidden": 1,[m
+[32m+[m[32m   "in_list_view": 1,[m
+[32m+[m[32m   "label": "Equipment status"[m
+[32m+[m[32m  }[m
+[32m+[m[32m ],[m
+[32m+[m[32m "is_submittable": 1,[m
+[32m+[m[32m "modified": "2021-03-26 00:45:04.746071",[m
+[32m+[m[32m "modified_by": "Administrator",[m
+[32m+[m[32m "module": "Construction Management",[m
+[32m+[m[32m "name": "Equipment Request",[m
+[32m+[m[32m "name_case": "UPPER CASE",[m
+[32m+[m[32m "owner": "Administrator",[m
+  "permissions": [[m
+   {[m
+[31m-   "amend": 1, [m
+[31m-   "apply_user_permissions": 0, [m
+[31m-   "cancel": 1, [m
+[31m-   "create": 1, [m
+[31m-   "delete": 1, [m
+[31m-   "email": 1, [m
+[31m-   "export": 1, [m
+[31m-   "if_owner": 0, [m
+[31m-   "import": 0, [m
+[31m-   "permlevel": 0, [m
+[31m-   "print": 1, [m
+[31m-   "read": 1, [m
+[31m-   "report": 1, [m
+[31m-   "role": "System Manager", [m
+[31m-   "set_user_permissions": 0, [m
+[31m-   "share": 1, [m
+[31m-   "submit": 1, [m
+[32m+[m[32m   "amend": 1,[m
+[32m+[m[32m   "cancel": 1,[m
+[32m+[m[32m   "create": 1,[m
+[32m+[m[32m   "delete": 1,[m
+[32m+[m[32m   "email": 1,[m
+[32m+[m[32m   "export": 1,[m
+[32m+[m[32m   "print": 1,[m
+[32m+[m[32m   "read": 1,[m
+[32m+[m[32m   "report": 1,[m
+[32m+[m[32m   "role": "System Manager",[m
+[32m+[m[32m   "share": 1,[m
+[32m+[m[32m   "submit": 1,[m
+    "write": 1[m
+   }[m
+[31m-], [m
+[31m-"fields": [[m
+[31m-  {[m
+[31m-   "allow_bulk_edit": 0, [m
+[31m-   "allow_on_submit": 0, [m
+[31m-   "bold": 0, [m
+[31m-   "collapsible": 0, [m
+[31m-   "columns": 0, [m
+[31m-   "fieldname": "project", [m
+[31m-   "fieldtype": "Link", [m
+[31m-   "hidden": 0, [m
+[31m-   "ignore_user_permissions": 0, [m
+[31m-   "ignore_xss_filter": 0, [m
+[31m-   "in_filter": 0, [m
+[31m-   "in_global_search": 0, [m
+[31m-   "in_list_view": 1, [m
+[31m-   "in_standard_filter": 0, [m
+[31m-   "label": "Project", [m
+[31m-   "length": 0, [m
+[31m-   "no_copy": 0, [m
+[31m-   "options": "Construction Project", [m
+[31m-   "permlevel": 0, [m
+[31m-   "precision": "", [m
+[31m-   "print_hide": 0, [m
+[31m-   "print_hide_if_no_value": 0, [m
+[31m-   "read_only": 0, [m
+[31m-   "remember_last_selected_value": 0, [m
+[31m-   "report_hide": 0, [m
+[31m-   "reqd": 1, [m
+[31m-   "search_index": 0, [m
+[31m-   "set_only_once": 0, [m
+[31m-   "unique": 0[m
+[31m-  }, [m
+[31m-  {[m
+[31m-   "allow_bulk_edit": 0, [m
+[31m-   "allow_on_submit": 0, [m
+[31m-   "bold": 0, [m
+[31m-   "collapsible": 0, [m
+[31m-   "columns": 0, [m
+[31m-   "fieldname": "urgency", [m
+[31m-   "fieldtype": "Select", [m
+[31m-   "hidden": 0, [m
+[31m-   "ignore_user_permissions": 0, [m
+[31m-   "ignore_xss_filter": 0, [m
+[31m-   "in_filter": 0, [m
+[31m-   "in_global_search": 0, [m
+[31m-   "in_list_view": 0, [m
+[31m-   "in_standard_filter": 0, [m
+[31m-   "label": "Urgency", [m
+[31m-   "length": 0, [m
+[31m-   "no_copy": 0, [m
+[31m-   "options": "High\nMedium\nLow", [m
+[31m-   "permlevel": 0, [m
+[31m-   "precision": "", [m
+[31m-   "print_hide": 0, [m
+[31m-   "print_hide_if_no_value": 0, [m
+[31m-   "read_only": 0, [m
+[31m-   "remember_last_selected_value": 0, [m
+[31m-   "report_hide": 0, [m
+[31m-   "reqd": 1, [m
+[31m-   "search_index": 0, [m
+[31m-   "set_only_once": 0, [m
+[31m-   "unique": 0[m
+[31m-  }, [m
+[31m-  {[m
+[31m-   "allow_bulk_edit": 0, [m
+[31m-   "allow_on_submit": 0, [m
+[31m-   "bold": 0, [m
+[31m-   "collapsible": 0, [m
+[31m-   "columns": 0, [m
+[31m-   "fieldname": "column_break", [m
+[31m-   "fieldtype": "Column Break", [m
+[31m-   "hidden": 0, [m
+[31m-   "ignore_user_permissions": 0, [m
+[31m-   "ignore_xss_filter": 0, [m
+[31m-   "in_filter": 0, [m
+[31m-   "in_global_search": 0, [m
+[31m-   "in_list_view": 0, [m
+[31m-   "in_standard_filter": 0, [m
+[31m-   "label": "", [m
+[31m-   "length": 0, [m
+[31m-   "no_copy": 0, [m
+[31m-   "options": "", [m
+[31m-   "permlevel": 0, [m
+[31m-   "precision": "", [m
+[31m-   "print_hide": 0, [m
+[31m-   "print_hide_if_no_value": 0, [m
+[31m-   "read_only": 0, [m
+[31m-   "remember_last_selected_value": 0, [m
+[31m-   "report_hide": 0, [m
+[31m-   "reqd": 0, [m
+[31m-   "search_index": 0, [m
+[31m-   "set_only_once": 0, [m
+[31m-   "unique": 0[m
+[31m-  }, [m
+[31m-  {[m
+[31m-   "allow_bulk_edit": 0, [m
+[31m-   "allow_on_submit": 0, [m
+[31m-   "bold": 0, [m
+[31m-   "collapsible": 0, [m
+[31m-   "columns": 0, [m
+[31m-   "fieldname": "date", [m
+[31m-   "fieldtype": "Date", [m
+[31m-   "hidden": 0, [m
+[31m-   "ignore_user_permissions": 0, [m
+[31m-   "ignore_xss_filter": 0, [m
+[31m-   "in_filter": 0, [m
+[31m-   "in_global_search": 0, [m
+[31m-   "in_list_view": 0, [m
+[31m-   "in_standard_filter": 0, [m
+[31m-   "label": "Date", [m
+[31m-   "length": 0, [m
+[31m-   "no_copy": 0, [m
+[31m-   "permlevel": 0, [m
+[31m-   "precision": "", [m
+[31m-   "print_hide": 0, [m
+[31m-   "print_hide_if_no_value": 0, [m
+[31m-   "read_only": 0, [m
+[31m-   "remember_last_selected_value": 0, [m
+[31m-   "report_hide": 0, [m
+[31m-   "reqd": 0, [m
+[31m-   "search_index": 0, [m
+[31m-   "set_only_once": 0, [m
+[31m-   "unique": 0[m
+[31m-  }, [m
+[31m-  {[m
+[31m-   "allow_bulk_edit": 0, [m
+[31m-   "allow_on_submit": 0, [m
+[31m-   "bold": 0, [m
+[31m-   "collapsible": 0, [m
+[31m-   "columns": 0, [m
+[31m-   "fieldname": "expected_on", [m
+[31m-   "fieldtype": "Date", [m
+[31m-   "hidden": 0, [m
+[31m-   "ignore_user_permissions": 0, [m
+[31m-   "ignore_xss_filter": 0, [m
+[31m-   "in_filter": 0, [m
+[31m-   "in_global_search": 0, [m
+[31m-   "in_list_view": 1, [m
+[31m-   "in_standard_filter": 0, [m
+[31m-   "label": "Expected On", [m
+[31m-   "length": 0, [m
+[31m-   "no_copy": 0, [m
+[31m-   "permlevel": 0, [m
+[31m-   "precision": "", [m
+[31m-   "print_hide": 0, [m
+[31m-   "print_hide_if_no_value": 0, [m
+[31m-   "read_only": 0, [m
+[31m-   "remember_last_selected_value": 0, [m
+[31m-   "report_hide": 0, [m
+[31m-   "reqd": 1, [m
+[31m-   "search_index": 0, [m
+[31m-   "set_only_once": 0, [m
+[31m-   "unique": 0[m
+[31m-  }, [m
+[31m-  {[m
+[31m-   "allow_bulk_edit": 0, [m
+[31m-   "allow_on_submit": 0, [m
+[31m-   "bold": 0, [m
+[31m-   "collapsible": 0, [m
+[31m-   "columns": 0, [m
+[31m-   "fieldname": "section_break_6", [m
+[31m-   "fieldtype": "Section Break", [m
+[31m-   "hidden": 0, [m
+[31m-   "ignore_user_permissions": 0, [m
+[31m-   "ignore_xss_filter": 0, [m
+[31m-   "in_filter": 0, [m
+[31m-   "in_global_search": 0, [m
+[31m-   "in_list_view": 0, [m
+[31m-   "in_standard_filter": 0, [m
+[31m-   "label": "", [m
+[31m-   "length": 0, [m
+[31m-   "no_copy": 0, [m
+[31m-   "permlevel": 0, [m
+[31m-   "precision": "", [m
+[31m-   "print_hide": 0, [m
+[31m-   "print_hide_if_no_value": 0, [m
+[31m-   "read_only": 0, [m
+[31m-   "remember_last_selected_value": 0, [m
+[31m-   "report_hide": 0, [m
+[31m-   "reqd": 0, [m
+[31m-   "search_index": 0, [m
+[31m-   "set_only_once": 0, [m
+[31m-   "unique": 0[m
+[31m-  }, [m
+[31m-  {[m
+[31m-   "allow_bulk_edit": 0, [m
+[31m-   "allow_on_submit": 0, [m
+[31m-   "bold": 0, [m
+[31m-   "collapsible": 0, [m
+[31m-   "columns": 0, [m
+[31m-   "fieldname": "equipment_type_table", [m
+[31m-   "fieldtype": "Table", [m
+[31m-   "hidden": 0, [m
+[31m-   "ignore_user_permissions": 0, [m
+[31m-   "ignore_xss_filter": 0, [m
+[31m-   "in_filter": 0, [m
+[31m-   "in_global_search": 0, [m
+[31m-   "in_list_view": 0, [m
+[31m-   "in_standard_filter": 0, [m
+[31m-   "label": "Equipment Type Table", [m
+[31m-   "length": 0, [m
+[31m-   "no_copy": 0, [m
+[31m-   "options": "Equipment Type Table", [m
+[31m-   "permlevel": 0, [m
+[31m-   "precision": "", [m
+[31m-   "print_hide": 0, [m
+[31m-   "print_hide_if_no_value": 0, [m
+[31m-   "read_only": 0, [m
+[31m-   "remember_last_selected_value": 0, [m
+[31m-   "report_hide": 0, [m
+[31m-   "reqd": 0, [m
+[31m-   "search_index": 0, [m
+[31m-   "set_only_once": 0, [m
+[31m-   "unique": 0[m
+[31m-  }, [m
+[31m-  {[m
+[31m-   "allow_bulk_edit": 0, [m
+[31m-   "allow_on_submit": 0, [m
+[31m-   "bold": 0, [m
+[31m-   "collapsible": 0, [m
+[31m-   "columns": 0, [m
+[31m-   "fieldname": "section_break_8", [m
+[31m-   "fieldtype": "Section Break", [m
+[31m-   "hidden": 0, [m
+[31m-   "ignore_user_permissions": 0, [m
+[31m-   "ignore_xss_filter": 0, [m
+[31m-   "in_filter": 0, [m
+[31m-   "in_global_search": 0, [m
+[31m-   "in_list_view": 0, [m
+[31m-   "in_standard_filter": 0, [m
+[31m-   "label": "Request & Approval", [m
+[31m-   "length": 0, [m
+[31m-   "no_copy": 0, [m
+[31m-   "permlevel": 0, [m
+[31m-   "precision": "", [m
+[31m-   "print_hide": 0, [m
+[31m-   "print_hide_if_no_value": 0, [m
+[31m-   "read_only": 0, [m
+[31m-   "remember_last_selected_value": 0, [m
+[31m-   "report_hide": 0, [m
+[31m-   "reqd": 0, [m
+[31m-   "search_index": 0, [m
+[31m-   "set_only_once": 0, [m
+[31m-   "unique": 0[m
+[31m-  }, [m
+[31m-  {[m
+[31m-   "allow_bulk_edit": 0, [m
+[31m-   "allow_on_submit": 0, [m
+[31m-   "bold": 0, [m
+[31m-   "collapsible": 0, [m
+[31m-   "columns": 0, [m
+[31m-   "fieldname": "requested_by", [m
+[31m-   "fieldtype": "Link", [m
+[31m-   "hidden": 0, [m
+[31m-   "ignore_user_permissions": 0, [m
+[31m-   "ignore_xss_filter": 0, [m
+[31m-   "in_filter": 0, [m
+[31m-   "in_global_search": 0, [m
+[31m-   "in_list_view": 0, [m
+[31m-   "in_standard_filter": 0, [m
+[31m-   "label": "Requested By", [m
+[31m-   "length": 0, [m
+[31m-   "no_copy": 0, [m
+[31m-   "options": "Employee", [m
+[31m-   "permlevel": 0, [m
+[31m-   "precision": "", [m
+[31m-   "print_hide": 0, [m
+[31m-   "print_hide_if_no_value": 0, [m
+[31m-   "read_only": 0, [m
+[31m-   "remember_last_selected_value": 0, [m
+[31m-   "report_hide": 0, [m
+[31m-   "reqd": 0, [m
+[31m-   "search_index": 0, [m
+[31m-   "set_only_once": 0, [m
+[31m-   "unique": 0[m
+[31m-  }, [m
+[31m-  {[m
+[31m-   "allow_bulk_edit": 0, [m
+[31m-   "allow_on_submit": 0, [m
+[31m-   "bold": 0, [m
+[31m-   "collapsible": 0, [m
+[31m-   "columns": 0, [m
+[31m-   "fieldname": "full_name_1", [m
+[31m-   "fieldtype": "Data", [m
+[31m-   "hidden": 0, [m
+[31m-   "ignore_user_permissions": 0, [m
+[31m-   "ignore_xss_filter": 0, [m
+[31m-   "in_filter": 0, [m
+[31m-   "in_global_search": 0, [m
+[31m-   "in_list_view": 0, [m
+[31m-   "in_standard_filter": 0, [m
+[31m-   "label": "Employee Name", [m
+[31m-   "length": 0, [m
+[31m-   "no_copy": 0, [m
+[31m-   "permlevel": 0, [m
+[31m-   "precision": "", [m
+[31m-   "print_hide": 0, [m
+[31m-   "print_hide_if_no_value": 0, [m
+[31m-   "read_only": 1, [m
+[31m-   "remember_last_selected_value": 0, [m
+[31m-   "report_hide": 0, [m
+[31m-   "reqd": 0, [m
+[31m-   "search_index": 0, [m
+[31m-   "set_only_once": 0, [m
+[31m-   "unique": 0[m
+[31m-  }, [m
+[31m-  {[m
+[31m-   "allow_bulk_edit": 0, [m
+[31m-   "allow_on_submit": 0, [m
+[31m-   "bold": 0, [m
+[31m-   "collapsible": 0, [m
+[31m-   "columns": 0, [m
+[31m-   "fieldname": "requested_date", [m
+[31m-   "fieldtype": "Date", [m
+[31m-   "hidden": 0, [m
+[31m-   "ignore_user_permissions": 0, [m
+[31m-   "ignore_xss_filter": 0, [m
+[31m-   "in_filter": 0, [m
+[31m-   "in_global_search": 0, [m
+[31m-   "in_list_view": 0, [m
+[31m-   "in_standard_filter": 0, [m
+[31m-   "label": "Requested Date", [m
+[31m-   "length": 0, [m
+[31m-   "no_copy": 0, [m
+[31m-   "permlevel": 0, [m
+[31m-   "precision": "", [m
+[31m-   "print_hide": 0, [m
+[31m-   "print_hide_if_no_value": 0, [m
+[31m-   "read_only": 0, [m
+[31m-   "remember_last_selected_value": 0, [m
+[31m-   "report_hide": 0, [m
+[31m-   "reqd": 0, [m
+[31m-   "search_index": 0, [m
+[31m-   "set_only_once": 0, [m
+[31m-   "unique": 0[m
+[31m-  }, [m
+[31m-  {[m
+[31m-   "allow_bulk_edit": 0, [m
+[31m-   "allow_on_submit": 0, [m
+[31m-   "bold": 0, [m
+[31m-   "collapsible": 0, [m
+[31m-   "columns": 0, [m
+[31m-   "fieldname": "attachment_1", [m
+[31m-   "fieldtype": "Attach", [m
+[31m-   "hidden": 0, [m
+[31m-   "ignore_user_permissions": 0, [m
+[31m-   "ignore_xss_filter": 0, [m
+[31m-   "in_filter": 0, [m
+[31m-   "in_global_search": 0, [m
+[31m-   "in_list_view": 0, [m
+[31m-   "in_standard_filter": 0, [m
+[31m-   "label": "Attachment Here", [m
+[31m-   "length": 0, [m
+[31m-   "no_copy": 0, [m
+[31m-   "permlevel": 0, [m
+[31m-   "precision": "", [m
+[31m-   "print_hide": 0, [m
+[31m-   "print_hide_if_no_value": 0, [m
+[31m-   "read_only": 0, [m
+[31m-   "remember_last_selected_value": 0, [m
+[31m-   "report_hide": 0, [m
+[31m-   "reqd": 0, [m
+[31m-   "search_index": 0, [m
+[31m-   "set_only_once": 0, [m
+[31m-   "unique": 0[m
+[31m-  }, [m
+[31m-  {[m
+[31m-   "allow_bulk_edit": 0, [m
+[31m-   "allow_on_submit": 0, [m
+[31m-   "bold": 0, [m
+[31m-   "collapsible": 0, [m
+[31m-   "columns": 0, [m
+[31m-   "fieldname": "column_break_11", [m
+[31m-   "fieldtype": "Column Break", [m
+[31m-   "hidden": 0, [m
+[31m-   "ignore_user_permissions": 0, [m
+[31m-   "ignore_xss_filter": 0, [m
+[31m-   "in_filter": 0, [m
+[31m-   "in_global_search": 0, [m
+[31m-   "in_list_view": 0, [m
+[31m-   "in_standard_filter": 0, [m
+[31m-   "label": "", [m
+[31m-   "length": 0, [m
+[31m-   "no_copy": 0, [m
+[31m-   "permlevel": 0, [m
+[31m-   "precision": "", [m
+[31m-   "print_hide": 0, [m
+[31m-   "print_hide_if_no_value": 0, [m
+[31m-   "read_only": 0, [m
+[31m-   "remember_last_selected_value": 0, [m
+[31m-   "report_hide": 0, [m
+[31m-   "reqd": 0, [m
+[31m-   "search_index": 0, [m
+[31m-   "set_only_once": 0, [m
+[31m-   "unique": 0[m
+[31m-  }, [m
+[31m-  {[m
+[31m-   "allow_bulk_edit": 0, [m
+[31m-   "allow_on_submit": 0, [m
+[31m-   "bold": 0, [m
+[31m-   "collapsible": 0, [m
+[31m-   "columns": 0, [m
+[31m-   "fieldname": "checked_by", [m
+[31m-   "fieldtype": "Link", [m
+[31m-   "hidden": 0, [m
+[31m-   "ignore_user_permissions": 0, [m
+[31m-   "ignore_xss_filter": 0, [m
+[31m-   "in_filter": 0, [m
+[31m-   "in_global_search": 0, [m
+[31m-   "in_list_view": 0, [m
+[31m-   "in_standard_filter": 0, [m
+[31m-   "label": "Checked By", [m
+[31m-   "length": 0, [m
+[31m-   "no_copy": 0, [m
+[31m-   "options": "Employee", [m
+[31m-   "permlevel": 0, [m
+[31m-   "precision": "", [m
+[31m-   "print_hide": 0, [m
+[31m-   "print_hide_if_no_value": 0, [m
+[31m-   "read_only": 0, [m
+[31m-   "remember_last_selected_value": 0, [m
+[31m-   "report_hide": 0, [m
+[31m-   "reqd": 0, [m
+[31m-   "search_index": 0, [m
+[31m-   "set_only_once": 0, [m
+[31m-   "unique": 0[m
+[31m-  }, [m
+[31m-  {[m
+[31m-   "allow_bulk_edit": 0, [m
+[31m-   "allow_on_submit": 0, [m
+[31m-   "bold": 0, [m
+[31m-   "collapsible": 0, [m
+[31m-   "columns": 0, [m
+[31m-   "fieldname": "full_name_2", [m
+[31m-   "fieldtype": "Data", [m
+[31m-   "hidden": 0, [m
+[31m-   "ignore_user_permissions": 0, [m
+[31m-   "ignore_xss_filter": 0, [m
+[31m-   "in_filter": 0, [m
+[31m-   "in_global_search": 0, [m
+[31m-   "in_list_view": 0, [m
+[31m-   "in_standard_filter": 0, [m
+[31m-   "label": "Employee Name", [m
+[31m-   "length": 0, [m
+[31m-   "no_copy": 0, [m
+[31m-   "permlevel": 0, [m
+[31m-   "precision": "", [m
+[31m-   "print_hide": 0, [m
+[31m-   "print_hide_if_no_value": 0, [m
+[31m-   "read_only": 1, [m
+[31m-   "remember_last_selected_value": 0, [m
+[31m-   "report_hide": 0, [m
+[31m-   "reqd": 0, [m
+[31m-   "search_index": 0, [m
+[31m-   "set_only_once": 0, [m
+[31m-   "unique": 0[m
+[31m-  }, [m
+[31m-  {[m
+[31m-   "allow_bulk_edit": 0, [m
+[31m-   "allow_on_submit": 0, [m
+[31m-   "bold": 0, [m
+[31m-   "collapsible": 0, [m
+[31m-   "columns": 0, [m
+[31m-   "fieldname": "checked_date", [m
+[31m-   "fieldtype": "Date", [m
+[31m-   "hidden": 0, [m
+[31m-   "ignore_user_permissions": 0, [m
+[31m-   "ignore_xss_filter": 0, [m
+[31m-   "in_filter": 0, [m
+[31m-   "in_global_search": 0, [m
+[31m-   "in_list_view": 0, [m
+[31m-   "in_standard_filter": 0, [m
+[31m-   "label": "Checked Date", [m
+[31m-   "length": 0, [m
+[31m-   "no_copy": 0, [m
+[31m-   "permlevel": 0, [m
+[31m-   "precision": "", [m
+[31m-   "print_hide": 0, [m
+[31m-   "print_hide_if_no_value": 0, [m
+[31m-   "read_only": 0, [m
+[31m-   "remember_last_selected_value": 0, [m
+[31m-   "report_hide": 0, [m
+[31m-   "reqd": 0, [m
+[31m-   "search_index": 0, [m
+[31m-   "set_only_once": 0, [m
+[31m-   "unique": 0[m
+[31m-  }, [m
+[31m-  {[m
+[31m-   "allow_bulk_edit": 0, [m
+[31m-   "allow_on_submit": 0, [m
+[31m-   "bold": 0, [m
+[31m-   "collapsible": 0, [m
+[31m-   "columns": 0, [m
+[31m-   "fieldname": "attachment_2", [m
+[31m-   "fieldtype": "Attach", [m
+[31m-   "hidden": 0, [m
+[31m-   "ignore_user_permissions": 0, [m
+[31m-   "ignore_xss_filter": 0, [m
+[31m-   "in_filter": 0, [m
+[31m-   "in_global_search": 0, [m
+[31m-   "in_list_view": 0, [m
+[31m-   "in_standard_filter": 0, [m
+[31m-   "label": "Attachment Here", [m
+[31m-   "length": 0, [m
+[31m-   "no_copy": 0, [m
+[31m-   "permlevel": 0, [m
+[31m-   "precision": "", [m
+[31m-   "print_hide": 0, [m
+[31m-   "print_hide_if_no_value": 0, [m
+[31m-   "read_only": 0, [m
+[31m-   "remember_last_selected_value": 0, [m
+[31m-   "report_hide": 0, [m
+[31m-   "reqd": 0, [m
+[31m-   "search_index": 0, [m
+[31m-   "set_only_once": 0, [m
+[31m-   "unique": 0[m
+[31m-  }, [m
+[31m-  {[m
+[31m-   "allow_bulk_edit": 0, [m
+[31m-   "allow_on_submit": 0, [m
+[31m-   "bold": 0, [m
+[31m-   "collapsible": 0, [m
+[31m-   "columns": 0, [m
+[31m-   "fieldname": "column_break_12", [m
+[31m-   "fieldtype": "Column Break", [m
+[31m-   "hidden": 0, [m
+[31m-   "ignore_user_permissions": 0, [m
+[31m-   "ignore_xss_filter": 0, [m
+[31m-   "in_filter": 0, [m
+[31m-   "in_global_search": 0, [m
+[31m-   "in_list_view": 0, [m
+[31m-   "in_standard_filter": 0, [m
+[31m-   "length": 0, [m
+[31m-   "no_copy": 0, [m
+[31m-   "permlevel": 0, [m
+[31m-   "precision": "", [m
+[31m-   "print_hide": 0, [m
+[31m-   "print_hide_if_no_value": 0, [m
+[31m-   "read_only": 0, [m
+[31m-   "remember_last_selected_value": 0, [m
+[31m-   "report_hide": 0, [m
+[31m-   "reqd": 0, [m
+[31m-   "search_index": 0, [m
+[31m-   "set_only_once": 0, [m
+[31m-   "unique": 0[m
+[31m-  }, [m
+[31m-  {[m
+[31m-   "allow_bulk_edit": 0, [m
+[31m-   "allow_on_submit": 0, [m
+[31m-   "bold": 0, [m
+[31m-   "collapsible": 0, [m
+[31m-   "columns": 0, [m
+[31m-   "fieldname": "approved_by", [m
+[31m-   "fieldtype": "Link", [m
+[31m-   "hidden": 0, [m
+[31m-   "ignore_user_permissions": 0, [m
+[31m-   "ignore_xss_filter": 0, [m
+[31m-   "in_filter": 0, [m
+[31m-   "in_global_search": 0, [m
+[31m-   "in_list_view": 0, [m
+[31m-   "in_standard_filter": 0, [m
+[31m-   "label": "Approved By", [m
+[31m-   "length": 0, [m
+[31m-   "no_copy": 0, [m
+[31m-   "options": "Employee", [m
+[31m-   "permlevel": 0, [m
+[31m-   "precision": "", [m
+[31m-   "print_hide": 0, [m
+[31m-   "print_hide_if_no_value": 0, [m
+[31m-   "read_only": 0, [m
+[31m-   "remember_last_selected_value": 0, [m
+[31m-   "report_hide": 0, [m
+[31m-   "reqd": 0, [m
+[31m-   "search_index": 0, [m
+[31m-   "set_only_once": 0, [m
+[31m-   "unique": 0[m
+[31m-  }, [m
+[31m-  {[m
+[31m-   "allow_bulk_edit": 0, [m
+[31m-   "allow_on_submit": 0, [m
+[31m-   "bold": 0, [m
+[31m-   "collapsible": 0, [m
+[31m-   "columns": 0, [m
+[31m-   "fieldname": "full_name_3", [m
+[31m-   "fieldtype": "Data", [m
+[31m-   "hidden": 0, [m
+[31m-   "ignore_user_permissions": 0, [m
+[31m-   "ignore_xss_filter": 0, [m
+[31m-   "in_filter": 0, [m
+[31m-   "in_global_search": 0, [m
+[31m-   "in_list_view": 0, [m
+[31m-   "in_standard_filter": 0, [m
+[31m-   "label": "Employee Name", [m
+[31m-   "length": 0, [m
+[31m-   "no_copy": 0, [m
+[31m-   "permlevel": 0, [m
+[31m-   "precision": "", [m
+[31m-   "print_hide": 0, [m
+[31m-   "print_hide_if_no_value": 0, [m
+[31m-   "read_only": 1, [m
+[31m-   "remember_last_selected_value": 0, [m
+[31m-   "report_hide": 0, [m
+[31m-   "reqd": 0, [m
+[31m-   "search_index": 0, [m
+[31m-   "set_only_once": 0, [m
+[31m-   "unique": 0[m
+[31m-  }, [m
+[31m-  {[m
+[31m-   "allow_bulk_edit": 0, [m
+[31m-   "allow_on_submit": 0, [m
+[31m-   "bold": 0, [m
+[31m-   "collapsible": 0, [m
+[31m-   "columns": 0, [m
+[31m-   "fieldname": "approved_date", [m
+[31m-   "fieldtype": "Date", [m
+[31m-   "hidden": 0, [m
+[31m-   "ignore_user_permissions": 0, [m
+[31m-   "ignore_xss_filter": 0, [m
+[31m-   "in_filter": 0, [m
+[31m-   "in_global_search": 0, [m
+[31m-   "in_list_view": 0, [m
+[31m-   "in_standard_filter": 0, [m
+[31m-   "label": "Approved Date", [m
+[31m-   "length": 0, [m
+[31m-   "no_copy": 0, [m
+[31m-   "permlevel": 0, [m
+[31m-   "precision": "", [m
+[31m-   "print_hide": 0, [m
+[31m-   "print_hide_if_no_value": 0, [m
+[31m-   "read_only": 0, [m
+[31m-   "remember_last_selected_value": 0, [m
+[31m-   "report_hide": 0, [m
+[31m-   "reqd": 0, [m
+[31m-   "search_index": 0, [m
+[31m-   "set_only_once": 0, [m
+[31m-   "unique": 0[m
+[31m-  }, [m
+[31m-  {[m
+[31m-   "allow_bulk_edit": 0, [m
+[31m-   "allow_on_submit": 0, [m
+[31m-   "bold": 0, [m
+[31m-   "collapsible": 0, [m
+[31m-   "columns": 0, [m
+[31m-   "fieldname": "attachment_3", [m
+[31m-   "fieldtype": "Attach", [m
+[31m-   "hidden": 0, [m
+[31m-   "ignore_user_permissions": 0, [m
+[31m-   "ignore_xss_filter": 0, [m
+[31m-   "in_filter": 0, [m
+[31m-   "in_global_search": 0, [m
+[31m-   "in_list_view": 0, [m
+[31m-   "in_standard_filter": 0, [m
+[31m-   "label": "Attachment Here", [m
+[31m-   "length": 0, [m
+[31m-   "no_copy": 0, [m
+[31m-   "permlevel": 0, [m
+[31m-   "precision": "", [m
+[31m-   "print_hide": 0, [m
+[31m-   "print_hide_if_no_value": 0, [m
+[31m-   "read_only": 0, [m
+[31m-   "remember_last_selected_value": 0, [m
+[31m-   "report_hide": 0, [m
+[31m-   "reqd": 0, [m
+[31m-   "search_index": 0, [m
+[31m-   "set_only_once": 0, [m
+[31m-   "unique": 0[m
+[31m-  }, [m
+[31m-  {[m
+[31m-   "allow_bulk_edit": 0, [m
+[31m-   "allow_on_submit": 0, [m
+[31m-   "bold": 0, [m
+[31m-   "collapsible": 0, [m
+[31m-   "columns": 0, [m
+[31m-   "fieldname": "amended_from", [m
+[31m-   "fieldtype": "Link", [m
+[31m-   "hidden": 0, [m
+[31m-   "ignore_user_permissions": 0, [m
+[31m-   "ignore_xss_filter": 0, [m
+[31m-   "in_filter": 0, [m
+[31m-   "in_global_search": 0, [m
+[31m-   "in_list_view": 0, [m
+[31m-   "in_standard_filter": 0, [m
+[31m-   "label": "Amended From", [m
+[31m-   "length": 0, [m
+[31m-   "no_copy": 1, [m
+[31m-   "options": "Equipment Request", [m
+[31m-   "permlevel": 0, [m
+[31m-   "print_hide": 1, [m
+[31m-   "print_hide_if_no_value": 0, [m
+[31m-   "read_only": 1, [m
+[31m-   "remember_last_selected_value": 0, [m
+[31m-   "report_hide": 0, [m
+[31m-   "reqd": 0, [m
+[31m-   "search_index": 0, [m
+[31m-   "set_only_once": 0, [m
+[31m-   "unique": 0[m
+[31m-  }, [m
+[31m-  {[m
+[31m-   "allow_bulk_edit": 0, [m
+[31m-   "allow_on_submit": 0, [m
+[31m-   "bold": 0, [m
+[31m-   "collapsible": 0, [m
+[31m-   "columns": 0, [m
+[31m-   "fieldname": "document_status", [m
+[31m-   "fieldtype": "Data", [m
+[31m-   "hidden": 1, [m
+[31m-   "ignore_user_permissions": 0, [m
+[31m-   "ignore_xss_filter": 0, [m
+[31m-   "in_filter": 0, [m
+[31m-   "in_global_search": 0, [m
+[31m-   "in_list_view": 1, [m
+[31m-   "in_standard_filter": 0, [m
+[31m-   "label": "Equipment status", [m
+[31m-   "length": 0, [m
+[31m-   "no_copy": 0, [m
+[31m-   "permlevel": 0, [m
+[31m-   "precision": "", [m
+[31m-   "print_hide": 0, [m
+[31m-   "print_hide_if_no_value": 0, [m
+[31m-   "read_only": 0, [m
+[31m-   "remember_last_selected_value": 0, [m
+[31m-   "report_hide": 0, [m
+[31m-   "reqd": 0, [m
+[31m-   "search_index": 0, [m
+[31m-   "set_only_once": 0, [m
+[31m-   "unique": 0[m
+[31m-  }[m
+[31m- ], [m
+[31m- "has_web_view": 0, [m
+[31m- "hide_heading": 0, [m
+[31m- "hide_toolbar": 0, [m
+[31m- "idx": 0, [m
+[31m- "image_view": 0, [m
+[31m- "in_create": 0, [m
+[31m- "is_submittable": 1, [m
+[31m- "issingle": 0, [m
+[31m- "istable": 0, [m
+[31m- "max_attachments": 0, [m
+[31m- "modified": "2018-03-01 15:52:08.403139", [m
+[31m- "modified_by": "Administrator", [m
+[31m- "module": "Construction Management", [m
+[31m- "name": "Equipment Request", [m
+[31m- "name_case": "UPPER CASE", [m
+[31m- "owner": "Administrator",[m
+[31m-[m
+[31m- "quick_entry": 1, [m
+[31m- "read_only": 0, [m
+[31m- "read_only_onload": 0, [m
+[31m- "search_fields": "project", [m
+[31m- "show_name_in_global_search": 0, [m
+[31m- "sort_field": "modified", [m
+[31m- "sort_order": "DESC", [m
+[31m- "title_field": "project", [m
+[31m- "track_changes": 1, [m
+[31m- "track_seen": 0[m
+[32m+[m[32m ],[m
+[32m+[m[32m "quick_entry": 1,[m
+[32m+[m[32m "search_fields": "project",[m
+[32m+[m[32m "sort_field": "modified",[m
+[32m+[m[32m "sort_order": "DESC",[m
+[32m+[m[32m "title_field": "project",[m
+[32m+[m[32m "track_changes": 1[m
+ }[m
+\ No newline at end of file[m
