@@ -12,7 +12,6 @@
   "project_section",
   "project",
   "total",
-  "test",
   "amended_from"
  ],
  "permissions": [
@@ -74,12 +73,6 @@
    "fieldname": "total",
    "fieldtype": "Data",
    "label": "Total "
-  },
-  {
-   "fieldname": "test",
-   "fieldtype": "Link",
-   "label": "test",
-   "options": "Activity Planning"
   },
   {
    "fieldname": "amended_from",
