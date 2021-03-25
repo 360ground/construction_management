@@ -37,8 +37,7 @@
    "submit": 1, 
    "write": 1
   }
-],
-"ignore_user_permission": 1, 
+], 
 "fields": [
   {
    "fieldname": "currency_name",
