@@ -1,6 +1,17 @@
 // Copyright (c) 2018, Zoorya Technologies and contributors
 // For license information, please see license.txt
 
+
+frappe.ui.form.on("Fuel Log Entry", "validate", function (frm) {
+  if (parseInt(frm.doc.odometer_reading_engine_hour) < parseInt(frm.doc.previous_reading)) {
+    msgprint(__("Current odometer reading should be greater than the previous."));
+    validated = false;
+    return;
+  }
+})
+
+
+
 frappe.ui.form.on("Fuel Log Entry", {
   plate: function (frm) {
     frappe.call({
