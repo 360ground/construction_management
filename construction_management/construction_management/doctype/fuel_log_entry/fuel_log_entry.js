@@ -14,7 +14,8 @@ frappe.ui.form.on("Fuel Log Entry", "validate", function (frm) {
 
 frappe.ui.form.on("Fuel Log Entry", {
   plate: function (frm) {
-    frappe.call({
+    try {
+         frappe.call({
       method: "frappe.client.get",
       args: {
         doctype: "Equipment Profile",
@@ -51,6 +52,10 @@ frappe.ui.form.on("Fuel Log Entry", {
         }
       },
     });
+    } catch (error) {
+      
+    }
+ 
   },
 });
 
