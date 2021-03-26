@@ -239,6 +239,7 @@ function table_fetch_project_history(frm) {
         plate: cur_frm.doc.plate,
       },
       fieldname: ["remark"],
+      parent="Equipment Log"
     },
     callback: function (data) {
       console.log(data);
