@@ -426,8 +426,10 @@
   },
   {
    "fieldname": "fuel",
-   "fieldtype": "Data",
-   "label": "Equipment Fuel type"
+   "fieldtype": "Link",
+   "label": "Equipment Fuel type",
+   "options": "Fuel",
+   "reqd": 1
   },
   {
    "fieldname": "hourly_standard",
@@ -437,7 +439,7 @@
   }
  ],
  "is_submittable": 1,
- "modified": "2021-03-25 22:53:53.388904",
+ "modified": "2021-03-26 03:40:45.752701",
  "modified_by": "Administrator",
  "module": "Construction Management",
  "name": "Equipment Profile",
