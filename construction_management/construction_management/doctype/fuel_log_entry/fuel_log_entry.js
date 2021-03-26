@@ -14,7 +14,6 @@ frappe.ui.form.on("Fuel Log Entry", "validate", function (frm) {
 
 frappe.ui.form.on("Fuel Log Entry", {
   plate: function (frm) {
-    alert(frm.doc.plate)
     frappe.call({
       method: "frappe.client.get",
       args: {
@@ -23,7 +22,6 @@ frappe.ui.form.on("Fuel Log Entry", {
       },
       callback: function (data) {
         if (data) {
-          alert(data.message.model)
           frappe.call({
             method: "frappe.client.get",
             args: {
@@ -32,7 +30,6 @@ frappe.ui.form.on("Fuel Log Entry", {
             },
             callback: function (data) {
               if (data) {
-                alert(data.message.equipment_type)
                 frappe.call({
                   method: "frappe.client.get",
                   args: {
@@ -41,7 +38,6 @@ frappe.ui.form.on("Fuel Log Entry", {
                   },
                   callback: function (data) {
                     if (data) {
-                      alert(data.message.unit)
                       if (data.message)
                         if (data.message.unit) {
                            cur_frm.set_value("unit", data.message.unit);

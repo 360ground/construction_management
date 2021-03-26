@@ -6,7 +6,8 @@ frappe.ui.form.on("Material Log", {
 });
 
 frappe.ui.form.on("Fuel Log Entry", "plate", function (frm, cdt, cdn) {
-  var d = locals[cdt][cdn];
+  try {
+      var d = locals[cdt][cdn];
   var plate = d["plate"];
   var fueltype;
   var itemname;
@@ -50,6 +51,10 @@ frappe.ui.form.on("Fuel Log Entry", "plate", function (frm, cdt, cdn) {
       });
     },
   });
+  } catch (error) {
+    
+  }
+
 });
 
 frappe.ui.form.on("Material Log Entry", "activity", function (frm, cdt, cdn) {
