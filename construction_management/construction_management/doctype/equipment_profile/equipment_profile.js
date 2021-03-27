@@ -130,7 +130,7 @@ function table_fetch_movement(frm) {
       doctype: "Equipment Movement",
       fields: "driver, project, date",
       filters: {
-        plate: cur_frm.doc.plate,
+        plate_number: cur_frm.doc.plate,
       },
       fieldname: [
         "plate",
@@ -174,7 +174,7 @@ function table_fetch_maintenanace(frm) {
       doctype: "Equipment Movement",
       fields: "driver, project",
       filters: {
-        plate: cur_frm.doc.plate,
+        plate_number: cur_frm.doc.plate,
       },
     },
     callback: function (data) {
@@ -234,7 +234,7 @@ function table_fetch_project_history(frm) {
     args: {
       doctype: "Equipment Log",
       filters: [
-        ["plate_number", "=", cur_frm.doc.plate]
+        ["plate", "=", cur_frm.doc.plate]
       ],
       fieldname: ["name"]
     },
