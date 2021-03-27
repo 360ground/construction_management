@@ -55,20 +55,8 @@
   "costing",
   "section_break_43",
   "insurance_information",
-  "section_break_47",
-  "read_only_1",
-  "column_break_44",
-  "total_insurance",
-  "section_break_28",
-  "project_history",
-  "section_break_30",
-  "maintenance_history",
-  "section_break_55",
-  "read_only_56",
   "column_break_57",
   "total_maintenance",
-  "section_break_34",
-  "driver_history",
   "amended_from"
  ],
  "fields": [
@@ -328,78 +316,13 @@
    "options": "Insurance Information"
   },
   {
-   "fieldname": "section_break_47",
-   "fieldtype": "Section Break"
-  },
-  {
-   "fieldname": "read_only_1",
-   "fieldtype": "Currency",
-   "hidden": 1,
-   "print_hide": 1,
-   "read_only": 1
-  },
-  {
-   "fieldname": "column_break_44",
-   "fieldtype": "Column Break"
-  },
-  {
-   "fieldname": "total_insurance",
-   "fieldtype": "Data",
-   "label": "Total Insurance(Sum of Above)"
-  },
-  {
-   "fieldname": "section_break_28",
-   "fieldtype": "Section Break",
-   "label": "Project History"
-  },
-  {
-   "fieldname": "project_history",
-   "fieldtype": "Link",
-   "label": "Project History",
-   "options": "Project History"
-  },
-  {
-   "fieldname": "section_break_30",
-   "fieldtype": "Section Break",
-   "label": "Maintenance History"
-  },
-  {
-   "fieldname": "maintenance_history",
-   "fieldtype": "Link",
-   "label": "Maintenance History",
-   "options": "Maintenance History"
-  },
-  {
-   "fieldname": "section_break_55",
-   "fieldtype": "Section Break"
-  },
-  {
-   "fieldname": "read_only_56",
-   "fieldtype": "Currency",
-   "hidden": 1,
-   "print_hide": 1,
-   "read_only": 1
-  },
-  {
    "fieldname": "column_break_57",
    "fieldtype": "Column Break"
   },
   {
    "fieldname": "total_maintenance",
    "fieldtype": "Currency",
-   "label": "Total Maintenance (sum of above)"
-  },
-  {
-   "fieldname": "section_break_34",
-   "fieldtype": "Section Break",
-   "label": "Driver History"
-  },
-  {
-   "fieldname": "driver_history",
-   "fieldtype": "Table",
-   "label": "Driver History",
-   "options": "Driver History Table",
-   "read_only": 1
+   "label": "Total Maintenance Cost"
   },
   {
    "fieldname": "amended_from",
@@ -438,7 +361,7 @@
   }
  ],
  "is_submittable": 1,
- "modified": "2021-03-28 02:16:53.806834",
+ "modified": "2021-03-28 02:28:14.265775",
  "modified_by": "Administrator",
  "module": "Construction Management",
  "name": "Equipment Profile",
