@@ -80,7 +80,7 @@
    "label": "Equipment Profile"
   },
   {
-   "fetch_from": "equipment.driver_history[0]",
+   "fetch_from": "equipment_contract.equipment_contract.equipment_profile.driver_history[0]",
    "fieldname": "driver",
    "fieldtype": "Read Only",
    "label": "Driver"

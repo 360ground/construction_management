@@ -233,18 +233,17 @@ function table_fetch_project_history(frm) {
     method: "frappe.client.get_list",
     args: {
       doctype: "Equipment Log",
-      filters: {
-        plate: cur_frm.doc.plate,
-      },
-      fieldname: ["equipment.plate", "name"],
+      filters: [
+        ["equipment_contract.equipment_contract.equipment_profile.plate", "=", cur_frm.doc.plate]
+      ],
+      fieldname: ["name"],
       parent: "Equipment Log"
     },
     callback: function (data) {
-      let mappings = {}
+      let parents = []
       data.message.map(v => {
-        mappings[v.name] = v.name
+        parents.push(v.name)
       })
-      var parents = Object.keys(mappings)
       frappe.call({
     method: "frappe.client.get_list",
     args: {
