@@ -5,7 +5,7 @@
  "editable_grid": 1,
  "engine": "InnoDB",
  "field_order": [
-  "plate",
+  "equipment_profile",
   "plate_number",
   "project",
   "status",
@@ -16,14 +16,6 @@
   "amended_from"
  ],
  "fields": [
-  {
-   "fieldname": "plate",
-   "fieldtype": "Link",
-   "in_list_view": 1,
-   "label": "Plate",
-   "options": "Equipment Profile",
-   "reqd": 1
-  },
   {
    "fieldname": "project",
    "fieldtype": "Link",
@@ -76,10 +68,18 @@
    "fieldname": "plate_number",
    "fieldtype": "Read Only",
    "hidden": 1
+  },
+  {
+   "fieldname": "equipment_profile",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Plate",
+   "options": "Equipment Profile",
+   "reqd": 1
   }
  ],
  "is_submittable": 1,
- "modified": "2021-03-28 01:51:40.741249",
+ "modified": "2021-03-28 02:24:02.307999",
  "modified_by": "Administrator",
  "module": "Construction Management",
  "name": "Equipment Movement",
