@@ -234,7 +234,7 @@ function table_fetch_project_history(frm) {
     args: {
       doctype: "Equipment Log",
       filters: [
-        ["plate", "=", cur_frm.doc.plate]
+        ["plate_number", "=", cur_frm.doc.plate]
       ],
       fieldname: ["name"]
     },
