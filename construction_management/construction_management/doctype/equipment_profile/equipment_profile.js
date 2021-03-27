@@ -233,7 +233,6 @@ function table_fetch_project_history(frm) {
     method: "frappe.client.get_list",
     args: {
       doctype: "Equipment Log",
-      fields: "start_time, end_time, status",
       filters: {
         plate: cur_frm.doc.plate,
       },
