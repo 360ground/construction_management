@@ -8,7 +8,7 @@ def get_data():
 		'transactions': [
 			{
 				'label': _('Contract'),
-				'items': ['Equipment Contract Table']
+				'items': ['Equipment Contract']
 			},
 
 			{
