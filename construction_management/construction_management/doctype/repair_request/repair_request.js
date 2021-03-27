@@ -48,10 +48,10 @@ cur_frm.set_query("previous_serial_number", "tyre_replacement_table", function (
 
 })
 
-calculate_total_cost = function (doc) {
+function calculate_total_cost (doc) {
 	doc.cost_total_13 = Number(Number(doc.activity_cost) + Number(doc.sparepart_cost));
 }
-calculate_activity_cost = function (doc) {
+function calculate_activity_cost (doc) {
 	doc.activity_cost = Number(doc.activity_cost);
 	console.log("Calculating Activity cost")
 	var activites = doc.table_7 || [];
@@ -65,7 +65,7 @@ calculate_activity_cost = function (doc) {
 	doc.activity_cost = Number(doc.activity_cost);
 	refresh_field('activity_cost');
 }
-calculate_sparepart_cost = function (doc) {
+function calculate_sparepart_cost (doc) {
 	var measurements = doc.table_9 || [];
 	//	console.log(measurements);
 	doc.sparepart_cost = 0.0;
