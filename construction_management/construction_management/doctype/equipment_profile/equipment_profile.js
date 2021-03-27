@@ -115,8 +115,8 @@ frappe.ui.form.on("Equipment Profile", {
   refresh: function (frm) {
     if (cur_frm.doc.docstatus) {
       table_fetch_movement(frm);
-      table_fetch_maintenanace(frm);
-      table_fetch_project_history(frm);
+      //table_fetch_maintenanace(frm);
+      //table_fetch_project_history(frm);
     }
   },
 });
