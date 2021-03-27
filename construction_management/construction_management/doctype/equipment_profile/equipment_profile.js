@@ -236,7 +236,7 @@ function table_fetch_project_history(frm) {
       doctype: "Equipment Status Entry",
       fields: "start_time, end_time, status",
       filters: {
-        plate: cur_frm.doc.plate,
+        plate: frm.doc.plate,
       },
       fieldname: ["remark"],
       parent="Equipment Log"
