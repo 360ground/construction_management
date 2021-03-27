@@ -236,7 +236,7 @@ function table_fetch_project_history(frm) {
       filters: {
         plate: cur_frm.doc.plate,
       },
-      fieldname: ["plate", "name"],
+      fieldname: ["equipment.plate", "name"],
       parent: "Equipment Log"
     },
     callback: function (data) {
