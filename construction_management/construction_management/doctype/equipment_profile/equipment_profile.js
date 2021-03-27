@@ -237,9 +237,9 @@ function table_fetch_project_history(frm) {
       fields: "start_time, end_time, status",
       filters: {
         plate: cur_frm.doc.plate,
-        parent: "Equipment Log"
       },
-      fieldname: ["start_time", "end_time","status"]
+      fieldname: ["start_time", "end_time","status"],
+      parent:"Equipment Log"
     },
     callback: function (data) {
        if (data.message) {
