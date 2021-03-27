@@ -229,15 +229,31 @@ function table_fetch_maintenanace(frm) {
 // table_fetch_project_history
 function table_fetch_project_history(frm) {
   //get all equipment movement
-  
   frappe.call({
     method: "frappe.client.get_list",
     args: {
-      doctype: "Equipment Status Entry",
+      doctype: "Equipment Log",
       fields: "start_time, end_time, status",
       filters: {
         plate: cur_frm.doc.plate,
       },
+      fieldname: ["plate", "name"],
+      parent: "Equipment Log"
+    },
+    callback: function (data) {
+      let mappings = {}
+      data.message.map(v => {
+        mappings[v.name] = v.name
+      })
+      var parents = Object.keys(mappings)
+      frappe.call({
+    method: "frappe.client.get_list",
+    args: {
+      doctype: "Equipment Status Entry",
+      fields: "start_time, end_time, status",
+      filters: [
+        ["parent","in",parents]
+      ],
       fieldname: ["start_time", "end_time","status"],
       parent:"Equipment Log"
     },
@@ -293,6 +309,10 @@ function table_fetch_project_history(frm) {
       }
     },
   });
+      
+    }
+  })
+
 }
 
 frappe.ui.form.on("Equipment Profile", {
