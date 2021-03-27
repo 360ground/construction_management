@@ -238,8 +238,7 @@ function table_fetch_project_history(frm) {
       filters: {
         plate: cur_frm.doc.plate,
       },
-      fieldname: ["remark"],
-      parent="Equipment Log"
+      fieldname: ["remark"]
     },
     callback: function (data) {
       console.log(data);
