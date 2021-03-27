@@ -55,8 +55,10 @@
   {
    "fetch_from": "equipment_contract.equipment_profile",
    "fieldname": "equipment",
-   "fieldtype": "Read Only",
-   "label": "Equipment Profile"
+   "fieldtype": "Link",
+   "label": "Equipment Profile",
+   "options": "Equipment Profile",
+   "read_only": 1
   },
   {
    "fetch_from": "equipment.driver_history[0]",
@@ -199,14 +201,14 @@
    "read_only": 1
   },
   {
-   "fetch_from": "equipment_contract.equipment_profile.plate",
+   "fetch_from": "equipment_contract.plate",
    "fieldname": "plate",
    "fieldtype": "Read Only",
    "label": "Plate"
   }
  ],
  "is_submittable": 1,
- "modified": "2021-03-27 04:24:26.239093",
+ "modified": "2021-03-28 01:40:42.240700",
  "modified_by": "Administrator",
  "module": "Construction Management",
  "name": "Equipment Log",

@@ -32,7 +32,8 @@
    "fieldname": "supplier_name",
    "fieldtype": "Link",
    "label": "Supplier Name",
-   "options": "Supplier"
+   "options": "Supplier",
+   "reqd": 1
   },
   {
    "fieldname": "column_break_2",
@@ -109,7 +110,7 @@
    "search_index": 1
   },
   {
-   "fetch_from": "equipment_profile.equipment_type",
+   "fetch_from": "equipment_profile.fuel_type",
    "fieldname": "unit",
    "fieldtype": "Read Only",
    "in_list_view": 1,
@@ -152,7 +153,7 @@
   }
  ],
  "is_submittable": 1,
- "modified": "2021-03-27 04:13:53.032110",
+ "modified": "2021-03-28 01:36:39.604731",
  "modified_by": "Administrator",
  "module": "Construction Management",
  "name": "Equipment Contract",
@@ -175,7 +176,6 @@
    "write": 1
   }
  ],
- "quick_entry": 1,
  "sort_field": "modified",
  "sort_order": "DESC",
  "title_field": "supplier_name",

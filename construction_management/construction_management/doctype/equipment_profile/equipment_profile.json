@@ -8,6 +8,7 @@
   "document_status",
   "section_break_1",
   "model",
+  "model_name",
   "country_of_origin",
   "supplier",
   "plate",
@@ -18,12 +19,9 @@
   "image_view",
   "section_break_10",
   "equipment_type",
-  "fuel_tank",
-  "fuel_column",
   "fuel",
   "fuel_type",
   "column_break_13",
-  "model_name",
   "section_break_14",
   "engine",
   "maker",
@@ -91,7 +89,8 @@
    "fieldtype": "Link",
    "in_list_view": 1,
    "label": "Model",
-   "options": "Model"
+   "options": "Model",
+   "reqd": 1
   },
   {
    "fieldname": "country_of_origin",
@@ -145,15 +144,12 @@
   },
   {
    "fieldname": "equipment_type",
-   "fieldtype": "Read Only",
+   "fieldtype": "Link",
    "in_list_view": 1,
    "label": "Equipment Type",
-   "read_only": 1
-  },
-  {
-   "fieldname": "fuel_tank",
-   "fieldtype": "Read Only",
-   "label": "Fuel Tank"
+   "options": "Equipment Type",
+   "read_only": 1,
+   "reqd": 1
   },
   {
    "fieldname": "column_break_13",
@@ -266,12 +262,14 @@
   {
    "fieldname": "total_cost_hr",
    "fieldtype": "Currency",
-   "label": "Total Cost/Hr"
+   "label": "Total Cost/Hr",
+   "reqd": 1
   },
   {
    "fieldname": "overhead_cost",
    "fieldtype": "Currency",
-   "label": "Overhead Cost(hourly)"
+   "label": "Overhead Cost(hourly)",
+   "reqd": 1
   },
   {
    "fieldname": "column_break_35",
@@ -280,7 +278,8 @@
   {
    "fieldname": "operating_cost",
    "fieldtype": "Currency",
-   "label": "Operating Cost"
+   "label": "Operating Cost",
+   "reqd": 1
   },
   {
    "fieldname": "interest_rate_cost",
@@ -398,7 +397,6 @@
   {
    "fieldname": "driver_history",
    "fieldtype": "Table",
-   "ignore_user_permissions": 1,
    "label": "Driver History",
    "options": "Driver History Table"
   },
@@ -419,14 +417,10 @@
    "read_only": 1
   },
   {
+   "fetch_from": "fuel.fuel_type",
    "fieldname": "fuel_type",
    "fieldtype": "Read Only",
    "label": "Unit"
-  },
-  {
-   "fieldname": "fuel_column",
-   "fieldtype": "Column Break",
-   "label": "Fuel"
   },
   {
    "fieldname": "fuel",
@@ -443,7 +437,7 @@
   }
  ],
  "is_submittable": 1,
- "modified": "2021-03-26 03:57:47.884876",
+ "modified": "2021-03-28 01:44:13.091323",
  "modified_by": "Administrator",
  "module": "Construction Management",
  "name": "Equipment Profile",
