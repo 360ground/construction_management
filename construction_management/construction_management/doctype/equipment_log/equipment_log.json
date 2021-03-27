@@ -9,6 +9,7 @@
   "equipment_contract",
   "equipment",
   "driver",
+  "plate",
   "column_break_5",
   "type",
   "equipment_planned_activity",
@@ -36,29 +37,7 @@
   "data_18",
   "amended_from"
  ],
- "permissions": [
-  {
-   "amend": 1, 
-   "apply_user_permissions": 0, 
-   "cancel": 1, 
-   "create": 1, 
-   "delete": 1, 
-   "email": 1, 
-   "export": 1, 
-   "if_owner": 0, 
-   "import": 0, 
-   "permlevel": 0, 
-   "print": 1, 
-   "read": 1, 
-   "report": 1, 
-   "role": "System Manager", 
-   "set_user_permissions": 0, 
-   "share": 1, 
-   "submit": 1, 
-   "write": 1
-  }
-], 
-"fields": [
+ "fields": [
   {
    "fieldname": "report_date",
    "fieldtype": "Date",
@@ -74,13 +53,13 @@
    "reqd": 1
   },
   {
-   "fetch_from": "equipment_contract.equipment_contract.equipment_profile",
+   "fetch_from": "equipment_contract.equipment_profile",
    "fieldname": "equipment",
    "fieldtype": "Read Only",
    "label": "Equipment Profile"
   },
   {
-   "fetch_from": "equipment_contract.equipment_contract.equipment_profile.driver_history[0]",
+   "fetch_from": "equipment.driver_history[0]",
    "fieldname": "driver",
    "fieldtype": "Read Only",
    "label": "Driver"
@@ -218,15 +197,37 @@
    "options": "Equipment Log",
    "print_hide": 1,
    "read_only": 1
+  },
+  {
+   "fetch_from": "equipment_contract.equipment_profile.plate",
+   "fieldname": "plate",
+   "fieldtype": "Read Only",
+   "label": "Plate"
   }
  ],
  "is_submittable": 1,
- "modified": "2021-03-23 22:52:25.207238",
+ "modified": "2021-03-27 04:24:26.239093",
  "modified_by": "Administrator",
  "module": "Construction Management",
  "name": "Equipment Log",
  "owner": "Administrator",
-
+ "permissions": [
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  }
+ ],
  "search_fields": "project",
  "sort_field": "modified",
  "sort_order": "DESC",
