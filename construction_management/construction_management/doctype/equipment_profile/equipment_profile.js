@@ -242,9 +242,8 @@ function table_fetch_project_history(frm) {
       parent="Equipment Log"
     },
     callback: function (data) {
-      console.log(data);
-
       if (data.message) {
+        alert(JSON.stringify(data.message))
         frm.clear_table("project_history");
 
         $.each(data.message, function (i, d) {
