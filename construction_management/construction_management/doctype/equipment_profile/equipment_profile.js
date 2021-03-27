@@ -114,7 +114,6 @@ frappe.ui.form.on("Equipment Profile", "model", function (frm) {
 frappe.ui.form.on("Equipment Profile", {
   refresh: function (frm) {
     if (cur_frm.doc.docstatus) {
-      msgprint(__("testing alert"));
       table_fetch_movement(frm);
       table_fetch_maintenanace(frm);
       table_fetch_project_history(frm);
@@ -240,13 +239,11 @@ function table_fetch_project_history(frm) {
         plate: cur_frm.doc.plate,
       },
       fieldname: ["remark"],
-      parent="Equipment Log"
+      parent="Equipment Loga"
     },
     callback: function (data) {
       if (data.message) {
-        alert(JSON.stringify(data.message))
         frm.clear_table("project_history");
-
         $.each(data.message, function (i, d) {
           var c = frm.add_child("project_history");
           c.project = "project"; //data.message[i].driver;
