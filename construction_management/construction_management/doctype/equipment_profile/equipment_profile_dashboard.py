@@ -13,7 +13,11 @@ def get_data():
 
 			{
 				'label': _('Cost'),
-				'items': ['Equipment Cost Entry', 'Insurance Information', 'Project History', 'Maintenance History']
-			}
+				'items': ['Equipment Cost Entry', 'Insurance Information' , 'Project History', 'Maintenance History']
+			},
+			{
+                'label': _('Driver History'),
+                'items': ['Equipment Movement']
+            }
 		]
 	}

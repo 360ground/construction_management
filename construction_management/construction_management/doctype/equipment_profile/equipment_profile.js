@@ -114,7 +114,7 @@ frappe.ui.form.on("Equipment Profile", "model", function (frm) {
 frappe.ui.form.on("Equipment Profile", {
   refresh: function (frm) {
     if (cur_frm.doc.docstatus) {
-      table_fetch_movement(frm);
+      //table_fetch_movement(frm);
       //table_fetch_maintenanace(frm);
       //table_fetch_project_history(frm);
     }
@@ -164,11 +164,13 @@ function table_fetch_movement(frm) {
   });
 }
 
-var driver_project = [];
+//var driver_project = [];
 
 function table_fetch_maintenanace(frm) {
+  
   //get all maintenanace module
-  frappe.call({
+  /**
+   frappe.call({
     method: "frappe.client.get_list",
     args: {
       doctype: "Equipment Movement",
@@ -186,6 +188,8 @@ function table_fetch_maintenanace(frm) {
       }
     },
   });
+   */
+ 
 
   frappe.call({
     method: "frappe.client.get_list",
@@ -201,27 +205,14 @@ function table_fetch_maintenanace(frm) {
       // console.log(cur_frm.doc);
 
       if (data.message) {
-        frm.clear_table("maintenance_history");
-
         total_maintenance_cost = 0.0;
 
         $.each(data.message, function (i, d) {
-          var c = frm.add_child("maintenance_history");
-          c.project = driver_project[1];
-          c.driv = driver_project[0];
-          c.technical_cause = data.message[i].technical_cause;
-          c.driver = data.message[i].driver;
-          c.cost = data.message[i].cost_total_13;
-          c.status = data.message[i].maintenance_type;
           total_maintenance_cost += data.message[i].cost_total_13;
           //
         });
+        cur_frm.set_value("total_maintenance", total_maintenance_cost);
       }
-
-      refresh_field("maintenance_history");
-      frm.layout.refresh_sections();
-      // console.log(total_maintenance_cost);
-      cur_frm.set_value("total_maintenance", total_maintenance_cost);
     },
   });
 }
