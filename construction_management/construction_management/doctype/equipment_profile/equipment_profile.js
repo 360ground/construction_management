@@ -230,73 +230,7 @@ function table_fetch_maintenanace(frm) {
 function table_fetch_project_history(frm) {
   //get all equipment movement
 
-  frappe.call({
-    method: "frappe.client.get_list",
-    args: {
-      doctype: "Equipment Status Entry",
-      fields: "start_time, end_time, status",
-      filters: {
-        plate: cur_frm.doc.plate,
-      },
-      fieldname: ["remark"],
-      parent="Equipment Log"
-    },
-    callback: function (data) {
-      if (data.message) {
-        alert(JSON.stringify(data.message))
-        frm.clear_table("project_history");
 
-        $.each(data.message, function (i, d) {
-          var c = frm.add_child("project_history");
-          c.project = "project"; //data.message[i].driver;
-
-          var time = data.message[i].start_time - data.message[i].end_time;
-          // c.op_hr = data.message[i].start_time - data.message[i].end_time;
-
-          console.log(
-            "start time and end time",
-            data.message[i].start_time,
-            data.message[i].end_time
-          );
-          total = data.message[i].end_time - data.message[i].start_time;
-          console.log("Total time ", typeof total);
-          var start = moment(data.message[i].start_time, "HH:mm");
-          console.log(start._i);
-          var end = moment(data.message[i].end_time, "HH:mm");
-          var minutes = end.diff(start, "minutes");
-          // console.log(minutes);
-          var hours = Math.trunc(minutes / 60);
-          var m1 = minutes % 60;
-          var total_t = hours + ":" + m1;
-          console.log(total_t);
-          total_time = total_t;
-          console.log(cur_frm.doc.standard_fuel_consumption);
-
-          if (data.message[i].status == "Mobilization") {
-            c.op_hr = hours + "Hr (" + minutes + "min)";
-            c.idle_hr = " _ ";
-            c.down_hr = " _ ";
-            c.fuel_utilization =
-              cur_frm.doc.standard_fuel_consumption / hours + "L/Hr";
-          } else if (data.message[i].status == "Idle") {
-            c.op_hr = " _ ";
-            c.idle_hr = hours + "Hr (" + minutes + "min)";
-            c.down_hr = " _ ";
-            c.fuel_utilization = " _ ";
-          } else {
-            c.op_hr = " _ ";
-            c.idle_hr = " _ ";
-            c.down_hr = hours + "Hr (" + minutes + "min)";
-            c.fuel_utilization = " _ ";
-          }
-        });
-        refresh_field("project_history");
-        frm.layout.refresh_sections();
-      }
-
-      
-    },
-  });
 }
 
 frappe.ui.form.on("Equipment Profile", {
