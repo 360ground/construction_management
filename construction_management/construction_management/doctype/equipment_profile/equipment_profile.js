@@ -229,7 +229,7 @@ function table_fetch_maintenanace(frm) {
 // table_fetch_project_history
 function table_fetch_project_history(frm) {
   //get all equipment movement
-  alert("Loading Doc")
+  msgprint(__("testing alert"));
   frappe.call({
     method: "frappe.client.get_list",
     args: {
