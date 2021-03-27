@@ -290,10 +290,11 @@ function table_fetch_project_history(frm) {
             c.fuel_utilization = " _ ";
           }
         });
+        refresh_field("project_history");
+        frm.layout.refresh_sections();
       }
 
-      refresh_field("project_history");
-      frm.layout.refresh_sections();
+      
     },
   });
 }
