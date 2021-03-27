@@ -239,10 +239,11 @@ function table_fetch_project_history(frm) {
         plate: cur_frm.doc.plate,
       },
       fieldname: ["remark"],
-      parent="Equipment Loga"
+      parent="Equipment Log"
     },
     callback: function (data) {
-      if (data.message) {
+      /**
+       if (data.message) {
         frm.clear_table("project_history");
         $.each(data.message, function (i, d) {
           var c = frm.add_child("project_history");
@@ -291,6 +292,8 @@ function table_fetch_project_history(frm) {
         refresh_field("project_history");
       frm.layout.refresh_sections();
       }
+       */
+      
 
       
     },
