@@ -11,31 +11,10 @@
   "note",
   "amended_from",
   "previous_reading",
-  "odometer_reading_engine_hour"
+  "odometer_reading_engine_hour",
+  "activity"
  ],
- "permissions": [
-  {
-   "amend": 1, 
-   "apply_user_permissions": 0, 
-   "cancel": 1, 
-   "create": 1, 
-   "delete": 1, 
-   "email": 1, 
-   "export": 1, 
-   "if_owner": 0, 
-   "import": 0, 
-   "permlevel": 0, 
-   "print": 1, 
-   "read": 1, 
-   "report": 1, 
-   "role": "System Manager", 
-   "set_user_permissions": 0, 
-   "share": 1, 
-   "submit": 1, 
-   "write": 1
-  }
-], 
-"fields": [
+ "fields": [
   {
    "fieldname": "activity",
    "fieldtype": "Link",
@@ -79,7 +58,6 @@
    "fieldtype": "Read Only",
    "in_list_view": 1,
    "label": "Unit",
-   "options": "plate",
    "search_index": 1
   },
   {
@@ -96,12 +74,12 @@
  ],
  "is_submittable": 1,
  "istable": 1,
- "modified": "2021-03-12 06:35:06.459469",
+ "modified": "2021-03-26 03:47:46.791531",
  "modified_by": "Administrator",
  "module": "Construction Management",
  "name": "Fuel Log Entry",
  "owner": "Administrator",
-
+ "permissions": [],
  "quick_entry": 1,
  "sort_field": "modified",
  "sort_order": "DESC",

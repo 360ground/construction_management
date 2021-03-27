@@ -314,6 +314,7 @@
   {
    "fieldname": "costing",
    "fieldtype": "Table",
+   "ignore_user_permissions": 1,
    "options": "Equipment Cost Entry"
   },
   {
@@ -323,6 +324,7 @@
   {
    "fieldname": "insurance_information",
    "fieldtype": "Table",
+   "ignore_user_permissions": 1,
    "label": "Insurance Information",
    "options": "Insurance Information"
   },
@@ -396,12 +398,14 @@
   {
    "fieldname": "driver_history",
    "fieldtype": "Table",
+   "ignore_user_permissions": 1,
    "label": "Driver History",
    "options": "Driver History Table"
   },
   {
    "fieldname": "amended_from",
    "fieldtype": "Link",
+   "ignore_user_permissions": 1,
    "label": "Amended From",
    "no_copy": 1,
    "options": "Equipment Profile",
@@ -439,7 +443,7 @@
   }
  ],
  "is_submittable": 1,
- "modified": "2021-03-26 03:40:45.752701",
+ "modified": "2021-03-26 03:57:47.884876",
  "modified_by": "Administrator",
  "module": "Construction Management",
  "name": "Equipment Profile",
