@@ -230,7 +230,23 @@ function table_fetch_maintenanace(frm) {
 function table_fetch_project_history(frm) {
   //get all equipment movement
 
+  frappe.call({
+    method: "frappe.client.get_list",
+    args: {
+      doctype: "Equipment Status Entry",
+      fields: "start_time, end_time, status",
+      filters: {
+        plate: cur_frm.doc.plate,
+      },
+      fieldname: ["remark"],
+      parent="Equipment Log"
+    },
+    callback: function (data) {
 
+
+      
+    },
+  });
 }
 
 frappe.ui.form.on("Equipment Profile", {
