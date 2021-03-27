@@ -236,13 +236,12 @@ function table_fetch_project_history(frm) {
       doctype: "Equipment Status Entry",
       fields: "start_time, end_time, status",
       filters: {
-        plate: frm.doc.plate,
+        plate: cur_frm.doc.plate,
       },
-      fieldname: ["remark"],
+      fieldname: ["start_time", "end_time","status"],
       parent="Equipment Log"
     },
     callback: function (data) {
-      /**
        if (data.message) {
         frm.clear_table("project_history");
         $.each(data.message, function (i, d) {
@@ -292,10 +291,6 @@ function table_fetch_project_history(frm) {
         refresh_field("project_history");
       frm.layout.refresh_sections();
       }
-       */
-      
-
-      
     },
   });
 }
