@@ -87,7 +87,7 @@ frappe.ui.form.on(
     frappe.call({
       method: "frappe.client.get_list",
       args: {
-        doctype: "Equipment Contract Table",
+        doctype: "Equipment Contract",
         fields: ["equipment_profile"],
         filters: {
           name: contract,
