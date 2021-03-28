@@ -79,7 +79,8 @@ function tyre_replacement_cost(doc) {
 	refresh_field('tyre_cost');
 }
 
-function updateprice (doc) {
+function updateprice(doc) {
+	console.log(doc)
 	calculate_sparepart_cost(doc);
 	calculate_activity_cost(doc);
 	tyre_replacement_cost(doc);
