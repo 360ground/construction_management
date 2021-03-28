@@ -238,9 +238,6 @@ frappe.ui.form.on("Activity Planning", {
       //to do change color to Red
       console.log("project is taking a lot of resource");
     }
-  },
-  daily_work_hour: function (frm) {
-    refresh_field("equipment_planning")
   }
 });
 
