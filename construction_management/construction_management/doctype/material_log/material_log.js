@@ -136,7 +136,6 @@ frappe.ui.form.on("Material Log Entry", "item", function (frm, cdt, cdn) {
         unitprice = data.price_list_rate;
         frappe.model.set_value(doc.doctype, doc.name, "unit_price", unitprice);
       } else {
-        frappe.new_doc("Item Price")
         frappe.show_alert({
           message:__("The Item you selcect doesn't have Item Price, Create one for it in the dialog"),
           indicator:'orange'
