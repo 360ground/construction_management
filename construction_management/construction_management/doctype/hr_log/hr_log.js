@@ -17,11 +17,11 @@ function setFilter(frm) {
     callback: function (data) {
       if (data) {
         filterdesignation = data.message.map(v => v.designation)
-        frm.set_query("role", "manpower", function (doc) {
+        frm.set_query("role", "manpower", function () {
           return {
-            filters: [
-              ["designation_name", "in", ["_", ...filterdesignation]]
-            ]
+            filters: {
+              designation_name: ["in", ["_", ...filterdesignation]]
+            }
           }
         });
       }
@@ -61,7 +61,7 @@ frappe.ui.form.on('HR Log', 'onload', function (frm) {
   frm.set_query("role", "manpower", function (doc) {
     return {
       filters: {
-        parent: ["in", ["_"]]
+        designation_name: ["in", ["_"]]
       }
     }
   });
