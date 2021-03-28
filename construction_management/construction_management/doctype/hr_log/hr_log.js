@@ -18,9 +18,9 @@ function setFilter(frm) {
         var parents = data.message.map(v => v.name)
         frm.set_query("role", "manpower", function (doc) {
           return {
-            filters: {
-              parent: ["in", [...parents,"placeholderaq"]]
-            }
+            filters: [
+              ["parent", "in", ["_",...parents]]
+            ]
           }
         });
       }
@@ -59,7 +59,7 @@ frappe.ui.form.on('HR Log', 'onload', function (frm) {
   frm.set_query("role", "manpower", function (doc) {
     return {
       filters: {
-        parent: ["in", ["placeholderaq"]]
+        parent: ["in", ["_"]]
       }
     }
   });
