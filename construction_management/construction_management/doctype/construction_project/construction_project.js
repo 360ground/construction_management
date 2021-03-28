@@ -13,7 +13,7 @@ frappe.ui.form.on("Construction Project", {
     var time_diff = Math.abs(end.getTime() - start);
     var time_diff_days = Math.ceil(time_diff / (1000 * 3600 * 24));
     var prog = ((contract_duration - time_diff_days) * 100) / contract_duration;
-    console.log(locals)
+    console.log(contract_duration, expected_end_date, start, end, time_diff, time_diff, prog)
     if (isNaN(prog)) frm.set_value("percent_completed", prog);
     else frm.set_value("percent_completed", 0);
   },
