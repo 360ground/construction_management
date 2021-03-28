@@ -75,6 +75,25 @@ frappe.ui.form.on("Activity Planning", {
       refresh_field("contract_amount");
     }
   },
+  end_date: function (frm){
+    if ((frm.doc.end_date || "").length > 0) {
+      var endDate = new Date(frm.doc.end_date).getTime();
+      if ((frm.doc.start_date || "").length > 0) {
+        var startDate = new Date(frm.doc.start_date).getTime()
+        if (endDate < startDate) {
+          frappe.throw(__('End Date can not be set to before the Start Date.'))
+          frm.set_value("end_date", "");
+          refresh_field("end_date");
+        }
+      } else {
+        if ((frm.doc.working_days || "").length > 0) {
+          var startDate = endDate - (Number(frm.doc.working_days) * (1000 * 60 * 60 * 24))
+          frm.set_value("start_date", startDate);
+          refresh_field("start_date");
+        }
+      }
+    }
+  }
 });
 
 frappe.ui.form.on(
@@ -106,27 +125,6 @@ frappe.ui.form.on(
 );
 
 
-frappe.ui.form.on("Activity Planning", "end_date", function (frm) {
-  if ((frm.doc.end_date || "").length > 0) {
-    var endDate = new Date(frm.doc.end_date).getTime();
-    if ((frm.doc.start_date || "").length > 0) {
-      var startDate = new Date(frm.doc.start_date).getTime()
-      if (endDate < startDate) {
-        frappe.throw(__('End Date can not be set to before the Start Date.'))
-        frm.set_value("end_date", "");
-        refresh_field("end_date");
-      }
-    } else {
-      if ((frm.doc.working_days || "").length > 0) {
-        var startDate = endDate - (Number(frm.doc.working_days)*(1000*60*60*24))
-        frm.set_value("start_date", startDate );
-        refresh_field("start_date");
-      }
-    }
-    
-  }
-  
-})
 
 
 frappe.ui.form.on("Activity Planning", {
