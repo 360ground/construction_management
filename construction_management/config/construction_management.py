@@ -11,7 +11,7 @@ def get_data():
 				{
 					"type": "doctype",
 					"name": "Construction Project",
-					"label": _("Project")
+					"onboard": 1
 				},
 				{
 					"type": "doctype",
@@ -157,6 +157,7 @@ def get_data():
 					"type": "doctype",
 					"name": "Equipment Profile",
 					"label": _("Equipment Profile"),
+					"onboard": 1
 				},
 				{
 					"type": "doctype",
@@ -209,6 +210,7 @@ def get_data():
 					"type": "doctype",
 					"name": "Equipment Request",
 					"label": _("Equipment Request"),
+					"onboard": 1
 				},
 				{
 					"type": "doctype",
@@ -250,6 +252,7 @@ def get_data():
 					"type": "doctype",
 					"name": "Repair Request",
 					"label": _("Repair Request"),
+					"onboard": 1
 				},
 				{
 					"type": "doctype",
