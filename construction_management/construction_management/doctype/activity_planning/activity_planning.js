@@ -51,7 +51,26 @@ frappe.ui.form.on("Activity Planning", {
   },
 });
 
-var validolddate = "";
+
+function timeManipulator(frm) {
+  if ((frm.doc.end_date || "").length > 0) {
+    var endDate = new Date(frm.doc.end_date).getTime();
+    if ((frm.doc.start_date || "").length > 0) {
+      var startDate = new Date(frm.doc.start_date).getTime()
+      if (endDate < startDate) {
+        frm.set_value("end_date", "");
+        refresh_field("end_date");
+        frappe.throw(__('End Date can not be set to before the Start Date.'))
+      }
+    } else {
+      if ((frm.doc.working_days || "").length > 0) {
+        var d = new Date(endDate - (Number(frm.doc.working_days) * (1000 * 60 * 60 * 24)))
+        frm.set_value("start_date", d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate());
+        refresh_field("start_date");
+      }
+    }
+  }
+}
 
 frappe.ui.form.on("Activity Planning", {
   contract_quantity: function (frm) {
@@ -78,26 +97,15 @@ frappe.ui.form.on("Activity Planning", {
     }
   },
   end_date: function (frm){
-    if ((frm.doc.end_date || "").length > 0) {
-      var endDate = new Date(frm.doc.end_date).getTime();
-      if ((frm.doc.start_date || "").length > 0) {
-        var startDate = new Date(frm.doc.start_date).getTime()
-        if (endDate < startDate) {
-          frm.set_value("end_date", validolddate);
-          refresh_field("end_date");
-          frappe.throw(__('End Date can not be set to before the Start Date.'))
-        } else {
-          validolddate = frm.doc.end_date;
-        }
-      } else {
-        if ((frm.doc.working_days || "").length > 0) {
-          var d = new Date(endDate - (Number(frm.doc.working_days) * (1000 * 60 * 60 * 24)))
-          frm.set_value("start_date", d.getFullYear() + "-" + (d.getMonth() + 1)  + "-" + d.getDate());
-          refresh_field("start_date");
-        }
-      }
-    }
+    timeManipulator(frm)
+  },
+  working_days: function (frm) {
+    timeManipulator(frm)
+  },
+  start_date: function (frm) {
+    timeManipulator(frm)
   }
+  
 });
 
 frappe.ui.form.on(
