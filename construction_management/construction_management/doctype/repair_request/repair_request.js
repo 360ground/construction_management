@@ -71,7 +71,7 @@ cur_frm.cscript.validate = function (doc, dt, dn) {
 	calculate_sparepart_cost(doc);
 	calculate_activity_cost(doc);
 	calculate_total_cost(doc);
-
+	return true;
 }
 
 
