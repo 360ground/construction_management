@@ -2,7 +2,8 @@
 // For license information, please see license.txt
 
 frappe.ui.form.on("Equipment Profile", "model", function (frm) {
-  frappe.call({
+  if ((frm.doc.model || "").length > 0) {
+      frappe.call({
     method: "frappe.client.get",
     args: {
       doctype: "Model",
@@ -109,6 +110,8 @@ frappe.ui.form.on("Equipment Profile", "model", function (frm) {
       });
     },
   });
+  }
+
 });
 
 frappe.ui.form.on("Equipment Profile", {
