@@ -266,7 +266,7 @@ frappe.ui.form.on(
         "hour",
         ""
       );
-      frappe.throw(_("Daily Work Hour is required!"))
+      frappe.throw(("Daily Work Hour is required!"))
     }
     
   }
