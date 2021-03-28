@@ -56,6 +56,7 @@ frappe.ui.form.on('HR Log', {
 // });
 
 frappe.ui.form.on('HR Log', 'onload', function (frm) {
+  /*
   setFilter(frm)
   frm.set_query("role", "manpower", function (doc) {
     return {
@@ -64,7 +65,9 @@ frappe.ui.form.on('HR Log', 'onload', function (frm) {
       }
     }
   });
-    frm.set_value("date", frappe.datetime.add_days(frappe.datetime.nowdate(), 0));
+  */
+  
+  frm.set_value("date", frappe.datetime.add_days(frappe.datetime.nowdate(), 0));
 })
 
 
