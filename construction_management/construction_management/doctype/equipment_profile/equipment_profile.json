@@ -19,8 +19,8 @@
   "image_view",
   "section_break_10",
   "equipment_type",
-  "fuel",
   "fuel_type",
+  "unit",
   "column_break_13",
   "section_break_14",
   "engine",
@@ -342,13 +342,7 @@
    "read_only": 1
   },
   {
-   "fetch_from": "fuel.item.stock_uom",
    "fieldname": "fuel_type",
-   "fieldtype": "Read Only",
-   "label": "Unit"
-  },
-  {
-   "fieldname": "fuel",
    "fieldtype": "Link",
    "label": "Equipment Fuel type",
    "options": "Fuel",
@@ -364,10 +358,16 @@
    "fieldname": "fuel_tank",
    "fieldtype": "Read Only",
    "label": "Fuel Tank"
+  },
+  {
+   "fetch_from": "fuel.unit",
+   "fieldname": "unit",
+   "fieldtype": "Read Only",
+   "label": "Unit"
   }
  ],
  "is_submittable": 1,
- "modified": "2021-03-28 05:05:29.110109",
+ "modified": "2021-03-28 06:23:39.339260",
  "modified_by": "Administrator",
  "module": "Construction Management",
  "name": "Equipment Profile",

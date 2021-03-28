@@ -1,5 +1,5 @@
 {
- "autoname": "format:{fuel_type}-{item}",
+ "autoname": "format:{fuel_type}",
  "creation": "2018-08-21 16:37:59.597980",
  "doctype": "DocType",
  "editable_grid": 1,
@@ -7,6 +7,7 @@
  "field_order": [
   "fuel_type",
   "item",
+  "unit",
   "amended_from"
  ],
  "fields": [
@@ -34,10 +35,16 @@
    "options": "Fuel",
    "print_hide": 1,
    "read_only": 1
+  },
+  {
+   "fetch_from": "item.stock_uom",
+   "fieldname": "unit",
+   "fieldtype": "Read Only",
+   "label": "Unit"
   }
  ],
  "is_submittable": 1,
- "modified": "2021-03-28 05:15:27.861220",
+ "modified": "2021-03-28 05:26:24.277920",
  "modified_by": "Administrator",
  "module": "Construction Management",
  "name": "Fuel",

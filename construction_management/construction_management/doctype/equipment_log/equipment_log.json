@@ -34,7 +34,6 @@
   "machine_status",
   "project_section",
   "project",
-  "data_18",
   "amended_from"
  ],
  "fields": [
@@ -133,7 +132,7 @@
   {
    "fieldname": "machine_total_planned",
    "fieldtype": "Read Only",
-   "label": "Total Work Done"
+   "label": "Total Work Done (Planned)"
   },
   {
    "fieldname": "machine_unplanned_activity",
@@ -161,7 +160,7 @@
   {
    "fieldname": "machine_total_unplanned",
    "fieldtype": "Read Only",
-   "label": "Total Work Done"
+   "label": "Total Work Done (Unplanned)"
   },
   {
    "fieldname": "section_break2",
@@ -187,10 +186,6 @@
    "reqd": 1
   },
   {
-   "fieldname": "data_18",
-   "fieldtype": "Data"
-  },
-  {
    "fieldname": "amended_from",
    "fieldtype": "Link",
    "label": "Amended From",
@@ -207,7 +202,7 @@
   }
  ],
  "is_submittable": 1,
- "modified": "2021-03-28 04:33:09.081623",
+ "modified": "2021-03-28 09:01:09.955428",
  "modified_by": "Administrator",
  "module": "Construction Management",
  "name": "Equipment Log",
