@@ -1,7 +1,7 @@
 // Copyright (c) 2018, Zoorya Technologies and contributors
 // For license information, please see license.txt
 
-var filterParents = [];
+var filterdesignation = [];
 
 function setFilter(frm) {
   console.log("trying")
@@ -9,18 +9,18 @@ function setFilter(frm) {
     method: "frappe.client.get_list",
     args: {
       doctype: "Human Resource Request",
-      fieldname: ["name"],
+      fieldname: ["designation"],
       filters: {
         project: frm.doc.project || "",
       },
     },
     callback: function (data) {
       if (data) {
-        filterParents = data.message.map(v => v.name)
+        filterdesignation = data.message.map(v => v.designation)
         frm.set_query("role", "manpower", function (doc) {
           return {
             filters: [
-              ["parent", "in", ["_", ...filterParents]]
+              ["designation_name", "in", ["_", ...filterdesignation]]
             ]
           }
         });
@@ -56,7 +56,7 @@ frappe.ui.form.on('HR Log', {
 // });
 
 frappe.ui.form.on('HR Log', 'onload', function (frm) {
-  /*
+  
   setFilter(frm)
   frm.set_query("role", "manpower", function (doc) {
     return {
@@ -65,7 +65,7 @@ frappe.ui.form.on('HR Log', 'onload', function (frm) {
       }
     }
   });
-  */
+  
   
   frm.set_value("date", frappe.datetime.add_days(frappe.datetime.nowdate(), 0));
 })
