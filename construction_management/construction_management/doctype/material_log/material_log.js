@@ -60,6 +60,7 @@ frappe.ui.form.on("Fuel Log Entry", "plate", function (frm, cdt, cdn) {
                 unitprice
               );
               } else {
+                frappe.new_doc("Item Price")
                 msgprint(_(`The energy type of the eqipment profile (Plate: ${plate}) should have a price listed in Item Price.`))
                 frappe.model.set_value(
                   d.doctype,
@@ -133,6 +134,7 @@ frappe.ui.form.on("Material Log Entry", "item", function (frm, cdt, cdn) {
         unitprice = data.price_list_rate;
         frappe.model.set_value(doc.doctype, doc.name, "unit_price", unitprice);
       } else {
+        frappe.new_doc("Item Price")
         frappe.show_alert({
           message:__("The Item you selcect doesn't have Item Price, Create one for it in the dialog"),
           indicator:'orange'
