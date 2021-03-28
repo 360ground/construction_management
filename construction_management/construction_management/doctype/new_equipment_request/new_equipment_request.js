@@ -3,7 +3,8 @@
 
 frappe.ui.form.on('New Equipment Request', 'equipment_type',
 	function (frm) {
-		frappe.call({
+		if ((frm.doc.equipment_type || "").length > 0) {
+			frappe.call({
 			"method": "frappe.client.get",
 			args: {
 				doctype: "Equipment Profile",
@@ -31,7 +32,11 @@ frappe.ui.form.on('New Equipment Request', 'equipment_type',
 					frm.docname, "eq_image2",
 					data.message.photo
 				)
-			}
-		})
+			   }
+		    })
+		}
+
+		
+		
 	});
 

@@ -2,7 +2,8 @@
 // For license information, please see license.txt
 
 frappe.ui.form.on("Equipment Lease", "equipment_request", function (frm) {
-  frappe.call({
+  if ((frm.doc.equipment_request || "").length > 0) {
+    frappe.call({
     method: "frappe.client.get",
     args: {
       doctype: "New Equipment Request",
@@ -41,5 +42,7 @@ frappe.ui.form.on("Equipment Lease", "equipment_request", function (frm) {
       );
     },
   });
+  }
+  
 });
 

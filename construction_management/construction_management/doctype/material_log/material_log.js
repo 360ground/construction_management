@@ -24,6 +24,8 @@ frappe.ui.form.on("Fuel Log Entry", "plate", function (frm, cdt, cdn) {
   var unitprice;
   var latestoddo = 0;
 
+  if ((plate || "").length < 1) return
+    
   frappe.call({
     method: "frappe.client.get",
     args: {
@@ -32,7 +34,7 @@ frappe.ui.form.on("Fuel Log Entry", "plate", function (frm, cdt, cdn) {
     },
     callback: function (data) {
       fueltype = data.message.fuel;
-
+      if ((fueltype || "").length < 1) return
       frappe.call({
         method: "frappe.client.get",
         args: {
@@ -41,6 +43,7 @@ frappe.ui.form.on("Fuel Log Entry", "plate", function (frm, cdt, cdn) {
         },
         callback: function (data2) {
           itemname = data2.message.item;
+          if ((itemname || "").length < 1) return
           frappe.call({
             method: "frappe.client.get",
             args: {

@@ -452,7 +452,8 @@ frappe.ui.form.on("Equipment Log", "plate", function (frm) {
     callback: function (data) {
       
       if (data.message) {
-        frappe.call({
+        if (data.message.length > 0) {
+          frappe.call({
         method: "frappe.client.get",
         args: {
           doctype: "Employee",
@@ -464,6 +465,8 @@ frappe.ui.form.on("Equipment Log", "plate", function (frm) {
           }
         }
       });
+        }
+        
       }
     
     }

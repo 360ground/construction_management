@@ -2,8 +2,9 @@
 // For license information, please see license.txt
 
 frappe.ui.form.on('Model', 'maker',
-	function(frm) {
-		frappe.call({
+    function (frm) {
+        if ((frm.doc.maker || "").length > 0) {
+            frappe.call({
             "method": "frappe.client.get",
             args: {
                 doctype: "Maker",
@@ -17,4 +18,6 @@ frappe.ui.form.on('Model', 'maker',
 				)
             }
 	})
+        }
+		
 });

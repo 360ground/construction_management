@@ -14,8 +14,9 @@ frappe.ui.form.on("Fuel Log Entry", "validate", function (frm) {
 
 frappe.ui.form.on("Fuel Log Entry", {
   plate: function (frm) {
-    try {
-         frappe.call({
+    
+    if ((frm.doc.plate || "").length > 0) {
+        frappe.call({
       method: "frappe.client.get",
       args: {
         doctype: "Equipment Profile",
@@ -23,7 +24,8 @@ frappe.ui.form.on("Fuel Log Entry", {
       },
       callback: function (data) {
         if (data) {
-          frappe.call({
+          if ((data.message.model || "").length > 0) {
+            frappe.call({
             method: "frappe.client.get",
             args: {
               doctype: "Model",
@@ -31,7 +33,8 @@ frappe.ui.form.on("Fuel Log Entry", {
             },
             callback: function (data) {
               if (data) {
-                frappe.call({
+                if ((data.message.equipment_type || "").length > 0) {
+                  frappe.call({
                   method: "frappe.client.get",
                   args: {
                     doctype: "Equipment Type",
@@ -41,21 +44,24 @@ frappe.ui.form.on("Fuel Log Entry", {
                     if (data) {
                       if (data.message)
                         if (data.message.unit) {
-                           cur_frm.set_value("unit", data.message.unit);
+                          cur_frm.set_value("unit", data.message.unit);
                         }
                     }
                   },
                 });
+                }
+                
               }
             },
           });
+          }
+          
         }
       },
     });
-    } catch (error) {
-      
-    }
  
+    }
+  
   },
 });
 
