@@ -7,7 +7,7 @@ function setFilter(frm) {
   frappe.call({
     method: "frappe.client.get_list",
     args: {
-      doctype: "Activity Planning",
+      doctype: "Human Resource Request",
       fieldname: ["name"],
       filters: {
         parent: frm.doc.project,
@@ -19,7 +19,7 @@ function setFilter(frm) {
         frm.set_query("role", "manpower", function (doc) {
           return {
             filters: [
-              ["parent" ,"in", "parents"]
+              ["Human Resource Request","parent" ,"in", "parents"]
             ]
           }
         });
