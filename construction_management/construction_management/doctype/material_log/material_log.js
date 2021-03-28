@@ -32,7 +32,7 @@ frappe.ui.form.on("Fuel Log Entry", "plate", function (frm, cdt, cdn) {
       name: plate,
     },
     callback: function (data) {
-      fueltype = data.message.fuel;
+      fueltype = data.message.fuel_type;
       if ((fueltype || "").length < 1) return
       frappe.call({
         method: "frappe.client.get",
