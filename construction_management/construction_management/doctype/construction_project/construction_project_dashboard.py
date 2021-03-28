@@ -8,7 +8,7 @@ def get_data():
 		'transactions': [
 			{
 				'label': _('Planning'),
-				'items': ['Activity Planning']
+				'items': ['Activity Planning', 'Human Resource Request']
 			},
 			# {
 			# 	'label': _('Inception'),
