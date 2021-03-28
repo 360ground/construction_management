@@ -205,7 +205,7 @@ function table_fetch_maintenanace(frm) {
       // console.log(cur_frm.doc);
 
       if (data.message) {
-        total_maintenance_cost = 0.0;
+        var total_maintenance_cost = 0.0;
 
         $.each(data.message, function (i, d) {
           total_maintenance_cost += data.message[i].cost_total;
