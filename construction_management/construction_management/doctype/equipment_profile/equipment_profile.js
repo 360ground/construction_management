@@ -102,10 +102,10 @@ frappe.ui.form.on("Equipment Profile", "model", function (frm) {
 					frappe.model.set_value(
 						frm.doctype,
 						frm.docname,
-						"fuel_type",
+						"unit",
 						data2.message.unit
 					);
-					refresh_field('fuel_type')
+					refresh_field('unit')
         },
       });
     },
