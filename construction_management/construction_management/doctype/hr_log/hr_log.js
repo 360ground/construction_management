@@ -9,7 +9,7 @@ function setFilter(frm) {
     method: "frappe.client.get_list",
     args: {
       doctype: "Human Resource Request",
-      fieldname: ["designation"],
+      fieldname: ["designation","name"],
       filters: {
         project: frm.doc.project || "",
       },
