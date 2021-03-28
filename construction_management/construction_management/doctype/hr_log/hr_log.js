@@ -1,10 +1,30 @@
 // Copyright (c) 2018, Zoorya Technologies and contributors
 // For license information, please see license.txt
 
+
+function setFilter(frm) {
+  $.each(frm.manpower, function (i, d) {
+    frm.manpower.get_query = function () {
+      return {
+        filters: {
+          parent: frm.project
+        }
+      }
+    }
+  })
+}
+
+
 frappe.ui.form.on('HR Log', {
 	refresh: function(frm) {
 
-	}
+  },
+  project: function (frm) {
+    setFilter(frm)
+  },
+  manpower: function (frm) {
+    setFilter(frm)
+  }
 });
 
 // frappe.ui.form.on("HR Log Entry", "manpower", function(frm) {
