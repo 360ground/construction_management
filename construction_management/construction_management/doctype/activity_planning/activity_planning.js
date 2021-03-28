@@ -114,8 +114,8 @@ frappe.ui.form.on(
   function (frm, cdt, cdn) {
     var d = locals[cdt][cdn];
     var contract = d["equipment_type"];
-
-    frappe.call({
+    if ((contract || "").length > 0) {
+          frappe.call({
       method: "frappe.client.get_list",
       args: {
         doctype: "Equipment Contract",
@@ -133,6 +133,8 @@ frappe.ui.form.on(
         );
       },
     });
+    }
+
   }
 );
 
