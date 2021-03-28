@@ -10,7 +10,7 @@ function setFilter(frm) {
       doctype: "Human Resource Request",
       fieldname: ["name"],
       filters: {
-        project: frm.doc.project,
+        project: frm.doc.project || "",
       },
     },
     callback: function (data) {
@@ -32,7 +32,7 @@ function setFilter(frm) {
 
 frappe.ui.form.on('HR Log', {
   refresh: function (frm) {
-    setFilter(frm)
+    
   },
   project: function (frm) {
     setFilter(frm)
@@ -54,7 +54,8 @@ frappe.ui.form.on('HR Log', {
 //     });
 // });
 
-frappe.ui.form.on('HR Log', 'onload', function(frm){
+frappe.ui.form.on('HR Log', 'onload', function (frm) {
+    setFilter(frm)
     frm.set_value("date", frappe.datetime.add_days(frappe.datetime.nowdate(), 0));
 })
 
