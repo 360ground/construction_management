@@ -108,6 +108,9 @@ frappe.ui.form.on("Activity Planning", {
   
 });
 
+
+/*
+
 frappe.ui.form.on(
   "Equipment Activity Planning",
   "equipment_type",
@@ -137,6 +140,11 @@ frappe.ui.form.on(
 
   }
 );
+
+*/
+
+
+
 
 
 
