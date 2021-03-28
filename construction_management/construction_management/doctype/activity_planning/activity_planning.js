@@ -192,9 +192,9 @@ function table_fetch_activities(frm) {
       frm.set_value("activity_progress", activity_progress);
       refresh_field("activity_progress");
 
-      estimated_income = 0;
-      actual_income = 0;
-      income_variance = 0;
+      var estimated_income = 0;
+      var actual_income = 0;
+      var income_variance = 0;
       var rate_variation = 0;
 
       rate_variation = cur_frm.doc.unit_rate - cur_frm.doc.working_unit_rate;
