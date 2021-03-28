@@ -3,6 +3,7 @@
 
 
 function setFilter(frm) {
+  console.log("trying")
   $.each(frm.manpower, function (i, d) {
     frm.manpower[i].role.get_query = function () {
       return {
