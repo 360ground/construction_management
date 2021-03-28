@@ -158,7 +158,7 @@ function table_fetch_activities(frm) {
       estimated_income = 0;
       actual_income = 0;
       income_variance = 0;
-      rate_variation = 0;
+      var rate_variation = 0;
 
       rate_variation = cur_frm.doc.unit_rate - cur_frm.doc.working_unit_rate;
       estimated_income = rate_variation * cur_frm.doc.contract_quantity;
