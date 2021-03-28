@@ -255,11 +255,11 @@ frappe.ui.form.on(
   function (frm, cdt, cdn) {
     var d = locals[cdt][cdn];
     var hour = d["hour"];
-    if ((hour || "").length > 0) {
-          var working_days = frm.doc.working_days;
+
+    var working_days = frm.doc.working_days;
     var daily_work_hour = frm.doc.daily_work_hour;
-    if ((daily_work_hour || "").length > 0) {
-    var daily_equipment_hour = hour / daily_work_hour;
+    if ((working_days || "").length > 0) {
+      var daily_equipment_hour = hour / working_days;
     frappe.model.set_value(
       d.doctype,
       d.name,
@@ -273,10 +273,9 @@ frappe.ui.form.on(
         "hour",
         ""
       );
-      frappe.throw(__("Daily Work Hour is required!"))
+      frappe.throw(__("Working Days is required!"))
     }
     
-    }
 
   }
 );
