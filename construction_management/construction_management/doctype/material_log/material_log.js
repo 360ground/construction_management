@@ -16,8 +16,7 @@ frappe.ui.form.on("Fuel Log Entry", "validate", function (frm) {
 
 
 frappe.ui.form.on("Fuel Log Entry", "plate", function (frm, cdt, cdn) {
-  try {
-      var d = locals[cdt][cdn];
+  var d = locals[cdt][cdn];
   var plate = d["plate"];
   var fueltype;
   var itemname;
@@ -45,14 +44,15 @@ frappe.ui.form.on("Fuel Log Entry", "plate", function (frm, cdt, cdn) {
           itemname = data2.message.item;
           if ((itemname || "").length < 1) return
           frappe.call({
-            method: "frappe.client.get_list",
+            method: "frappe.client.get_value",
             args: {
               doctype: "Item Price",
               filters: { item_code: itemname },
+              fieldname: ["price_list_rate"]
             },
             callback: function (data3) {
-              if (data3.message.length > 0) {
-                unitprice = data3.message[0].price_list_rate;
+              if (data3.message.price_list_rate) {
+                unitprice = data3.message.price_list_rate;
               frappe.model.set_value(
                 d.doctype,
                 d.name,
@@ -81,9 +81,7 @@ frappe.ui.form.on("Fuel Log Entry", "plate", function (frm, cdt, cdn) {
       });
     },
   });
-  } catch (error) {
-    
-  }
+
 
 });
 
@@ -102,7 +100,6 @@ frappe.ui.form.on("Material Log Entry", "activity", function (frm, cdt, cdn) {
       },
     },
     callback: function (data) {
-      console.log("act dics fuck: ", data);
       if (data) {
         data = data.message;
         if (data) {
