@@ -179,7 +179,7 @@ function table_fetch_activities(frm) {
       });
 
       console.log(total_act);
-      ta = total_act;
+      var ta = total_act;
       activity_progress = 0;
 
       activity_progress = total_act / cur_frm.doc.contract_quantity;
