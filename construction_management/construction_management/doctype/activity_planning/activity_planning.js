@@ -248,7 +248,8 @@ frappe.ui.form.on(
   function (frm, cdt, cdn) {
     var d = locals[cdt][cdn];
     var hour = d["hour"];
-    var working_days = frm.doc.working_days;
+    if ((hour || "").length > 0) {
+          var working_days = frm.doc.working_days;
     var daily_work_hour = frm.doc.daily_work_hour;
     if ((daily_work_hour || "").length > 0) {
       var daily_equipment_hour = hour / daily_work_hour;
@@ -269,6 +270,8 @@ frappe.ui.form.on(
       frappe.throw(("Daily Work Hour is required!"))
     }
     
+    }
+
   }
 );
 
