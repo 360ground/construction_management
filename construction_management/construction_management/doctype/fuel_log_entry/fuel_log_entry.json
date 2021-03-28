@@ -5,14 +5,15 @@
  "editable_grid": 1,
  "engine": "InnoDB",
  "field_order": [
+  "activity",
   "plate",
+  "unit",
   "qty",
   "unit_price",
   "note",
   "amended_from",
   "previous_reading",
-  "odometer_reading_engine_hour",
-  "activity"
+  "odometer_reading_engine_hour"
  ],
  "fields": [
   {
@@ -21,6 +22,7 @@
    "in_list_view": 1,
    "label": "Activity",
    "options": "Activity Planning",
+   "reqd": 1,
    "search_index": 1
   },
   {
@@ -34,9 +36,10 @@
   },
   {
    "fieldname": "qty",
-   "fieldtype": "Data",
+   "fieldtype": "Float",
    "in_list_view": 1,
    "label": "Qty",
+   "reqd": 1,
    "search_index": 1
   },
   {
@@ -54,7 +57,6 @@
    "read_only": 1
   },
   {
-   "default": "Litre",
    "fieldname": "unit_price",
    "fieldtype": "Read Only",
    "in_list_view": 1,
@@ -72,11 +74,19 @@
    "fieldname": "previous_reading",
    "fieldtype": "Data",
    "label": "Odometer Previous Reading"
+  },
+  {
+   "fetch_from": "plate.unit",
+   "fieldname": "unit",
+   "fieldtype": "Read Only",
+   "in_list_view": 1,
+   "label": "Unit",
+   "reqd": 1
   }
  ],
  "is_submittable": 1,
  "istable": 1,
- "modified": "2021-03-28 06:05:01.853428",
+ "modified": "2021-03-28 13:32:11.444667",
  "modified_by": "Administrator",
  "module": "Construction Management",
  "name": "Fuel Log Entry",
