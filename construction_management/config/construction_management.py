@@ -227,11 +227,6 @@ def get_data():
 				},
 				{
 					"type": "doctype",
-					"name": "Contract",
-					"label": _("Contract"),
-				},
-				{
-					"type": "doctype",
 					"name": "Equipment Acceptance",
 					"label": _("Equipment Acceptance"),
 				},
