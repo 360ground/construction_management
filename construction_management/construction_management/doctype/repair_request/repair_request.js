@@ -60,7 +60,7 @@ function calculate_sparepart_cost (doc) {
 	//	console.log(measurements);
 	doc.sparepart_cost = 0.0;
 	for (var i = 0; i < measurements.length; i++) {
-		sparepart_cost = measurements[i].cost * measurements[i].qty;
+		var sparepart_cost = measurements[i].cost * measurements[i].qty;
 		doc.sparepart_cost += sparepart_cost;
 		//console.log("hello");
 	}
@@ -72,7 +72,7 @@ function tyre_replacement_cost(doc) {
 	//	console.log(measurements);
 	doc.tyre_cost = 0.0;
 	for (var i = 0; i < measurements.length; i++) {
-		tyre_cost = Number(measurements[i].cost);
+		var tyre_cost = Number(measurements[i].cost);
 		doc.tyre_cost += tyre_cost;
 		//console.log("hello");
 	}
