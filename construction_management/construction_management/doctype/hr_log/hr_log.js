@@ -4,7 +4,7 @@
 
 function setFilter(frm) {
   console.log("trying")
-  $.each(frm.manpower, function (i, d) {
+  $.each(frm.doc.manpower, function (i, d) {
     frm.doc.manpower[i].role.get_query = function () {
       return {
         filters: {
