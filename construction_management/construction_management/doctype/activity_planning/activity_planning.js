@@ -132,6 +132,7 @@ function table_fetch_activities(frm) {
         activity: cur_frm.doc.name,
       },
       limit_page_length: 5,
+      parent:"Daily Entry"
     },
     callback: function (res) {
       console.log(res);
