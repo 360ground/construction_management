@@ -7,16 +7,6 @@ frappe.ui.form.on('Repair Request', {
 	}
 });
 
-cur_frm.set_query("data_1", "tyre_replacement_table", function (cur_frm, cdt, cdn) {
-	var d = locals[cdt][cdn];
-	// console.log(cur_frm.tyre_replacement_table)
-	return {
-		filters: {
-			'item_group': 'Tyres',
-		}
-	}
-})
-
 cur_frm.set_query("activity", "tyre_replacement_table", function (cur_frm, cdt, cdn) {
 	var d = locals[cdt][cdn];
 	console.log( cur_frm)
