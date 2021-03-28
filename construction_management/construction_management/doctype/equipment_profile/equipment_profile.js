@@ -195,11 +195,11 @@ function table_fetch_maintenanace(frm) {
     method: "frappe.client.get_list",
     args: {
       doctype: "Repair Request",
-      fields: "plate_number, maintenance_type, cost_total_13 ",
+      fields: "plate_number, maintenance_type, cost_total",
       filters: {
         plate_number: cur_frm.doc.plate,
       },
-      fieldname: ["plate_number", "maintenance_type", "cost_total_13"],
+      fieldname: ["plate_number", "maintenance_type", "cost_total"],
     },
     callback: function (data) {
       // console.log(cur_frm.doc);
@@ -208,7 +208,7 @@ function table_fetch_maintenanace(frm) {
         total_maintenance_cost = 0.0;
 
         $.each(data.message, function (i, d) {
-          total_maintenance_cost += data.message[i].cost_total_13;
+          total_maintenance_cost += data.message[i].cost_total;
           //
         });
         cur_frm.set_value("total_maintenance", total_maintenance_cost);
