@@ -87,8 +87,8 @@ frappe.ui.form.on("Activity Planning", {
         }
       } else {
         if ((frm.doc.working_days || "").length > 0) {
-          var startDate = endDate - (Number(frm.doc.working_days) * (1000 * 60 * 60 * 24))
-          frm.set_value("start_date", startDate);
+          var d = endDate - (Number(frm.doc.working_days) * (1000 * 60 * 60 * 24))
+          frm.set_value("start_date", d.getDate() + "-" + (d.getMonth() + 1) + "-" + d.getFullYear());
           refresh_field("start_date");
         }
       }
