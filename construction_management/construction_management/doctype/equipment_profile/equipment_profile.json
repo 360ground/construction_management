@@ -52,10 +52,7 @@
   "column_break_39",
   "insurance",
   "standard_fuel_consumption",
-  "section_break_41",
-  "costing",
-  "section_break_43",
-  "insurance_information",
+  "data_48",
   "column_break_57",
   "total_maintenance",
   "amended_from"
@@ -289,36 +286,17 @@
    "fieldtype": "Column Break"
   },
   {
+   "default": "0",
    "fieldname": "insurance",
-   "fieldtype": "Data",
-   "label": "Insurance"
+   "fieldtype": "Currency",
+   "label": "Insurance",
+   "reqd": 1
   },
   {
    "fieldname": "standard_fuel_consumption",
-   "fieldtype": "Data",
-   "label": "Standard Fuel Consumption"
-  },
-  {
-   "fieldname": "section_break_41",
-   "fieldtype": "Section Break",
-   "label": "Costing"
-  },
-  {
-   "fieldname": "costing",
-   "fieldtype": "Table",
-   "ignore_user_permissions": 1,
-   "options": "Equipment Cost Entry"
-  },
-  {
-   "fieldname": "section_break_43",
-   "fieldtype": "Section Break"
-  },
-  {
-   "fieldname": "insurance_information",
-   "fieldtype": "Table",
-   "ignore_user_permissions": 1,
-   "label": "Insurance Information",
-   "options": "Insurance Information"
+   "fieldtype": "Float",
+   "label": "Standard Fuel Consumption (Unit Rate)",
+   "reqd": 1
   },
   {
    "fieldname": "column_break_57",
@@ -368,10 +346,14 @@
    "fieldname": "unit",
    "fieldtype": "Read Only",
    "label": "Unit"
+  },
+  {
+   "fieldname": "data_48",
+   "fieldtype": "Data"
   }
  ],
  "is_submittable": 1,
- "modified": "2021-03-28 13:19:35.492199",
+ "modified": "2021-03-29 02:44:14.581812",
  "modified_by": "Administrator",
  "module": "Construction Management",
  "name": "Equipment Profile",
