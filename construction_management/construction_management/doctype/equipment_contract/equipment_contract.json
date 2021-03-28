@@ -10,6 +10,7 @@
   "date",
   "section_break_4",
   "equipment_profile",
+  "utilization_factor",
   "plate",
   "unit",
   "column_break",
@@ -150,10 +151,16 @@
    "fieldtype": "Select",
    "label": "Contract Status",
    "options": "Active\nInactive"
+  },
+  {
+   "fieldname": "utilization_factor",
+   "fieldtype": "Percent",
+   "label": "Utilization Factor",
+   "reqd": 1
   }
  ],
  "is_submittable": 1,
- "modified": "2021-03-28 01:36:39.604731",
+ "modified": "2021-03-28 12:17:19.520384",
  "modified_by": "Administrator",
  "module": "Construction Management",
  "name": "Equipment Contract",
