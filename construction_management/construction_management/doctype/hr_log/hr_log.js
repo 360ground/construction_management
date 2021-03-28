@@ -19,7 +19,7 @@ function setFilter(frm) {
         frm.set_query("role", "manpower", function (doc) {
           return {
             filters: [
-              ["Human Resource Request","parent" ,"in", "parents"]
+              ["Human Resource Request","project" ,"in", "parents"]
             ]
           }
         });
