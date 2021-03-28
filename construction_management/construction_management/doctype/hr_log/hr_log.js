@@ -1,6 +1,7 @@
 // Copyright (c) 2018, Zoorya Technologies and contributors
 // For license information, please see license.txt
 
+var filterParents = [];
 
 function setFilter(frm) {
   console.log("trying")
@@ -15,11 +16,11 @@ function setFilter(frm) {
     },
     callback: function (data) {
       if (data) {
-        var parents = data.message.map(v => v.name)
+        filterParents = data.message.map(v => v.name)
         frm.set_query("role", "manpower", function (doc) {
           return {
             filters: [
-              ["parent", "in", ["_",...parents]]
+              ["parent", "in", ["_", ...filterParents]]
             ]
           }
         });
