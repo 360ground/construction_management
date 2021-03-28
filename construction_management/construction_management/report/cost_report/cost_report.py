@@ -39,7 +39,7 @@ def execute(filters=None):
 			SELECT `tabDaily Entry`.`date` as report_date, `tabActivity Planning`.`name` as plan, `tabActivity Item`.`activity`,
 
 				`contract_amount`*
-				(SELECT SUM(`tabActivity Entry`.`amout`)
+				(SELECT SUM(`tabActivity Entry`.`amount`)
 				FROM `tabDaily Entry`
 				INNER JOIN `tabActivity Entry` ON `tabActivity Entry`.`parent` = `tabDaily Entry`.`name`
 				INNER JOIN `tabActivity Planning` ON `tabActivity Entry`.`activity` = `tabActivity Planning`.`name`
@@ -104,7 +104,7 @@ def execute(filters=None):
 		data = (frappe.db.sql("""
 			SELECT `tabDaily Entry`.`project` as project , `tabDaily Entry`.`date` as report_date, `tabActivity Planning`.`name` as plan ,
 				SUM(`contract_amount`*
-				(SELECT SUM(`tabActivity Entry`.`amout`)
+				(SELECT SUM(`tabActivity Entry`.`amount`)
 				FROM `tabDaily Entry`
 				INNER JOIN `tabActivity Entry` ON `tabActivity Entry`.`parent` = `tabDaily Entry`.`name`
 				INNER JOIN `tabActivity Planning` ON `tabActivity Entry`.`activity` = `tabActivity Planning`.`name`

@@ -171,7 +171,7 @@ function table_fetch_activities(frm) {
     method: "frappe.client.get_list",
     args: {
       doctype: "Activity Entry",
-      fields: ["activity", "amout"],
+      fields: ["activity", "amount"],
       filters: {
         activity: cur_frm.doc.name,
       },
@@ -182,8 +182,8 @@ function table_fetch_activities(frm) {
       console.log(res);
       total_act = 0;
       $.each(res.message, function (i, d) {
-        console.log(res.message[i].amout);
-        total_act += res.message[i].amout;
+        console.log(res.message[i].amount);
+        total_act += res.message[i].amount;
       });
 
       console.log(total_act);

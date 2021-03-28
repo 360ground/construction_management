@@ -7,7 +7,7 @@
  "field_order": [
   "activity",
   "activity_description",
-  "amout",
+  "amount",
   "unit"
  ],
  "fields": [
@@ -27,7 +27,7 @@
    "label": "Activity Description"
   },
   {
-   "fieldname": "amout",
+   "fieldname": "amount",
    "fieldtype": "Float",
    "in_list_view": 1,
    "label": "Quantity",

@@ -78,7 +78,7 @@ def execute(filters=None):
 				WHERE `tabMaterial Log Entry`.`activity` = plan AND `tabMaterial Log`.`date` = report_date AND `tabMaterial Log`.`project` = IFNULL(%(project)s,  `tabMaterial Log`.`project` LIKE '')), 
 
 				@income := (`contract_amount`*
-				(SELECT SUM(`tabActivity Entry`.`amout`)
+				(SELECT SUM(`tabActivity Entry`.`amount`)
 				FROM `tabDaily Entry`
 				INNER JOIN `tabActivity Entry` ON `tabActivity Entry`.`parent` = `tabDaily Entry`.`name`
 				INNER JOIN `tabActivity Planning` ON `tabActivity Entry`.`activity` = `tabActivity Planning`.`name`
@@ -191,7 +191,7 @@ def execute(filters=None):
 
 
 				@income := (SUM(`contract_amount`*
-				(SELECT SUM(`tabActivity Entry`.`amout`)
+				(SELECT SUM(`tabActivity Entry`.`amount`)
 				FROM `tabDaily Entry`
 				INNER JOIN `tabActivity Entry` ON `tabActivity Entry`.`parent` = `tabDaily Entry`.`name`
 				INNER JOIN `tabActivity Planning` ON `tabActivity Entry`.`activity` = `tabActivity Planning`.`name`

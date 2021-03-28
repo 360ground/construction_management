@@ -47,10 +47,10 @@ def execute(filters=None):
 			
 			`contract_quantity`,
 			
-				`tabActivity Entry`.`amout`,
+				`tabActivity Entry`.`amount`,
 				
 
-				(SELECT SUM(`tabActivity Entry`.`amout`)
+				(SELECT SUM(`tabActivity Entry`.`amount`)
 				FROM `tabDaily Entry`
 				INNER JOIN `tabActivity Entry` ON `tabActivity Entry`.`parent` = `tabDaily Entry`.`name`
 				INNER JOIN `tabActivity Planning` ON `tabActivity Entry`.`activity` = `tabActivity Planning`.`name`
@@ -68,7 +68,7 @@ def execute(filters=None):
 				
 
 				`contract_quantity`-
-				(SELECT SUM(`tabActivity Entry`.`amout`)
+				(SELECT SUM(`tabActivity Entry`.`amount`)
 				FROM `tabDaily Entry`
 				INNER JOIN `tabActivity Entry` ON `tabActivity Entry`.`parent` = `tabDaily Entry`.`name`
 				INNER JOIN `tabActivity Planning` ON `tabActivity Entry`.`activity` = `tabActivity Planning`.`name`
@@ -77,7 +77,7 @@ def execute(filters=None):
 				AND `tabActivity Planning`.`name` = plan),
 				
 
-				`tabActivity Item`.`unit_rate`* `tabActivity Entry`.`amout`,
+				`tabActivity Item`.`unit_rate`* `tabActivity Entry`.`amount`,
 
 
 
@@ -200,7 +200,7 @@ def execute(filters=None):
     # 	data = frappe.db.sql("""
     # 		SELECT `tabDaily Entry`.`project` as project , `tabDaily Entry`.`date` as report_date, `tabActivity Planning`.`name` as plan ,
     # 			SUM(`contract_amount`*
-    # 			(SELECT SUM(`tabActivity Entry`.`amout`)
+    # 			(SELECT SUM(`tabActivity Entry`.`amount`)
     # 			FROM `tabDaily Entry`
     # 			INNER JOIN `tabActivity Entry` ON `tabActivity Entry`.`parent` = `tabDaily Entry`.`name`
     # 			INNER JOIN `tabActivity Planning` ON `tabActivity Entry`.`activity` = `tabActivity Planning`.`name`
@@ -365,9 +365,9 @@ def add_total_row(columns, result):
     # 			INNER JOIN `tabActivity Item` ON `tabActivity Item`.`name` = `tabActivity Planning`.`activity`
     # 			WHERE IF(ISNULL(%(start_date)s), `tabDaily Entry`.`date` < report_date, `tabDaily Entry`.`date` BETWEEN %(start_date)s AND report_date)  AND `tabDaily Entry`.`project` = IFNULL(%(project)s,  `tabDaily Entry`.`project` LIKE '')
     # 			AND `tabActivity Planning`.`name` = plan) * `daily_load`),
-    # 			`tabActivity Entry`.`amout`,
+    # 			`tabActivity Entry`.`amount`,
     #
-    # 			(SELECT SUM(`tabActivity Entry`.`amout`)
+    # 			(SELECT SUM(`tabActivity Entry`.`amount`)
     # 			FROM `tabDaily Entry`
     # 			INNER JOIN `tabActivity Entry` ON `tabActivity Entry`.`parent` = `tabDaily Entry`.`name`
     # 			INNER JOIN `tabActivity Planning` ON `tabActivity Entry`.`activity` = `tabActivity Planning`.`name`
@@ -385,7 +385,7 @@ def add_total_row(columns, result):
     # 			`daily_load`,
     #
     # 			`contract_quantity`-
-    # 			(SELECT SUM(`tabActivity Entry`.`amout`)
+    # 			(SELECT SUM(`tabActivity Entry`.`amount`)
     # 			FROM `tabDaily Entry`
     # 			INNER JOIN `tabActivity Entry` ON `tabActivity Entry`.`parent` = `tabDaily Entry`.`name`
     # 			INNER JOIN `tabActivity Planning` ON `tabActivity Entry`.`activity` = `tabActivity Planning`.`name`
@@ -394,7 +394,7 @@ def add_total_row(columns, result):
     # 			AND `tabActivity Planning`.`name` = plan),
     #
     # 			`contract_amount`*
-    # 			(SELECT SUM(`tabActivity Entry`.`amout`)
+    # 			(SELECT SUM(`tabActivity Entry`.`amount`)
     # 			FROM `tabDaily Entry`
     # 			INNER JOIN `tabActivity Entry` ON `tabActivity Entry`.`parent` = `tabDaily Entry`.`name`
     # 			INNER JOIN `tabActivity Planning` ON `tabActivity Entry`.`activity` = `tabActivity Planning`.`name`

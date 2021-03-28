@@ -390,7 +390,7 @@ def execute(filters=None):
 		
 		ROUND(`tabActivity Planning`.`contract_amount`,2),
 		
-		ROUND((select SUM(`tabActivity Planning`.unit_rate * `tabActivity Entry`.`amout` )
+		ROUND((select SUM(`tabActivity Planning`.unit_rate * `tabActivity Entry`.`amount` )
 		from 
 		`tabActivity Planning`
 		INNER JOIN `tabActivity Entry` ON `tabActivity Entry`.`activity` = `tabActivity Planning`.`name`
