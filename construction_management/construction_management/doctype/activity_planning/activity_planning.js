@@ -51,6 +51,8 @@ frappe.ui.form.on("Activity Planning", {
   },
 });
 
+var validolddate = "";
+
 frappe.ui.form.on("Activity Planning", {
   contract_quantity: function (frm) {
     var working_days = frm.doc.working_days;
@@ -81,9 +83,11 @@ frappe.ui.form.on("Activity Planning", {
       if ((frm.doc.start_date || "").length > 0) {
         var startDate = new Date(frm.doc.start_date).getTime()
         if (endDate < startDate) {
-          frappe.throw(__('End Date can not be set to before the Start Date.'))
-          frm.set_value("end_date", "");
+          frm.set_value("end_date", validolddate);
           refresh_field("end_date");
+          frappe.throw(__('End Date can not be set to before the Start Date.'))
+        } else {
+          validolddate = frm.doc.end_date;
         }
       } else {
         if ((frm.doc.working_days || "").length > 0) {
