@@ -45,19 +45,36 @@ frappe.ui.form.on("Fuel Log Entry", "plate", function (frm, cdt, cdn) {
           itemname = data2.message.item;
           if ((itemname || "").length < 1) return
           frappe.call({
-            method: "frappe.client.get",
+            method: "frappe.client.get_list",
             args: {
               doctype: "Item Price",
               filters: { item_code: itemname },
             },
             callback: function (data3) {
-              unitprice = data3.message.price_list_rate;
+              if (data3.message.length > 0) {
+                unitprice = data3.message[0].price_list_rate;
               frappe.model.set_value(
                 d.doctype,
                 d.name,
                 "unit_price",
                 unitprice
               );
+              } else {
+                msgprint(_(`The energy type of the eqipment profile (Plate: ${plate}) should have a price listed in Item Price.`))
+                frappe.model.set_value(
+                  d.doctype,
+                  d.name,
+                  "plate",
+                  ""
+                );
+                frappe.model.set_value(
+                  d.doctype,
+                  d.name,
+                  "unit_price",
+                  ""
+                );
+              }
+              
             },
           });
         },
