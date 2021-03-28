@@ -19,7 +19,7 @@ function setFilter(frm) {
         frm.set_query("role", "manpower", function (doc) {
           return {
             filters: {
-              parent: ["in", parents]
+              parent: ["in", [...parents,"placeholderaq"]]
             }
           }
         });
@@ -59,7 +59,7 @@ frappe.ui.form.on('HR Log', 'onload', function (frm) {
   frm.set_query("role", "manpower", function (doc) {
     return {
       filters: {
-        parent: ["in", []]
+        parent: ["in", ["placeholderaq"]]
       }
     }
   });
