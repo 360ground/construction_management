@@ -237,6 +237,9 @@ frappe.ui.form.on("Activity Planning", {
       console.log("project is taking a lot of resource");
     }
   },
+  daily_work_hour: function (frm) {
+    refresh_field("equipment_planning")
+  }
 });
 
 frappe.ui.form.on(
@@ -247,7 +250,8 @@ frappe.ui.form.on(
     var hour = d["hour"];
     var working_days = frm.doc.working_days;
     var daily_work_hour = frm.doc.daily_work_hour;
-    var daily_equipment_hour = hour / working_days;
+    if ((daily_work_hour || "").length > 0) {
+      var daily_equipment_hour = hour / daily_work_hour;
 
     frappe.model.set_value(
       d.doctype,
@@ -255,6 +259,16 @@ frappe.ui.form.on(
       "daily_load",
       daily_equipment_hour
     );
+    } else {
+      frappe.model.set_value(
+        d.doctype,
+        d.name,
+        "hour",
+        ""
+      );
+      frappe.throw(_("Daily Work Hour is required!"))
+    }
+    
   }
 );
 
