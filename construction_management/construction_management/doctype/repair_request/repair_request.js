@@ -39,7 +39,7 @@ cur_frm.set_query("previous_serial_number", "tyre_replacement_table", function (
 })
 
 function calculate_total_cost (doc) {
-	doc.cost_total_13 = Number(Number(doc.activity_cost) + Number(doc.sparepart_cost));
+	doc.cost_total_13 = Number(Number(doc.activity_cost) + Number(doc.sparepart_cost) + Number(doc.tyre_cost));
 }
 function calculate_activity_cost (doc) {
 	doc.activity_cost = Number(doc.activity_cost);
@@ -67,12 +67,38 @@ function calculate_sparepart_cost (doc) {
 	refresh_field('sparepart_cost');
 }
 
-cur_frm.cscript.validate = function (doc, dt, dn) {
+function tyre_replacement_cost(doc) {
+	var measurements = doc.tyre_replacement_table || [];
+	//	console.log(measurements);
+	doc.tyre_cost = 0.0;
+	for (var i = 0; i < measurements.length; i++) {
+		tyre_cost = Number(measurements[i].cost);
+		doc.tyre_cost += tyre_cost;
+		//console.log("hello");
+	}
+	refresh_field('tyre_cost');
+}
+
+function updateprice (doc) {
 	calculate_sparepart_cost(doc);
 	calculate_activity_cost(doc);
+	tyre_replacement_cost(doc);
 	calculate_total_cost(doc);
-	return true;
 }
+
+
+frappe.ui.form.on("Tyre Replacement", "cost", function (frm, cdt, cdn) {
+	updateprice(cur_frm.doc)
+})
+
+frappe.ui.form.on("Spare part and Lubricant Used", "cost", function (frm, cdt, cdn) {
+	updateprice(cur_frm.doc)
+})
+
+frappe.ui.form.on("Maintenance Activity", "maintenance_cost", function (frm, cdt, cdn) {
+	updateprice(cur_frm.doc)
+})
+
 
 
 frappe.ui.form.on("Repair Request", {
@@ -139,6 +165,8 @@ frappe.ui.form.on("Repair Request", {
 
 
 });
+
+
 
 frappe.ui.form.on("Tyre Replacement", "odometer_engine_reading", function (frm, cdt, cdn) {
 	var d = locals[cdt][cdn];

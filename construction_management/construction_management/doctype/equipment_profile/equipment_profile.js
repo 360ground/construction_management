@@ -212,6 +212,7 @@ function table_fetch_maintenanace(frm) {
           //
         });
         cur_frm.set_value("total_maintenance", total_maintenance_cost);
+        refresh_field('total_maintenance');
       }
     },
   });
