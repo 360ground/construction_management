@@ -461,7 +461,6 @@ frappe.ui.form.on("Equipment Log", "plate", function (frm) {
         callback(r) {
           if (r.message) {
             frm.set_value("driver", r.message.employee_name);
-            refresh_field("driver");
           }
         }
       });
@@ -473,26 +472,6 @@ frappe.ui.form.on("Equipment Log", "plate", function (frm) {
 
 
 
-
-frappe.ui.form.on("Equipment Log", {
-  equipment: function (frm) {
-    frappe.call({
-      method: "frappe.client.get_value",
-      args: {
-        doctype: "Equipment Movement",
-        filters: {
-          plate: frm.doc.equipment,
-        },
-        fieldname: ["driver"],
-      },
-      callback: function (r) {
-        //console.log(r);
-        frm.set_value("driver", r.message.driver);
-        refresh_field("driver");
-      },
-    });
-  },
-});
 
 ///
 frappe.ui.form.on("Equipment Log", {
@@ -511,9 +490,10 @@ frappe.ui.form.on("Equipment Log", {
         },
         callback: function (r) {
           //console.log(r);
-          frm.set_value("driver", r.message.driver);
-          refresh_field("driver");
+          
           if (r.message.length > 0) {
+            frm.set_value("driver", r.message[0].driver);
+            refresh_field("driver");
             msgprint(
               "Existing Equipment log found on this date for this equipment : " +
               r.message[0].name,
