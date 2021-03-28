@@ -197,7 +197,7 @@ function table_fetch_activities(frm) {
       frm.set_value("actual_price", total_act);
       refresh_field("actual_price");
 
-      frm.set_value("activity_progress", activity_progress);
+      frm.set_value("activity_progress", activity_progress || 0);
       refresh_field("activity_progress");
 
       var estimated_income = 0;
