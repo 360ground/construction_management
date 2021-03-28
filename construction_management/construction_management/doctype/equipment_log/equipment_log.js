@@ -435,6 +435,45 @@ frappe.ui.form.on("Equipment Log", "equipment_contract", function (frm) {
   }
 });
 
+
+frappe.ui.form.on("Equipment Log", "plate", function (frm) {
+  frappe.call({
+    method: "frappe.client.get_list",
+    args: {
+      doctype: "Equipment Movement",
+      fields: "driver",
+      filters: {
+        plate_number: cur_frm.doc.plate,
+      },
+      fieldname: [
+        "driver"
+      ],
+    },
+    callback: function (data) {
+      
+      if (data.message) {
+        frappe.call({
+        method: "frappe.client.get",
+        args: {
+          doctype: "Employee",
+          name: data.message[0].driver,
+        },
+        callback(r) {
+          if (r.message) {
+            frm.set_value("driver", r.message.employee_name);
+            refresh_field("driver");
+          }
+        }
+      });
+      }
+    
+    }
+  });
+});
+
+
+
+
 frappe.ui.form.on("Equipment Log", {
   equipment: function (frm) {
     frappe.call({
@@ -476,7 +515,7 @@ frappe.ui.form.on("Equipment Log", {
           refresh_field("driver");
           if (r.message.length > 0) {
             msgprint(
-              "Existing Equipment log found on this date fot this equipment : " +
+              "Existing Equipment log found on this date for this equipment : " +
               r.message[0].name,
               "Duplicate log Entry"
             );
