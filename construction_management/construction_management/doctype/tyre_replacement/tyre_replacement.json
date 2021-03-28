@@ -1,5 +1,5 @@
 {
- "autoname": "field:data_1",
+ "autoname": "format:{tyre_type}-{cost}-{####}",
  "creation": "2018-09-07 15:13:38.462887",
  "doctype": "DocType",
  "document_type": "Document",
@@ -7,7 +7,7 @@
  "engine": "InnoDB",
  "field_order": [
   "tyre_type",
-  "data_1",
+  "tyre",
   "previous_serial_number",
   "cost",
   "performed_by",
@@ -25,16 +25,9 @@
   {
    "fieldname": "tyre_type",
    "fieldtype": "Select",
+   "in_list_view": 1,
    "label": "Tyre Type",
    "options": "Replacement Tyre\nNew Tyre"
-  },
-  {
-   "fieldname": "data_1",
-   "fieldtype": "Link",
-   "in_list_view": 1,
-   "label": "Tyre",
-   "options": "Item",
-   "unique": 1
   },
   {
    "fieldname": "previous_serial_number",
@@ -46,7 +39,8 @@
    "fieldname": "cost",
    "fieldtype": "Currency",
    "in_list_view": 1,
-   "label": "Cost"
+   "label": "Cost",
+   "reqd": 1
   },
   {
    "fieldname": "performed_by",
@@ -75,7 +69,8 @@
    "fieldname": "change_date",
    "fieldtype": "Date",
    "in_list_view": 1,
-   "label": "Change date"
+   "label": "Change date",
+   "reqd": 1
   },
   {
    "fetch_from": "data_1.serial_no_series",
@@ -100,19 +95,28 @@
    "label": "Odometer / Engine Hour"
   },
   {
+   "fetch_from": "odometer_engine_reading - previous_serial_number.odometer_engine_reading",
    "fieldname": "previous_tyre_used_for",
    "fieldtype": "Data",
-   "label": "Previous Tyre Used For ",
-   "options": "odometer_engine_reading - previous_serial_number.odometer_engine_reading"
+   "label": "Previous Tyre Used For "
   },
   {
    "fieldname": "note",
    "fieldtype": "Long Text",
    "in_list_view": 1,
    "label": "Note"
+  },
+  {
+   "fieldname": "tyre",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Tyre",
+   "options": "Tyres",
+   "reqd": 1,
+   "unique": 1
   }
  ],
- "modified": "2021-03-26 02:31:42.841541",
+ "modified": "2021-03-28 04:09:44.863713",
  "modified_by": "Administrator",
  "module": "Construction Management",
  "name": "Tyre Replacement",
@@ -136,6 +140,6 @@
  "search_fields": "serial_number",
  "sort_field": "modified",
  "sort_order": "DESC",
- "title_field": "data_1",
+ "title_field": "tyre",
  "track_changes": 1
 }

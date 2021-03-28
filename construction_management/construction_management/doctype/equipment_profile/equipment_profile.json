@@ -28,6 +28,7 @@
   "transmission",
   "steering",
   "cab",
+  "fuel_tank",
   "column_break_17",
   "rim_tyres",
   "brake",
@@ -341,7 +342,7 @@
    "read_only": 1
   },
   {
-   "fetch_from": "fuel.fuel_type",
+   "fetch_from": "fuel.item.stock_uom",
    "fieldname": "fuel_type",
    "fieldtype": "Read Only",
    "label": "Unit"
@@ -358,10 +359,15 @@
    "fieldtype": "Currency",
    "label": "Hourly Standard",
    "reqd": 1
+  },
+  {
+   "fieldname": "fuel_tank",
+   "fieldtype": "Read Only",
+   "label": "Fuel Tank"
   }
  ],
  "is_submittable": 1,
- "modified": "2021-03-28 02:28:14.265775",
+ "modified": "2021-03-28 05:05:29.110109",
  "modified_by": "Administrator",
  "module": "Construction Management",
  "name": "Equipment Profile",

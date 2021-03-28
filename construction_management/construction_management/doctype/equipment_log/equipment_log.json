@@ -8,8 +8,8 @@
   "report_date",
   "equipment_contract",
   "equipment",
-  "driver",
   "plate",
+  "driver",
   "column_break_5",
   "type",
   "equipment_planned_activity",
@@ -61,7 +61,6 @@
    "read_only": 1
   },
   {
-   "fetch_from": "equipment.driver_history[0]",
    "fieldname": "driver",
    "fieldtype": "Read Only",
    "label": "Driver"
@@ -201,14 +200,14 @@
    "read_only": 1
   },
   {
-   "fetch_from": "equipment_contract.plate",
+   "fetch_from": "equipment.plate",
    "fieldname": "plate",
    "fieldtype": "Read Only",
    "label": "Plate"
   }
  ],
  "is_submittable": 1,
- "modified": "2021-03-28 01:40:42.240700",
+ "modified": "2021-03-28 04:33:09.081623",
  "modified_by": "Administrator",
  "module": "Construction Management",
  "name": "Equipment Log",
