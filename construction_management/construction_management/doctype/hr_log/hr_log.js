@@ -4,15 +4,13 @@
 
 function setFilter(frm) {
   console.log("trying")
-  $.each(frm.doc.manpower, function (i, d) {
-    frm.doc.manpower[i].role.get_query = function () {
-      return {
-        filters: {
-          parent: frm.doc.project
-        }
+  frm.set_query("role", "manpower", function (doc) {
+    return {
+      filters: {
+        parent: frm.doc.project
       }
     }
-  })
+  });
 }
 
 
