@@ -92,6 +92,10 @@ frappe.ui.form.on("Tyre Replacement", "cost", function (frm, cdt, cdn) {
 	updateprice(cur_frm.doc)
 })
 
+frappe.ui.form.on("Spare part and Lubricant Used", "qty", function (frm, cdt, cdn) {
+	updateprice(cur_frm.doc)
+})
+
 frappe.ui.form.on("Spare part and Lubricant Used", "cost", function (frm, cdt, cdn) {
 	updateprice(cur_frm.doc)
 })
