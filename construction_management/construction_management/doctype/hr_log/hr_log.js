@@ -4,7 +4,7 @@
 
 function setFilter(frm) {
   $.each(frm.manpower, function (i, d) {
-    frm.manpower.get_query = function () {
+    frm.manpower[i].role.get_query = function () {
       return {
         filters: {
           parent: frm.project
@@ -44,8 +44,7 @@ frappe.ui.form.on('HR Log', 'onload', function(frm){
 })
 
 
-
-
+/**
 
 frappe.ui.form.on("HR Log Entry", {
   role: function(frm) {
@@ -64,3 +63,11 @@ frappe.ui.form.on("HR Log Entry", {
     }
   }
 });
+
+
+
+
+ */
+
+
+
