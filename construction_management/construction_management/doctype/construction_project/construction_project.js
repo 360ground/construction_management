@@ -4,7 +4,7 @@
 frappe.ui.form.on("Construction Project", {
   refresh: function (frm) {
     //fetch_activity_planning(frm);
-    var contract_duration = +frm.doc.contract_duration;
+    var contract_duration = frm.doc.contract_duration;
     var expected_end_date = frm.doc.expected_end_date;
     var start = new Date().getTime();
     var end = new Date(
