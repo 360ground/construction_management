@@ -5,10 +5,10 @@
 function setFilter(frm) {
   console.log("trying")
   $.each(frm.manpower, function (i, d) {
-    frm.manpower[i].role.get_query = function () {
+    frm.doc.manpower[i].role.get_query = function () {
       return {
         filters: {
-          parent: frm.project
+          parent: frm.doc.project
         }
       }
     }
