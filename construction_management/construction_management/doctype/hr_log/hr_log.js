@@ -18,9 +18,9 @@ function setFilter(frm) {
         var parents = data.message.map(v => v.message.name)
         frm.set_query("role", "manpower", function (doc) {
           return {
-            filters: [
-              ["parent" ,"in", parents]
-            ]
+            filters: {
+              parent: ["in", parents]
+            }
           }
         });
       }
@@ -55,7 +55,14 @@ frappe.ui.form.on('HR Log', {
 // });
 
 frappe.ui.form.on('HR Log', 'onload', function (frm) {
-    setFilter(frm)
+  setFilter(frm)
+  frm.set_query("role", "manpower", function (doc) {
+    return {
+      filters: {
+        parent: ["in", []]
+      }
+    }
+  });
     frm.set_value("date", frappe.datetime.add_days(frappe.datetime.nowdate(), 0));
 })
 
