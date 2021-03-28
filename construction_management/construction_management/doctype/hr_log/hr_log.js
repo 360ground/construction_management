@@ -10,7 +10,7 @@ function setFilter(frm) {
       doctype: "Human Resource Request",
       fieldname: ["name"],
       filters: {
-        parent: frm.doc.project,
+        project: frm.doc.project,
       },
     },
     callback: function (data) {
@@ -19,7 +19,7 @@ function setFilter(frm) {
         frm.set_query("role", "manpower", function (doc) {
           return {
             filters: [
-              ["Human Resource Request","project" ,"in", "parents"]
+              ["parent" ,"in", "parents"]
             ]
           }
         });
