@@ -4,19 +4,35 @@
 
 function setFilter(frm) {
   console.log("trying")
-  frm.set_query("role", "manpower", function (doc) {
-    return {
+  frappe.call({
+    method: "frappe.client.get_list",
+    args: {
+      doctype: "Activity Planning",
+      fieldname: ["name"],
       filters: {
-        parent: frm.doc.project
+        parent: frm.doc.project,
+      },
+    },
+    callback: function (data) {
+      if (data) {
+        var parents = data.message.map(v => v.message.name)
+        frm.set_query("role", "manpower", function (doc) {
+          return {
+            filters: [
+              ["parent" in "parents"]
+            ]
+          }
+        });
       }
-    }
+    },
   });
+  
 }
 
 
 frappe.ui.form.on('HR Log', {
-	refresh: function(frm) {
-
+  refresh: function (frm) {
+    setFilter(frm)
   },
   project: function (frm) {
     setFilter(frm)
