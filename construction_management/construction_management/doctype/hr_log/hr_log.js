@@ -15,7 +15,7 @@ function setFilter(frm) {
     },
     callback: function (data) {
       if (data) {
-        var parents = data.message.map(v => v.message.name)
+        var parents = data.message.map(v => v.name)
         frm.set_query("role", "manpower", function (doc) {
           return {
             filters: {
