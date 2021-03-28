@@ -61,7 +61,12 @@ frappe.ui.form.on("Fuel Log Entry", "plate", function (frm, cdt, cdn) {
               );
               } else {
                 var doc = frappe.new_doc("Item Price");
-                doc.item_code = itemname;
+                frappe.model.set_value(
+                  "Item Price",
+                  doc.name,
+                  "item_code",
+                  itemname
+                );
                 frappe.show_alert({
                   message: __("The Item you selcect doesn't have Item Price, Create one for it in the dialog"),
                   indicator: 'orange'
@@ -139,7 +144,12 @@ frappe.ui.form.on("Material Log Entry", "item", function (frm, cdt, cdn) {
         frappe.model.set_value(doc.doctype, doc.name, "unit_price", unitprice);
       } else {
         var doc = frappe.new_doc("Item Price");
-        doc.item_code = item;
+        frappe.model.set_value(
+          "Item Price",
+          doc.name,
+          "item_code",
+          item
+        );
         frappe.show_alert({
           message:__("The Item you selcect doesn't have Item Price, Create one for it in the dialog"),
           indicator:'orange'
