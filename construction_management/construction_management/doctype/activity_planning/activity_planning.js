@@ -206,7 +206,7 @@ function table_fetch_activities(frm) {
         console.log("The project is at risk");
         actual_income = 0;
       }
-      variance = 0;
+      var variance = 0;
       var contract_amount =
         cur_frm.doc.contract_quantity * cur_frm.doc.unit_rate;
       variance = contract_amount - cur_frm.doc.actual_price;
