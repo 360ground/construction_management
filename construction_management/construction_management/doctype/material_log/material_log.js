@@ -6,11 +6,16 @@ frappe.ui.form.on("Material Log", {
 });
 
 
-frappe.ui.form.on("Fuel Log Entry", "validate", function (frm) {
-  if (parseInt(frm.doc.odometer_reading_engine_hour) < parseInt(frm.doc.previous_reading)) {
-    msgprint(__("Current odometer reading should be greater than the previous."));
-    validated = false;
-    return;
+function validateodomter(frm) {
+  if (Number(frm.doc.odometer_reading_engine_hour || 0) < Number(frm.doc.previous_reading || 0)) {
+    frm.set_value("odometer_reading_engine_hour", "");
+    frappe.throw(__("Current odometer reading should be greater than the previous."));
+  }
+}
+
+frappe.ui.form.on("Fuel Log Entry", {
+  odometer_reading_engine_hour: function (frm) {
+    validateodomter(frm)
   }
 })
 
