@@ -177,7 +177,8 @@ frappe.ui.form.on(
     var unitprice;
     var latestoddo = 0;
     var lastfuel = 0;
-
+    
+    
     if ((curoddo || -1) != -1) {
       frappe.call({
         method: "frappe.client.get_list",
@@ -190,6 +191,7 @@ frappe.ui.form.on(
           parent: "Material Log"
         },
         callback: function (data) {
+          
           for (var i = 0; i < data.message.length; i++) {
             if (
               latestoddo - 1 <
