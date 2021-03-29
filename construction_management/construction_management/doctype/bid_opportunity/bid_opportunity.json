@@ -201,7 +201,7 @@
    "fieldname": "request_employee",
    "fieldtype": "Link",
    "label": "Requested by",
-   "options": "Employee"
+   "options": "CMEmployee"
   },
   {
    "fieldname": "requested_date",
@@ -216,7 +216,7 @@
    "fieldname": "checked_employee",
    "fieldtype": "Link",
    "label": "Checked by ",
-   "options": "Employee"
+   "options": "CMEmployee"
   },
   {
    "fieldname": "checked_date",
@@ -231,7 +231,7 @@
    "fieldname": "approved_employee",
    "fieldtype": "Link",
    "label": "Approved by ",
-   "options": "Employee"
+   "options": "CMEmployee"
   },
   {
    "fieldname": "approved_date",
@@ -258,7 +258,7 @@
    "fieldname": "responsible",
    "fieldtype": "Link",
    "label": "Responsible ",
-   "options": "Employee"
+   "options": "CMEmployee"
   },
   {
    "fieldname": "column_break_36",

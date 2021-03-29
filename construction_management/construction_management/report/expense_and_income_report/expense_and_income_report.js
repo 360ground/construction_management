@@ -16,7 +16,7 @@ frappe.query_reports["Expense and Income Report"] = {
 			"label":__("Activity Planning"),
 			"fieldtype": "Link",
 			"options": "Activity Planning",
-			"default": frappe.defaults.get_user_default("Employee")
+			"default": frappe.defaults.get_user_default("CMEmployee")
 		},
 	
 

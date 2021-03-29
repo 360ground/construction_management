@@ -456,7 +456,7 @@ frappe.ui.form.on("Equipment Log", "plate", function (frm) {
           frappe.call({
         method: "frappe.client.get",
         args: {
-          doctype: "Employee",
+          doctype: "CMEmployee",
           name: data.message[0].driver,
         },
         callback(r) {

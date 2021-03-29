@@ -50,7 +50,7 @@
    "fieldname": "responsible_repsonsible",
    "fieldtype": "Link",
    "label": "Responsible ",
-   "options": "Employee"
+   "options": "CMEmployee"
   },
   {
    "columns": 2,

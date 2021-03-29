@@ -47,7 +47,7 @@
    "fieldtype": "Link",
    "in_list_view": 1,
    "label": "Performed by",
-   "options": "Employee"
+   "options": "CMEmployee"
   },
   {
    "fieldname": "activity",

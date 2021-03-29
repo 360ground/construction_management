@@ -160,7 +160,7 @@
    "fieldname": "contact_person",
    "fieldtype": "Link",
    "label": "Contact Person",
-   "options": "Employee"
+   "options": "CMEmployee"
   },
   {
    "fieldname": "human_resource_request",

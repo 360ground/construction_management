@@ -33,7 +33,7 @@
    "fieldname": "driver",
    "fieldtype": "Link",
    "label": "Driver",
-   "options": "Employee",
+   "options": "CMEmployee",
    "reqd": 1
   },
   {
