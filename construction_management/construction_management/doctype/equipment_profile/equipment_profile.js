@@ -273,12 +273,10 @@ function table_fetch_project_history(frm) {
         callback: function (data) {
             console.log(data)
             var project = "";
-            if(data.message[0] != null){
-                project = data.message[0].project;
-            }
             let parents = []
             data.message.map(v => {
                 parents.push(v.name)
+                project = v.project;
             })
             frappe.call({
                 method: "frappe.client.get_list",
