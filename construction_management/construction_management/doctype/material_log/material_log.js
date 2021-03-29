@@ -256,6 +256,8 @@ frappe.ui.form.on(
                   callback: function (data) {
                     // console.log(data.message.standard_fuel_consumption)
                     //(d["previous_fuel"]/((d["odometer_reading_engine_hour"]-d["previous_reading"])/data.message.standard_fuel_consumption))*100
+                    /*
+                    
                     frappe.model.set_value(
                       d.doctype,
                       d.name,
@@ -266,6 +268,8 @@ frappe.ui.form.on(
                           data.message.standard_fuel_consumption)) *
                         100
                     );
+                    */
+                    
                   },
                 });
               }
