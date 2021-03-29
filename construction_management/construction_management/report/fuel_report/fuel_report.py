@@ -64,7 +64,7 @@ def execute(filters=None):
 
     """, {"eqp": equip, "plt": plate, "futyp": fuletype, "owner": ownership, "start_date": start_date, "end_date": end_date}, as_list=1)
 
-    col = ["Plate No.", "Quantity", "Actual Consumption per HR.", "Standard Consumption per HR.",
+    col = ["Plate No.", "Quantity", "Energy Unit" , "Actual Consumption per HR.", "Standard Consumption per HR.",
            "Purchase Date", "Model", "Owner", "Unit Price",  "% Efficency", "Total Price"]
     data = add_total_row(col, data)
     return columns, data
