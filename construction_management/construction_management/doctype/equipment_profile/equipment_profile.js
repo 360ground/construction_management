@@ -265,11 +265,11 @@ function table_fetch_project_history(frm) {
         method: "frappe.client.get_list",
         args: {
             doctype: "Equipment Log",
-            fields: "name, project",
+            fields: "name, project, report_date",
             filters: [
                 ["plate", "=", cur_frm.doc.plate]
             ],
-            fieldname: ["name", "project"]
+            fieldname: ["name", "project", "report_date"]
         },
         callback: function (data) {
             console.log(data)
@@ -277,17 +277,17 @@ function table_fetch_project_history(frm) {
             const project_map = {}
             data.message.map(v => {
                 parents.push(v.name)
-                project_map[v.name] = v.project
+                project_map[v.name] = {project: v.project, date: v.report_date}
             })
             frappe.call({
                 method: "frappe.client.get_list",
                 args: {
                     doctype: "Equipment Status Entry",
-                    fields: "start_time, end_time, status, report_date, parent",
+                    fields: "start_time, end_time, status, parent",
                     filters: [
                         ["parent", "in", parents]
                     ],
-                    fieldname: ["start_time", "end_time", "status", "report_date", "parent"],
+                    fieldname: ["start_time", "end_time", "status", "parent"],
                     parent: "Equipment Log"
                 },
                 callback: function (data) {
@@ -295,7 +295,9 @@ function table_fetch_project_history(frm) {
                     if (data.message) {
                         frm.clear_table("project_history");
                         $.each(data.message, function (i, d) {
-                            var project = project_map[data.message[i].parent]
+                            var project_entry = project_map[data.message[i].parent]
+                            var project = project_entry.project;
+                            var report_date = project_entry.date;
                             var c = frm.add_child("project_history");
                             c.project = project; //data.message[i].driver;
 
@@ -326,7 +328,7 @@ function table_fetch_project_history(frm) {
                                     args: {
                                         doctype: "Material Log",
                                         filters: [
-                                            ["date", "=", data.message[i].report_date]
+                                            ["date", "=", report_date]
                                         ]
                                     },
                                     callback: function (data) {
