@@ -360,7 +360,7 @@ function table_fetch_project_history(frm) {
                                 c.idle_hr = " _ ";
                                 c.down_hr = " _ ";
 
-                            } else if (data.message[i].status == "Idle") {
+                            } else if ((data.message[i].status == "Payable Idle") || (data.message[i].status == "Non-Payable Idle")) {
                                 c.op_hr = " _ ";
                                 c.idle_hr = hours + "Hr (" + minutes + "min)";
                                 c.down_hr = " _ ";
