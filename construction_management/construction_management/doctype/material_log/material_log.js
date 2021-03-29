@@ -202,20 +202,32 @@ frappe.ui.form.on(
             }
             if (i + 1 == data.message.length) {
               if (latestoddo == 0) {
-                latestoddo = curoddo;
-                lastfuel = 0;
-                frappe.model.set_value(
-                  d.doctype,
-                  d.name,
-                  "previous_reading",
-                  latestoddo
-                );
-                frappe.model.set_value(
-                  d.doctype,
-                  d.name,
-                  "previous_fuel",
-                  lastfuel
-                );
+                frappe.call({
+                  method: "frappe.client.get_value",
+                  args: {
+                    doctype: "Equipment Profile",
+                    fieldname: ["speedo_meter_reading"],
+                    filters: {
+                      name: plate,
+                    },
+                  },
+                  callback: function (data) {
+                    latestoddo = data.message.speedo_meter_reading || 0;
+                    lastfuel = 0;
+                    frappe.model.set_value(
+                      d.doctype,
+                      d.name,
+                      "previous_reading",
+                      latestoddo
+                    );
+                    frappe.model.set_value(
+                      d.doctype,
+                      d.name,
+                      "previous_fuel",
+                      lastfuel
+                    );
+                  }
+                });
               } else {
                 frappe.model.set_value(
                   d.doctype,
@@ -244,6 +256,8 @@ frappe.ui.form.on(
                   ""
                 );
               } else {
+                /*
+                    
                 frappe.call({
                   method: "frappe.client.get_value",
                   args: {
@@ -256,7 +270,6 @@ frappe.ui.form.on(
                   callback: function (data) {
                     // console.log(data.message.standard_fuel_consumption)
                     //(d["previous_fuel"]/((d["odometer_reading_engine_hour"]-d["previous_reading"])/data.message.standard_fuel_consumption))*100
-                    /*
                     
                     frappe.model.set_value(
                       d.doctype,
@@ -268,10 +281,12 @@ frappe.ui.form.on(
                           data.message.standard_fuel_consumption)) *
                         100
                     );
-                    */
+                    
                     
                   },
-                });
+            });
+      */
+      
               }
             }
           }
