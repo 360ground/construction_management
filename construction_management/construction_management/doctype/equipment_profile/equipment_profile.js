@@ -337,12 +337,20 @@ function table_fetch_project_history(frm) {
                                                     doctype: "Fuel Log Entry",
                                                     fields: "qty",
                                                     filters: [
-                                                        ["parent", "=", data.message[0].name]
+                                                        ["parent", "=", data.message[0].name],
+                                                        ["plate", "=", cur_frm.doc.plate]
                                                     ],
                                                     parent: "Material Log"
                                                 },
                                                 callback: function (data) {
-                                                    console.log(data.message)
+                                                    console.log(data)
+                                                    if(data.message.length > 0){
+                                                        c.fuel_utilization =
+                                                            (data.message.qty / hours) + (cur_frm.doc.unit + " / Hour");
+                                                    }else{
+                                                        c.fuel_utilization = ("Fuel Log not set.");
+                                                    }
+                                                    refresh_field("project_history");
                                                 }
                                             });
                                         }
@@ -351,8 +359,7 @@ function table_fetch_project_history(frm) {
                                 c.op_hr = hours + "Hr (" + minutes + "min)";
                                 c.idle_hr = " _ ";
                                 c.down_hr = " _ ";
-                                c.fuel_utilization =
-                                    (cur_frm.doc.standard_fuel_consumption / hours) + (cur_frm.doc.unit + " / Hour");
+
                             } else if (data.message[i].status == "Idle") {
                                 c.op_hr = " _ ";
                                 c.idle_hr = hours + "Hr (" + minutes + "min)";
