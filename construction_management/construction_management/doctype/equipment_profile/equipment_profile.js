@@ -124,7 +124,7 @@ function fetchlast_oddometer(frm) {
       doctype: "Fuel Log Entry",
       fields: ["odometer_reading_engine_hour", "qty"],
       filters: {
-        plate: frm.doc.plate,
+        plate: frm.doc.name,
       },
       parent: "Material Log"
     },
