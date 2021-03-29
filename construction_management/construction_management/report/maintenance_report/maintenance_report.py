@@ -25,7 +25,7 @@ def execute(filters=None):
 			`tabEquipment Log`.driver,
 			`tabEquipment Log`.project, 
 			`tabRepair Request`.breakdown_date,
-			ROUND(`tabRepair Request`.cost_total_13,2), 
+			ROUND(`tabRepair Request`.cost_total,2), 
 			`tabRepair Request`.plate_number
 		FROM `tabRepair Request`
 		LEFT JOIN `tabEquipment Log` 
