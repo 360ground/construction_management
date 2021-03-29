@@ -301,7 +301,7 @@ function table_fetch_project_history(frm) {
                                 data.message[i].start_time,
                                 data.message[i].end_time
                             );
-                            total = data.message[i].end_time - data.message[i].start_time;
+                            var total = data.message[i].end_time - data.message[i].start_time;
                             console.log("Total time ", typeof total);
                             var start = moment(data.message[i].start_time, "HH:mm");
                             console.log(start._i);

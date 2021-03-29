@@ -220,7 +220,7 @@ frappe.ui.form.on("Equipment Log", {
 var planned = new Array();
 var unplanned = new Array();
 var status = new Array();
-var machinerate = 0;
+//var machinerate = 0;
 frappe.ui.form.on("Equipment Log", "equipment_contract", function (frm) {
   if ((frm.doc.equipment_contract || "").length >0) {
     if ((frm.doc.report_date || "") !== "") {
@@ -235,7 +235,7 @@ frappe.ui.form.on("Equipment Log", "equipment_contract", function (frm) {
         },
           callback: function (data) {
               //alert(JSON.stringify(data))
-              machinerate = data.message[0].rate;
+              //machinerate = data.message[0].rate;
               // console.log(data.message[0].equipment_profile)
               /*
                             frappe.model.set_value(
