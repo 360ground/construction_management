@@ -1,8 +1,50 @@
 // Copyright (c) 2018, Zoorya Technologies and contributors
 // For license information, please see license.txt
 
+function calculate_hourly_rate(frm){
+	var rate = null;
+	const unit = frm.doc.dur_unit;
+	const dur_rate = frm.doc.dur_unit_rate;
+	if(dur_rate != null){
+		switch (unit) {
+			case "Hourly":{
+				rate = dur_rate;
+				break;
+			}
+			case "Daily":{
+				rate = (dur_rate / 24);
+				break;
+			}
+			case "Weekly":{
+				rate = (dur_rate / (24*7));
+				break;
+			}
+			case "Monthly":{
+				rate = (dur_rate / (24*7*4));
+				break;
+			}
+			case "Yearly":{
+				rate = (dur_rate / (24*365));
+				break;
+			}
+		}
+	}
+	if(rate != null){
+		frm.set_value("rate", rate)
+	}
+}
+
 frappe.ui.form.on('Equipment Contract', {
 	refresh: function(frm) {
 
+	},
+	dur_unit: function(frm) {
+		calculate_hourly_rate(frm)
+	},
+	duration: function(frm){
+		calculate_hourly_rate(frm)
+	},
+	dur_unit_rate: function(frm){
+		calculate_hourly_rate(frm)
 	}
 });
