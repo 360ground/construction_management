@@ -91,7 +91,7 @@ def add_total_row(columns, result):
     total_row = [""]*len(columns)
     for row in result:
         for i, col in enumerate(columns):
-            if (i != 1) & (i != 9):
+            if (i != 1) & (i != 10):
                 continue
             total_row[i] = flt(total_row[i]) + flt(row[i])
     total_row[0] = "<b>Total</b>"
