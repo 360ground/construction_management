@@ -268,9 +268,13 @@ function table_fetch_project_history(frm) {
             filters: [
                 ["plate", "=", cur_frm.doc.plate]
             ],
-            fieldname: ["name"]
+            fieldname: ["name", "project"]
         },
         callback: function (data) {
+            var project = "";
+            if(data.message[0] != null){
+                project = data.message[0].project;
+            }
             let parents = []
             data.message.map(v => {
                 parents.push(v.name)
@@ -291,7 +295,7 @@ function table_fetch_project_history(frm) {
                         frm.clear_table("project_history");
                         $.each(data.message, function (i, d) {
                             var c = frm.add_child("project_history");
-                            c.project = "project"; //data.message[i].driver;
+                            c.project = project; //data.message[i].driver;
 
                             var time = data.message[i].start_time - data.message[i].end_time;
                             // c.op_hr = data.message[i].start_time - data.message[i].end_time;
