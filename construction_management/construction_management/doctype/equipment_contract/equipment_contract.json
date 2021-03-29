@@ -14,8 +14,8 @@
   "plate",
   "unit",
   "column_break",
-  "rate",
   "duration",
+  "rate",
   "remark",
   "section_break_99",
   "column_break_8",
@@ -111,11 +111,11 @@
    "search_index": 1
   },
   {
-   "fetch_from": "equipment_profile.fuel_type",
+   "fetch_from": "equipment_profile.unit",
    "fieldname": "unit",
    "fieldtype": "Read Only",
    "in_list_view": 1,
-   "label": "Unit",
+   "label": "Energy Unit",
    "reqd": 1,
    "search_index": 1
   },
@@ -160,7 +160,7 @@
   }
  ],
  "is_submittable": 1,
- "modified": "2021-03-28 12:17:19.520384",
+ "modified": "2021-03-29 09:08:41.976514",
  "modified_by": "Administrator",
  "module": "Construction Management",
  "name": "Equipment Contract",

@@ -240,7 +240,7 @@
   {
    "fieldname": "speedo_meter_reading",
    "fieldtype": "Int",
-   "label": "Speedo Meter Reading"
+   "label": "Oddometer Reading"
   },
   {
    "fieldname": "running_cost",
@@ -366,7 +366,7 @@
   }
  ],
  "is_submittable": 1,
- "modified": "2021-03-29 05:21:43.243481",
+ "modified": "2021-03-29 06:56:43.292215",
  "modified_by": "Administrator",
  "module": "Construction Management",
  "name": "Equipment Profile",
