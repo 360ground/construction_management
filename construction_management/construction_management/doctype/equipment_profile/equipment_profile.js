@@ -336,7 +336,7 @@ function table_fetch_project_history(frm) {
                                                 args: {
                                                     doctype: "Fuel Log Entry",
                                                     filters: [
-                                                        ["parent", "=", date.message[0].name]
+                                                        ["parent", "=", data.message[0].name]
                                                     ],
                                                     fieldname: ["fuel_log_table"],
                                                     parent: "Material Log"
