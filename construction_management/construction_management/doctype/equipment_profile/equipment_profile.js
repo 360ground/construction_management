@@ -129,7 +129,7 @@ function fetchlast_oddometer(frm) {
       parent: "Material Log"
     },
     callback: function (data) {
-
+      console.log("Debug break point")
       for (var i = 0; i < data.message.length; i++) {
         if (
           latestoddo - 1 <
