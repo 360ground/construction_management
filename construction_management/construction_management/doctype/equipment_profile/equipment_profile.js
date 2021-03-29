@@ -338,7 +338,7 @@ function table_fetch_project_history(frm) {
                                                     fields: "qty",
                                                     filters: [
                                                         ["parent", "=", data.message[0].name],
-                                                        ["plate", "=", cur_frm.doc.plate]
+                                                        ["plate", "=", cur_frm.doc.name]
                                                     ],
                                                     parent: "Material Log"
                                                 },
