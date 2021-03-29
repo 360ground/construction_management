@@ -116,7 +116,7 @@ frappe.ui.form.on("Equipment Profile", "model", function (frm) {
 
 
 function fetchlast_oddometer(frm) {
-  var latestoddo;
+  var latestoddo = 0;
   var lastfuel;
   frappe.call({
     method: "frappe.client.get_list",
