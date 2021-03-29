@@ -314,8 +314,22 @@ function table_fetch_project_history(frm) {
           console.log(total_t);
           var total_time = total_t;
           console.log(cur_frm.doc.standard_fuel_consumption);
-
           if (data.message[i].status == "Mobilization") {
+            frappe.call({
+              method: "frappe.client.get_value",
+              args: {
+                doctype: "Material Log",
+                filters: [
+                  ["date", "=", data.message[i].report_date]
+                ],
+                fieldname: ["fuel_log_table"]
+              },
+              callback: function (data) {
+                if (data.message) {
+                  console.log(data.message)
+                }
+              }
+            });
             c.op_hr = hours + "Hr (" + minutes + "min)";
             c.idle_hr = " _ ";
             c.down_hr = " _ ";
@@ -332,6 +346,10 @@ function table_fetch_project_history(frm) {
             c.down_hr = hours + "Hr (" + minutes + "min)";
             c.fuel_utilization = " _ ";
           }
+
+
+
+
         });
         refresh_field("project_history");
       frm.layout.refresh_sections();
