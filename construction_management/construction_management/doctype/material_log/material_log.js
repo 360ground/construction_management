@@ -7,17 +7,13 @@ frappe.ui.form.on("Material Log", {
 
 
 function validateodomter(frm) {
+  console.log("Wishing it would work")
   if (Number(frm.doc.odometer_reading_engine_hour || 0) < Number(frm.doc.previous_reading || 0)) {
     frm.set_value("odometer_reading_engine_hour", "");
     frappe.throw(__("Current odometer reading should be greater than the previous."));
   }
 }
 
-frappe.ui.form.on("Fuel Log Entry", {
-  odometer_reading_engine_hour: function (frm) {
-    validateodomter(frm)
-  }
-})
 
 
 frappe.ui.form.on("Fuel Log Entry", "plate", function (frm, cdt, cdn) {
@@ -170,10 +166,23 @@ frappe.ui.form.on("Material Log", "onload", function (frm) {
   frm.set_value("date", frappe.datetime.add_days(frappe.datetime.nowdate(), 0));
 });
 
+
+
+
 frappe.ui.form.on(
   "Fuel Log Entry",
   "odometer_reading_engine_hour",
+  function (frm) {
+    validateodomter(frm)
+  }
+);
+
+
+frappe.ui.form.on(
+  "Fuel Log Entry",
+  "onload",
   function (frm, cdt, cdn) {
+    validateodomter(frm)
     var d = locals[cdt][cdn];
     var plate = d["plate"];
     var curoddo = d["odometer_reading_engine_hour"];
