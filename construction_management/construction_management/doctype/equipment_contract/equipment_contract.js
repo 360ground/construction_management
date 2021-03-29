@@ -31,6 +31,7 @@ function calculate_hourly_rate(frm){
 	}
 	if(rate != null){
 		frm.set_value("rate", rate)
+		refresh_field("rate")
 	}
 }
 
