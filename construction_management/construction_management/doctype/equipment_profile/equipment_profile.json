@@ -277,11 +277,9 @@
    "reqd": 1
   },
   {
-   "default": "0",
    "fieldname": "salvage_value",
    "fieldtype": "Currency",
-   "label": "Salvage Value(Currency)",
-   "reqd": 1
+   "label": "Salvage Value(Currency)"
   },
   {
    "fieldname": "column_break_39",
@@ -367,7 +365,7 @@
   }
  ],
  "is_submittable": 1,
- "modified": "2021-03-29 03:13:32.726727",
+ "modified": "2021-03-29 03:36:42.194186",
  "modified_by": "Administrator",
  "module": "Construction Management",
  "name": "Equipment Profile",
