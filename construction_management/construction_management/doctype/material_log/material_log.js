@@ -6,11 +6,22 @@ frappe.ui.form.on("Material Log", {
 });
 
 
-function validateodomter(frm) {
+function validateodometer(frm, cdt, cdn) {
   console.log("Wishing it would work")
-  if (Number(frm.doc.odometer_reading_engine_hour || 0) < Number(frm.doc.previous_reading || 0)) {
-    frm.set_value("odometer_reading_engine_hour", "");
-    frappe.throw(__("Current odometer reading should be greater than the previous."));
+  var d = locals[cdt][cdn];
+  if (Number(d.odometer_reading_engine_hour || 0) < Number(d.previous_reading || 0)) {
+    msgprint(
+      "<i>Current Engine Hour \\ Odometer reading less than Previous Value\n<i> -\n" +
+      latestoddo +
+      "<i>- Please enter a valid data<i>",
+      "Error"
+    );
+    frappe.model.set_value(
+      d.doctype,
+      d.name,
+      "odometer_reading_engine_hour",
+      ""
+    );
   }
 }
 
@@ -172,17 +183,16 @@ frappe.ui.form.on("Material Log", "onload", function (frm) {
 frappe.ui.form.on(
   "Fuel Log Entry",
   "odometer_reading_engine_hour",
-  function (frm) {
-    validateodomter(frm)
+  function (frm, cdt, cdn) {
+    validateodometer(frm, cdt, cdn)
   }
 );
 
 
 frappe.ui.form.on(
   "Fuel Log Entry",
-  "onload",
+  "plate",
   function (frm, cdt, cdn) {
-    validateodomter(frm)
     var d = locals[cdt][cdn];
     var plate = d["plate"];
     var curoddo = d["odometer_reading_engine_hour"];
@@ -191,7 +201,6 @@ frappe.ui.form.on(
     var unitprice;
     var latestoddo = 0;
     var lastfuel = 0;
-
     if (curoddo != "") {
       frappe.call({
         method: "frappe.client.get_list",
@@ -243,18 +252,7 @@ frappe.ui.form.on(
                 );
               }
               if (curoddo - 1 < latestoddo - 1) {
-                msgprint(
-                  "<i>Current Engine Hour \\ Odometer reading less than Previous Value\n<i> -\n" +
-                    latestoddo +
-                    "<i>- Please enter a valid data<i>",
-                  "Error"
-                );
-                frappe.model.set_value(
-                  d.doctype,
-                  d.name,
-                  "odometer_reading_engine_hour",
-                  ""
-                );
+                
               } else {
                 frappe.call({
                   method: "frappe.client.get",
