@@ -14,7 +14,9 @@
   "plate",
   "unit",
   "column_break",
+  "dur_unit",
   "duration",
+  "dur_unit_rate",
   "rate",
   "remark",
   "section_break_99",
@@ -125,15 +127,15 @@
   },
   {
    "fieldname": "rate",
-   "fieldtype": "Data",
+   "fieldtype": "Float",
    "in_list_view": 1,
-   "label": "Rate",
-   "reqd": 1,
+   "label": "~ Hourly Rate",
+   "read_only": 1,
    "search_index": 1
   },
   {
    "fieldname": "duration",
-   "fieldtype": "Data",
+   "fieldtype": "Int",
    "label": "Duration"
   },
   {
@@ -157,10 +159,22 @@
    "fieldtype": "Percent",
    "label": "Utilization Factor",
    "reqd": 1
+  },
+  {
+   "fieldname": "dur_unit",
+   "fieldtype": "Select",
+   "label": "Duration Unit",
+   "options": "Hourly\nDaily\nWeekly\nMonthly\nYearly"
+  },
+  {
+   "fieldname": "dur_unit_rate",
+   "fieldtype": "Currency",
+   "label": "Duration Rate (as of Duration Unit Rate)",
+   "reqd": 1
   }
  ],
  "is_submittable": 1,
- "modified": "2021-03-29 09:08:41.976514",
+ "modified": "2021-03-30 00:06:34.609046",
  "modified_by": "Administrator",
  "module": "Construction Management",
  "name": "Equipment Contract",
