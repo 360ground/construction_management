@@ -245,12 +245,12 @@ frappe.ui.form.on(
                 );
               } else {
                 frappe.call({
-                  method: "frappe.client.get",
+                  method: "frappe.client.get_value",
                   args: {
                     doctype: "Equipment Profile",
                     fields: ["standard_fuel_consumption"],
                     filters: {
-                      plate: plate,
+                      name: plate,
                     },
                   },
                   callback: function (data) {
