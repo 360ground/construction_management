@@ -114,12 +114,49 @@ frappe.ui.form.on("Equipment Profile", "model", function (frm) {
 
 });
 
+
+function fetchlast_oddometer(frm) {
+  var latestoddo;
+  var lastfuel;
+  frappe.call({
+    method: "frappe.client.get_list",
+    args: {
+      doctype: "Fuel Log Entry",
+      fields: ["odometer_reading_engine_hour", "qty"],
+      filters: {
+        plate: frm.doc.plate,
+      },
+      parent: "Material Log"
+    },
+    callback: function (data) {
+
+      for (var i = 0; i < data.message.length; i++) {
+        if (
+          latestoddo - 1 <
+          data.message[i].odometer_reading_engine_hour - 1
+        ) {
+          latestoddo = data.message[i].odometer_reading_engine_hour;
+          lastfuel = data.message[i].qty;
+        }
+        if (i + 1 == data.message.length) {
+          if (frm.doc.speedo_meter_reading < latestoddo) {
+            frm.set_value("speedo_meter_reading", latestoddo)
+          }
+        }
+        
+      }
+    }
+  });
+}
+
+
 frappe.ui.form.on("Equipment Profile", {
   refresh: function (frm) {
     if (cur_frm.doc.docstatus) {
       //table_fetch_movement(frm);
       table_fetch_maintenanace(frm);
       table_fetch_project_history(frm);
+      fetchlast_oddometer(frm);
     }
   },
 });
