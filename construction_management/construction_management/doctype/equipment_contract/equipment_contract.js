@@ -36,7 +36,7 @@ function calculate_hourly_rate(frm){
 
 frappe.ui.form.on('Equipment Contract', {
 	refresh: function(frm) {
-
+		calculate_hourly_rate(frm)
 	},
 	dur_unit: function(frm) {
 		calculate_hourly_rate(frm)
