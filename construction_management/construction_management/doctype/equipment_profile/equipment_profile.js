@@ -283,11 +283,11 @@ function table_fetch_project_history(frm) {
                 method: "frappe.client.get_list",
                 args: {
                     doctype: "Equipment Status Entry",
-                    fields: "start_time, end_time, status, parent",
+                    fields: "start_time, end_time, status, report_date, parent",
                     filters: [
                         ["parent", "in", parents]
                     ],
-                    fieldname: ["start_time", "end_time", "status", "parent"],
+                    fieldname: ["start_time", "end_time", "status", "report_date", "parent"],
                     parent: "Equipment Log"
                 },
                 callback: function (data) {
@@ -358,6 +358,9 @@ function table_fetch_project_history(frm) {
                                                     refresh_field("project_history");
                                                 }
                                             });
+                                        }else{
+                                            c.fuel_utilization = ("Fuel Log not set.");
+                                            refresh_field("project_history");
                                         }
                                     }
                                 });
