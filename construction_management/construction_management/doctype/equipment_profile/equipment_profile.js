@@ -119,7 +119,7 @@ frappe.ui.form.on("Equipment Profile", {
     if (cur_frm.doc.docstatus) {
       //table_fetch_movement(frm);
       table_fetch_maintenanace(frm);
-      //table_fetch_project_history(frm);
+      table_fetch_project_history(frm);
     }
   },
 });
@@ -221,7 +221,7 @@ function table_fetch_maintenanace(frm) {
   });
 }
 
-// table_fetch_project_history
+
 function table_fetch_project_history(frm) {
   //get all equipment movement
   frappe.call({
@@ -275,7 +275,7 @@ function table_fetch_project_history(frm) {
           var m1 = minutes % 60;
           var total_t = hours + ":" + m1;
           console.log(total_t);
-          total_time = total_t;
+          var total_time = total_t;
           console.log(cur_frm.doc.standard_fuel_consumption);
 
           if (data.message[i].status == "Mobilization") {
@@ -283,7 +283,7 @@ function table_fetch_project_history(frm) {
             c.idle_hr = " _ ";
             c.down_hr = " _ ";
             c.fuel_utilization =
-              cur_frm.doc.standard_fuel_consumption / hours + "L/Hr";
+              (cur_frm.doc.standard_fuel_consumption / hours) + "L/Hr";
           } else if (data.message[i].status == "Idle") {
             c.op_hr = " _ ";
             c.idle_hr = hours + "Hr (" + minutes + "min)";
@@ -306,6 +306,7 @@ function table_fetch_project_history(frm) {
   })
 
 }
+
 
 frappe.ui.form.on("Equipment Profile", {
   refresh: function (frm) {
