@@ -44,6 +44,7 @@ def execute(filters=None):
     sum(idle_hr),
     sum(down_hr),
     sum(working_hr),
+    `tabEquipment Profile`.`unit`,
     sum(qty),
     sum(stdqty),
     sum(unitp),
@@ -253,7 +254,8 @@ def execute(filters=None):
     GROUP BY dat,plat
     """, {"proj": proj, "act": activ, "plt": equip, "futyp": fuletype, "eqp": equip, "start_date": start_date, "end_date": end_date}, as_list=1)
     
-    col = ["Plate", "Date", "Ownership", "Rate(ETB/hr)",  "Idle Hr", "Down Hr", "Working Hr", "Actual (ltr.)","Statndard (ltr.)", "Rate(liter/hr.)", "% Efficency", "% Availability", "Total Working", "Total Fuel Price"]
+    col = ["Plate", "Date", "Ownership", "Rate(ETB/hr)",  "Idle Hr", "Down Hr", "Working Hr", "Energy Unit", "Actual (Energy Unit)",
+           "Standard (Energy Unit)", "Rate (Energy Unit/hr.)", "% Efficiency", "% Availability", "Total Working", "Total Fuel Price"]
     data = add_total_row(col, data)
     return columns, data
 
@@ -267,10 +269,11 @@ def get_columns():
         _("Idle Hr") + ":Data:70",
         _("Down Hr") + ":Data:80",
         _("Working Hr") + ":Data:100",
-        _("Actual (ltr.)") + ":150",
-        _("Statndard (ltr.)") + ":170",
-        _("Rate(liter/hr.)") + ":Currency:100",
-        _("% Efficency") + ":data:100",
+        _("Energy Unit") + ":Data:75",
+        _("Actual (Energy Unit)") + ":150",
+        _("Standard (Energy Unit)") + ":170",
+        _("Rate (Energy Unit/hr.)") + ":Currency:100",
+        _("% Efficiency") + ":data:100",
         _("% Availability") + ":data:100",
         _("Total Working") + ":Currency:100",
         _("Total Fuel Price") + ":Currency:100"
