@@ -55,7 +55,7 @@ def execute(filters=None):
 	   AND
 	  `tabEquipment Profile`.`plate` LIKE IFNULL(%(plt)s, `tabEquipment Profile`.`plate` LIKE '')
 	   AND
-	  `tabEquipment Profile`.`fuel` LIKE IFNULL(%(futyp)s, `tabEquipment Profile`.`fuel` LIKE'')
+	  `tabEquipment Profile`.`fuel_type` LIKE IFNULL(%(futyp)s, `tabEquipment Profile`.`fuel_type` LIKE'')
 	  AND
       `tabEquipment Profile`.`owner` LIKE IFNULL(%(owner)s, `tabEquipment Profile`.`owner` LIKE'')
 	  AND
