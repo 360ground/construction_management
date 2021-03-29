@@ -283,7 +283,7 @@ function table_fetch_project_history(frm) {
             c.idle_hr = " _ ";
             c.down_hr = " _ ";
             c.fuel_utilization =
-              (cur_frm.doc.standard_fuel_consumption / hours) + "L/Hr";
+              (cur_frm.doc.standard_fuel_consumption / hours) + cur_frm.doc.unit;
           } else if (data.message[i].status == "Idle") {
             c.op_hr = " _ ";
             c.idle_hr = hours + "Hr (" + minutes + "min)";
