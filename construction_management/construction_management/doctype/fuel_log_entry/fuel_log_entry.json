@@ -65,7 +65,6 @@
    "search_index": 1
   },
   {
-   "default": "0",
    "fieldname": "odometer_reading_engine_hour",
    "fieldtype": "Float",
    "label": "Odometer Reading"
@@ -86,7 +85,7 @@
  ],
  "is_submittable": 1,
  "istable": 1,
- "modified": "2021-03-29 05:48:41.202648",
+ "modified": "2021-03-29 05:57:27.927356",
  "modified_by": "Administrator",
  "module": "Construction Management",
  "name": "Fuel Log Entry",
