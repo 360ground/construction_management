@@ -248,7 +248,7 @@ frappe.ui.form.on(
                   method: "frappe.client.get_value",
                   args: {
                     doctype: "Equipment Profile",
-                    fields: ["standard_fuel_consumption"],
+                    fieldname: ["standard_fuel_consumption"],
                     filters: {
                       name: plate,
                     },
