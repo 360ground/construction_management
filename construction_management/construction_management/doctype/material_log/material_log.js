@@ -88,7 +88,95 @@ frappe.ui.form.on("Fuel Log Entry", "plate", function (frm, cdt, cdn) {
       });
     },
   });
+  var curoddo = d["odometer_reading_engine_hour"];
+  var fueltype;
+  var itemname;
+  var unitprice;
+  var latestoddo = 0;
+  var lastfuel = 0;
+  if ((curoddo || 0) != 0) {
+    frappe.call({
+      method: "frappe.client.get_list",
+      args: {
+        doctype: "Fuel Log Entry",
+        fields: ["odometer_reading_engine_hour", "qty"],
+        filters: {
+          plate: plate,
+        },
+        parent: "Material Log"
+      },
+      callback: function (data) {
+        for (var i = 0; i < data.message.length; i++) {
+          if (
+            latestoddo - 1 <
+            data.message[i].odometer_reading_engine_hour - 1
+          ) {
+            latestoddo = data.message[i].odometer_reading_engine_hour;
+            lastfuel = data.message[i].qty;
+          }
+          if (i + 1 == data.message.length) {
+            if (latestoddo == 0) {
+              latestoddo = curoddo;
+              lastfuel = 0;
+              frappe.model.set_value(
+                d.doctype,
+                d.name,
+                "previous_reading",
+                latestoddo
+              );
+              frappe.model.set_value(
+                d.doctype,
+                d.name,
+                "previous_fuel",
+                lastfuel
+              );
+            } else {
+              frappe.model.set_value(
+                d.doctype,
+                d.name,
+                "previous_reading",
+                latestoddo
+              );
+              frappe.model.set_value(
+                d.doctype,
+                d.name,
+                "previous_fuel",
+                lastfuel
+              );
+            }
+            if (curoddo - 1 < latestoddo - 1) {
 
+            } else {
+              frappe.call({
+                method: "frappe.client.get",
+                args: {
+                  doctype: "Equipment Profile",
+                  fields: ["standard_fuel_consumption"],
+                  filters: {
+                    plate: plate,
+                  },
+                },
+                callback: function (data) {
+                  // console.log(data.message.standard_fuel_consumption)
+                  //(d["previous_fuel"]/((d["odometer_reading_engine_hour"]-d["previous_reading"])/data.message.standard_fuel_consumption))*100
+                  frappe.model.set_value(
+                    d.doctype,
+                    d.name,
+                    "efficency",
+                    (d["previous_fuel"] /
+                      ((d["odometer_reading_engine_hour"] -
+                        d["previous_reading"]) /
+                        data.message.standard_fuel_consumption)) *
+                    100
+                  );
+                },
+              });
+            }
+          }
+        }
+      },
+    });
+  }
 
 });
 
@@ -185,105 +273,6 @@ frappe.ui.form.on(
   "odometer_reading_engine_hour",
   function (frm, cdt, cdn) {
     validateodometer(frm, cdt, cdn)
-  }
-);
-
-
-frappe.ui.form.on(
-  "Fuel Log Entry",
-  "plate",
-  function (frm, cdt, cdn) {
-    var d = locals[cdt][cdn];
-    var plate = d["plate"];
-    var curoddo = d["odometer_reading_engine_hour"];
-    var fueltype;
-    var itemname;
-    var unitprice;
-    var latestoddo = 0;
-    var lastfuel = 0;
-    if (curoddo != "") {
-      frappe.call({
-        method: "frappe.client.get_list",
-        args: {
-          doctype: "Fuel Log Entry",
-          fields: ["odometer_reading_engine_hour", "qty"],
-          filters: {
-            plate: plate,
-          },
-          parent: "Material Log"
-        },
-        callback: function (data) {
-          for (var i = 0; i < data.message.length; i++) {
-            if (
-              latestoddo - 1 <
-              data.message[i].odometer_reading_engine_hour - 1
-            ) {
-              latestoddo = data.message[i].odometer_reading_engine_hour;
-              lastfuel = data.message[i].qty;
-            }
-            if (i + 1 == data.message.length) {
-              if (latestoddo == 0) {
-                latestoddo = curoddo;
-                lastfuel = 0;
-                frappe.model.set_value(
-                  d.doctype,
-                  d.name,
-                  "previous_reading",
-                  latestoddo
-                );
-                frappe.model.set_value(
-                  d.doctype,
-                  d.name,
-                  "previous_fuel",
-                  lastfuel
-                );
-              } else {
-                frappe.model.set_value(
-                  d.doctype,
-                  d.name,
-                  "previous_reading",
-                  latestoddo
-                );
-                frappe.model.set_value(
-                  d.doctype,
-                  d.name,
-                  "previous_fuel",
-                  lastfuel
-                );
-              }
-              if (curoddo - 1 < latestoddo - 1) {
-                
-              } else {
-                frappe.call({
-                  method: "frappe.client.get",
-                  args: {
-                    doctype: "Equipment Profile",
-                    fields: ["standard_fuel_consumption"],
-                    filters: {
-                      plate: plate,
-                    },
-                  },
-                  callback: function (data) {
-                    // console.log(data.message.standard_fuel_consumption)
-                    //(d["previous_fuel"]/((d["odometer_reading_engine_hour"]-d["previous_reading"])/data.message.standard_fuel_consumption))*100
-                    frappe.model.set_value(
-                      d.doctype,
-                      d.name,
-                      "efficency",
-                      (d["previous_fuel"] /
-                        ((d["odometer_reading_engine_hour"] -
-                          d["previous_reading"]) /
-                          data.message.standard_fuel_consumption)) *
-                        100
-                    );
-                  },
-                });
-              }
-            }
-          }
-        },
-      });
-    }
   }
 );
 
