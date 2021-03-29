@@ -241,7 +241,7 @@ def execute(filters=None):
         sum(0) as working_hr,
         `tabEquipment Profile`.`unit` as unit,
         Sum(`tabFuel Log Entry`.`qty`) as qty,
-        (`tabFuel Log Entry`.`qty`/(`tabFuel Log Entry`.`odometer_reading_engine_hour`-`tabFuel Log Entry`.`previous_reading`) as qtyp
+        (`tabFuel Log Entry`.`qty`/(`tabFuel Log Entry`.`odometer_reading_engine_hour`-`tabFuel Log Entry`.`previous_reading`) as qtyp,
         `tabEquipment Profile`.`standard_fuel_consumption` as stdqty,
         ROUND(`tabFuel Log Entry`.`unit_price`,2) as unitp,
         Round(AVG( ((`tabEquipment Profile`.`standard_fuel_consumption`)/((`tabFuel Log Entry`.`qty`/(`tabFuel Log Entry`.`odometer_reading_engine_hour`-`tabFuel Log Entry`.`previous_reading`))))*100) ,2) as eff,
