@@ -67,12 +67,12 @@
   {
    "default": "0",
    "fieldname": "odometer_reading_engine_hour",
-   "fieldtype": "Data",
+   "fieldtype": "Float",
    "label": "Odometer Reading"
   },
   {
    "fieldname": "previous_reading",
-   "fieldtype": "Data",
+   "fieldtype": "Float",
    "label": "Odometer Previous Reading"
   },
   {
@@ -86,7 +86,7 @@
  ],
  "is_submittable": 1,
  "istable": 1,
- "modified": "2021-03-28 13:32:11.444667",
+ "modified": "2021-03-29 05:37:27.660380",
  "modified_by": "Administrator",
  "module": "Construction Management",
  "name": "Fuel Log Entry",
