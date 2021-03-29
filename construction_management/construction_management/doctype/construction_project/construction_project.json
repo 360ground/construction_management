@@ -26,8 +26,6 @@
   "contact_person",
   "column_break_20",
   "contact_person_name",
-  "section_break_22",
-  "human_resource_request",
   "notes_section",
   "notes",
   "total_contingency",
@@ -132,19 +130,13 @@
   {
    "fieldname": "human_resource_request_section",
    "fieldtype": "Section Break",
-   "label": "Human Resource Requests"
+   "label": "Human Resources"
   },
   {
    "fieldname": "contact_person",
    "fieldtype": "Link",
    "label": "Contact Person",
    "options": "CMEmployee"
-  },
-  {
-   "fieldname": "human_resource_request",
-   "fieldtype": "Table",
-   "label": "Human Resource Request",
-   "options": "Human Resource Request"
   },
   {
    "fieldname": "notes_section",
@@ -179,14 +171,10 @@
    "fieldname": "contact_person_name",
    "fieldtype": "Read Only",
    "label": "Contact Person Name"
-  },
-  {
-   "fieldname": "section_break_22",
-   "fieldtype": "Section Break"
   }
  ],
  "is_submittable": 1,
- "modified": "2021-03-29 04:14:56.639128",
+ "modified": "2021-03-29 04:51:11.370039",
  "modified_by": "Administrator",
  "module": "Construction Management",
  "name": "Construction Project",
