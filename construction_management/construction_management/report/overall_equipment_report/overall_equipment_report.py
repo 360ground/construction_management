@@ -46,6 +46,7 @@ def execute(filters=None):
     sum(working_hr),
     unit,
     sum(qty),
+    sum(qtyp),
     sum(stdqty),
     sum(unitp),
     sum(eff),
@@ -65,6 +66,7 @@ def execute(filters=None):
         sum(ROUND((TIMESTAMPDIFF(minute,`tabEquipment Log Entry Planned`.`start_time`,`tabEquipment Log Entry Planned`.`end_time`))/60,2)) as working_hr,
         `tabEquipment Profile`.`unit` as unit,
         sum(0) as qty,
+        sum(0) as qtyp,
         sum(0) as stdqty,
         0 as unitp,
         sum(0) as eff,
@@ -98,6 +100,7 @@ def execute(filters=None):
         ROUND((TIMESTAMPDIFF(minute,`tabEquipment Log Entry Unplanned`.`start_time`,`tabEquipment Log Entry Unplanned`.`end_time`))/60,2) as working_hr,
         `tabEquipment Profile`.`unit` as unit,
         sum(0) as qty,
+        sum(0) as qtyp,
         sum(0) as stdqty,
         0 as unitp,
         sum(0) as eff,
@@ -131,6 +134,7 @@ def execute(filters=None):
         sum(0) as working_hr,
         `tabEquipment Profile`.`unit` as unit,
         sum(0) as qty,
+        sum(0) as qtyp,
         sum(0) as stdqty,
         0 as unitp,
         sum(0) as eff,
@@ -165,6 +169,7 @@ def execute(filters=None):
                 sum(ROUND((TIMESTAMPDIFF(minute,`tabMachine Log Entry Planned`.`start_time`,`tabMachine Log Entry Planned`.`end_time`))/60,2)) as working_hr,
                 `tabEquipment Profile`.`unit` as unit,
                 sum(0) as qty,
+                sum(0) as qtyp,
                 sum(0) as stdqty,
                 0 as unitp,
                 sum(0) as eff,
@@ -203,6 +208,7 @@ def execute(filters=None):
                 ROUND((TIMESTAMPDIFF(minute,`tabMachine Log Entry Unplanned`.`start_time`,`tabMachine Log Entry Unplanned`.`end_time`))/60,2) as working_hr,
                 `tabEquipment Profile`.`unit` as unit,
                 sum(0) as qty,
+                sum(0) as qtyp,
                 sum(0) as stdqty,
                 0 as unitp,
                 sum(0) as eff,
@@ -235,6 +241,7 @@ def execute(filters=None):
         sum(0) as working_hr,
         `tabEquipment Profile`.`unit` as unit,
         Sum(`tabFuel Log Entry`.`qty`) as qty,
+        (`tabFuel Log Entry`.`qty`/(`tabFuel Log Entry`.`odometer_reading_engine_hour`-`tabFuel Log Entry`.`previous_reading`) as qtyp
         `tabEquipment Profile`.`standard_fuel_consumption` as stdqty,
         ROUND(`tabFuel Log Entry`.`unit_price`,2) as unitp,
         Round(AVG( ((`tabEquipment Profile`.`standard_fuel_consumption`)/((`tabFuel Log Entry`.`qty`/(`tabFuel Log Entry`.`odometer_reading_engine_hour`-`tabFuel Log Entry`.`previous_reading`))))*100) ,2) as eff,
@@ -260,8 +267,8 @@ def execute(filters=None):
     GROUP BY dat,plat
     """, {"proj": proj, "act": activ, "plt": equip, "futyp": fuletype, "eqp": equip, "start_date": start_date, "end_date": end_date}, as_list=1)
     
-    col = ["Plate", "Date", "Ownership", "Rate(ETB/hr)",  "Idle Hr", "Down Hr", "Working Hr", "Energy Unit", "Actual (Energy Unit)",
-           "Standard (Energy Unit)", "Rate (Energy Unit/hr.)", "% Efficiency", "% Availability", "Total Working", "Total Fuel Price"]
+    col = ["Plate", "Date", "Ownership", "Rate(ETB/hr)",  "Idle Hr", "Down Hr", "Working Hr", "Energy Unit", "Total Energy Unit", "Actual (Energy Unit/hr)",
+           "Standard (Energy Unit/hr)", "Rate (per Energy Unit)", "% Efficiency", "% Availability", "Total Working", "Total Fuel Price"]
     data = add_total_row(col, data)
     return columns, data
 
@@ -276,9 +283,10 @@ def get_columns():
         _("Down Hr") + ":Data:80",
         _("Working Hr") + ":Data:100",
         _("Energy Unit") + ":Data:75",
-        _("Actual (Energy Unit)") + ":150",
-        _("Standard (Energy Unit)") + ":170",
-        _("Rate (Energy Unit/hr.)") + ":Currency:100",
+        _("Total Energy Unit") + ":Data:75",
+        _("Actual (Energy Unit/hr)") + ":150",
+        _("Standard (Energy Unit/hr)") + ":170",
+        _("Rate (per Energy Unit)") + ":Currency:100",
         _("% Efficiency") + ":data:100",
         _("% Availability") + ":data:100",
         _("Total Working") + ":Currency:100",
