@@ -222,204 +222,197 @@ var unplanned = new Array();
 var status = new Array();
 var machinerate = 0;
 frappe.ui.form.on("Equipment Log", "equipment_contract", function (frm) {
-  if (typeof frm.doc.equipment_contract != "") {
-    if (typeof frm.doc.report_date != "undefined") {
-
+  if ((frm.doc.equipment_contract || "").length >0) {
+    if ((frm.doc.report_date || "") !== "") {
       frappe.call({
         "method": "frappe.client.get_list",
         args: {
           doctype: "Equipment Contract",
-          fields: ["equipment_contract"],
+          fields: ["equipment_profile", "rate"],
           filters: {
             name: frm.doc.equipment_contract
           }
         },
-        callback: function (data) {
-          frappe.call({
-            "method": "frappe.client.get_list",
-            args: {
-              doctype: "Equipment Contract",
-              fields: ["equipment_profile", "rate"],
-              filters: {
-                name: data.message[0].equipment_contract
-              }
-            },
-            callback: function (data) {
+          callback: function (data) {
               //alert(JSON.stringify(data))
               machinerate = data.message[0].rate;
               // console.log(data.message[0].equipment_profile)
-              frappe.model.set_value(
-                frm.doctype,
-                frm.docname,
-                "equipment"
-                // data.message[0].equipment_profile
+              /*
+                            frappe.model.set_value(
+                  frm.doctype,
+                  frm.docname,
+                  "equipment"
+                  // data.message[0].equipment_profile
               );
               //
 
+               */
               frappe.call({
-                method: "frappe.client.get_list",
-                args: {
-                  doctype: "Equipment Profile",
-                  fields: ["hourly_standard"],
-                  filters: {
-                    name: data.message[0].equipment_profile,
+                  method: "frappe.client.get_list",
+                  args: {
+                      doctype: "Equipment Profile",
+                      fields: ["hourly_standard"],
+                      filters: {
+                          name: data.message[0].equipment_profile,
+                      },
                   },
-                },
-                callback: function (dataQ) {
-                  Hourly_Standard = dataQ.message[0].hourly_standard;
-                  //alert(JSON.stringify(dataQ.message[0].hourly_standard))
-                },
+                  callback: function (dataQ) {
+                      Hourly_Standard = dataQ.message[0].hourly_standard;
+                      //alert(JSON.stringify(dataQ.message[0].hourly_standard))
+                  },
               });
 
               //
               //alert(data.hourly_standard)
               if (frm.doc.type == "Machine") {
-                frappe.call({
-                  method: "frappe.client.get_list",
-                  args: {
-                    doctype: "Equipment Log",
-                    fields: ["name"],
-                    filters: {
-                      equipment: frm.doc.equipment,
-                      report_date: frm.doc.report_date,
-                    },
-                  },
-                  callback: function (data2) {
-                    // console.log(data2.message)
-                    if (typeof data2.message != "undefined") {
-                      for (var i = 0; i < data2.message.length; i++) {
-                        //
-                        frappe.call({
-                          method: "frappe.client.get_list",
-                          args: {
-                            doctype: "Machine Log Entry Planned",
-                            fields: ["start_time", "end_time"],
-                            filters: {
-                              parent: data2.message[i].name,
-                            },
+                  frappe.call({
+                      method: "frappe.client.get_list",
+                      args: {
+                          doctype: "Equipment Log",
+                          fields: ["name"],
+                          filters: {
+                              equipment: frm.doc.equipment,
+                              report_date: frm.doc.report_date,
                           },
-                          callback: function (data3) {
-                            // console.log(data3)
-                            if (typeof data3.message != "undefined")
-                              planned.push(data3.message);
-                            //console.log(planned);
-                          },
-                        });
-                        frappe.call({
-                          method: "frappe.client.get_list",
-                          args: {
-                            doctype: "Machine Log Entry Unplanned",
-                            fields: ["start_time", "end_time"],
-                            filters: {
-                              parent: data2.message[i].name,
-                            },
-                          },
-                          callback: function (data4) {
-                            // console.log(data3)
-                            if (typeof data4.message != "undefined")
-                              unplanned.push(data4.message);
-                            // console.log(unplanned);
-                          },
-                        });
-                        frappe.call({
-                          method: "frappe.client.get_list",
-                          args: {
-                            doctype: "Equipment Status Entry",
-                            fields: ["start_time", "end_time"],
-                            filters: {
-                              parent: data2.message[i].name,
-                            },
-                          },
-                          callback: function (data5) {
-                            // console.log(data3)
-                            if (typeof data5.message != "undefined")
-                              status.push(data5.message);
-                            // console.log(status);
-                          },
-                        });
-                        //
-                      }
-                    }
-                  },
-                });
-                //+////
+                      },
+                      callback: function (data2) {
+                          // console.log(data2.message)
+                          if (typeof data2.message != "undefined") {
+                              for (var i = 0; i < data2.message.length; i++) {
+                                  //
+                                  frappe.call({
+                                      method: "frappe.client.get_list",
+                                      args: {
+                                          doctype: "Machine Log Entry Planned",
+                                          fields: ["start_time", "end_time"],
+                                          filters: {
+                                              parent: data2.message[i].name,
+                                          },
+                                      },
+                                      callback: function (data3) {
+                                          // console.log(data3)
+                                          if (typeof data3.message != "undefined")
+                                              planned.push(data3.message);
+                                          //console.log(planned);
+                                      },
+                                  });
+                                  frappe.call({
+                                      method: "frappe.client.get_list",
+                                      args: {
+                                          doctype: "Machine Log Entry Unplanned",
+                                          fields: ["start_time", "end_time"],
+                                          filters: {
+                                              parent: data2.message[i].name,
+                                          },
+                                      },
+                                      callback: function (data4) {
+                                          // console.log(data3)
+                                          if (typeof data4.message != "undefined")
+                                              unplanned.push(data4.message);
+                                          // console.log(unplanned);
+                                      },
+                                  });
+                                  frappe.call({
+                                      method: "frappe.client.get_list",
+                                      args: {
+                                          doctype: "Equipment Status Entry",
+                                          fields: ["start_time", "end_time"],
+                                          filters: {
+                                              parent: data2.message[i].name,
+                                          },
+                                      },
+                                      callback: function (data5) {
+                                          // console.log(data3)
+                                          if (typeof data5.message != "undefined")
+                                              status.push(data5.message);
+                                          // console.log(status);
+                                      },
+                                  });
+                                  //
+                              }
+                          }
+                      },
+                  });
+                  //+////
               } else {
-                //++/////
-                frappe.call({
-                  method: "frappe.client.get_list",
-                  args: {
-                    doctype: "Equipment Log",
-                    fields: ["name"],
-                    filters: {
-                      equipment: frm.doc.equipment,
-                      report_date: frm.doc.report_date,
-                    },
-                  },
-                  callback: function (data2) {
-                    // console.log(data2.message)
-                    if (typeof data2.message != "undefined") {
-                      for (var i = 0; i < data2.message.length; i++) {
-                        //
-                        frappe.call({
-                          method: "frappe.client.get_list",
-                          args: {
-                            doctype: "Equipment Log Entry Planned",
-                            fields: ["start_time", "end_time"],
-                            filters: {
-                              parent: data2.message[i].name,
-                            },
+                  //++/////
+                  frappe.call({
+                      method: "frappe.client.get_list",
+                      args: {
+                          doctype: "Equipment Log",
+                          fields: ["name"],
+                          filters: {
+                              equipment: frm.doc.equipment,
+                              report_date: frm.doc.report_date,
                           },
-                          callback: function (data3) {
-                            // console.log(data3)
-                            // planned=data3.message;
-                            // console.log(planned);
-                            if (typeof data3.message != "undefined")
-                              planned.push(data3.message);
-                            //console.log("pl "+planned);
-                          },
-                        });
-                        frappe.call({
-                          method: "frappe.client.get_list",
-                          args: {
-                            doctype: "Equipment Log Entry Unplanned",
-                            fields: ["start_time", "end_time"],
-                            filters: {
-                              parent: data2.message[i].name,
-                            },
-                          },
-                          callback: function (data4) {
-                            // console.log(data3)
-                            if (typeof data4.message != "undefined")
-                              unplanned.push(data4.message);
-                            // console.log("unp "+unplanned);
-                          },
-                        });
-                        frappe.call({
-                          method: "frappe.client.get_list",
-                          args: {
-                            doctype: "Equipment Status Entry",
-                            fields: ["start_time", "end_time"],
-                            filters: {
-                              parent: data2.message[i].name,
-                            },
-                          },
-                          callback: function (data5) {
-                            // console.log(data3)
-                            if (typeof data5.message != "undefined")
-                              status.push(data5.message);
-                            // console.log("st  "+status);
-                          },
-                        });
-                        //
-                      }
-                    }
-                  },
-                });
-                //+////
+                      },
+                      callback: function (data2) {
+                          // console.log(data2.message)
+                          if (typeof data2.message != "undefined") {
+                              for (var i = 0; i < data2.message.length; i++) {
+                                  //
+                                  frappe.call({
+                                      method: "frappe.client.get_list",
+                                      args: {
+                                          doctype: "Equipment Log Entry Planned",
+                                          fields: ["start_time", "end_time"],
+                                          filters: {
+                                              parent: data2.message[i].name,
+                                          },
+                                      },
+                                      callback: function (data3) {
+                                          // console.log(data3)
+                                          // planned=data3.message;
+                                          // console.log(planned);
+                                          if (typeof data3.message != "undefined")
+                                              planned.push(data3.message);
+                                          //console.log("pl "+planned);
+                                      },
+                                  });
+                                  frappe.call({
+                                      method: "frappe.client.get_list",
+                                      args: {
+                                          doctype: "Equipment Log Entry Unplanned",
+                                          fields: ["start_time", "end_time"],
+                                          filters: {
+                                              parent: data2.message[i].name,
+                                          },
+                                      },
+                                      callback: function (data4) {
+                                          // console.log(data3)
+                                          if (typeof data4.message != "undefined")
+                                              unplanned.push(data4.message);
+                                          // console.log("unp "+unplanned);
+                                      },
+                                  });
+                                  frappe.call({
+                                      method: "frappe.client.get_list",
+                                      args: {
+                                          doctype: "Equipment Status Entry",
+                                          fields: ["start_time", "end_time"],
+                                          filters: {
+                                              parent: data2.message[i].name,
+                                          },
+                                      },
+                                      callback: function (data5) {
+                                          // console.log(data3)
+                                          if (typeof data5.message != "undefined")
+                                              status.push(data5.message);
+                                          // console.log("st  "+status);
+                                      },
+                                  });
+                                  //
+                              }
+                          }
+                      },
+                  });
+                  //+////
               }
-            },
-          });
-        }
+
+
+
+
+          },
       });
 
 
