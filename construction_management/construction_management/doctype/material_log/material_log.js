@@ -192,6 +192,7 @@ frappe.ui.form.on(
           filters: {
             plate: plate,
           },
+          parent: "Material Log"
         },
         callback: function (data) {
           for (var i = 0; i < data.message.length; i++) {
