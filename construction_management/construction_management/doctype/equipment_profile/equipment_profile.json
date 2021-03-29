@@ -52,7 +52,9 @@
   "salvage_value",
   "column_break_39",
   "insurance",
-  "data_48",
+  "project_history_section",
+  "project_history",
+  "section_break_50",
   "column_break_57",
   "total_maintenance",
   "amended_from"
@@ -305,7 +307,8 @@
   {
    "fieldname": "total_maintenance",
    "fieldtype": "Currency",
-   "label": "Total Maintenance Cost"
+   "label": "Total Maintenance Cost",
+   "read_only": 1
   },
   {
    "fieldname": "amended_from",
@@ -348,12 +351,23 @@
    "label": "Unit"
   },
   {
-   "fieldname": "data_48",
-   "fieldtype": "Data"
+   "fieldname": "project_history_section",
+   "fieldtype": "Section Break",
+   "label": "Project History"
+  },
+  {
+   "fieldname": "project_history",
+   "fieldtype": "Table",
+   "options": "Project History",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_50",
+   "fieldtype": "Section Break"
   }
  ],
  "is_submittable": 1,
- "modified": "2021-03-29 02:57:03.937666",
+ "modified": "2021-03-29 03:09:57.991304",
  "modified_by": "Administrator",
  "module": "Construction Management",
  "name": "Equipment Profile",
