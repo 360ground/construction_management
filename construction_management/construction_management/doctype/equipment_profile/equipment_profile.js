@@ -335,10 +335,10 @@ function table_fetch_project_history(frm) {
                                                 method: "frappe.client.get_list",
                                                 args: {
                                                     doctype: "Fuel Log Entry",
+                                                    fields: "qty",
                                                     filters: [
                                                         ["parent", "=", data.message[0].name]
                                                     ],
-                                                    fieldname: ["fuel_log_table"],
                                                     parent: "Material Log"
                                                 },
                                                 callback: function (data) {
