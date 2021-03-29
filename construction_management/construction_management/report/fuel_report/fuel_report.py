@@ -38,6 +38,7 @@ def execute(filters=None):
     SELECT 
 		`tabFuel Log Entry`.`plate`,
         `tabFuel Log Entry`.`qty`,
+        `tabEquipment Profile`.`fuel_type`,
 		ROUND((`tabFuel Log Entry`.`qty`/(`tabFuel Log Entry`.`odometer_reading_engine_hour`-`tabFuel Log Entry`.`previous_reading`)),2) as actual,
 		`tabEquipment Profile`.`standard_fuel_consumption` as standard,
         `tabMaterial Log`.`date`,
@@ -73,6 +74,7 @@ def get_columns():
     columns = [
         _("Plate No.") + ":Link/Equipment Profile:150",
         _("Quantity") + ":Data:130",
+        _("Energy Unit") + ":Data:130",
         _("Actual Consumption per HR.") + ":Data:180",
         _("Standard Consumption per HR.") + ":Data:180",
         _("Purchase Date") + ":Data:100",
