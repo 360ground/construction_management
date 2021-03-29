@@ -1,5 +1,4 @@
 {
- "actions": [],
  "autoname": "field:equipment_type",
  "creation": "2018-01-17 18:45:57.615109",
  "doctype": "DocType",
@@ -36,29 +35,7 @@
   "date",
   "amended_from"
  ],
- "permissions": [
-  {
-   "amend": 1, 
-   "apply_user_permissions": 0, 
-   "cancel": 1, 
-   "create": 1, 
-   "delete": 1, 
-   "email": 1, 
-   "export": 1, 
-   "if_owner": 0, 
-   "import": 0, 
-   "permlevel": 0, 
-   "print": 1, 
-   "read": 1, 
-   "report": 1, 
-   "role": "System Manager", 
-   "set_user_permissions": 0, 
-   "share": 1, 
-   "submit": 1, 
-   "write": 1
-  }
-], 
-"fields": [
+ "fields": [
   {
    "fieldname": "project",
    "fieldtype": "Link",
@@ -231,13 +208,28 @@
   }
  ],
  "is_submittable": 1,
- "links": [],
- "modified": "2021-02-22 15:28:22.045566",
+ "modified": "2021-03-29 04:20:35.603220",
  "modified_by": "Administrator",
  "module": "Construction Management",
  "name": "New Equipment Request",
  "owner": "Administrator",
-
+ "permissions": [
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  }
+ ],
  "quick_entry": 1,
  "sort_field": "modified",
  "sort_order": "DESC",

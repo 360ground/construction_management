@@ -105,7 +105,8 @@
   "feedback",
   "lft",
   "rgt",
-  "old_parent"
+  "old_parent",
+  "amended_from"
  ],
  "fields": [
   {
@@ -117,7 +118,7 @@
    "fieldname": "employee",
    "fieldtype": "Data",
    "hidden": 1,
-   "label": "CMEmployee",
+   "label": "Employee",
    "no_copy": 1,
    "print_hide": 1,
    "report_hide": 1
@@ -766,11 +767,21 @@
    "hidden": 1,
    "ignore_user_permissions": 1,
    "label": "Old Parent"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "CMEmployee",
+   "print_hide": 1,
+   "read_only": 1
   }
  ],
  "icon": "fa fa-user",
  "image_field": "image",
- "modified": "2021-03-29 03:47:46.155807",
+ "is_submittable": 1,
+ "modified": "2021-03-29 04:11:50.962751",
  "modified_by": "Administrator",
  "module": "Construction Management",
  "name": "CMEmployee",
@@ -782,7 +793,7 @@
    "print": 1,
    "read": 1,
    "report": 1,
-   "role": "CMEmployee"
+   "role": "Employee"
   },
   {
    "create": 1,
