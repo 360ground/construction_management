@@ -147,7 +147,8 @@
    "allow_in_quick_entry": 1,
    "fieldname": "last_name",
    "fieldtype": "Data",
-   "label": "Last Name"
+   "label": "Last Name",
+   "reqd": 1
   },
   {
    "fieldname": "employee_name",
@@ -158,8 +159,7 @@
    "label": "Full Name",
    "oldfieldname": "employee_name",
    "oldfieldtype": "Data",
-   "read_only": 1,
-   "reqd": 1
+   "read_only": 1
   },
   {
    "fetch_from": "user_id.user_image",
@@ -782,7 +782,7 @@
  "icon": "fa fa-user",
  "image_field": "image",
  "is_submittable": 1,
- "modified": "2021-03-29 04:33:28.895177",
+ "modified": "2021-03-29 04:41:02.264851",
  "modified_by": "Administrator",
  "module": "Construction Management",
  "name": "CMEmployee",
