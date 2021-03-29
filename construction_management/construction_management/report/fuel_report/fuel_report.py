@@ -38,7 +38,7 @@ def execute(filters=None):
     SELECT 
 		`tabFuel Log Entry`.`plate`,
         `tabFuel Log Entry`.`qty`,
-        `tabEquipment Profile`.`fuel_type`,
+        `tabEquipment Profile`.`unit`,
 		ROUND((`tabFuel Log Entry`.`qty`/(`tabFuel Log Entry`.`odometer_reading_engine_hour`-`tabFuel Log Entry`.`previous_reading`)),2) as actual,
 		`tabEquipment Profile`.`standard_fuel_consumption` as standard,
         `tabMaterial Log`.`date`,
