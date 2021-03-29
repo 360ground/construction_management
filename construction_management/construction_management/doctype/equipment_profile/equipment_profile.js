@@ -345,7 +345,11 @@ function table_fetch_project_history(frm) {
                                                 callback: function (data) {
                                                     console.log(hours)
                                                     if(data.message.length > 0){
-                                                        c.fuel_utilization = `${(data.message[0].qty / hours).toFixed(2)} ${(cur_frm.doc.unit + "/Hour")}`
+                                                        var totalFuel = 0;
+                                                        data.message.map(v=>
+                                                            totalFuel += v.qty
+                                                        )
+                                                        c.fuel_utilization = `${(totalFuel / hours).toFixed(2)} ${(cur_frm.doc.unit + "/Hour")}`
 
                                                     }else{
                                                         c.fuel_utilization = ("Fuel Log not set.");
