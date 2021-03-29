@@ -272,27 +272,29 @@ function table_fetch_project_history(frm) {
         },
         callback: function (data) {
             console.log(data)
-            var project = "";
             let parents = []
+            const project_map = {}
             data.message.map(v => {
                 parents.push(v.name)
-                project = v.project;
+                project_map[v.name] = v.project
             })
             frappe.call({
                 method: "frappe.client.get_list",
                 args: {
                     doctype: "Equipment Status Entry",
-                    fields: "start_time, end_time, status",
+                    fields: "start_time, end_time, status, parent",
                     filters: [
                         ["parent", "in", parents]
                     ],
-                    fieldname: ["start_time", "end_time", "status"],
+                    fieldname: ["start_time", "end_time", "status", "parent"],
                     parent: "Equipment Log"
                 },
                 callback: function (data) {
+
                     if (data.message) {
                         frm.clear_table("project_history");
                         $.each(data.message, function (i, d) {
+                            var project = project_map[data.message[i].parent]
                             var c = frm.add_child("project_history");
                             c.project = project; //data.message[i].driver;
 
