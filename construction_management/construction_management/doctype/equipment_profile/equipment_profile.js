@@ -316,17 +316,29 @@ function table_fetch_project_history(frm) {
                             console.log(cur_frm.doc.standard_fuel_consumption);
                             if (data.message[i].status == "Mobilization") {
                                 frappe.call({
-                                    method: "frappe.client.get_value",
+                                    method: "frappe.client.get_list",
                                     args: {
                                         doctype: "Material Log",
                                         filters: [
                                             ["date", "=", data.message[i].report_date]
-                                        ],
-                                        fieldname: ["fuel_log_table"]
+                                        ]
                                     },
                                     callback: function (data) {
-                                        if (data.message) {
-                                            console.log(data.message)
+                                        if (data.message.length > 0) {
+                                            frappe.call({
+                                                method: "frappe.client.get_list",
+                                                args: {
+                                                    doctype: "Fuel Log Entry",
+                                                    filters: [
+                                                        ["parent", "=", date.message[0].name]
+                                                    ],
+                                                    fieldname: ["fuel_log_table"],
+                                                    parent: "Material Log"
+                                                },
+                                                callback: function (data) {
+                                                    console.log(data.message)
+                                                }
+                                            });
                                         }
                                     }
                                 });
