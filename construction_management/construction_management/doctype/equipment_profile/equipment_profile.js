@@ -346,7 +346,7 @@ function table_fetch_project_history(frm) {
                                                     console.log(hours)
                                                     if(data.message.length > 0){
                                                         c.fuel_utilization =
-                                                            (data.message.qty / hours) + (cur_frm.doc.unit + " / Hour");
+                                                            (data.message.qty / hours) + " " + (cur_frm.doc.unit + " / Hour");
                                                     }else{
                                                         c.fuel_utilization = ("Fuel Log not set.");
                                                     }
