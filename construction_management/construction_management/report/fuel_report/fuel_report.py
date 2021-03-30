@@ -41,7 +41,7 @@ def execute(filters=None):
 		`tabEquipment Profile`.`owner`,
 		`tabEquipment Profile`.`unit`,
         `tabFuel Log Entry`.`qty`,
-		ROUND((`tabFuel Log Entry`.`qty`/(`tabFuel Log Entry`.`odometer_reading_engine_hour`-`tabFuel Log Entry`.`previous_reading`)),2) as actual,
+		ROUND((`tabFuel Log Entry`.`qty`/(`tabFuel Log Entry`.`odometer_reading_engine_hour`-`tabFuel Log Entry`.`previous_reading`)),4) as actual,
 		`tabEquipment Profile`.`standard_fuel_consumption` as standard,
         `tabMaterial Log`.`date`,
 		ROUND(`tabFuel Log Entry`.`unit_price`,2),
@@ -72,7 +72,7 @@ def execute(filters=None):
            "Actual Consumption per HR.",
            "Standard Consumption per HR.",
            "Purchase Date",
-           "Unit Price",
+           "Energy Price (per Unit)",
            "% Energy Efficiency",
            "Total Price"]
     data = add_total_row(col, data)
@@ -89,7 +89,7 @@ def get_columns():
         _("Actual Consumption per HR.") + ":data:180",
         _("Standard Consumption per HR.") + ":data:180",
         _("Purchase Date") + ":Data:100",
-        _("Unit Price") + ":Currency:100",
+        _("Energy Price (per Unit)") + ":Currency:100",
         _("% Energy Efficiency") + ":Data:100",
         _("Total Price") + ":Currency:100"
     ]
