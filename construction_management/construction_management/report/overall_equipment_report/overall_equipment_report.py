@@ -44,14 +44,14 @@ def execute(filters=None):
     sum(idle_hr),
     sum(down_hr),
     sum(working_hr),
+    round((sum(working_hr)/(sum(down_hr)+sum(working_hr)+sum(idle_hr))) *100,2),
+    (sum(working_hr)+sum(idle_hr))*rate,
     unit,
     sum(qty),
     sum(qtyp),
     sum(stdqty),
     sum(unitp),
     sum(eff),
-    round((sum(working_hr)/(sum(down_hr)+sum(working_hr)+sum(idle_hr))) *100,2),
-    (sum(working_hr)+sum(idle_hr))*rate,
     sum(total_cost)
     from
         (
@@ -267,8 +267,8 @@ def execute(filters=None):
     GROUP BY dat,plat
     """, {"proj": proj, "act": activ, "plt": equip, "futyp": fuletype, "eqp": equip, "start_date": start_date, "end_date": end_date}, as_list=1)
     
-    col = ["Plate", "Date", "Ownership", "Rate(ETB/hr)",  "Idle Hr", "Down Hr", "Working Hr", "Energy Unit", "Total Energy Unit", "Actual (Energy Unit/hr)",
-           "Standard (Energy Unit/hr)", "Rate (per Energy Unit)", "% Efficiency", "% Availability", "Total Working", "Total Fuel Price"]
+    col = ["Plate", "Date", "Ownership", "Rate(ETB/hr)",  "Idle Hr", "Down Hr", "Working Hr", "% Availability", "Total Working", "Energy Unit", "Total Energy Unit", "Actual (Energy Unit/hr)",
+           "Standard (Energy Unit/hr)", "Rate (per Energy Unit)", "% Energy Efficiency", "Total Fuel Price"]
     data = add_total_row(col, data)
     return columns, data
 
@@ -282,14 +282,14 @@ def get_columns():
         _("Idle Hr") + ":Data:70",
         _("Down Hr") + ":Data:80",
         _("Working Hr") + ":Data:100",
+        _("% Availability") + ":data:100",
+        _("Total Working") + ":Currency:100",
         _("Energy Unit") + ":Data:75",
         _("Total Energy Unit") + ":Data:75",
         _("Actual (Energy Unit/hr)") + ":150",
         _("Standard (Energy Unit/hr)") + ":170",
         _("Rate (per Energy Unit)") + ":Currency:100",
-        _("% Efficiency") + ":data:100",
-        _("% Availability") + ":data:100",
-        _("Total Working") + ":Currency:100",
+        _("% Energy Efficiency") + ":data:100",
         _("Total Fuel Price") + ":Currency:100"
 
     ]
