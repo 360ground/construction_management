@@ -42,6 +42,7 @@ def execute(filters=None):
 		`tabEquipment Log`.`project`,
 		`tabEquipment Profile`.`owner`,
 		`cost`.`rate`,
+        `cost`.`utilization_factor`,
 		0 as idle_hr,
 		ROUND((TIMESTAMPDIFF(minute,`tabEquipment Log Entry Planned`.`start_time`,`tabEquipment Log Entry Planned`.`end_time`))/60,2) as working_hr,
 		0 as down_hr,
@@ -70,6 +71,7 @@ def execute(filters=None):
 			`tabEquipment Log`.`project`,
 			`tabEquipment Profile`.`owner`,
 			`cost`.`rate`,
+            `cost`.`utilization_factor`,
 			0 as idle_hr,
 			ROUND((TIMESTAMPDIFF(minute,`tabEquipment Log Entry Unplanned`.`start_time`,`tabEquipment Log Entry Unplanned`.`end_time`))/60,2) as working_hr,
 			0 as down_hr,
@@ -96,6 +98,7 @@ def execute(filters=None):
 			`tabEquipment Log`.`project`,
 			`tabEquipment Profile`.`owner`,
 			`cost`.`rate`,
+            `cost`.`utilization_factor`,
 			IF(  STRCMP(`tabEquipment Status Entry`.`status`,"Payable Idle") = 0,(
 				ROUND(TIMESTAMPDIFF(minute,`tabEquipment Status Entry`.`start_time`,`tabEquipment Status Entry`.`end_time`)/60,2)),0) as idle_hr,
 				0 as working_hr,
@@ -126,6 +129,7 @@ def execute(filters=None):
 		`tabEquipment Log`.`project`,
 		`tabEquipment Profile`.`owner`,
 		`cost`.`rate`,
+        `cost`.`utilization_factor`,
 		0 as idle_hr,
 		ROUND((TIMESTAMPDIFF(minute,`tabMachine Log Entry Planned`.`start_time`,`tabMachine Log Entry Planned`.`end_time`))/60,2) as working_hr,
 		0 as down_hr,
@@ -154,6 +158,7 @@ def execute(filters=None):
 		`tabEquipment Log`.`project`,
 		`tabEquipment Profile`.`owner`,
 		`cost`.`rate`,
+		`cost`.`utilization_factor`,
 		0 as idle_hr,
 		ROUND((TIMESTAMPDIFF(minute,`tabMachine Log Entry Unplanned`.`start_time`,`tabMachine Log Entry Unplanned`.`end_time`))/60,2) as working_hr,
 		0 as down_hr,
@@ -172,8 +177,8 @@ def execute(filters=None):
 			AND
 			IF(ISNULL(%(start_date)s), `tabEquipment Log`.`report_date`  LIKE "%%", `tabEquipment Log`.`report_date` BETWEEN %(start_date)s AND %(end_date)s)
 	 """, {"proj": proj, "act": activ, "eqp": equip, "start_date": start_date, "end_date": end_date}, as_list=1)
-    col = ["Equipment",  "Date", "Project", "Plate",   "Unit Rate",
-           "Idle Hr", "Working Hr", "Down Hr", "Productivity", "Total Price"]
+    col = ["Equipment",  "Date", "Project", "Plate",   "Rate (ETB/~hr)",
+           "% Utilization", "Idle Hr", "Working Hr", "Down Hr", "Productivity", "Total Price"]
     data = add_total_row(col, data)
     return columns, data
 
@@ -184,7 +189,8 @@ def get_columns():
         _("Date") + ":Data:90",
         _("Project") + ":Link/Construction Project:150",
         _("Ownership") + ":Data:75",
-        _("Unit Rate") + ":Currency:100",
+        _("Rate (ETB/~hr)") + ":Currency:100",
+        _("% Utilization") + ":data:100",
         _("Idle Hr") + ":Data:70",
         _("Working Hr") + ":Data:100",
         _("Down Hr") + ":Data:80",
