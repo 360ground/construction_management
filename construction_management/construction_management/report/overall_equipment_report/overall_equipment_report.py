@@ -267,8 +267,6 @@ def execute(filters=None):
         `tabEquipment Profile`.`fuel_type` LIKE IFNULL(%(futyp)s, `tabEquipment Profile`.`fuel_type` LIKE'')
         AND
         IF(ISNULL(%(start_date)s), `tabMaterial Log`.`date`  LIKE "%%", `tabMaterial Log`.`date` BETWEEN %(start_date)s AND %(end_date)s)
-        AND
-        `tabEquipment Contract`.`contract_status`="Active"
         GROUP BY dat,plat
         )
            
