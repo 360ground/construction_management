@@ -242,7 +242,7 @@ def execute(filters=None):
         `tabMaterial Log`.`date` as dat,
         `tabEquipment Profile`.`owner` as owner,
         sum(0) as rate,
-        `tabEquipment Contract`.`utilization_factor` as urate,
+        `cost`.`utilization_factor` as urate,
         sum(0) as idle_hr,
         sum(0) as down_hr,
         sum(0) as working_hr,
@@ -258,8 +258,6 @@ def execute(filters=None):
         (`tabFuel Log Entry`
         INNER JOIN `tabMaterial Log` ON `tabMaterial Log`.`name` = `tabFuel Log Entry`.`parent`
         INNER JOIN `tabEquipment Contract` ON  `tabEquipment Contract`.`equipment_profile` = `tabFuel Log Entry`.`plate`
-        WHERE
-        `tabEquipment Contract`.`contract_status`="Active"
         INNER JOIN `tabEquipment Profile` ON `tabEquipment Profile`.`name` = `tabFuel Log Entry`.`plate`)
         WHERE
         `tabFuel Log Entry`.`plate` LIKE IFNULL(%(eqp)s, `tabFuel Log Entry`.`plate` LIKE '')
@@ -269,8 +267,11 @@ def execute(filters=None):
         `tabEquipment Profile`.`fuel_type` LIKE IFNULL(%(futyp)s, `tabEquipment Profile`.`fuel_type` LIKE'')
         AND
         IF(ISNULL(%(start_date)s), `tabMaterial Log`.`date`  LIKE "%%", `tabMaterial Log`.`date` BETWEEN %(start_date)s AND %(end_date)s)
+        AND
+        `tabEquipment Contract`.`contract_status`="Active"
         GROUP BY dat,plat
         )
+           
         )
     as table1
     GROUP BY dat,plat
