@@ -40,7 +40,7 @@ def execute(filters=None):
     plat,
     dat,
     owner,
-    sum(rate),
+    rate,
     urate,
     sum(idle_hr),
     sum(down_hr),
@@ -78,7 +78,7 @@ def execute(filters=None):
         FROM
         ((`tabEquipment Log`
         inner JOIN `tabEquipment Profile`             ON  `tabEquipment Profile`.`name`                        = `tabEquipment Log`.`equipment`)
-        left JOIN (select * From `tabEquipment Contract` where `tabEquipment Contract`.`contract_status`="Active" ) as cost      ON  `cost`.`equipment_profile` = `tabEquipment Log`.`equipment`)
+        inner JOIN `tabEquipment Contract` as cost    ON  `cost`.`equipment_profile` = `tabEquipment Log`.`equipment`)
         inner JOIN `tabEquipment Log Entry Planned`   ON  `tabEquipment Log Entry Planned`.`parent` 		  	= `tabEquipment Log`.`name`
         WHERE
         `tabEquipment Log`.`project` LIKE IFNULL(%(proj)s, `tabEquipment Log`.`project` LIKE '')
@@ -96,7 +96,7 @@ def execute(filters=None):
         `tabEquipment Log`.`equipment` as plat,
         `tabEquipment Log`.`report_date` as dat,
         `tabEquipment Profile`.`owner` as owner,
-        sum(0) as rate,
+        `cost`.`rate` as rate,
         `cost`.`utilization_factor` as urate,
         sum(0) as idle_hr,
         sum(0) as down_hr,
@@ -113,7 +113,7 @@ def execute(filters=None):
         FROM
         ((`tabEquipment Log`
         inner JOIN `tabEquipment Profile`             ON  `tabEquipment Profile`.`name`                        = `tabEquipment Log`.`equipment`)
-        left JOIN (select * From `tabEquipment Contract` where `tabEquipment Contract`.`contract_status`="Active" ) as cost      ON  `cost`.`equipment_profile` = `tabEquipment Log`.`equipment`)
+        inner JOIN `tabEquipment Contract` as cost    ON  `cost`.`equipment_profile` = `tabEquipment Log`.`equipment`)
         inner JOIN `tabEquipment Log Entry Unplanned` ON  `tabEquipment Log Entry Unplanned`.`parent`		 = `tabEquipment Log`.`name`
         WHERE
         `tabEquipment Log`.`project` LIKE IFNULL(%(proj)s, `tabEquipment Log`.`project` LIKE '')
@@ -129,7 +129,7 @@ def execute(filters=None):
         `tabEquipment Log`.`equipment` as plat,
         `tabEquipment Log`.`report_date` as dat,
         `tabEquipment Profile`.`owner` as owner,
-        sum(0) as rate,
+        `cost`.`rate` as rate,
         `cost`.`utilization_factor` as urate,
         sum(IF(  STRCMP(`tabEquipment Status Entry`.`status`,"Payable Idle") = 0,(
         ROUND(TIMESTAMPDIFF(minute,`tabEquipment Status Entry`.`start_time`,`tabEquipment Status Entry`.`end_time`)/60,2)),0)) as idle_hr,
@@ -149,7 +149,7 @@ def execute(filters=None):
         FROM
         ((`tabEquipment Log`
         inner JOIN `tabEquipment Profile`             ON  `tabEquipment Profile`.`name`                        = `tabEquipment Log`.`equipment`)
-        left JOIN (select * From `tabEquipment Contract` where `tabEquipment Contract`.`contract_status`="Active" ) as cost      ON  `cost`.`equipment_profile` = `tabEquipment Log`.`equipment`)
+        inner JOIN `tabEquipment Contract` as cost    ON  `cost`.`equipment_profile` = `tabEquipment Log`.`equipment`)
         inner JOIN `tabEquipment Status Entry`        ON  `tabEquipment Status Entry`.`parent` 				 = `tabEquipment Log`.`name`
         WHERE
         `tabEquipment Log`.`project` LIKE IFNULL(%(proj)s, `tabEquipment Log`.`project` LIKE '')
@@ -167,7 +167,7 @@ def execute(filters=None):
                 `tabEquipment Log`.`equipment` as plat,
                 `tabEquipment Log`.`report_date` as dat,
                 `tabEquipment Profile`.`owner` as owner,
-                sum(0) as rate,
+                `cost`.`rate` as rate,
                 `cost`.`utilization_factor` as urate,
                 sum(0) as idle_hr,
                 sum(0) as down_hr,
@@ -184,7 +184,7 @@ def execute(filters=None):
                 FROM
                 ((`tabEquipment Log`
                 inner JOIN `tabEquipment Profile`             ON  `tabEquipment Profile`.`name`                        = `tabEquipment Log`.`equipment`)
-                left JOIN (select * From `tabEquipment Contract` where `tabEquipment Contract`.`contract_status`="Active" ) as cost      ON  `cost`.`equipment_profile` = `tabEquipment Log`.`equipment`)
+                inner JOIN `tabEquipment Contract` as cost    ON  `cost`.`equipment_profile` = `tabEquipment Log`.`equipment`)
                 inner JOIN `tabMachine Log Entry Planned`   ON  `tabMachine Log Entry Planned`.`parent` 		  	= `tabEquipment Log`.`name`
                 WHERE
                 `tabEquipment Log`.`project` LIKE IFNULL(%(proj)s, `tabEquipment Log`.`project` LIKE '')
@@ -207,7 +207,7 @@ def execute(filters=None):
                 `tabEquipment Log`.`equipment` as plat,
                 `tabEquipment Log`.`report_date` as dat,
                 `tabEquipment Profile`.`owner` as owner,
-                sum(0) as rate,
+                `cost`.`rate` as rate,
                 `cost`.`utilization_factor` as urate,
                 sum(0) as idle_hr,
                 sum(0) as down_hr,
@@ -224,7 +224,7 @@ def execute(filters=None):
                 FROM
                 ((`tabEquipment Log`
                 inner JOIN `tabEquipment Profile`             ON  `tabEquipment Profile`.`name`                        = `tabEquipment Log`.`equipment`)
-                left JOIN (select * From `tabEquipment Contract` where `tabEquipment Contract`.`contract_status`="Active" ) as cost      ON  `cost`.`equipment_profile` = `tabEquipment Log`.`equipment`)
+                inner JOIN `tabEquipment Contract` as cost    ON  `cost`.`equipment_profile` = `tabEquipment Log`.`equipment`)
                 inner JOIN `tabMachine Log Entry Unplanned` ON  `tabMachine Log Entry Unplanned`.`parent`		 = `tabEquipment Log`.`name`
                 WHERE
                 `tabEquipment Log`.`project` LIKE IFNULL(%(proj)s, `tabEquipment Log`.`project` LIKE '')
@@ -241,8 +241,8 @@ def execute(filters=None):
         `tabFuel Log Entry`.`plate` as plat,
         `tabMaterial Log`.`date` as dat,
         `tabEquipment Profile`.`owner` as owner,
-        sum(0) as rate,
-        sum(0) as urate,
+        `cost`.`rate` as rate,
+        `cost`.`utilization_factor` as urate,
         sum(0) as idle_hr,
         sum(0) as down_hr,
         sum(0) as working_hr,
@@ -255,10 +255,10 @@ def execute(filters=None):
         0 as equipcost,
         ROUND(sum(`tabFuel Log Entry`.`qty`*`tabFuel Log Entry`.`unit_price`),2) AS total_cost
         FROM
-        (`tabFuel Log Entry`
-        INNER JOIN `tabMaterial Log` ON `tabMaterial Log`.`name` = `tabFuel Log Entry`.`parent`
-        INNER JOIN `tabEquipment Contract` ON  `tabEquipment Contract`.`equipment_profile` = `tabFuel Log Entry`.`plate`
-        INNER JOIN `tabEquipment Profile` ON `tabEquipment Profile`.`name` = `tabFuel Log Entry`.`plate`)
+        ((`tabFuel Log Entry`
+        INNER JOIN `tabMaterial Log` ON `tabMaterial Log`.`name` = `tabFuel Log Entry`.`parent`)
+        inner JOIN `tabEquipment Contract` as cost    ON  `cost`.`equipment_profile` = `tabFuel Log Entry`.`plate`)
+        INNER JOIN `tabEquipment Profile` ON `tabEquipment Profile`.`name` = `tabFuel Log Entry`.`plate`
         WHERE
         `tabFuel Log Entry`.`plate` LIKE IFNULL(%(eqp)s, `tabFuel Log Entry`.`plate` LIKE '')
         AND
