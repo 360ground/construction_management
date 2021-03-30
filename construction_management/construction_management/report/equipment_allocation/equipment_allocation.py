@@ -24,12 +24,12 @@ def execute(filters=None):
 		equipment_type,
 		`tabEquipment Profile`.`name`,
 		`tabEquipment Profile`.`owner`,
-		maintenance_type
+		`repreq`.`maintenance_type`
 		FROM `tabEquipment Movement`
 
 		LEFT JOIN `tabEquipment Profile`
 		ON `tabEquipment Profile`.`name` = `tabEquipment Movement`.`equipment_profile`
-		LEFT JOIN `tabRepair Request`
+		LEFT JOIN `tabRepair Request` as repreq
 		ON `tabRepair Request`.`equipment_profile` = `tabEquipment Movement`.`equipment_profile`
 		AND `tabRepair Request`.`document_status` != 'repaired'
 		WHERE project = IFNULL(%(project)s, project LIKE '') AND
@@ -42,8 +42,8 @@ def execute(filters=None):
 def get_columns():
     columns = [
         _("Project          ") + ":Link/Construction Project:150",
-        _("Equipment Type       ") + ":Link/Equipment Profile:150",
-        _("Plate       ") + ":Data:150",
+        _("Equipment Type       ") + ":Data:150",
+        _("Plate       ") + ":Link/Equipment Profile:150",
         _("Owner      ") + ":Data" + ":150",
         _("Maintenance Type      ") + ":Data" + ":150"
     ]
