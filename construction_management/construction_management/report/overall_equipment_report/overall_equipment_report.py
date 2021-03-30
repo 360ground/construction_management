@@ -41,6 +41,7 @@ def execute(filters=None):
     dat,
     owner,
     rate,
+    urate,
     sum(idle_hr),
     sum(down_hr),
     sum(working_hr),
@@ -61,6 +62,7 @@ def execute(filters=None):
         `tabEquipment Log`.`report_date` as dat,
         `tabEquipment Profile`.`owner` as owner,
         `cost`.`rate` as rate,
+        `cost`.`utilization_factor` as urate,
         sum(0) as idle_hr,
         sum(0) as down_hr,
         sum(ROUND((TIMESTAMPDIFF(minute,`tabEquipment Log Entry Planned`.`start_time`,`tabEquipment Log Entry Planned`.`end_time`))/60,2)) as working_hr,
@@ -95,6 +97,7 @@ def execute(filters=None):
         `tabEquipment Log`.`report_date` as dat,
         `tabEquipment Profile`.`owner` as owner,
         `cost`.`rate` as rate,
+        `cost`.`utilization_factor` as urate,
         sum(0) as idle_hr,
         sum(0) as down_hr,
         ROUND((TIMESTAMPDIFF(minute,`tabEquipment Log Entry Unplanned`.`start_time`,`tabEquipment Log Entry Unplanned`.`end_time`))/60,2) as working_hr,
@@ -127,6 +130,7 @@ def execute(filters=None):
         `tabEquipment Log`.`report_date` as dat,
         `tabEquipment Profile`.`owner` as owner,
         `cost`.`rate` as rate,
+        `cost`.`utilization_factor` as urate,
         sum(IF(  STRCMP(`tabEquipment Status Entry`.`status`,"Payable Idle") = 0,(
         ROUND(TIMESTAMPDIFF(minute,`tabEquipment Status Entry`.`start_time`,`tabEquipment Status Entry`.`end_time`)/60,2)),0)) as idle_hr,
         sum(IF(  STRCMP(`tabEquipment Status Entry`.`status`,"Down") = 0,(
@@ -164,6 +168,7 @@ def execute(filters=None):
                 `tabEquipment Log`.`report_date` as dat,
                 `tabEquipment Profile`.`owner` as owner,
                 `cost`.`rate` as rate,
+                `cost`.`utilization_factor` as urate,
                 sum(0) as idle_hr,
                 sum(0) as down_hr,
                 sum(ROUND((TIMESTAMPDIFF(minute,`tabMachine Log Entry Planned`.`start_time`,`tabMachine Log Entry Planned`.`end_time`))/60,2)) as working_hr,
@@ -203,6 +208,7 @@ def execute(filters=None):
                 `tabEquipment Log`.`report_date` as dat,
                 `tabEquipment Profile`.`owner` as owner,
                 `cost`.`rate` as rate,
+                `cost`.`utilization_factor` as urate,
                 sum(0) as idle_hr,
                 sum(0) as down_hr,
                 ROUND((TIMESTAMPDIFF(minute,`tabMachine Log Entry Unplanned`.`start_time`,`tabMachine Log Entry Unplanned`.`end_time`))/60,2) as working_hr,
@@ -236,6 +242,7 @@ def execute(filters=None):
         `tabMaterial Log`.`date` as dat,
         `tabEquipment Profile`.`owner` as owner,
         sum(0) as rate,
+        `cost`.`utilization_factor` as urate,
         sum(0) as idle_hr,
         sum(0) as down_hr,
         sum(0) as working_hr,
@@ -267,7 +274,7 @@ def execute(filters=None):
     GROUP BY dat,plat
     """, {"proj": proj, "act": activ, "plt": equip, "futyp": fuletype, "eqp": equip, "start_date": start_date, "end_date": end_date}, as_list=1)
     
-    col = ["Plate", "Date", "Ownership", "Rate(ETB/hr)",  "Idle Hr", "Down Hr", "Working Hr", "% Availability", "Total Working", "Energy Unit", "Total Energy Unit", "Actual (Energy Unit/hr)",
+    col = ["Plate", "Date", "Ownership", "Rate(ETB/~hr)", "Utilization (Rate/ Factor)",  "Idle Hr", "Down Hr", "Working Hr", "% Availability", "Total Working", "Energy Unit", "Total Energy Unit", "Actual (Energy Unit/hr)",
            "Standard (Energy Unit/hr)", "Rate (per Energy Unit)", "% Energy Efficiency", "Total Fuel Price"]
     data = add_total_row(col, data)
     return columns, data
@@ -278,7 +285,8 @@ def get_columns():
         _("Plate") + ":Link/Equipment Profile:150",
         _("Date") + ":Data:80",
         _("Ownership") + ":Data:75",
-        _("Rate(ETB/hr)") + ":Currency:100",
+        _("Rate(ETB/~hr)") + ":Currency:100",
+        _("Utilization (Rate/ Factor)") + ":data:100",
         _("Idle Hr") + ":Data:70",
         _("Down Hr") + ":Data:80",
         _("Working Hr") + ":Data:100",
@@ -291,7 +299,6 @@ def get_columns():
         _("Rate (per Energy Unit)") + ":Currency:100",
         _("% Energy Efficiency") + ":data:100",
         _("Total Fuel Price") + ":Currency:100"
-
     ]
     return columns
 
