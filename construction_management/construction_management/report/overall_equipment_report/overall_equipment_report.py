@@ -242,7 +242,7 @@ def execute(filters=None):
         `tabMaterial Log`.`date` as dat,
         `tabEquipment Profile`.`owner` as owner,
         sum(0) as rate,
-        sum(0) as aurate,
+        `cost`.`utilization_factor` as urate,
         sum(0) as idle_hr,
         sum(0) as down_hr,
         sum(0) as working_hr,
@@ -266,6 +266,8 @@ def execute(filters=None):
         `tabEquipment Profile`.`fuel_type` LIKE IFNULL(%(futyp)s, `tabEquipment Profile`.`fuel_type` LIKE'')
         AND
         IF(ISNULL(%(start_date)s), `tabMaterial Log`.`date`  LIKE "%%", `tabMaterial Log`.`date` BETWEEN %(start_date)s AND %(end_date)s)
+        left JOIN (select * From `tabEquipment Contract` where `tabEquipment Contract`.`contract_status`="Active" ) as cost  ON  `cost`.`equipment_profile` = `tabEquipment Profile`.`name`)
+
         GROUP BY dat,plat
         )
            
