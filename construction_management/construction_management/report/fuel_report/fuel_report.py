@@ -86,8 +86,8 @@ def get_columns():
         _("Owner") + ":Data:100",
         _("Energy Unit") + ":Data:130",
         _("Quantity") + ":Data:130",
-        _("Actual Consumption per HR.") + ":Data:180",
-        _("Standard Consumption per HR.") + ":Data:180",
+        _("Actual Consumption per HR.") + ":data:180",
+        _("Standard Consumption per HR.") + ":data:180",
         _("Purchase Date") + ":Data:100",
         _("Unit Price") + ":Currency:100",
         _("% Energy Efficiency") + ":Data:100",
@@ -100,7 +100,7 @@ def add_total_row(columns, result):
     total_row = [""]*len(columns)
     for row in result:
         for i, col in enumerate(columns):
-            if (i != 1) & (i != 10):
+            if (i != 4) & (i != 10):
                 continue
             total_row[i] = flt(total_row[i]) + flt(row[i])
     total_row[0] = "<b>Total</b>"
