@@ -38,9 +38,9 @@ def execute(filters=None):
     data = frappe.db.sql("""
    		SELECT 
 		`tabEquipment Log`.`equipment`,
+        `tabEquipment Log`.`report_date`,
 		`tabEquipment Log`.`project`,
 		`tabEquipment Profile`.`owner`,
-		`tabEquipment Log`.`report_date`,
 		`cost`.`rate`,
 		0 as idle_hr,
 		ROUND((TIMESTAMPDIFF(minute,`tabEquipment Log Entry Planned`.`start_time`,`tabEquipment Log Entry Planned`.`end_time`))/60,2) as working_hr,
@@ -172,7 +172,7 @@ def execute(filters=None):
 			AND
 			IF(ISNULL(%(start_date)s), `tabEquipment Log`.`report_date`  LIKE "%%", `tabEquipment Log`.`report_date` BETWEEN %(start_date)s AND %(end_date)s)
 	 """, {"proj": proj, "act": activ, "eqp": equip, "start_date": start_date, "end_date": end_date}, as_list=1)
-    col = ["Equipment", "Project", "Plate",  "Date",   "Unit Rate",
+    col = ["Equipment",  "Date", "Project", "Plate",   "Unit Rate",
            "Idle Hr", "Working Hr", "Down Hr", "Productivity", "Total Price"]
     data = add_total_row(col, data)
     return columns, data
@@ -181,9 +181,9 @@ def execute(filters=None):
 def get_columns():
     columns = [
         _("Equipment") + ":Link/Equipment Profile:150",
+        _("Date") + ":Data:90",
         _("Project") + ":Link/Construction Project:150",
         _("Ownership") + ":Data:75",
-        _("Date") + ":Data:90",
         _("Unit Rate") + ":Currency:100",
         _("Idle Hr") + ":Data:70",
         _("Working Hr") + ":Data:100",
