@@ -41,7 +41,7 @@ def execute(filters=None):
     dat,
     owner,
     rate,
-    sum(urate),
+    urate,
     sum(idle_hr),
     sum(down_hr),
     sum(working_hr),
@@ -273,7 +273,7 @@ def execute(filters=None):
     GROUP BY dat,plat
     """, {"proj": proj, "act": activ, "plt": equip, "futyp": fuletype, "eqp": equip, "start_date": start_date, "end_date": end_date}, as_list=1)
     
-    col = ["Plate", "Date", "Ownership", "Rate(ETB/~hr)", "Utilization (Rate/ Factor)",  "Idle Hr", "Down Hr", "Working Hr", "% Availability", "Total Working", "Energy Unit", "Total Energy Unit", "Actual (Energy Unit/hr)",
+    col = ["Plate", "Date", "Ownership", "Rate(ETB/~hr)", "% Utilization",  "Idle Hr", "Down Hr", "Working Hr", "% Availability", "Total Working", "Energy Unit", "Total Energy Unit", "Actual (Energy Unit/hr)",
            "Standard (Energy Unit/hr)", "Rate (per Energy Unit)", "% Energy Efficiency", "Total Fuel Price"]
     data = add_total_row(col, data)
     return columns, data
@@ -285,7 +285,7 @@ def get_columns():
         _("Date") + ":Data:80",
         _("Ownership") + ":Data:75",
         _("Rate(ETB/~hr)") + ":Currency:100",
-        _("Utilization (Rate/ Factor)") + ":data:100",
+        _("% Utilization") + ":data:100",
         _("Idle Hr") + ":Data:70",
         _("Down Hr") + ":Data:80",
         _("Working Hr") + ":Data:100",
