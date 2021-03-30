@@ -66,9 +66,9 @@ def execute(filters=None):
 			
 			SELECT 
 			`tabEquipment Log`.`equipment`,
+			`tabEquipment Log`.`report_date`,
 			`tabEquipment Log`.`project`,
 			`tabEquipment Profile`.`owner`,
-			`tabEquipment Log`.`report_date`,
 			`cost`.`rate`,
 			0 as idle_hr,
 			ROUND((TIMESTAMPDIFF(minute,`tabEquipment Log Entry Unplanned`.`start_time`,`tabEquipment Log Entry Unplanned`.`end_time`))/60,2) as working_hr,
@@ -92,9 +92,9 @@ def execute(filters=None):
 
 			SELECT 				
 			`tabEquipment Log`.`equipment`,
+			`tabEquipment Log`.`report_date`,			
 			`tabEquipment Log`.`project`,
 			`tabEquipment Profile`.`owner`,
-			`tabEquipment Log`.`report_date`,
 			`cost`.`rate`,
 			IF(  STRCMP(`tabEquipment Status Entry`.`status`,"Payable Idle") = 0,(
 				ROUND(TIMESTAMPDIFF(minute,`tabEquipment Status Entry`.`start_time`,`tabEquipment Status Entry`.`end_time`)/60,2)),0) as idle_hr,
@@ -122,9 +122,9 @@ def execute(filters=None):
 		
 		SELECT 
 		`tabEquipment Log`.`equipment`,
+        `tabEquipment Log`.`report_date`,
 		`tabEquipment Log`.`project`,
 		`tabEquipment Profile`.`owner`,
-		`tabEquipment Log`.`report_date`,
 		`cost`.`rate`,
 		0 as idle_hr,
 		ROUND((TIMESTAMPDIFF(minute,`tabMachine Log Entry Planned`.`start_time`,`tabMachine Log Entry Planned`.`end_time`))/60,2) as working_hr,
@@ -150,9 +150,9 @@ def execute(filters=None):
 		
 		SELECT 
 		`tabEquipment Log`.`equipment`,
+        `tabEquipment Log`.`report_date`,
 		`tabEquipment Log`.`project`,
 		`tabEquipment Profile`.`owner`,
-		`tabEquipment Log`.`report_date`,
 		`cost`.`rate`,
 		0 as idle_hr,
 		ROUND((TIMESTAMPDIFF(minute,`tabMachine Log Entry Unplanned`.`start_time`,`tabMachine Log Entry Unplanned`.`end_time`))/60,2) as working_hr,
