@@ -242,6 +242,7 @@ def execute(filters=None):
         `tabMaterial Log`.`date` as dat,
         `tabEquipment Profile`.`owner` as owner,
         sum(0) as rate,
+        sum(0) as aurate,
         sum(0) as idle_hr,
         sum(0) as down_hr,
         sum(0) as working_hr,
