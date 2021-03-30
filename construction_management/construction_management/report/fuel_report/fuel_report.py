@@ -37,13 +37,13 @@ def execute(filters=None):
     data = frappe.db.sql("""
     SELECT 
 		`tabFuel Log Entry`.`plate`,
+		`tabEquipment Profile`.`model`,
+		`tabEquipment Profile`.`owner`,
+		`tabEquipment Profile`.`unit`,
         `tabFuel Log Entry`.`qty`,
-        `tabEquipment Profile`.`unit`,
 		ROUND((`tabFuel Log Entry`.`qty`/(`tabFuel Log Entry`.`odometer_reading_engine_hour`-`tabFuel Log Entry`.`previous_reading`)),2) as actual,
 		`tabEquipment Profile`.`standard_fuel_consumption` as standard,
         `tabMaterial Log`.`date`,
-		`tabEquipment Profile`.`model`,
-		`tabEquipment Profile`.`owner`,
 		ROUND(`tabFuel Log Entry`.`unit_price`,2),
 		ROUND ( ((`tabEquipment Profile`.`standard_fuel_consumption`)/((`tabFuel Log Entry`.`qty`/(`tabFuel Log Entry`.`odometer_reading_engine_hour`-`tabFuel Log Entry`.`previous_reading`))))*100 , 2),
         ROUND(`tabFuel Log Entry`.`qty`*`tabFuel Log Entry`.`unit_price`,2) AS total_cost
@@ -64,8 +64,17 @@ def execute(filters=None):
 
     """, {"eqp": equip, "plt": plate, "futyp": fuletype, "owner": ownership, "start_date": start_date, "end_date": end_date}, as_list=1)
 
-    col = ["Plate No.", "Quantity", "Energy Unit" , "Actual Consumption per HR.", "Standard Consumption per HR.",
-           "Purchase Date", "Model", "Owner", "Unit Price",  "% Efficency", "Total Price"]
+    col = ["Plate No.",
+           "Model",
+           "Owner",
+           "Energy Unit",
+           "Quantity",
+           "Actual Consumption per HR.",
+           "Standard Consumption per HR.",
+           "Purchase Date",
+           "Unit Price",
+           "% Energy Efficiency",
+           "Total Price"]
     data = add_total_row(col, data)
     return columns, data
 
@@ -73,15 +82,15 @@ def execute(filters=None):
 def get_columns():
     columns = [
         _("Plate No.") + ":Link/Equipment Profile:150",
-        _("Quantity") + ":Data:130",
+        _("Model") + ":Data:100",
+        _("Owner") + ":Data:100",
         _("Energy Unit") + ":Data:130",
+        _("Quantity") + ":Data:130",
         _("Actual Consumption per HR.") + ":Data:180",
         _("Standard Consumption per HR.") + ":Data:180",
         _("Purchase Date") + ":Data:100",
-        _("Model") + ":Data:100",
-        _("Owner") + ":Data:100",
         _("Unit Price") + ":Currency:100",
-        _("% Efficency") + ":Data:100",
+        _("% Energy Efficiency") + ":Data:100",
         _("Total Price") + ":Currency:100"
     ]
     return columns
