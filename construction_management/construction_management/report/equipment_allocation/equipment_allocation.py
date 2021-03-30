@@ -24,12 +24,12 @@ def execute(filters=None):
 		equipment_type,
 		`tabEquipment Profile`.`name`,
 		`tabEquipment Profile`.`owner`,
-		`repreq`.`maintenance_type`
+		`tabRepair Request`.`maintenance_type`
 		FROM `tabEquipment Movement`
 
 		LEFT JOIN `tabEquipment Profile`
 		ON `tabEquipment Profile`.`name` = `tabEquipment Movement`.`equipment_profile`
-		LEFT JOIN `tabRepair Request` as repreq
+		LEFT JOIN `tabRepair Request`
 		ON `tabRepair Request`.`equipment_profile` = `tabEquipment Movement`.`equipment_profile`
 		AND `tabRepair Request`.`document_status` != 'repaired'
 		WHERE project = IFNULL(%(project)s, project LIKE '') AND
