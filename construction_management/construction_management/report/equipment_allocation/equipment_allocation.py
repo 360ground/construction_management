@@ -22,16 +22,16 @@ def execute(filters=None):
 		SELECT
 		project,
 		equipment_type,
-		`tabEquipment Profile`.plate,
-		`tabEquipment Profile`.owner,
+		`tabEquipment Profile`.`name`,
+		`tabEquipment Profile`.`owner`,
 		maintenance_type
 		FROM `tabEquipment Movement`
 
 		LEFT JOIN `tabEquipment Profile`
-		ON `tabEquipment Profile`.plate = `tabEquipment Movement`.plate
+		ON `tabEquipment Profile`.`name` = `tabEquipment Movement`.`equipment_profile`
 		LEFT JOIN `tabRepair Request`
-		ON `tabRepair Request`.plate_number = `tabEquipment Movement`.plate
-		AND `tabRepair Request`.document_status != 'repaired'
+		ON `tabRepair Request`.`equipment_profile` = `tabEquipment Movement`.`equipment_profile`
+		AND `tabRepair Request`.`document_status` != 'repaired'
 		WHERE project = IFNULL(%(project)s, project LIKE '') AND
 			  equipment_type = IFNULL(%(equipment_type)s, equipment_type LIKE '')""", {"project": filters.project, "equipment_type": filters.equipment_type}, as_list=1)
 
@@ -42,7 +42,7 @@ def execute(filters=None):
 def get_columns():
     columns = [
         _("Project          ") + ":Link/Construction Project:150",
-        _("Equipment Type       ") + ":Date" + ":150",
+        _("Equipment Type       ") + ":Link/Equipment Profile:150",
         _("Plate       ") + ":Data:150",
         _("Owner      ") + ":Data" + ":150",
         _("Maintenance Type      ") + ":Data" + ":150"
