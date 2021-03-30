@@ -242,7 +242,7 @@ def execute(filters=None):
         `tabMaterial Log`.`date` as dat,
         `tabEquipment Profile`.`owner` as owner,
         sum(0) as rate,
-        `cost`.`utilization_factor` as urate,
+        `tabEquipment Contract`.`utilization_factor` as urate,
         sum(0) as idle_hr,
         sum(0) as down_hr,
         sum(0) as working_hr,
@@ -255,9 +255,11 @@ def execute(filters=None):
         0 as equipcost,
         ROUND(sum(`tabFuel Log Entry`.`qty`*`tabFuel Log Entry`.`unit_price`),2) AS total_cost
         FROM
-        ((`tabFuel Log Entry`
-        INNER JOIN `tabMaterial Log` ON `tabMaterial Log`.`name` = `tabFuel Log Entry`.`parent`)
-        left JOIN (select * From `tabEquipment Contract` where `tabEquipment Contract`.`contract_status`="Active" ) as cost  ON  `cost`.`equipment_profile` = `tabFuel Log Entry`.`plate`)
+        (`tabFuel Log Entry`
+        INNER JOIN `tabMaterial Log` ON `tabMaterial Log`.`name` = `tabFuel Log Entry`.`parent`
+        INNER JOIN `tabEquipment Contract` ON  `tabEquipment Contract`.`equipment_profile` = `tabFuel Log Entry`.`plate`
+        WHERE
+        `tabEquipment Contract`.`contract_status`="Active"
         INNER JOIN `tabEquipment Profile` ON `tabEquipment Profile`.`name` = `tabFuel Log Entry`.`plate`)
         WHERE
         `tabFuel Log Entry`.`plate` LIKE IFNULL(%(eqp)s, `tabFuel Log Entry`.`plate` LIKE '')
