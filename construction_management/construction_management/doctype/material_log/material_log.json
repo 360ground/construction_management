@@ -1,5 +1,4 @@
 {
- "actions": [],
  "autoname": "MATERIALLOG.#####",
  "creation": "2018-01-26 14:59:08.866417",
  "doctype": "DocType",
@@ -15,29 +14,7 @@
   "project",
   "amended_from"
  ],
- "permissions": [
-  {
-   "amend": 1, 
-   "apply_user_permissions": 0, 
-   "cancel": 1, 
-   "create": 1, 
-   "delete": 1, 
-   "email": 1, 
-   "export": 1, 
-   "if_owner": 0, 
-   "import": 0, 
-   "permlevel": 0, 
-   "print": 1, 
-   "read": 1, 
-   "report": 1, 
-   "role": "System Manager", 
-   "set_user_permissions": 0, 
-   "share": 1, 
-   "submit": 1, 
-   "write": 1
-  }
-], 
-"fields": [
+ "fields": [
   {
    "fieldname": "date",
    "fieldtype": "Date",
@@ -92,13 +69,28 @@
   }
  ],
  "is_submittable": 1,
- "links": [],
- "modified": "2021-03-04 07:48:02.179511",
+ "modified": "2021-03-31 17:12:45.235421",
  "modified_by": "Administrator",
  "module": "Construction Management",
  "name": "Material Log",
  "owner": "Administrator",
-
+ "permissions": [
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  }
+ ],
  "sort_field": "modified",
  "sort_order": "DESC",
  "track_changes": 1
