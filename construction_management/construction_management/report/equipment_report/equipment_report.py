@@ -42,7 +42,6 @@ def execute(filters=None):
 		`tabEquipment Log`.`project`,
 		`tabEquipment Profile`.`owner`,
 		`cost`.`rate`,
-        `cost`.`utilization_factor`,
 		0 as idle_hr,
 		ROUND((TIMESTAMPDIFF(minute,`tabEquipment Log Entry Planned`.`start_time`,`tabEquipment Log Entry Planned`.`end_time`))/60,2) as working_hr,
 		0 as down_hr,
@@ -52,7 +51,7 @@ def execute(filters=None):
 			FROM
 			((`tabEquipment Log`
 			inner JOIN `tabEquipment Profile`             ON  `tabEquipment Profile`.`name`                        = `tabEquipment Log`.`equipment`)
-			left JOIN (select * From `tabEquipment Contract` where `tabEquipment Contract`.`contract_status`="Active" ) as cost      ON  `cost`.`equipment_profile` = `tabEquipment Log`.`equipment`)
+			inner JOIN `tabEquipment Contract`  as cost      ON  `cost`.`equipment_profile` = `tabEquipment Log`.`equipment`)
 			inner JOIN `tabEquipment Log Entry Planned`   ON  `tabEquipment Log Entry Planned`.`parent` 		  	= `tabEquipment Log`.`name`
 			WHERE 
 			`tabEquipment Log`.`project` LIKE IFNULL(%(proj)s, `tabEquipment Log`.`project` LIKE '') 
@@ -71,7 +70,7 @@ def execute(filters=None):
 			`tabEquipment Log`.`project`,
 			`tabEquipment Profile`.`owner`,
 			`cost`.`rate`,
-            `cost`.`utilization_factor`,
+			`cost`.`utilization_factor`,
 			0 as idle_hr,
 			ROUND((TIMESTAMPDIFF(minute,`tabEquipment Log Entry Unplanned`.`start_time`,`tabEquipment Log Entry Unplanned`.`end_time`))/60,2) as working_hr,
 			0 as down_hr,

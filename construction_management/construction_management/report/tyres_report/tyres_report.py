@@ -21,7 +21,7 @@ def execute(filters=None):
 
 
 	data  = frappe.db.sql("""
-		SELECT `tabTyre Replacement`.`data_1`,
+		SELECT `tabTyre Replacement`.`tyre`,
 		`tabTyre Replacement`.`activity`,
 		`tabEquipment Log`.`driver`,
 		 `tabCMEmployee`.`employee_name`,
