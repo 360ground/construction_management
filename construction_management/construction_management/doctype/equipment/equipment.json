@@ -85,7 +85,7 @@
    "fieldname": "operator_or_driver_assigned",
    "fieldtype": "Link",
    "label": "Operator or Driver Assigned",
-   "options": "CMEmployee"
+   "options": "Employee"
   },
   {
    "fieldname": "odometer_value",

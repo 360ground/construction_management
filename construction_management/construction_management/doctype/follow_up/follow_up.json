@@ -27,7 +27,7 @@
    "fieldtype": "Link",
    "in_list_view": 1,
    "label": "Next Contact By",
-   "options": "CMEmployee"
+   "options": "Employee"
   }
  ],
  "istable": 1,

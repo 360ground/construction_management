@@ -136,7 +136,7 @@
    "fieldname": "contact_person",
    "fieldtype": "Link",
    "label": "Contact Person",
-   "options": "CMEmployee"
+   "options": "Employee"
   },
   {
    "fieldname": "notes_section",

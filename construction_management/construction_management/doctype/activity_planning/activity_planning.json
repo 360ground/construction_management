@@ -85,7 +85,7 @@
    "fieldname": "activity_supervisor",
    "fieldtype": "Link",
    "label": "Activity Supervisor ",
-   "options": "CMEmployee"
+   "options": "Employee"
   },
   {
    "fieldname": "end_date",

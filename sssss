@@ -99,7 +99,7 @@
 [32m+[m[32m   "fieldname": "requested_by",[m
 [32m+[m[32m   "fieldtype": "Link",[m
 [32m+[m[32m   "label": "Requested By",[m
-[32m+[m[32m   "options": "CMEmployee"[m
+[32m+[m[32m   "options": "Employee"[m
 [32m+[m[32m  },[m
 [32m+[m[32m  {[m
 [32m+[m[32m   "fieldname": "full_name_1",[m
@@ -125,7 +125,7 @@
 [32m+[m[32m   "fieldname": "checked_by",[m
 [32m+[m[32m   "fieldtype": "Link",[m
 [32m+[m[32m   "label": "Checked By",[m
-[32m+[m[32m   "options": "CMEmployee"[m
+[32m+[m[32m   "options": "Employee"[m
 [32m+[m[32m  },[m
 [32m+[m[32m  {[m
 [32m+[m[32m   "fieldname": "full_name_2",[m
@@ -151,7 +151,7 @@
 [32m+[m[32m   "fieldname": "approved_by",[m
 [32m+[m[32m   "fieldtype": "Link",[m
 [32m+[m[32m   "label": "Approved By",[m
-[32m+[m[32m   "options": "CMEmployee"[m
+[32m+[m[32m   "options": "Employee"[m
 [32m+[m[32m  },[m
 [32m+[m[32m  {[m
 [32m+[m[32m   "fieldname": "full_name_3",[m
@@ -490,7 +490,7 @@
 [31m-   "label": "Requested By", [m
 [31m-   "length": 0, [m
 [31m-   "no_copy": 0, [m
-[31m-   "options": "CMEmployee", [m
+[31m-   "options": "Employee", [m
 [31m-   "permlevel": 0, [m
 [31m-   "precision": "", [m
 [31m-   "print_hide": 0, [m
@@ -641,7 +641,7 @@
 [31m-   "label": "Checked By", [m
 [31m-   "length": 0, [m
 [31m-   "no_copy": 0, [m
-[31m-   "options": "CMEmployee", [m
+[31m-   "options": "Employee", [m
 [31m-   "permlevel": 0, [m
 [31m-   "precision": "", [m
 [31m-   "print_hide": 0, [m
@@ -791,7 +791,7 @@
 [31m-   "label": "Approved By", [m
 [31m-   "length": 0, [m
 [31m-   "no_copy": 0, [m
-[31m-   "options": "CMEmployee", [m
+[31m-   "options": "Employee", [m
 [31m-   "permlevel": 0, [m
 [31m-   "precision": "", [m
 [31m-   "print_hide": 0, [m

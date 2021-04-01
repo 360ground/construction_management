@@ -26,7 +26,7 @@
    "fieldtype": "Link",
    "in_list_view": 1,
    "label": "Responsible",
-   "options": "CMEmployee",
+   "options": "Employee",
    "reqd": 1
   },
   {

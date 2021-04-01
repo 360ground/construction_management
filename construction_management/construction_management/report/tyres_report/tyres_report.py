@@ -24,7 +24,7 @@ def execute(filters=None):
 		SELECT `tabTyre Replacement`.`tyre`,
 		`tabTyre Replacement`.`activity`,
 		`tabEquipment Log`.`driver`,
-		 `tabCMEmployee`.`employee_name`,
+		 `tabEmployee`.`employee_name`,
 		`tabTyre Replacement`.`tyre_type`, 
 		`tabTyre Replacement`.`previous_serial_number`,
 		`tabTyre Replacement`.`serial_number`, 
@@ -43,8 +43,8 @@ def execute(filters=None):
 		ON `tabEquipment Log`.`equipment` = `tabRepair Request`.`plate_number`	
 		LEFT JOIN `tabEquipment Profile`
 		ON `tabEquipment Log`.`equipment` = `tabEquipment Profile`.`plate` 
-		LEFT JOIN `tabCMEmployee`
-		ON `tabCMEmployee`.`name` = `tabEquipment Log`.`driver`
+		LEFT JOIN `tabEmployee`
+		ON `tabEmployee`.`name` = `tabEquipment Log`.`driver`
 		WHERE
 		
 		driver = IFNULL(%(driver)s, driver LIKE'')

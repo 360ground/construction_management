@@ -48,7 +48,7 @@
    "fieldname": "requested_by",
    "fieldtype": "Link",
    "label": "Requested by",
-   "options": "CMEmployee"
+   "options": "Employee"
   },
   {
    "fieldname": "requested_date",
@@ -63,7 +63,7 @@
    "fieldname": "reviewed_by",
    "fieldtype": "Link",
    "label": "Reviewed by ",
-   "options": "CMEmployee"
+   "options": "Employee"
   },
   {
    "fieldname": "reviewed_date",
@@ -78,7 +78,7 @@
    "fieldname": "approved_by",
    "fieldtype": "Link",
    "label": "Approved by",
-   "options": "CMEmployee"
+   "options": "Employee"
   },
   {
    "fieldname": "approved_date",

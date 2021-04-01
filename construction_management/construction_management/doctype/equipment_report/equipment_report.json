@@ -46,7 +46,7 @@
    "fieldname": "driver",
    "fieldtype": "Link",
    "label": "Driver ",
-   "options": "CMEmployee"
+   "options": "Employee"
   },
   {
    "fieldname": "column_break_7",
@@ -56,7 +56,7 @@
    "fieldname": "reporter",
    "fieldtype": "Link",
    "label": "Reporter ",
-   "options": "CMEmployee"
+   "options": "Employee"
   },
   {
    "collapsible": 1,

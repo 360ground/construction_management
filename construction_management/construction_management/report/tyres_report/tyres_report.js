@@ -9,8 +9,8 @@ frappe.query_reports["Tyres Report"] = {
 			"fieldname":"driver",
 			"label":__("Driver"),
 			"fieldtype": "Link",
-			"options": "CMEmployee",
-			"default": frappe.defaults.get_user_default("CMEmployee")
+			"options": "Employee",
+			"default": frappe.defaults.get_user_default("Employee")
 		},
 	
 
