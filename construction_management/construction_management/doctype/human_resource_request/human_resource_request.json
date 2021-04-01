@@ -1,5 +1,5 @@
 {
- "autoname": "HRQ.#####",
+ "autoname": "format:{designation}-{project}-{####}",
  "creation": "2018-02-21 16:09:05.861092",
  "doctype": "DocType",
  "editable_grid": 1,
@@ -62,7 +62,7 @@
   }
  ],
  "is_submittable": 1,
- "modified": "2021-03-29 04:55:09.335746",
+ "modified": "2021-04-01 07:58:00.719407",
  "modified_by": "Administrator",
  "module": "Construction Management",
  "name": "Human Resource Request",
