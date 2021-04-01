@@ -26,7 +26,7 @@ def execute(filters=None):
 
 	
 	data = []
-
+	raise Exception(f"{project} {activity_planning}")
 	if project!="":
 		data = frappe.db.sql("""
 			SELECT 
