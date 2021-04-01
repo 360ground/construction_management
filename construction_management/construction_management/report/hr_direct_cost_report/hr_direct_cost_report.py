@@ -42,8 +42,6 @@ def execute(filters=None):
             INNER JOIN `tabActivity Planning` ON `tabActivity Planning`.`name` = `tabHR Log Entry`.`activity`
             INNER JOIN `tabHuman Resource Request` ON `tabHR Log Entry`.`role` = `tabHuman Resource Request`.`designation`
             INNER JOIN `tabDesignation` ON `tabHuman Resource Request`.`designation` = `tabDesignation`.`name`
-            WHERE 
-            IF(ISNULL(%(activity_planning)s),`tabHR Log Entry`.`activity` LIKE '',`tabHR Log Entry`.`activity` = %(activity_planning)s)
             GROUP BY (designation & report_date)
             """, {"project": filters.project, "activity_planning": filters.activity_planning,
                   "start_date": filters.start_date, "end_date": filters.end_date}, as_list=1)
@@ -77,8 +75,6 @@ def execute(filters=None):
             INNER JOIN `tabActivity Planning` ON `tabActivity Planning`.`name` = `tabHR Log Entry`.`activity`
             INNER JOIN `tabHuman Resource Request` ON `tabHR Log Entry`.`role` = `tabHuman Resource Request`.`designation`
             INNER JOIN `tabDesignation` ON `tabHuman Resource Request`.`designation` = `tabDesignation`.`name`
-            WHERE
-            IF(ISNULL(%(activity_planning)s),`tabHR Log Entry`.`activity` LIKE '',`tabHR Log Entry`.`activity` = %(activity_planning)s)
             GROUP BY `tabHR Log`.`name`
             """, {"project": filters.project, "activity_planning": filters.activity_planning,
                   "start_date": filters.start_date, "end_date": filters.end_date}, as_list=1)
