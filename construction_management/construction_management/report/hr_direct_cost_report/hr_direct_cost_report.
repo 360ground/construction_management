@@ -1,0 +1,14 @@
+#2
+            WHERE
+            `tabHuman Resource Request`.`project` = `tabHR Log`.`project`
+            AND IF(ISNULL(%(project)s),`tabHR Log`.`project` LIKE '', `tabHR Log`.`project` = %(project)s)
+            AND IF(ISNULL(%(activity_planning)s),`tabHR Log Entry`.`activity` LIKE '',`tabHR Log Entry`.`activity` = %(activity_planning)s)
+            AND IF(ISNULL(%(start_date)s), `tabHR Log`.`date`  LIKE '', `tabHR Log`.`date` BETWEEN %(start_date)s AND %(end_date)s)
+
+#1
+
+            WHERE
+            `tabHuman Resource Request`.`project` = `tabHR Log`.`project`
+            AND  IF(ISNULL(%(project)s),`tabHR Log`.`project` LIKE '', `tabHR Log`.`project` = %(project)s)
+            AND IF(ISNULL(%(activity_planning)s),`tabHR Log Entry`.`activity` LIKE '',`tabHR Log Entry`.`activity` = %(activity_planning)s)
+            AND IF(ISNULL(%(start_date)s), `tabHR Log`.`date`  LIKE '', `tabHR Log`.`date` BETWEEN %(start_date)s AND %(end_date)s)
