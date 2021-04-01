@@ -43,7 +43,7 @@ def execute(filters=None):
             INNER JOIN `tabHuman Resource Request` ON `tabHR Log Entry`.`role` = `tabHuman Resource Request`.`designation`
             INNER JOIN `tabDesignation` ON `tabHuman Resource Request`.`designation` = `tabDesignation`.`name`
             WHERE 
-            AND IF(ISNULL(%(project)s),`tabHuman Resource Request`.`project` = `tabHR Log`.`project`, `tabHuman Resource Request`.`project` = %(project)s)
+             IF(ISNULL(%(project)s),`tabHuman Resource Request`.`project` = `tabHR Log`.`project`, `tabHuman Resource Request`.`project` = %(project)s)
             AND IF(ISNULL(%(activity_planning)s),`tabHR Log Entry`.`activity` LIKE '',`tabHR Log Entry`.`activity` = %(activity_planning)s)
             AND IF(ISNULL(%(start_date)s), `tabHR Log`.`date`  LIKE '', `tabHR Log`.`date` BETWEEN %(start_date)s AND %(end_date)s)
             GROUP BY (designation & report_date)
@@ -80,7 +80,7 @@ def execute(filters=None):
             INNER JOIN `tabHuman Resource Request` ON `tabHR Log Entry`.`role` = `tabHuman Resource Request`.`designation`
             INNER JOIN `tabDesignation` ON `tabHuman Resource Request`.`designation` = `tabDesignation`.`name`
             WHERE
-            AND IF(ISNULL(%(project)s),`tabHuman Resource Request`.`project` = `tabHR Log`.`project`, `tabHuman Resource Request`.`project` = %(project)s)
+             IF(ISNULL(%(project)s),`tabHuman Resource Request`.`project` = `tabHR Log`.`project`, `tabHuman Resource Request`.`project` = %(project)s)
             AND IF(ISNULL(%(activity_planning)s),`tabHR Log Entry`.`activity` LIKE '',`tabHR Log Entry`.`activity` = %(activity_planning)s)
             AND IF(ISNULL(%(start_date)s), `tabHR Log`.`date`  LIKE '', `tabHR Log`.`date` BETWEEN %(start_date)s AND %(end_date)s)
             GROUP BY `tabHR Log`.`name`
