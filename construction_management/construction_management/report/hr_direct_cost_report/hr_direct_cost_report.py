@@ -21,21 +21,21 @@ def execute(filters=None):
             `tabHR Log`.`date` AS report_date ,
             `tabDesignation`.`name` AS `des`, 
             sum(`tabHR Log Entry`.`qty`),
-            (CASE 
+            SUM((CASE 
                 WHEN (`tabHuman Resource Request`.`monthly_salary` != 0 ) THEN  
                     (`tabHuman Resource Request`.`monthly_salary`/30)
                 ELSE 
                     `tabHuman Resource Request`.`daily_payment`
-            END),
+            END)),
 
             30,
 
-            (CASE 
+            SUM((CASE 
                 WHEN (`tabHuman Resource Request`.`monthly_salary` != 0 ) THEN  
                     (`tabHuman Resource Request`.`monthly_salary`) * `tabHR Log Entry`.`qty`
                 ELSE 
                     (`tabHuman Resource Request`.`daily_payment` * 30) * `tabHR Log Entry`.`qty`
-            END)
+            END))
                 
             FROM `tabHR Log Entry`
             INNER JOIN `tabHR Log` ON `tabHR Log Entry`.`parent` = `tabHR Log`.`name`
