@@ -30,7 +30,8 @@
    "fieldname": "activities",
    "fieldtype": "Table",
    "label": "Activities",
-   "options": "Activity Entry"
+   "options": "Activity Entry",
+   "reqd": 1
   },
   {
    "collapsible": 1,
@@ -49,6 +50,7 @@
   {
    "fieldname": "total",
    "fieldtype": "Data",
+   "hidden": 1,
    "label": "Total "
   },
   {
@@ -62,7 +64,7 @@
   }
  ],
  "is_submittable": 1,
- "modified": "2021-03-26 02:06:26.780907",
+ "modified": "2021-04-01 05:42:13.367102",
  "modified_by": "Administrator",
  "module": "Construction Management",
  "name": "Daily Entry",
