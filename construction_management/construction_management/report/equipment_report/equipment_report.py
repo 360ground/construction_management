@@ -42,6 +42,7 @@ def execute(filters=None):
 		`tabEquipment Log`.`project`,
 		`tabEquipment Profile`.`owner`,
 		`cost`.`rate`,
+        `cost`.`utilization_factor`,
 		0 as idle_hr,
 		ROUND((TIMESTAMPDIFF(minute,`tabEquipment Log Entry Planned`.`start_time`,`tabEquipment Log Entry Planned`.`end_time`))/60,2) as working_hr,
 		0 as down_hr,
