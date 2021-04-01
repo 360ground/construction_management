@@ -13,9 +13,9 @@ from frappe.permissions import get_role_permissions
 
 
 def execute(filters=None):
-    project = filters.project
-    activity_planning = filters.activity_planning
-    if len(project or "") > 0:
+
+    raise Exception(len(filters.project or "") > 0)
+    if len(filters.project or "") > 0:
         data = frappe.db.sql("""
             SELECT 
             `tabActivity Planning`.`name` AS `plan`, 
@@ -44,8 +44,9 @@ def execute(filters=None):
             INNER JOIN `tabHuman Resource Request` ON `tabHR Log Entry`.`role` = `tabHuman Resource Request`.`designation`
             INNER JOIN `tabDesignation` ON `tabHuman Resource Request`.`designation` = `tabDesignation`.`name`
             WHERE 
-            `tabHuman Resource Request`.`project` = %(project)s AND
-            `tabHR Log`.`project` = %(project)s AND IF(ISNULL(%(activity_planning)s),`tabHR Log Entry`.`activity` LIKE '',`tabHR Log Entry`.`activity` = %(activity_planning)s)
+            `tabHuman Resource Request`.`project` = `tabHR Log`.`project`
+            AND  IF(ISNULL(%(project)s),`tabHR Log`.`project` LIKE '', `tabHR Log`.`project` = %(project)s) 
+            AND IF(ISNULL(%(activity_planning)s),`tabHR Log Entry`.`activity` LIKE '',`tabHR Log Entry`.`activity` = %(activity_planning)s)
             AND IF(ISNULL(%(start_date)s), `tabHR Log`.`date`  LIKE '', `tabHR Log`.`date` BETWEEN %(start_date)s AND %(end_date)s)
             GROUP BY (designation & report_date)
             """, {"project": filters.project, "activity_planning": filters.activity_planning,
@@ -80,7 +81,10 @@ def execute(filters=None):
             INNER JOIN `tabActivity Planning` ON `tabActivity Planning`.`name` = `tabHR Log Entry`.`activity`
             INNER JOIN `tabHuman Resource Request` ON `tabHR Log Entry`.`role` = `tabHuman Resource Request`.`designation`
             INNER JOIN `tabDesignation` ON `tabHuman Resource Request`.`designation` = `tabDesignation`.`name`
-            WHERE IF(ISNULL(%(activity_planning)s),`tabHR Log Entry`.`activity` LIKE '',`tabHR Log Entry`.`activity` = %(activity_planning)s)
+            WHERE
+            `tabHuman Resource Request`.`project` = `tabHR Log`.`project`
+            AND  IF(ISNULL(%(project)s),`tabHR Log`.`project` LIKE '', `tabHR Log`.`project` = %(project)s)  
+            AND IF(ISNULL(%(activity_planning)s),`tabHR Log Entry`.`activity` LIKE '',`tabHR Log Entry`.`activity` = %(activity_planning)s)
             AND IF(ISNULL(%(start_date)s), `tabHR Log`.`date`  LIKE '', `tabHR Log`.`date` BETWEEN %(start_date)s AND %(end_date)s)
             GROUP BY `tabHR Log`.`name`
             """, {"project": filters.project, "activity_planning": filters.activity_planning,
