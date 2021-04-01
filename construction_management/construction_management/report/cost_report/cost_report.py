@@ -59,7 +59,7 @@ def execute(filters=None):
 				INNER JOIN `tabActivity Planning` ON `tabManpower Activity Planning`.`parent` = `tabActivity Planning`.`name`
 				INNER JOIN `tabActivity Entry` ON `tabActivity Entry`.`activity` = `tabActivity Planning`.`name`
 				INNER JOIN `tabDaily Entry` ON `tabActivity Entry`.`parent` = `tabDaily Entry`.`name`
-				INNER JOIN `tabHuman Resource Request` ON `tabActivity Planning`.`project` = `tabHuman Resource Request`.`parent`
+				INNER JOIN `tabHuman Resource Request` ON `tabActivity Planning`.`project` = `tabHuman Resource Request`.`project`
 				WHERE `tabDaily Entry`.`date` = report_date AND `tabDaily Entry`.`project` = IFNULL(%(project)s,  `tabDaily Entry`.`project` LIKE '') +
 				
 				(SELECT IFNULL(SUM(
@@ -124,7 +124,7 @@ def execute(filters=None):
 				INNER JOIN `tabActivity Planning` ON `tabManpower Activity Planning`.`parent` = `tabActivity Planning`.`name`
 				INNER JOIN `tabActivity Entry` ON `tabActivity Entry`.`activity` = `tabActivity Planning`.`name`
 				INNER JOIN `tabDaily Entry` ON `tabActivity Entry`.`parent` = `tabDaily Entry`.`name`
-				INNER JOIN `tabHuman Resource Request` ON `tabActivity Planning`.`project` = `tabHuman Resource Request`.`parent`
+				INNER JOIN `tabHuman Resource Request` ON `tabActivity Planning`.`project` = `tabHuman Resource Request`.`project`
 				WHERE `tabDaily Entry`.`date` = report_date AND `tabDaily Entry`.`project` = IFNULL(%(project)s,  `tabDaily Entry`.`project` LIKE '') +
 				
 				(SELECT IFNULL(SUM(

@@ -29,11 +29,11 @@ def execute(filters=None):
 				INNER JOIN `tabHuman Resource Request` ON `tabHR Log Entry`.`role` = `tabHuman Resource Request`.`designation`
 				WHERE   `tabHR Log`.`project` = IFNULL(NULL,  `tabHR Log`.`project` LIKE '')
 				And 
-				`tabHuman Resource Request`.`parent` = IFNULL(%(project)s,  `tabHuman Resource Request`.`parent` LIKE '')
-				AND `tabHuman Resource Request`.`parent` = `tabActivity Planning`.project
+				`tabHuman Resource Request`.`project` = IFNULL(%(project)s,  `tabHuman Resource Request`.`project` LIKE '')
+				AND `tabHuman Resource Request`.`project` = `tabActivity Planning`.project
 				AND `tabHR Log Entry`.`activity` = `tabActivity Planning`.name
 				AND `tabHR Log`.`project`=	proj			
-				GROUP BY `tabHuman Resource Request`.`parent`
+				GROUP BY `tabHuman Resource Request`.`project`
 				),0))			
 				+
 				(SELECT IFNULL((SELECT IFNULL(SUM(
@@ -117,11 +117,11 @@ def execute(filters=None):
 				INNER JOIN `tabHuman Resource Request` ON `tabHR Log Entry`.`role` = `tabHuman Resource Request`.`designation`
 				WHERE   `tabHR Log`.`project` = IFNULL(NULL,  `tabHR Log`.`project` LIKE '')
 				And 
-				`tabHuman Resource Request`.`parent` = IFNULL(%(project)s,  `tabHuman Resource Request`.`parent` LIKE '')
-				AND `tabHuman Resource Request`.`parent` = `tabActivity Planning`.project
+				`tabHuman Resource Request`.`project` = IFNULL(%(project)s,  `tabHuman Resource Request`.`project` LIKE '')
+				AND `tabHuman Resource Request`.`project` = `tabActivity Planning`.project
 				AND `tabHR Log Entry`.`activity` = `tabActivity Planning`.name
 				AND `tabHR Log`.`project`=	proj			
-				GROUP BY `tabHuman Resource Request`.`parent`
+				GROUP BY `tabHuman Resource Request`.`project`
 				),0))
 				+
 				
@@ -206,11 +206,11 @@ def execute(filters=None):
 				INNER JOIN `tabHuman Resource Request` ON `tabHR Log Entry`.`role` = `tabHuman Resource Request`.`designation`
 				WHERE   `tabHR Log`.`project` = IFNULL(NULL,  `tabHR Log`.`project` LIKE '')
 				And 
-				`tabHuman Resource Request`.`parent` = IFNULL(%(project)s,  `tabHuman Resource Request`.`parent` LIKE '')
-				AND `tabHuman Resource Request`.`parent` = `tabActivity Planning`.project
+				`tabHuman Resource Request`.`project` = IFNULL(%(project)s,  `tabHuman Resource Request`.`project` LIKE '')
+				AND `tabHuman Resource Request`.`project` = `tabActivity Planning`.project
 				AND `tabHR Log Entry`.`activity` = `tabActivity Planning`.name
 				AND `tabHR Log`.`project`=	proj			
-				GROUP BY `tabHuman Resource Request`.`parent`
+				GROUP BY `tabHuman Resource Request`.`project`
 				),0))
 				
 				
@@ -296,11 +296,11 @@ def execute(filters=None):
 				INNER JOIN `tabHuman Resource Request` ON `tabHR Log Entry`.`role` = `tabHuman Resource Request`.`designation`
 				WHERE   `tabHR Log`.`project` = IFNULL(NULL,  `tabHR Log`.`project` LIKE '')
 				And 
-				`tabHuman Resource Request`.`parent` = IFNULL(%(project)s,  `tabHuman Resource Request`.`parent` LIKE '')
-				AND `tabHuman Resource Request`.`parent` = `tabActivity Planning`.project
+				`tabHuman Resource Request`.`project` = IFNULL(%(project)s,  `tabHuman Resource Request`.`project` LIKE '')
+				AND `tabHuman Resource Request`.`project` = `tabActivity Planning`.project
 				AND `tabHR Log Entry`.`activity` = `tabActivity Planning`.name
 				AND `tabHR Log`.`project`=	proj			
-				GROUP BY `tabHuman Resource Request`.`parent`
+				GROUP BY `tabHuman Resource Request`.`project`
 				),0))
 				+
 				
