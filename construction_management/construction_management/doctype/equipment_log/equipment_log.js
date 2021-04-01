@@ -64,7 +64,7 @@ frappe.ui.form.on(
       () => {
         var prod = (calc * 100) / Hourly_Standard;
         //alert('productivity is '+ prod)
-        if (prod != "") {
+        if ((prod||"") != "") {
           frappe.model.set_value(d.doctype, d.name, "productivity", prod);
         }
       },
@@ -106,7 +106,7 @@ frappe.ui.form.on(
       () => {
         var prod = (calc * 100) / Hourly_Standard;
         // alert('productivity is '+ prod)
-        if (prod != "") {
+        if ((prod||"") != "") {
           frappe.model.set_value(d.doctype, d.name, "productivity", prod);
         }
       },
@@ -145,7 +145,7 @@ frappe.ui.form.on(
     setTimeout(() => {
       var prod = (calc * 100) / standard;
       //alert('calc is '+ ((calc * 100) / standard))
-      if (prod != "") {
+      if ((prod||"") != "") {
         frappe.model.set_value(d.doctype, d.name, "productivity", prod);
       }
     }, 2000);
@@ -182,7 +182,7 @@ frappe.ui.form.on(
     setTimeout(() => {
       var prod = (calc * 100) / standard;
       //alert('calc is '+ ((calc * 100) / standard))
-      if (prod != "") {
+      if ((prod||"") != "") {
         frappe.model.set_value(d.doctype, d.name, "productivity", prod);
       }
     }, 2000);
