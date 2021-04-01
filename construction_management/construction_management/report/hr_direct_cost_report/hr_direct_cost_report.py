@@ -14,7 +14,6 @@ from frappe.permissions import get_role_permissions
 
 def execute(filters=None):
 
-    raise Exception(len(filters.project or "") > 0)
     if len(filters.project or "") > 0:
         data = frappe.db.sql("""
             SELECT 
