@@ -1,5 +1,4 @@
 {
- "actions": [],
  "autoname": "HRLOG.#####",
  "creation": "2018-03-20 10:54:36.546413",
  "doctype": "DocType",
@@ -13,29 +12,7 @@
   "manpower",
   "amended_from"
  ],
- "permissions": [
-  {
-   "amend": 1, 
-   "apply_user_permissions": 0, 
-   "cancel": 1, 
-   "create": 1, 
-   "delete": 1, 
-   "email": 1, 
-   "export": 1, 
-   "if_owner": 0, 
-   "import": 0, 
-   "permlevel": 0, 
-   "print": 1, 
-   "read": 1, 
-   "report": 1, 
-   "role": "System Manager", 
-   "set_user_permissions": 0, 
-   "share": 1, 
-   "submit": 1, 
-   "write": 1
-  }
-], 
-"fields": [
+ "fields": [
   {
    "fieldname": "date",
    "fieldtype": "Date",
@@ -64,7 +41,8 @@
    "fieldname": "manpower",
    "fieldtype": "Table",
    "label": "Manpower",
-   "options": "HR Log Entry"
+   "options": "HR Log Entry",
+   "reqd": 1
   },
   {
    "fieldname": "amended_from",
@@ -77,13 +55,28 @@
   }
  ],
  "is_submittable": 1,
- "links": [],
- "modified": "2021-02-22 15:24:06.831428",
+ "modified": "2021-04-01 05:46:44.182448",
  "modified_by": "Administrator",
  "module": "Construction Management",
  "name": "HR Log",
  "owner": "Administrator",
-
+ "permissions": [
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  }
+ ],
  "quick_entry": 1,
  "sort_field": "modified",
  "sort_order": "DESC",
