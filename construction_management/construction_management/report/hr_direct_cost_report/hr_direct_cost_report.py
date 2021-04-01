@@ -20,7 +20,7 @@ def execute(filters=None):
             `tabActivity Planning`.`name` AS `plan`, 
             `tabHR Log`.`date` AS report_date ,
             `tabDesignation`.`name` AS `des`, 
-            `tabHR Log Entry`.`qty`,
+            sum(`tabHR Log Entry`.`qty`),
             (CASE 
                 WHEN (`tabHuman Resource Request`.`monthly_salary` != 0 ) THEN  
                     (`tabHuman Resource Request`.`monthly_salary`/30)
