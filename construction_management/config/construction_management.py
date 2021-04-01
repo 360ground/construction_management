@@ -43,21 +43,21 @@ def get_data():
 				{
 					"type": "report",
 					"name": "Equipment Allocation Project",
-					"doctype": "Equipment Movement",
+					"doctype": "Equipment Log",
 					"is_query_report": True,
 					"label": _("Equipment Allocation Project")
 				},
 				{
 					"type": "report",
 					"name": "Equipment Report",
-					"doctype": "Equipment Movement",
+					"doctype": "Equipment Log",
 					"is_query_report": True,
 					"label": _("Equipment Report")
 				},
 				{
 					"type": "report",
 					"name": "Overall Equipment Report",
-					"doctype": "Equipment Movement",
+					"doctype": "Equipment Log",
 					"is_query_report": True,
 					"label": _("Overall Equipment Report")
 				},
