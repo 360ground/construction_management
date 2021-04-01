@@ -46,7 +46,7 @@ def execute(filters=None):
 			`tabHuman Resource Request`.`project` = `tabHR Log`.`project` AND
 			`tabHR Log`.`project` = IFNULL(%(project)s,  `tabHR Log`.`project` LIKE '') AND `tabHR Log Entry`.`activity` = IFNULL(%(activity_planning)s,  `tabHR Log`.`project` LIKE '') 
 			AND IF(ISNULL(%(start_date)s), `tabHR Log`.`date`  LIKE '', `tabHR Log`.`date` BETWEEN %(start_date)s AND %(end_date)s)
-			GROUP BY (designation & report_date)
+			GROUP BY (`des` & report_date)
             """, {"project": filters.project, "activity_planning": filters.activity_planning,
                   "start_date": filters.start_date, "end_date": filters.end_date}, as_list=1)
 
@@ -59,6 +59,8 @@ def execute(filters=None):
             SELECT 
             `tabHR Log`.`project`, 
             `tabActivity Planning`.`name` AS `plan` , 
+            `tabHR Log`.`date` AS report_date ,
+            `tabDesignation`.`name` AS `des`, 
             sum(`tabHR Log Entry`.`qty`),
             SUM((CASE 
                 WHEN (`tabHuman Resource Request`.`monthly_salary` != 0 ) THEN  
@@ -84,7 +86,7 @@ def execute(filters=None):
             AND `tabHR Log Entry`.`activity` = IFNULL(%(activity_planning)s,  `tabHR Log`.`project` LIKE '')
 			AND IF(ISNULL(%(start_date)s), `tabHR Log`.`date`  LIKE '', `tabHR Log`.`date` BETWEEN %(start_date)s AND %(end_date)s)
 			AND `tabHuman Resource Request`.`project` = `tabHR Log`.`project`
-			GROUP BY `tabHR Log`.`project`
+			GROUP BY (`des` & report_date)
             """, {"project": filters.project, "activity_planning": filters.activity_planning,
                   "start_date": filters.start_date, "end_date": filters.end_date}, as_list=1)
 
@@ -100,7 +102,7 @@ def execute(filters=None):
 def get_columnsa():
     columns = [
         _("Activity      ") + ":Link/Activity Planning:150",
-        _("Date      ") + ":Link/Item:150",
+        _("Date      ") + ":Date:150",
         _("Role       ") + ":Data:100",
         _("Qty       ") + ":Data:150",
         _("Daily Cost Perperson       ") + ":Data:120",
@@ -115,6 +117,8 @@ def get_columnsb():
     columns = [
         _("Project      ") + ":Link/Construction Project:150",
         _("Plan      ") + ":Data:150",
+        _("Date      ") + ":Date:150",
+        _("Role       ") + ":Data:100",
         _("Qty       ") + ":Data:100",
         _("Daily Cost Perperson       ") + ":Data:150",
         _("Total Cost       ") + ":Currency:150"
