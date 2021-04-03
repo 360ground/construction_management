@@ -6,10 +6,10 @@
  "engine": "InnoDB",
  "field_order": [
   "date",
-  "details_section",
   "weather",
+  "whois_column",
   "reporter",
-  "reciever",
+  "receiver",
   "activities_section",
   "activities",
   "project_section",
@@ -74,11 +74,6 @@
    "reqd": 1
   },
   {
-   "fieldname": "details_section",
-   "fieldtype": "Section Break",
-   "label": "Details"
-  },
-  {
    "fieldname": "reporter",
    "fieldtype": "Link",
    "label": "Reporter",
@@ -86,7 +81,11 @@
    "reqd": 1
   },
   {
-   "fieldname": "reciever",
+   "fieldname": "whois_column",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "receiver",
    "fieldtype": "Link",
    "label": "Receiver",
    "options": "Employee",
@@ -94,7 +93,7 @@
   }
  ],
  "is_submittable": 1,
- "modified": "2021-04-03 05:17:52.378507",
+ "modified": "2021-04-03 05:35:29.422349",
  "modified_by": "Administrator",
  "module": "Construction Management",
  "name": "Daily Entry",

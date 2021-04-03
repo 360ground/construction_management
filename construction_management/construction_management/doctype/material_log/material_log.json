@@ -6,6 +6,10 @@
  "engine": "InnoDB",
  "field_order": [
   "date",
+  "weather",
+  "whois_column",
+  "reporter",
+  "receiver",
   "activities",
   "materials",
   "fuel_log",
@@ -66,10 +70,35 @@
    "options": "Material Log",
    "print_hide": 1,
    "read_only": 1
+  },
+  {
+   "fieldname": "weather",
+   "fieldtype": "Link",
+   "label": "Weather Condition",
+   "options": "Weather Condition",
+   "reqd": 1
+  },
+  {
+   "fieldname": "whois_column",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "reporter",
+   "fieldtype": "Link",
+   "label": "Reporter",
+   "options": "Employee",
+   "reqd": 1
+  },
+  {
+   "fieldname": "receiver",
+   "fieldtype": "Link",
+   "label": "Receiver",
+   "options": "Employee",
+   "reqd": 1
   }
  ],
  "is_submittable": 1,
- "modified": "2021-03-31 17:12:45.235421",
+ "modified": "2021-04-03 05:35:41.823080",
  "modified_by": "Administrator",
  "module": "Construction Management",
  "name": "Material Log",
