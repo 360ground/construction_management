@@ -26,7 +26,7 @@ def execute(filters=None):
 			`tabEquipment Log`.project, 
 			`tabRepair Request`.breakdown_date,
 			ROUND(`tabRepair Request`.cost_total,2), 
-			`tabRepair Request`.plate_number
+			`tabRepair Request`.`equipment_profile`
 		FROM `tabRepair Request`
 		LEFT JOIN `tabEquipment Log` 
 		ON  `tabEquipment Log`.equipment = `tabRepair Request`.`equipment_profile` 
@@ -52,7 +52,7 @@ def get_columns():
         _("Project      ") + ":Link/Construction Project:150",
         _("Issue Date       ") + ":data:100",
         _("Maintenance Cost       ") + ":Currency:150",
-        _("Plate Number       ") + ":data:120"
+        _("Plate Number       ") + ":Link/Equipment Profile:120"
     ]
 
     return columns

@@ -40,9 +40,9 @@ def execute(filters=None):
 		LEFT JOIN `tabRepair Request`
 		ON `tabRepair Request`.`name`= `tabTyre Replacement`.`parent`
 		LEFT JOIN `tabEquipment Log`
-		ON `tabEquipment Log`.`equipment` = `tabRepair Request`.`plate_number`	
+		ON `tabEquipment Log`.`equipment` = `tabRepair Request`.`equipment_profile`	
 		LEFT JOIN `tabEquipment Profile`
-		ON `tabEquipment Log`.`equipment` = `tabEquipment Profile`.`plate` 
+		ON `tabEquipment Log`.`equipment` = `tabEquipment Profile`.`name` 
 		LEFT JOIN `tabEmployee`
 		ON `tabEmployee`.`name` = `tabEquipment Log`.`driver`
 		WHERE
@@ -76,7 +76,7 @@ def get_columns():
 		_("Previous Tyre Used For ") + ":data:150",
 		_("Equipment      ")  + ":Link/Construction Project:150",
 		_("Change Date       ") + ":date:100" , 
-		_("Plate       ") + ":data:100",
+		_("Plate       ") + ":Link/Equipment Profile:120",
 		_("Model       ")  + ":Link/Model:100",
 		_("Total Price       ") + ":Currency:150",
 		_("Ownership       ") + ":data:100",
