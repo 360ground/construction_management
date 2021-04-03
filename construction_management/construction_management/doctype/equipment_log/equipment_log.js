@@ -304,11 +304,14 @@ frappe.ui.form.on("Equipment Log", "equipment_contract", function (frm) {
                                           filters: {
                                               parent: data2.message[i].name,
                                           },
+                                          parent: "Equipment Log"
                                       },
                                       callback: function (data3) {
                                           // console.log(data3)
-                                          if (typeof data3.message != "undefined")
+                                          if (typeof data3.message != "undefined") {
                                               planned.push(data3.message);
+                                              refresh_field("planned")
+                                          }
                                           //console.log(planned);
                                       },
                                   });
@@ -320,11 +323,14 @@ frappe.ui.form.on("Equipment Log", "equipment_contract", function (frm) {
                                           filters: {
                                               parent: data2.message[i].name,
                                           },
+                                          parent: "Equipment Log"
                                       },
                                       callback: function (data4) {
                                           // console.log(data3)
-                                          if (typeof data4.message != "undefined")
+                                          if (typeof data4.message != "undefined") {
                                               unplanned.push(data4.message);
+                                              refresh_field("unplanned")
+                                          }
                                           // console.log(unplanned);
                                       },
                                   });
@@ -336,11 +342,14 @@ frappe.ui.form.on("Equipment Log", "equipment_contract", function (frm) {
                                           filters: {
                                               parent: data2.message[i].name,
                                           },
+                                          parent: "Equipment Log"
                                       },
                                       callback: function (data5) {
                                           // console.log(data3)
-                                          if (typeof data5.message != "undefined")
+                                          if (typeof data5.message != "undefined") {
                                               status.push(data5.message);
+                                              refresh_field("status")
+                                          }
                                           // console.log(status);
                                       },
                                   });
@@ -375,6 +384,7 @@ frappe.ui.form.on("Equipment Log", "equipment_contract", function (frm) {
                                           filters: {
                                               parent: data2.message[i].name,
                                           },
+                                          parent: "Equipment Log"
                                       },
                                       callback: function (data3) {
                                           // console.log(data3)
@@ -393,6 +403,7 @@ frappe.ui.form.on("Equipment Log", "equipment_contract", function (frm) {
                                           filters: {
                                               parent: data2.message[i].name,
                                           },
+                                          parent: "Equipment Log"
                                       },
                                       callback: function (data4) {
                                           // console.log(data3)
@@ -409,6 +420,7 @@ frappe.ui.form.on("Equipment Log", "equipment_contract", function (frm) {
                                           filters: {
                                               parent: data2.message[i].name,
                                           },
+                                          parent: "Equipment Log"
                                       },
                                       callback: function (data5) {
                                           // console.log(data3)
