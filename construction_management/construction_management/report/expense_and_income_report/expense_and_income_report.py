@@ -161,15 +161,24 @@ def execute(filters=None):
 
 def get_columns():
 	columns = [
-		_("Project          ") + ":Link/Construction Project:150" ,
-		_("Activity Planning       ") +  ":Link/Activity Planning:150" ,
-		_("Planned Amounts       ") + ":Currency" + ":150",
-		_("Actual Expense      ") + ":Currency" + ":150",
+		_("Project  ") + ":Link/Construction Project:150" ,
+		_("Activity Planning   ") +  ":Link/Activity Planning:150" ,
+		_("Planned Amounts   ") + ":Currency" + ":150",
+		_("Actual Expense   ") + ":Currency" + ":150",
+		_("Human Resources Expenses      ")+ ":Currency" + ":150",
+		_("Equipment Expenses (Planned)      ")+ ":Currency" + ":150",
+		_("Equipment Expenses (Unplanned)      ")+ ":Currency" + ":150",
+		_("Equipment Expenses (Total)      ")+ ":Currency" + ":150",
+		_("Machine Expenses (Planned)      ")+ ":Currency" + ":150",
+		_("Machine Expenses (Unplanned)      ")+ ":Currency" + ":150",
+		_("Machine Expenses (Total)      ")+ ":Currency" + ":150",
+		_("Material Expenses       ")+ ":Currency" + ":150",
+		_("Fuel Expenses    ")+ ":Currency" + ":150",
         _("% Overhead    ") + ":Percent:150",
-		_("Overhead Cost       ") + ":Currency" + ":150",
-		_("Total Expense       ") + ":Currency" + ":150",
-		_("Estimated Income     ") + ":Currency" + ":150",
-		_("Actual Income        ") + ":Currency" + ":150"
+		_("Overhead Cost  ") + ":Currency" + ":150",
+		_("Total Expense   ") + ":Currency" + ":150",
+		_("Estimated Income ") + ":Currency" + ":150",
+		_("Actual Income   ") + ":Currency" + ":150"
 
 	]
 
