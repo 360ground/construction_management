@@ -27,6 +27,23 @@ frappe.ui.form.on("Activity Planning", {
       },
     });
   },
+  project: function (frm) {
+    frappe.call({
+      method: "frappe.client.get",
+      args: {
+        doctype: "Construction Project",
+        fields: ["cost_overhead"],
+        filters: {
+          name: frm.doc.project,
+        },
+      },
+      callback: function (data) {
+        if (data) {
+          frm.set_value("overhead", data.cost_overhead);
+        }
+      },
+    });
+  },
   contract_quantity: function (frm) {
     fetch_contract_value(frm);
   },
