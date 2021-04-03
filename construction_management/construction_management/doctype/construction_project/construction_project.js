@@ -6,19 +6,9 @@ function round(num, decimalPlaces = 0) {
   return Math.round(num * p) / p;
 }
 
-Number.prototype.format = function (s=",", d=".") {
+Number.prototype.format = function () {
   return (
-      this.toString()
-          .split(".")
-          .map((n, i) =>
-              i
-                  ? n
-                  : n
-                      .split("")
-                      .map((n, i) => (i % 3 || !i ? n : s + n))
-                      .join("")
-          )
-          .join(d)
+      this.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",")
   );
 };
 
