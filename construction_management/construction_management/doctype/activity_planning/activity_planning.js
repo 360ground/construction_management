@@ -5,7 +5,7 @@
 let filterdesignation = [];
 function setFilter(mfrm) {
   console.log("trying")
-  mfrm.set_query("role", "manpower", function () {
+  mfrm.set_query("role", "manpower", function (doc) {
     return {
       filters: {
         project: cur_frm.doc.project || ""
