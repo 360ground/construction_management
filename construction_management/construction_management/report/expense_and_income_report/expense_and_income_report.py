@@ -25,7 +25,7 @@ def execute(filters=None):
 
             `expense_repo`.`tot_expense` , 
 		
-		ROUND(`expense_repo`.`tot_expense` * 0.128,2) as overhead_cost,
+		ROUND(`expense_repo`.`tot_expense` * 0.128,2),
 
         ROUND(`expense_repo`.`tot_expense`* 0.128  ,2) + `expense_repo`.`tot_expense` ,
 		
