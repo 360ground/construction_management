@@ -7,11 +7,12 @@ import frappe
 from frappe.model.document import Document
 
 class ConstructionProject(Document):
+	@frappe.whitelist()
+	def helloworld(self):
+		return "you too"
 	pass
 
-@frappe.whitelist()
-def helloworld():
-	return "you too"
+
 
 @frappe.whitelist()
 def get_finances(project):
