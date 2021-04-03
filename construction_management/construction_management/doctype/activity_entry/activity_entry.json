@@ -8,7 +8,8 @@
   "activity",
   "activity_description",
   "amount",
-  "unit"
+  "unit",
+  "rate"
  ],
  "fields": [
   {
@@ -39,10 +40,17 @@
    "fieldtype": "Read Only",
    "in_list_view": 1,
    "label": "Unit"
+  },
+  {
+   "fetch_from": "activity.unit_rate",
+   "fieldname": "rate",
+   "fieldtype": "Read Only",
+   "in_list_view": 1,
+   "label": "Rate"
   }
  ],
  "istable": 1,
- "modified": "2021-03-26 02:12:59.686357",
+ "modified": "2021-04-03 05:47:33.458400",
  "modified_by": "Administrator",
  "module": "Construction Management",
  "name": "Activity Entry",
