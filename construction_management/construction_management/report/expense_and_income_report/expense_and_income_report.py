@@ -24,7 +24,7 @@ def execute(filters=None):
 		ROUND(`contract_amount`,2),
 
             `expense_repo`.`tot_expense` , 
-		
+		ROUND(12.87),
 		ROUND(`expense_repo`.`tot_expense` * 0.128,2),
 
         ROUND(`expense_repo`.`tot_expense`* 0.128  ,2) + `expense_repo`.`tot_expense` ,
@@ -132,7 +132,7 @@ def execute(filters=None):
 		"""
 						  , {"project":filters.project, "name": filters.name}, as_list=1)
 
-	col = ["Project", "Activity Planning", "Contract Amount","Actual Expense","Overhead Cost","Total Expense",
+	col = ["Project", "Activity Planning", "Contract Amount","Actual Expense","% Overhead","Overhead Cost","Total Expense",
 		   "Estimated Income", "Actual Income" ]
 	data = add_total_row(col, data)
 
@@ -145,7 +145,7 @@ def get_columns():
 		_("Activity Planning       ") +  ":Link/Activity Planning:150" ,
 		_("Planned Amounts       ") + ":Currency" + ":150",
 		_("Actual Expense      ") + ":Currency" + ":150",
-
+        _("% Overhead    ") + ":Percent:150",
 		_("Overhead Cost       ") + ":Currency" + ":150",
 		_("Total Expense       ") + ":Currency" + ":150",
 		_("Estimated Income     ") + ":Currency" + ":150",
