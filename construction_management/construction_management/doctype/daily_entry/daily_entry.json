@@ -6,6 +6,10 @@
  "engine": "InnoDB",
  "field_order": [
   "date",
+  "details_section",
+  "weather",
+  "reporter",
+  "reciever",
   "activities_section",
   "activities",
   "project_section",
@@ -61,10 +65,36 @@
    "options": "Daily Entry",
    "print_hide": 1,
    "read_only": 1
+  },
+  {
+   "fieldname": "weather",
+   "fieldtype": "Link",
+   "label": "Weather Condition",
+   "options": "Weather Condition",
+   "reqd": 1
+  },
+  {
+   "fieldname": "details_section",
+   "fieldtype": "Section Break",
+   "label": "Details"
+  },
+  {
+   "fieldname": "reporter",
+   "fieldtype": "Link",
+   "label": "Reporter",
+   "options": "Employee",
+   "reqd": 1
+  },
+  {
+   "fieldname": "reciever",
+   "fieldtype": "Link",
+   "label": "Receiver",
+   "options": "Employee",
+   "reqd": 1
   }
  ],
  "is_submittable": 1,
- "modified": "2021-04-01 05:42:13.367102",
+ "modified": "2021-04-03 05:17:52.378507",
  "modified_by": "Administrator",
  "module": "Construction Management",
  "name": "Daily Entry",
