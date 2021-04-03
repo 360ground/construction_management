@@ -78,7 +78,7 @@ def execute(filters=None):
         FROM
         ((`tabEquipment Log`
         inner JOIN `tabEquipment Profile`             ON  `tabEquipment Profile`.`name`                        = `tabEquipment Log`.`equipment`)
-        inner JOIN `tabEquipment Contract` as cost    ON  `cost`.`equipment_profile` = `tabEquipment Log`.`equipment`)
+        inner JOIN `tabEquipment Contract` as cost    ON  `cost`.`equipment_profile` = `tabEquipment Log`.`equipment` and `cost`.`modified` = (SELECT(MAX(`modified`)) FROM `tabEquipment Contract` WHERE `equipment_profile` = `tabEquipment Log`.`equipment`))
         inner JOIN `tabEquipment Log Entry Planned`   ON  `tabEquipment Log Entry Planned`.`parent` 		  	= `tabEquipment Log`.`name`
         WHERE
         `tabEquipment Log`.`project` LIKE IFNULL(%(proj)s, `tabEquipment Log`.`project` LIKE '')
@@ -113,7 +113,7 @@ def execute(filters=None):
         FROM
         ((`tabEquipment Log`
         inner JOIN `tabEquipment Profile`             ON  `tabEquipment Profile`.`name`                        = `tabEquipment Log`.`equipment`)
-        inner JOIN `tabEquipment Contract` as cost    ON  `cost`.`equipment_profile` = `tabEquipment Log`.`equipment`)
+        inner JOIN `tabEquipment Contract` as cost    ON  `cost`.`equipment_profile` = `tabEquipment Log`.`equipment` and `cost`.`modified` = (SELECT(MAX(`modified`)) FROM `tabEquipment Contract` WHERE `equipment_profile` = `tabEquipment Log`.`equipment`))
         inner JOIN `tabEquipment Log Entry Unplanned` ON  `tabEquipment Log Entry Unplanned`.`parent`		 = `tabEquipment Log`.`name`
         WHERE
         `tabEquipment Log`.`project` LIKE IFNULL(%(proj)s, `tabEquipment Log`.`project` LIKE '')
@@ -149,7 +149,7 @@ def execute(filters=None):
         FROM
         ((`tabEquipment Log`
         inner JOIN `tabEquipment Profile`             ON  `tabEquipment Profile`.`name`                        = `tabEquipment Log`.`equipment`)
-        inner JOIN `tabEquipment Contract` as cost    ON  `cost`.`equipment_profile` = `tabEquipment Log`.`equipment`)
+        inner JOIN `tabEquipment Contract` as cost    ON  `cost`.`equipment_profile` = `tabEquipment Log`.`equipment` and `cost`.`modified` = (SELECT(MAX(`modified`)) FROM `tabEquipment Contract` WHERE `equipment_profile` = `tabEquipment Log`.`equipment`))
         inner JOIN `tabEquipment Status Entry`        ON  `tabEquipment Status Entry`.`parent` 				 = `tabEquipment Log`.`name`
         WHERE
         `tabEquipment Log`.`project` LIKE IFNULL(%(proj)s, `tabEquipment Log`.`project` LIKE '')
@@ -184,7 +184,7 @@ def execute(filters=None):
                 FROM
                 ((`tabEquipment Log`
                 inner JOIN `tabEquipment Profile`             ON  `tabEquipment Profile`.`name`                        = `tabEquipment Log`.`equipment`)
-                inner JOIN `tabEquipment Contract` as cost    ON  `cost`.`equipment_profile` = `tabEquipment Log`.`equipment`)
+                inner JOIN `tabEquipment Contract` as cost    ON  `cost`.`equipment_profile` = `tabEquipment Log`.`equipment` and `cost`.`modified` = (SELECT(MAX(`modified`)) FROM `tabEquipment Contract` WHERE `equipment_profile` = `tabEquipment Log`.`equipment`))
                 inner JOIN `tabMachine Log Entry Planned`   ON  `tabMachine Log Entry Planned`.`parent` 		  	= `tabEquipment Log`.`name`
                 WHERE
                 `tabEquipment Log`.`project` LIKE IFNULL(%(proj)s, `tabEquipment Log`.`project` LIKE '')
@@ -224,7 +224,7 @@ def execute(filters=None):
                 FROM
                 ((`tabEquipment Log`
                 inner JOIN `tabEquipment Profile`             ON  `tabEquipment Profile`.`name`                        = `tabEquipment Log`.`equipment`)
-                inner JOIN `tabEquipment Contract` as cost    ON  `cost`.`equipment_profile` = `tabEquipment Log`.`equipment`)
+                inner JOIN `tabEquipment Contract` as cost    ON  `cost`.`equipment_profile` = `tabEquipment Log`.`equipment` and `cost`.`modified` = (SELECT(MAX(`modified`)) FROM `tabEquipment Contract` WHERE `equipment_profile` = `tabEquipment Log`.`equipment`))
                 inner JOIN `tabMachine Log Entry Unplanned` ON  `tabMachine Log Entry Unplanned`.`parent`		 = `tabEquipment Log`.`name`
                 WHERE
                 `tabEquipment Log`.`project` LIKE IFNULL(%(proj)s, `tabEquipment Log`.`project` LIKE '')
@@ -257,7 +257,7 @@ def execute(filters=None):
         FROM
         ((`tabFuel Log Entry`
         INNER JOIN `tabMaterial Log` ON `tabMaterial Log`.`name` = `tabFuel Log Entry`.`parent`)
-        inner JOIN `tabEquipment Contract` as cost    ON  `cost`.`equipment_profile` = `tabFuel Log Entry`.`plate`)
+        inner JOIN `tabEquipment Contract` as cost    ON  `cost`.`equipment_profile` = `tabFuel Log Entry`.`plate` and `cost`.`modified` = (SELECT(MAX(`modified`)) FROM `tabEquipment Contract` WHERE `equipment_profile` = `tabEquipment Log`.`equipment`))
         INNER JOIN `tabEquipment Profile` ON `tabEquipment Profile`.`name` = `tabFuel Log Entry`.`plate`
         WHERE
         `tabFuel Log Entry`.`plate` LIKE IFNULL(%(eqp)s, `tabFuel Log Entry`.`plate` LIKE '')
