@@ -2,66 +2,66 @@
 # Copyright (c) 2017, Zoorya Technologies and contributors
 # For license information, please see license.txt
 
-from __future__ import unicode_literals
 import frappe
 from frappe.model.document import Document
 import json
 class ConstructionProject(Document):
-	@frappe.whitelist()
-	def helloworld(self):
-		return json.dumps(self)
-	pass
-
+    @frappe.whitelist()
+    def helloworld(self):
+        return self.name
+    @frappe.whitelist()
+    def mini_finance_query(self,type:str):
+        return get_finances(self.name)
 
 
 @frappe.whitelist()
 def get_finances(project):
-	columns, data = [], []
-	data  = frappe.db.sql("""
-		SELECT
+    columns, data = [], []
+    data  = frappe.db.sql("""
+        SELECT
             `tabActivity Planning`.project,
         `tabActivity Planning`.name, 
-		
-		ROUND(`contract_amount`,2),
-		`hr_cost`,
-		 `eq_pl`,
-		  `eq_upl`,
-		  `eq_pl` + `eq_upl`,
-		   `ma_pl`,
-		    `ma_upl`,
-		    `ma_pl` + `ma_upl`,
-		     `ma_cost`,
-		      `fuel_cost`,
+        
+        ROUND(`contract_amount`,2),
+        `hr_cost`,
+         `eq_pl`,
+          `eq_upl`,
+          `eq_pl` + `eq_upl`,
+           `ma_pl`,
+            `ma_upl`,
+            `ma_pl` + `ma_upl`,
+             `ma_cost`,
+              `fuel_cost`,
             SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`), 
-		ROUND(`tabActivity Planning`.`overhead`,2),
-		ROUND(SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`)  * (`tabActivity Planning`.`overhead`/100.00),2),
+        ROUND(`tabActivity Planning`.`overhead`,2),
+        ROUND(SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`)  * (`tabActivity Planning`.`overhead`/100.00),2),
 
         ROUND(SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`)  * (`tabActivity Planning`.`overhead`/100.00)  ,2) + SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`)  ,
-		
-		ROUND(`tabActivity Planning`.`contract_amount`,2),
-		
-		ROUND((select SUM(`tabActivity Planning`.unit_rate * `tabActivity Entry`.`amount` )
-		from 
-		`tabActivity Planning`
-		INNER JOIN `tabActivity Entry` ON `tabActivity Entry`.`activity` = `tabActivity Planning`.name
-		),2),
-		ROUND((select SUM(`tabActivity Planning`.unit_rate * `tabActivity Entry`.`amount` )
-		from 
-		`tabActivity Planning`
-		INNER JOIN `tabActivity Entry` ON `tabActivity Entry`.`activity` = `tabActivity Planning`.name
-		),2) - (ROUND(SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`)  * (`tabActivity Planning`.`overhead`/100.00)  ,2) + SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`))
-		FROM 
-		     `tabActivity Planning`
+        
+        ROUND(`tabActivity Planning`.`contract_amount`,2),
+        
+        ROUND((select SUM(`tabActivity Planning`.unit_rate * `tabActivity Entry`.`amount` )
+        from 
+        `tabActivity Planning`
+        INNER JOIN `tabActivity Entry` ON `tabActivity Entry`.`activity` = `tabActivity Planning`.name
+        ),2),
+        ROUND((select SUM(`tabActivity Planning`.unit_rate * `tabActivity Entry`.`amount` )
+        from 
+        `tabActivity Planning`
+        INNER JOIN `tabActivity Entry` ON `tabActivity Entry`.`activity` = `tabActivity Planning`.name
+        ),2) - (ROUND(SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`)  * (`tabActivity Planning`.`overhead`/100.00)  ,2) + SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`))
+        FROM 
+             `tabActivity Planning`
              Right outer JOIN (SELECT 
              
              (SELECT IFNULL((SELECT IFNULL(SUM( (`tabHuman Resource Request`.`monthly_salary`* `tabHR Log Entry`.`qty`) ), 0) AS hr_cost
-				FROM `tabHR Log Entry`
-				INNER JOIN `tabHR Log` ON `tabHR Log Entry`.`parent` = `tabHR Log`.`name`
-				INNER JOIN `tabActivity Planning` ON `tabActivity Planning`.`name` = `tabHR Log Entry`.`activity`
-				INNER JOIN `tabHuman Resource Request` ON `tabHR Log Entry`.`role` = `tabHuman Resource Request`.`designation`
-				WHERE   `tabHR Log`.`project` = IFNULL(NULL,  `tabHR Log`.`project` LIKE '')
-				And 
-				`tabHuman Resource Request`.`project` = IFNULL(%(project)s,  `tabHuman Resource Request`.`project` LIKE '')
+                FROM `tabHR Log Entry`
+                INNER JOIN `tabHR Log` ON `tabHR Log Entry`.`parent` = `tabHR Log`.`name`
+                INNER JOIN `tabActivity Planning` ON `tabActivity Planning`.`name` = `tabHR Log Entry`.`activity`
+                INNER JOIN `tabHuman Resource Request` ON `tabHR Log Entry`.`role` = `tabHuman Resource Request`.`designation`
+                WHERE   `tabHR Log`.`project` = IFNULL(NULL,  `tabHR Log`.`project` LIKE '')
+                And 
+                `tabHuman Resource Request`.`project` = IFNULL(%(project)s,  `tabHuman Resource Request`.`project` LIKE '')
             AND `tabHuman Resource Request`.`project` = `tabActivity Planning`.project
             AND `tabHR Log Entry`.`activity` = `tabActivity Planning`.name
             AND `tabHR Log`.`project`=	`tabActivity Planning`.project
@@ -134,42 +134,42 @@ def get_finances(project):
              `tabActivity Planning`.`name` as `activity`             
              FROM `tabActivity Planning`) as `expense_repo` on `expense_repo`.`activity` = `tabActivity Planning`.`name`
         WHERE 
-			project = IFNULL(%(project)s, project LIKE '') 
-		AND
-			name = IFNULL(%(name)s, name LIKE '')
-		
-		"""
-					  , {"project":project, "name": None}, as_list=1)
-	col = ["Project",
-	   "Activity Planning",
-	   "Contract Amount",
-	   "Human Resources Expenses",
-	   "Equipment Expenses (Planned)",
-	   "Equipment Expenses (Unplanned)",
-	   "Equipment Expenses (Total)",
-	   "Machine Expenses (Planned)",
-	   "Machine Expenses (Unplanned)",
-	   "Machine Expenses (Total)",
-	   "Material Expenses",
-	   "Fuel Expenses",
-	   "Actual Expense",
-	   "% Overhead",
-	   "Overhead Cost",
-	   "Total Expense",
-	   "Estimated Income",
-	   "Actual Income",
-	   "Profit"]
-	data = add_total_row(col, data)
-	return columns, data
+            project = IFNULL(%(project)s, project LIKE '') 
+        AND
+            name = IFNULL(%(name)s, name LIKE '')
+        
+        """
+                      , {"project":project, "name": None}, as_list=1)
+    col = ["Project",
+       "Activity Planning",
+       "Contract Amount",
+       "Human Resources Expenses",
+       "Equipment Expenses (Planned)",
+       "Equipment Expenses (Unplanned)",
+       "Equipment Expenses (Total)",
+       "Machine Expenses (Planned)",
+       "Machine Expenses (Unplanned)",
+       "Machine Expenses (Total)",
+       "Material Expenses",
+       "Fuel Expenses",
+       "Actual Expense",
+       "% Overhead",
+       "Overhead Cost",
+       "Total Expense",
+       "Estimated Income",
+       "Actual Income",
+       "Profit"]
+    data = add_total_row(col, data)
+    return columns, data
 
 def add_total_row(columns, result):
-	total_row = [""]*len(columns)
-	for row in result:
-		for i, col in enumerate(columns):
-			if isinstance(row[i], int) or isinstance(row[i], float):
-				total_row[i] = round(flt(total_row[i]) + flt(row[i]), 2)
+    total_row = [""]*len(columns)
+    for row in result:
+        for i, col in enumerate(columns):
+            if isinstance(row[i], int) or isinstance(row[i], float):
+                total_row[i] = round(flt(total_row[i]) + flt(row[i]), 2)
 
-	total_row[0] = "<b>Total</b>"
-	if(len(result)>0):
-		result.append(total_row)
-	return result
+    total_row[0] = "<b>Total</b>"
+    if(len(result)>0):
+        result.append(total_row)
+    return result
