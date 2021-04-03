@@ -68,7 +68,7 @@ def execute(filters=None):
             ),0)) as `hr_cost`,
             (SELECT IFNULL((SELECT IFNULL(SUM(
 
-            ( (select rate From `tabEquipment Contract` where (`tabEquipment Contract`.`contract_status`="Active" And `tabEquipment Contract`.`plate`=`tabEquipment Profile`.`plate`))
+            ( (select rate From `tabEquipment Contract` where (`tabEquipment Contract`.`contract_status`="Active" And `tabEquipment Contract`.`plate`=`tabEquipment Profile`.`plate`) ORDER BY `tabEquipment Contract`.`modified` LIMIT 1) 
             * (HOUR(TIMEDIFF(`end_time`, `start_time`)) + (MINUTE(TIMEDIFF(`end_time`, `start_time`)))/100 ))
 
             ) , 0) AS equipment_cost
@@ -82,7 +82,7 @@ def execute(filters=None):
             ),0)) as `eq_pl`,
             (SELECT IFNULL((SELECT IFNULL(SUM(
 
-            ( (select rate From `tabEquipment Contract` where (`tabEquipment Contract`.`contract_status`="Active" And `tabEquipment Contract`.`plate`=`tabEquipment Profile`.`plate`))
+            ( (select rate From `tabEquipment Contract` where (`tabEquipment Contract`.`contract_status`="Active" And `tabEquipment Contract`.`plate`=`tabEquipment Profile`.`plate`)  ORDER BY `tabEquipment Contract`.`modified` LIMIT 1)
             * (HOUR(TIMEDIFF(`end_time`, `start_time`)) + (MINUTE(TIMEDIFF(`end_time`, `start_time`)))/100 ))
             ) , 0) AS equipment_cost
             FROM `tabEquipment Log`
@@ -95,7 +95,7 @@ def execute(filters=None):
             ),0)) as `eq_upl`,
             (SELECT IFNULL((SELECT IFNULL(SUM(
 
-            ( (select rate From `tabEquipment Contract` where (`tabEquipment Contract`.`contract_status`="Active" And `tabEquipment Contract`.`plate`=`tabEquipment Profile`.`plate`))
+            ( (select rate From `tabEquipment Contract` where (`tabEquipment Contract`.`contract_status`="Active" And `tabEquipment Contract`.`plate`=`tabEquipment Profile`.`plate`)  ORDER BY `tabEquipment Contract`.`modified` LIMIT 1)
             * (HOUR(TIMEDIFF(`end_time`, `start_time`)) + (MINUTE(TIMEDIFF(`end_time`, `start_time`)))/100 ))
             ) , 0) AS equipment_cost
             FROM `tabEquipment Log`
@@ -108,7 +108,7 @@ def execute(filters=None):
             ),0)) as `ma_upl`,
             (SELECT IFNULL((SELECT IFNULL(SUM(
 
-            ( (select rate From `tabEquipment Contract` where (`tabEquipment Contract`.`contract_status`="Active" And `tabEquipment Contract`.`plate`=`tabEquipment Profile`.`plate`))
+            ( (select rate From `tabEquipment Contract` where (`tabEquipment Contract`.`contract_status`="Active" And `tabEquipment Contract`.`plate`=`tabEquipment Profile`.`plate`)  ORDER BY `tabEquipment Contract`.`modified` LIMIT 1)
             * (HOUR(TIMEDIFF(`end_time`, `start_time`)) + (MINUTE(TIMEDIFF(`end_time`, `start_time`)))/100 ))
             ) , 0) AS equipment_cost
             FROM `tabEquipment Log`
