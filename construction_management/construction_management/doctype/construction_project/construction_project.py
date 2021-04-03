@@ -30,14 +30,14 @@ def get_finances_today(project):
     SUM(`activity`.`contract_at`) as income,
     SUM(`activity`.`complete_expense`) as expense,
     `activity`.`contract_at` - `activity`.`complete_expense` as profit_etb,
-    ROUND(((`activity`.`contract_at` - `activity`.`complete_expense`) / `activity`.`contract_at`),2) as profit_margin
+    ROUND(((`activity`.`contract_at` - `activity`.`complete_expense`) / `activity`.`contract_at`),4) as profit_margin
     FROM (
     `tabConstruction Project`
     Right outer JOIN (SELECT
             `tabActivity Planning`.project,
         `tabActivity Planning`.name, 
         
-        ROUND(`contract_amount`,2),
+        ROUND(`contract_amount`,4),
         `hr_cost`,
          `eq_pl`,
           `eq_upl`,
@@ -48,23 +48,23 @@ def get_finances_today(project):
              `ma_cost`,
               `fuel_cost`,
             SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`), 
-        ROUND(`tabActivity Planning`.`overhead`,2),
-        ROUND(SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`)  * (`tabActivity Planning`.`overhead`/100.00),2),
+        ROUND(`tabActivity Planning`.`overhead`,4),
+        ROUND(SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`)  * (`tabActivity Planning`.`overhead`/100.00),4),
 
-        ROUND(SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`)  * (`tabActivity Planning`.`overhead`/100.00)  ,2) + SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`) as `complete_expense` ,
+        ROUND(SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`)  * (`tabActivity Planning`.`overhead`/100.00)  ,4) + SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`) as `complete_expense` ,
         
-        ROUND(`tabActivity Planning`.`contract_amount`,2) as `contract_at`,
+        ROUND(`tabActivity Planning`.`contract_amount`,4) as `contract_at`,
         
         ROUND((select SUM(`tabActivity Planning`.unit_rate * `tabActivity Entry`.`amount` )
         from 
         `tabActivity Planning`
         INNER JOIN `tabActivity Entry` ON `tabActivity Entry`.`activity` = `tabActivity Planning`.name
-        ),2),
+        ),4),
         ROUND((select SUM(`tabActivity Planning`.unit_rate * `tabActivity Entry`.`amount` )
         from 
         `tabActivity Planning`
         INNER JOIN `tabActivity Entry` ON `tabActivity Entry`.`activity` = `tabActivity Planning`.name
-        ),2) - (ROUND(SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`)  * (`tabActivity Planning`.`overhead`/100.00)  ,2) + SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`))
+        ),4) - (ROUND(SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`)  * (`tabActivity Planning`.`overhead`/100.00)  ,4) + SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`))
         FROM 
              `tabActivity Planning`
              Right outer JOIN (SELECT 
@@ -170,14 +170,14 @@ def get_finances_previous(project):
     SUM(`activity`.`contract_at`) as income,
     SUM(`activity`.`complete_expense`) as expense,
     `activity`.`contract_at` - `activity`.`complete_expense` as profit_etb,
-    ROUND(((`activity`.`contract_at` - `activity`.`complete_expense`) / `activity`.`contract_at`),2) as profit_margin
+    ROUND(((`activity`.`contract_at` - `activity`.`complete_expense`) / `activity`.`contract_at`),4) as profit_margin
     FROM (
     `tabConstruction Project`
     Right outer JOIN (SELECT
             `tabActivity Planning`.project,
         `tabActivity Planning`.name, 
         
-        ROUND(`contract_amount`,2),
+        ROUND(`contract_amount`,4),
         `hr_cost`,
          `eq_pl`,
           `eq_upl`,
@@ -188,23 +188,23 @@ def get_finances_previous(project):
              `ma_cost`,
               `fuel_cost`,
             SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`), 
-        ROUND(`tabActivity Planning`.`overhead`,2),
-        ROUND(SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`)  * (`tabActivity Planning`.`overhead`/100.00),2),
+        ROUND(`tabActivity Planning`.`overhead`,4),
+        ROUND(SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`)  * (`tabActivity Planning`.`overhead`/100.00),4),
 
-        ROUND(SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`)  * (`tabActivity Planning`.`overhead`/100.00)  ,2) + SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`) as `complete_expense` ,
+        ROUND(SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`)  * (`tabActivity Planning`.`overhead`/100.00)  ,4) + SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`) as `complete_expense` ,
         
-        ROUND(`tabActivity Planning`.`contract_amount`,2) as `contract_at`,
+        ROUND(`tabActivity Planning`.`contract_amount`,4) as `contract_at`,
         
         ROUND((select SUM(`tabActivity Planning`.unit_rate * `tabActivity Entry`.`amount` )
         from 
         `tabActivity Planning`
         INNER JOIN `tabActivity Entry` ON `tabActivity Entry`.`activity` = `tabActivity Planning`.name
-        ),2),
+        ),4),
         ROUND((select SUM(`tabActivity Planning`.unit_rate * `tabActivity Entry`.`amount` )
         from 
         `tabActivity Planning`
         INNER JOIN `tabActivity Entry` ON `tabActivity Entry`.`activity` = `tabActivity Planning`.name
-        ),2) - (ROUND(SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`)  * (`tabActivity Planning`.`overhead`/100.00)  ,2) + SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`))
+        ),4) - (ROUND(SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`)  * (`tabActivity Planning`.`overhead`/100.00)  ,4) + SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`))
         FROM 
              `tabActivity Planning`
              Right outer JOIN (SELECT 
@@ -309,14 +309,14 @@ def get_finances_todate(project):
     SUM(`activity`.`contract_at`) as income,
     SUM(`activity`.`complete_expense`) as expense,
     `activity`.`contract_at` - `activity`.`complete_expense` as profit_etb,
-    ROUND(((`activity`.`contract_at` - `activity`.`complete_expense`) / `activity`.`contract_at`),2) as profit_margin
+    ROUND(((`activity`.`contract_at` - `activity`.`complete_expense`) / `activity`.`contract_at`),4) as profit_margin
     FROM (
     `tabConstruction Project`
     Right outer JOIN (SELECT
             `tabActivity Planning`.project,
         `tabActivity Planning`.name, 
         
-        ROUND(`contract_amount`,2),
+        ROUND(`contract_amount`,4),
         `hr_cost`,
          `eq_pl`,
           `eq_upl`,
@@ -327,23 +327,23 @@ def get_finances_todate(project):
              `ma_cost`,
               `fuel_cost`,
             SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`), 
-        ROUND(`tabActivity Planning`.`overhead`,2),
-        ROUND(SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`)  * (`tabActivity Planning`.`overhead`/100.00),2),
+        ROUND(`tabActivity Planning`.`overhead`,4),
+        ROUND(SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`)  * (`tabActivity Planning`.`overhead`/100.00),4),
 
-        ROUND(SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`)  * (`tabActivity Planning`.`overhead`/100.00)  ,2) + SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`) as `complete_expense` ,
+        ROUND(SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`)  * (`tabActivity Planning`.`overhead`/100.00)  ,4) + SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`) as `complete_expense` ,
         
-        ROUND(`tabActivity Planning`.`contract_amount`,2) as `contract_at`,
+        ROUND(`tabActivity Planning`.`contract_amount`,4) as `contract_at`,
         
         ROUND((select SUM(`tabActivity Planning`.unit_rate * `tabActivity Entry`.`amount` )
         from 
         `tabActivity Planning`
         INNER JOIN `tabActivity Entry` ON `tabActivity Entry`.`activity` = `tabActivity Planning`.name
-        ),2),
+        ),4),
         ROUND((select SUM(`tabActivity Planning`.unit_rate * `tabActivity Entry`.`amount` )
         from 
         `tabActivity Planning`
         INNER JOIN `tabActivity Entry` ON `tabActivity Entry`.`activity` = `tabActivity Planning`.name
-        ),2) - (ROUND(SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`)  * (`tabActivity Planning`.`overhead`/100.00)  ,2) + SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`))
+        ),4) - (ROUND(SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`)  * (`tabActivity Planning`.`overhead`/100.00)  ,4) + SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`))
         FROM 
              `tabActivity Planning`
              Right outer JOIN (SELECT 
@@ -443,7 +443,7 @@ def get_finances_full(project):
     SUM(`tabConstruction Project`.`contract_amount`) as income,
     SUM(`activity`.`complete_expense`) as expense,
     `tabConstruction Project`.`contract_amount` - `activity`.`complete_expense` as profit_etb,
-    ROUND(((`tabConstruction Project`.`contract_amount` - `activity`.`complete_expense`) / `tabConstruction Project`.`contract_amount`),2) as profit_margin
+    ROUND(((`tabConstruction Project`.`contract_amount` - `activity`.`complete_expense`) / `tabConstruction Project`.`contract_amount`),4) as profit_margin
     FROM (
     `tabConstruction Project`
     Right outer JOIN (SELECT
