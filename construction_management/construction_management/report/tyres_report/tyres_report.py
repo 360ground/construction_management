@@ -24,7 +24,7 @@ def execute(filters=None):
 		SELECT `tabTyre Replacement`.`tyre`,
 		`tabTyre Replacement`.`activity`,
 		`tabEquipment Log`.`driver`,
-		 `tabEmployee`.`employee_name`,
+		 IFNULL(`tabEmployee`.`employee_name`,CONCAT(`tabEmployee`.`first_name`," ",IFNULL(`tabEmployee`.`last_name`,""))),
 		`tabTyre Replacement`.`tyre_type`, 
 		`tabTyre Replacement`.`previous_serial_number`,
 		`tabTyre Replacement`.`serial_number`, 
