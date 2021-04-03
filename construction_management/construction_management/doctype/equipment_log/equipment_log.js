@@ -500,7 +500,7 @@ frappe.ui.form.on("Equipment Log", "plate", function (frm) {
 ///
 frappe.ui.form.on("Equipment Log", {
   equipment_contract: function (frm) {
-    if (frm.doc.equipment_contract != "") {
+    if ((frm.doc.equipment_contract||"") != "") {
       console.log("++" + typeof frm.doc.equipment_contract);
       frappe.call({
         method: "frappe.client.get_list",
