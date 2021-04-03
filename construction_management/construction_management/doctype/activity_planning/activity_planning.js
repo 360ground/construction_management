@@ -39,7 +39,7 @@ frappe.ui.form.on("Activity Planning", {
       },
       callback: function (data) {
         if (data.message) {
-          if((data.message.cost_overhead || 0) > 0){
+          if((data.message.cost_overhead || -1) > -1){
             frm.set_value("overhead", data.message.cost_overhead);
           }
         }
