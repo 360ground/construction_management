@@ -5,29 +5,13 @@
 let filterdesignation = [];
 function setFilter(mfrm) {
   console.log("trying")
-  frappe.call({
-    method: "frappe.client.get_list",
-    args: {
-      doctype: "Human Resource Request",
-      fields: ["designation","name"],
+  mfrm.set_query("role", "manpower", function () {
+    return {
       filters: {
-        project: cur_frm.doc.project || "",
-      },
-    },
-    callback: function (data) {
-      if (data) {
-        filterdesignation = data.message.map(v => v.designation)
-        mfrm.set_query("role", "manpower", function () {
-          return {
-            filters: {
-              designation_name: ["in", ["_", ...filterdesignation]]
-            }
-          }
-        });
+        project: cur_frm.doc.project || ""
       }
-    },
+    }
   });
-
 }
 
 
