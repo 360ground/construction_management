@@ -149,7 +149,7 @@ def get_finances(project):
     ) as `activity` ON `activity`.`project` = `tabConstruction Project`.`name`
     )
     WHERE 
-    `tabConstruction Project`.`name` = %(project)s
+    `name` = %(project)s
         
         """
 						  , {"project":project, "name": None}, as_list=1)
