@@ -39,7 +39,7 @@ def execute(filters=None):
 		
 		FROM 
 		     `tabActivity Planning`
-             INNER JOIN (SELECT `tot_expense` = SUM((SELECT IFNULL((SELECT IFNULL(SUM( (`tabHuman Resource Request`.`monthly_salary`* `tabHR Log Entry`.`qty`) ), 0) AS hr_cost
+             ,(SELECT `tot_expense` = SUM((SELECT IFNULL((SELECT IFNULL(SUM( (`tabHuman Resource Request`.`monthly_salary`* `tabHR Log Entry`.`qty`) ), 0) AS hr_cost
 				FROM `tabHR Log Entry`
 				INNER JOIN `tabHR Log` ON `tabHR Log Entry`.`parent` = `tabHR Log`.`name`
 				INNER JOIN `tabActivity Planning` ON `tabActivity Planning`.`name` = `tabHR Log Entry`.`activity`
@@ -123,7 +123,7 @@ def execute(filters=None):
             INNER JOIN `tabMaterial Log` ON `tabMaterial Log`.`name` = `tabFuel Log Entry`.`parent`
             WHERE `tabFuel Log Entry`.`activity`= `tabActivity Planning`.name AND
 
-            `tabFuel Log Entry`.`activity` = `tabActivity Planning`.name ),0)))  FROM `tabActivity Planning` ) 
+            `tabFuel Log Entry`.`activity` = `tabActivity Planning`.name ),0)))  FROM `tabActivity Planning`)  
 		WHERE 
 			project = IFNULL(%(project)s, project LIKE '') 
 		AND
