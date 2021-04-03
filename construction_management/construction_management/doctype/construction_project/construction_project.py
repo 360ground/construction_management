@@ -151,27 +151,8 @@ def get_finances(project):
         
         """
 						  , {"project":project, "name": None}, as_list=1)
-    col = ["Project",
-       "Activity Planning",
-       "Contract Amount",
-       "Human Resources Expenses",
-       "Equipment Expenses (Planned)",
-       "Equipment Expenses (Unplanned)",
-       "Equipment Expenses (Total)",
-       "Machine Expenses (Planned)",
-       "Machine Expenses (Unplanned)",
-       "Machine Expenses (Total)",
-       "Material Expenses",
-       "Fuel Expenses",
-       "Actual Expense",
-       "% Overhead",
-       "Overhead Cost",
-       "Total Expense",
-       "Estimated Income",
-       "Actual Income",
-       "Profit"]
-    data = add_total_row(col, data)
-    return columns, data
+
+    return data
 
 def add_total_row(columns, result):
     total_row = [""]*len(columns)
