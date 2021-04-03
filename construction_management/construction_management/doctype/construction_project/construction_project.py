@@ -18,7 +18,6 @@ class ConstructionProject(Document):
     def mini_finance_query(self):
         return get_finances(self.name)
 
-
 @frappe.whitelist()
 def get_finances(project):
     columns, data = [], []
