@@ -62,7 +62,14 @@ frappe.ui.form.on("Construction Project", {
   },
   validate: function(frm){
     if (new Date(frm.doc.actual_end_date).getTime() < new Date(frm.doc.actual_start_date).getTime()) {
+      frm.set_value("actual_end_date","")
       frappe.throw(__("Actual end date should be greater than actual start date!"));
+      validated = false;
+    }
+
+    if (new Date(frm.doc.expected_end_date).getTime() < new Date(frm.doc.expected_start_date).getTime()) {
+      frm.set_value("expected_end_date","")
+      frappe.throw(__("Expected end date should be greater than expected start date!"));
       validated = false;
     }
   }
