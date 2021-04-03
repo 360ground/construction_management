@@ -36,7 +36,6 @@ def execute(filters=None):
 		from 
 		`tabActivity Planning`
 		INNER JOIN `tabActivity Entry` ON `tabActivity Entry`.`activity` = `name`
-		WHERE `tabActivity Entry`.`activity`= `name`
 		),2)
 		
 		FROM 
