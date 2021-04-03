@@ -144,12 +144,10 @@ def get_finances(project):
             `tabFuel Log Entry`.`activity` = `tabActivity Planning`.name ),0)) as `fuel_cost`,
              `tabActivity Planning`.`name` as `activity` 
              FROM `tabActivity Planning`) as `expense_repo` on `expense_repo`.`activity` = `tabActivity Planning`.`name`
-             WHERE
-             `tabActivity Planning`.`project` = `tabConstruction Project`.`name`
     ) as `activity` ON `activity`.`project` = `tabConstruction Project`.`name`
     )
     WHERE 
-    `name` = %(project)s
+    `tabConstruction Project`.`name` = %(project)s
         
         """
 						  , {"project":project, "name": None}, as_list=1)
