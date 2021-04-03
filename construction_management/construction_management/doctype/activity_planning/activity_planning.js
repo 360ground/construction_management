@@ -90,7 +90,6 @@ frappe.ui.form.on("Activity Planning", {
   }
 });
 
-
 frappe.ui.form.on("Manpower Activity Planning", {
   refresh: function (frm){
     setFilter(frm)
