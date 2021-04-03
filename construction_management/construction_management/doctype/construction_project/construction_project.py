@@ -29,8 +29,8 @@ def get_finances_today(project):
     SELECT 
     SUM(`activity`.`contract_at`) as income,
     SUM(`activity`.`complete_expense`) as expense,
-    `tabConstruction Project`.`contract_amount` - `activity`.`complete_expense` as profit_etb,
-    ((`tabConstruction Project`.`contract_amount` - `activity`.`complete_expense`) / `tabConstruction Project`.`contract_amount`) as profit_margin
+    `activity`.`contract_at` - `activity`.`complete_expense` as profit_etb,
+    ((`activity`.`contract_at` - `activity`.`complete_expense`) / `activity`.`contract_at`) as profit_margin
     FROM (
     `tabConstruction Project`
     Right outer JOIN (SELECT
@@ -169,8 +169,8 @@ def get_finances_previous(project):
     SELECT 
     SUM(`activity`.`contract_at`) as income,
     SUM(`activity`.`complete_expense`) as expense,
-    `tabConstruction Project`.`contract_amount` - `activity`.`complete_expense` as profit_etb,
-    ((`tabConstruction Project`.`contract_amount` - `activity`.`complete_expense`) / `tabConstruction Project`.`contract_amount`) as profit_margin
+    `activity`.`contract_at` - `activity`.`complete_expense` as profit_etb,
+    ((`activity`.`contract_at` - `activity`.`complete_expense`) / `activity`.`contract_at`) as profit_margin
     FROM (
     `tabConstruction Project`
     Right outer JOIN (SELECT
@@ -308,8 +308,8 @@ def get_finances_todate(project):
     SELECT 
     SUM(`activity`.`contract_at`) as income,
     SUM(`activity`.`complete_expense`) as expense,
-    `tabConstruction Project`.`contract_amount` - `activity`.`complete_expense` as profit_etb,
-    ((`tabConstruction Project`.`contract_amount` - `activity`.`complete_expense`) / `tabConstruction Project`.`contract_amount`) as profit_margin
+    `activity`.`contract_at` - `activity`.`complete_expense` as profit_etb,
+    ((`activity`.`contract_at` - `activity`.`complete_expense`) / `activity`.`contract_at`) as profit_margin
     FROM (
     `tabConstruction Project`
     Right outer JOIN (SELECT
@@ -464,7 +464,7 @@ def get_finances_full(project):
         ROUND(`tabActivity Planning`.`overhead`,2),
         ROUND(SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`)  * (`tabActivity Planning`.`overhead`/100.00),2),
 
-        ROUND(SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`)  * (`tabActivity Planning`.`overhead`/100.00)  ,2) + SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`) as `complete_expense` ,
+        ROUND(SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`)  * (`tabActivity Planning`.`overhead`/100.00)  ,2) + SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`) ,
         
         ROUND(`tabActivity Planning`.`contract_amount`,2),
         
@@ -472,7 +472,7 @@ def get_finances_full(project):
         from 
         `tabActivity Planning`
         INNER JOIN `tabActivity Entry` ON `tabActivity Entry`.`activity` = `tabActivity Planning`.name
-        ),2),
+        ),2) as `complete_expense` ,
         ROUND((select SUM(`tabActivity Planning`.unit_rate * `tabActivity Entry`.`amount` )
         from 
         `tabActivity Planning`
