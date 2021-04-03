@@ -69,13 +69,16 @@
   {
    "fieldname": "weather",
    "fieldtype": "Link",
+   "in_list_view": 1,
    "label": "Weather Condition",
    "options": "Weather Condition",
-   "reqd": 1
+   "reqd": 1,
+   "search_index": 1
   },
   {
    "fieldname": "reporter",
    "fieldtype": "Link",
+   "in_list_view": 1,
    "label": "Reporter",
    "options": "Employee",
    "reqd": 1
@@ -87,13 +90,15 @@
   {
    "fieldname": "receiver",
    "fieldtype": "Link",
+   "in_list_view": 1,
    "label": "Receiver",
    "options": "Employee",
-   "reqd": 1
+   "reqd": 1,
+   "search_index": 1
   }
  ],
  "is_submittable": 1,
- "modified": "2021-04-03 05:35:29.422349",
+ "modified": "2021-04-03 11:03:15.764859",
  "modified_by": "Administrator",
  "module": "Construction Management",
  "name": "Daily Entry",
