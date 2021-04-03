@@ -99,6 +99,17 @@ frappe.ui.form.on("Activity Planning", {
   }
 });
 
+frappe.ui.form.on("Manpower Activity Planning", "onload", function (frm) {
+  setFilter(frm)
+  frm.set_query("role", "manpower", function (doc) {
+    return {
+      filters: {
+        designation_name: ["in", ["_"]]
+      }
+    }
+  });
+});
+
 frappe.ui.form.on("Manpower Activity Planning", {
   refresh: function (frm){
     setFilter(frm)
