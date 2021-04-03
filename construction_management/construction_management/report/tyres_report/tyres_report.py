@@ -22,15 +22,13 @@ def execute(filters=None):
 
 	data  = frappe.db.sql("""
 		SELECT `tabTyre Replacement`.`tyre`,
-		`tabTyre Replacement`.`activity`,
 		`tabEquipment Log`.`driver`,
-		 IFNULL(`tabEmployee`.`employee_name`,CONCAT(`tabEmployee`.`first_name`," ",IFNULL(`tabEmployee`.`last_name`,""))),
 		`tabTyre Replacement`.`tyre_type`, 
-		`tabTyre Replacement`.`previous_serial_number`,
-		`tabTyre Replacement`.`serial_number`, 
-		`tabTyre Replacement`.`previous_reading`,
-		`tabTyre Replacement`.`odometer_engine_reading`,
-		`tabTyre Replacement`.`previous_tyre_used_for`,
+		IFNULL(`tabTyre Replacement`.`previous_serial_number`,"-"),
+		IFNULL(`tabTyre Replacement`.`serial_number`,"-"), 
+		IFNULL(`tabTyre Replacement`.`previous_reading`,"-"),
+		IFNULL(`tabTyre Replacement`.`odometer_engine_reading`,"-"),
+		IFNULL(`tabTyre Replacement`.`previous_tyre_used_for`,"-"),
 		`tabEquipment Profile`.`name`, 
 		`tabTyre Replacement`.`change_date`, 
 		`tabRepair Request`.`plate_number`, 
@@ -43,10 +41,7 @@ def execute(filters=None):
 		ON `tabEquipment Log`.`equipment` = `tabRepair Request`.`equipment_profile`	
 		LEFT JOIN `tabEquipment Profile`
 		ON `tabEquipment Log`.`equipment` = `tabEquipment Profile`.`name` 
-		LEFT JOIN `tabEmployee`
-		ON `tabEmployee`.`name` = `tabEquipment Log`.`driver`
 		WHERE
-		
 		driver = IFNULL(%(driver)s, driver LIKE'')
 		AND
 		plate_number LIKE IFNULL(%(plate_number)s, plate_number LIKE '')
@@ -65,9 +60,8 @@ def execute(filters=None):
 def get_columns():
 	columns = [
 		_("Tyre      ")  + ":Link/Item:150" ,
-		_("Activity      ")  + ":Link/Activity Planning:150" ,
-		_("Driver      ")  + ":Link/Employee:150" ,
-		_("Driver Name       ")  + ":data:150" ,
+		##_("Activity      ")  + ":Link/Activity Planning:150" ,
+		_("Driver      ")  + ":data:150" ,
 		_("Tyre Type       ")  + ":data:150" ,
 		_("Previous Serial Number") + ":data:150",
 		_("Serial Number ") + ":data:150",
