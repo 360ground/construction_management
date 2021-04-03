@@ -123,7 +123,7 @@ def execute(filters=None):
             INNER JOIN `tabMaterial Log` ON `tabMaterial Log`.`name` = `tabFuel Log Entry`.`parent`
             WHERE `tabFuel Log Entry`.`activity`= `tabActivity Planning`.name AND
 
-            `tabFuel Log Entry`.`activity` = `tabActivity Planning`.name ),0)) ) AS `tot_expense`  FROM `tabActivity Planning`) as `expense_repo` on `expense_repo`.`tot_expense` LIKE ''
+            `tabFuel Log Entry`.`activity` = `tabActivity Planning`.name ),0)) ) AS `tot_expense`, `tabActivity Planning`.`name`= `activity`  FROM `tabActivity Planning`) as `expense_repo` on `expense_repo`.`activity` = `tabActivity Planning`.`name`= `activity` 
 		WHERE 
 			project = IFNULL(%(project)s, project LIKE '') 
 		AND
