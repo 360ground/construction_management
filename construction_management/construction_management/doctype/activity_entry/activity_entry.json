@@ -44,13 +44,14 @@
   {
    "fetch_from": "activity.unit_rate",
    "fieldname": "rate",
-   "fieldtype": "Read Only",
+   "fieldtype": "Currency",
    "in_list_view": 1,
-   "label": "Rate"
+   "label": "Rate",
+   "read_only": 1
   }
  ],
  "istable": 1,
- "modified": "2021-04-03 05:47:33.458400",
+ "modified": "2021-04-03 05:56:46.474442",
  "modified_by": "Administrator",
  "module": "Construction Management",
  "name": "Activity Entry",

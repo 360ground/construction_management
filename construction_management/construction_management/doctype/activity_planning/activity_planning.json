@@ -22,6 +22,7 @@
   "working_unit_rate",
   "amount_column",
   "contract_quantity",
+  "overhead",
   "contract_amount",
   "is_custom_contract_amount",
   "custom_contract_amount",
@@ -267,10 +268,17 @@
    "fieldtype": "Data",
    "label": "Supervisor Name",
    "read_only": 1
+  },
+  {
+   "fetch_from": "project.cost_overhead",
+   "fieldname": "overhead",
+   "fieldtype": "Percent",
+   "label": "% Cost Overhead",
+   "reqd": 1
   }
  ],
  "is_submittable": 1,
- "modified": "2021-03-29 04:12:15.874184",
+ "modified": "2021-04-03 09:53:52.310631",
  "modified_by": "Administrator",
  "module": "Construction Management",
  "name": "Activity Planning",
@@ -292,7 +300,6 @@
    "write": 1
   }
  ],
- "quick_entry": 1,
  "sort_field": "modified",
  "sort_order": "DESC",
  "title_field": "activity_description",
