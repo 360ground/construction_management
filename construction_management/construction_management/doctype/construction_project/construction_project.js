@@ -37,12 +37,12 @@ frappe.ui.form.on("Construction Project", {
         if(data != null){
           console.log("hie")
           const values = [data.full,data.previous,data.today, data.todate]
-          const income = values.reduce((acc,curr)=>{acc.push(format(round(curr[0]||0,2)));return acc},[])
-          income.push(...[format((income[0] - income[3])), (round(((income[0] - income[3]) / income[0])*100,2)).toString()+"%"])
-          const expense = values.reduce((acc,curr)=>{acc.push(format(round(curr[1]||0,2)));return acc},[])
-          expense.push(...[format((expense[0] - expense[3])), (round(((expense[0] - expense[3]) / (expense[0]))*100,2)).toString()+"%"])
-          const profit_loss = values.reduce((acc,curr)=>{acc.push(format(round(curr[2]||0,2)));return acc},[])
-          profit_loss.push(...[format((profit_loss[0] - profit_loss[3])),(round(((profit_loss[0] - profit_loss[3]) / (profit_loss[0]))*100,2)).toString()+"%"])
+          const income = values.reduce((acc,curr)=>{acc.push((round(curr[0]||0,2)));return acc},[])
+          income.push(...[((income[0] - income[3])), (round(((income[0] - income[3]) / income[0])*100,2)).toString()+"%"])
+          const expense = values.reduce((acc,curr)=>{acc.push((round(curr[1]||0,2)));return acc},[])
+          expense.push(...[((expense[0] - expense[3])), (round(((expense[0] - expense[3]) / (expense[0]))*100,2)).toString()+"%"])
+          const profit_loss = values.reduce((acc,curr)=>{acc.push((round(curr[2]||0,2)));return acc},[])
+          profit_loss.push(...[((profit_loss[0] - profit_loss[3])),(round(((profit_loss[0] - profit_loss[3]) / (profit_loss[0]))*100,2)).toString()+"%"])
           const profit_margin = values.reduce((acc,curr)=>{acc.push((round((curr[3]||0)*100,2)).toString()+"%");return acc},[])
           profit_margin.push(...[(round(((profit_loss[0] - profit_loss[3]) / (income[0] - income[3]))*100,2)).toString()+"%" , "-"])
           const renders = {
@@ -55,12 +55,12 @@ frappe.ui.form.on("Construction Project", {
             var data = renders[key];
             var f = frm.add_child("mini_financials")
             f.description = key;
-            f.contract = data[0];
-            f.previous = data[1];
-            f.today = data[2];
-            f.todate = data[3];
-            f.remaining = data[4];
-            f.progress = data[5];
+            if(typeof data[0] == "number") f.contract =  format(data[0]) else f.contract =  data[0];
+            if(typeof data[1] == "number") f.previous =  format(data[1]) else f.previous =  data[1];
+            if(typeof data[2] == "number") f.today =  format(data[2]) else f.today =  data[2];
+            if(typeof data[3] == "number") f.todate =  format(data[3]) else f.todate =  data[3];
+            if(typeof data[4] == "number") f.remaining =  format(data[4]) else f.remaining =  data[4];
+            if(typeof data[5] == "number") f.progress =  format(data[5]) else f.progress =  data[5];
           })
           refresh_field("mini_financials")
         }
