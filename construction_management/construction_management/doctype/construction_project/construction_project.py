@@ -79,7 +79,7 @@ def get_finances_today(project):
                 `tabHuman Resource Request`.`project` = IFNULL(%(project)s,  `tabHuman Resource Request`.`project` LIKE '')
             AND `tabHuman Resource Request`.`project` = `tabActivity Planning`.project
             AND `tabHR Log Entry`.`activity` = `tabActivity Planning`.name
-            AND datediff(day, CURDATE() , `tabHR Log`.`date`) = 0
+            AND datediff(CURDATE() , `tabHR Log`.`date`) = 0
             AND `tabHR Log`.`project`=	`tabActivity Planning`.project
             GROUP BY `tabHuman Resource Request`.`project`
             ),0)) as `hr_cost`,
@@ -95,7 +95,7 @@ def get_finances_today(project):
             LEFT JOIN `tabEquipment Log Entry Planned` ON `tabEquipment Log Entry Planned`.`parent` = `tabEquipment Log`.`name`
             WHERE
             `tabEquipment Log Entry Planned`.`activity_planning` = `tabActivity Planning`.name
-            AND datediff(day, CURDATE() , `tabEquipment Log`.`report_date`) = 0
+            AND datediff(CURDATE() , `tabEquipment Log`.`report_date`) = 0
             ),0)) as `eq_pl`,
             (SELECT IFNULL((SELECT IFNULL(SUM(
 
@@ -109,7 +109,7 @@ def get_finances_today(project):
             WHERE
 
             `tabEquipment Log Entry Unplanned`.`activity` = `tabActivity Planning`.name
-            AND datediff(day, CURDATE() , `tabEquipment Log`.`report_date`) = 0
+            AND datediff(CURDATE() , `tabEquipment Log`.`report_date`) = 0
             ),0)) as `eq_upl`,
             (SELECT IFNULL((SELECT IFNULL(SUM(
 
@@ -123,7 +123,7 @@ def get_finances_today(project):
             WHERE
 
             `tabMachine Log Entry Unplanned`.`activity` = `tabActivity Planning`.name
-            AND datediff(day, CURDATE() , `tabEquipment Log`.`report_date`) = 0
+            AND datediff(CURDATE() , `tabEquipment Log`.`report_date`) = 0
             ),0)) as `ma_upl`,
             (SELECT IFNULL((SELECT IFNULL(SUM(
 
@@ -137,21 +137,21 @@ def get_finances_today(project):
             WHERE
 
             `tabMachine Log Entry Planned`.`activity_planning` = `tabActivity Planning`.name
-            AND datediff(day, CURDATE() , `tabEquipment Log`.`report_date`) = 0
+            AND datediff(CURDATE() , `tabEquipment Log`.`report_date`) = 0
             ),0)) as `ma_pl`,
             (SELECT IFNULL((SELECT IFNULL(SUM(`tabMaterial Log Entry`.`qty` * `tabMaterial Log Entry`.`unit_price`), 0) AS material_cost
             FROM `tabMaterial Log Entry`
             INNER JOIN `tabMaterial Log` ON `tabMaterial Log`.`name` = `tabMaterial Log Entry`.`parent`
             WHERE `tabMaterial Log Entry`.`activity`= `tabActivity Planning`.name 
             AND `tabMaterial Log Entry`.`activity` = `tabActivity Planning`.name 
-            AND datediff(day, CURDATE() , `tabMaterial Log`.`date`) = 0
+            AND datediff(CURDATE() , `tabMaterial Log`.`date`) = 0
             ),0)) as `ma_cost`,
             (SELECT IFNULL((SELECT IFNULL(SUM(`tabFuel Log Entry`.`qty` * `tabFuel Log Entry`.`unit_price`), 0) AS fuel_cost
             FROM `tabFuel Log Entry`
             INNER JOIN `tabMaterial Log` ON `tabMaterial Log`.`name` = `tabFuel Log Entry`.`parent`
             WHERE `tabFuel Log Entry`.`activity`= `tabActivity Planning`.name 
             AND `tabFuel Log Entry`.`activity` = `tabActivity Planning`.name ),0)
-            AND datediff(day, CURDATE() , `tabMaterial Log`.`date`) = 0) as `fuel_cost`,
+            AND datediff(CURDATE() , `tabMaterial Log`.`date`) = 0) as `fuel_cost`,
             `tabActivity Planning`.`name` as `activity` 
             FROM `tabActivity Planning`) as `expense_repo` on `expense_repo`.`activity` = `tabActivity Planning`.`name`
     ) as `activity` ON `activity`.`project` = `tabConstruction Project`.`name`
@@ -220,7 +220,7 @@ def get_finances_previous(project):
                 `tabHuman Resource Request`.`project` = IFNULL(%(project)s,  `tabHuman Resource Request`.`project` LIKE '')
             AND `tabHuman Resource Request`.`project` = `tabActivity Planning`.project
             AND `tabHR Log Entry`.`activity` = `tabActivity Planning`.name
-            AND datediff(day, CURDATE() , `tabHR Log`.`date`) < 0
+            AND datediff(CURDATE() , `tabHR Log`.`date`) < 0
             AND `tabHR Log`.`project`=	`tabActivity Planning`.project
             GROUP BY `tabHuman Resource Request`.`project`
             ),0)) as `hr_cost`,
@@ -236,7 +236,7 @@ def get_finances_previous(project):
             LEFT JOIN `tabEquipment Log Entry Planned` ON `tabEquipment Log Entry Planned`.`parent` = `tabEquipment Log`.`name`
             WHERE
             `tabEquipment Log Entry Planned`.`activity_planning` = `tabActivity Planning`.name
-            AND datediff(day, CURDATE() , `tabEquipment Log`.`report_date`) < 0
+            AND datediff(CURDATE() , `tabEquipment Log`.`report_date`) < 0
             ),0)) as `eq_pl`,
             (SELECT IFNULL((SELECT IFNULL(SUM(
 
@@ -250,7 +250,7 @@ def get_finances_previous(project):
             WHERE
 
             `tabEquipment Log Entry Unplanned`.`activity` = `tabActivity Planning`.name
-            AND datediff(day, CURDATE() , `tabEquipment Log`.`report_date`) < 0
+            AND datediff(CURDATE() , `tabEquipment Log`.`report_date`) < 0
             ),0)) as `eq_upl`,
             (SELECT IFNULL((SELECT IFNULL(SUM(
 
@@ -264,7 +264,7 @@ def get_finances_previous(project):
             WHERE
 
             `tabMachine Log Entry Unplanned`.`activity` = `tabActivity Planning`.name
-            AND datediff(day, CURDATE() , `tabEquipment Log`.`report_date`) < 0
+            AND datediff(CURDATE() , `tabEquipment Log`.`report_date`) < 0
             ),0)) as `ma_upl`,
             (SELECT IFNULL((SELECT IFNULL(SUM(
 
@@ -278,21 +278,21 @@ def get_finances_previous(project):
             WHERE
 
             `tabMachine Log Entry Planned`.`activity_planning` = `tabActivity Planning`.name
-            AND datediff(day, CURDATE() , `tabEquipment Log`.`report_date`) < 0
+            AND datediff(CURDATE() , `tabEquipment Log`.`report_date`) < 0
             ),0)) as `ma_pl`,
             (SELECT IFNULL((SELECT IFNULL(SUM(`tabMaterial Log Entry`.`qty` * `tabMaterial Log Entry`.`unit_price`), 0) AS material_cost
             FROM `tabMaterial Log Entry`
             INNER JOIN `tabMaterial Log` ON `tabMaterial Log`.`name` = `tabMaterial Log Entry`.`parent`
             WHERE `tabMaterial Log Entry`.`activity`= `tabActivity Planning`.name 
             AND `tabMaterial Log Entry`.`activity` = `tabActivity Planning`.name 
-            AND datediff(day, CURDATE() , `tabMaterial Log`.`date`) < 0
+            AND datediff(CURDATE() , `tabMaterial Log`.`date`) < 0
             ),0)) as `ma_cost`,
             (SELECT IFNULL((SELECT IFNULL(SUM(`tabFuel Log Entry`.`qty` * `tabFuel Log Entry`.`unit_price`), 0) AS fuel_cost
             FROM `tabFuel Log Entry`
             INNER JOIN `tabMaterial Log` ON `tabMaterial Log`.`name` = `tabFuel Log Entry`.`parent`
             WHERE `tabFuel Log Entry`.`activity`= `tabActivity Planning`.name 
             AND `tabFuel Log Entry`.`activity` = `tabActivity Planning`.name ),0)
-            AND datediff(day, CURDATE() , `tabMaterial Log`.`date`) < 0) as `fuel_cost`,
+            AND datediff(CURDATE() , `tabMaterial Log`.`date`) < 0) as `fuel_cost`,
             `tabActivity Planning`.`name` as `activity` 
             FROM `tabActivity Planning`) as `expense_repo` on `expense_repo`.`activity` = `tabActivity Planning`.`name`
     ) as `activity` ON `activity`.`project` = `tabConstruction Project`.`name`
@@ -309,7 +309,7 @@ def get_finances_todate(project):
     columns, data = [], []
     data  = frappe.db.sql("""
     SELECT 
-    SUM(`tabConstruction Project`.`contract_amount`) as income,
+    SUM(`activity`.`contract_at`) as income,
     SUM(`activity`.`complete_expense`) as expense,
     `tabConstruction Project`.`contract_amount` - `activity`.`complete_expense` as profit_etb,
     ((`tabConstruction Project`.`contract_amount` - `activity`.`complete_expense`) / `tabConstruction Project`.`contract_amount`) as profit_margin
@@ -335,7 +335,7 @@ def get_finances_todate(project):
 
         ROUND(SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`)  * (`tabActivity Planning`.`overhead`/100.00)  ,2) + SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`) as `complete_expense` ,
         
-        ROUND(`tabActivity Planning`.`contract_amount`,2),
+        ROUND(`tabActivity Planning`.`contract_amount`,2) as `contract_at`,
         
         ROUND((select SUM(`tabActivity Planning`.unit_rate * `tabActivity Entry`.`amount` )
         from 
