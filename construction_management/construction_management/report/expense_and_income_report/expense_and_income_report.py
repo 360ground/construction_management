@@ -22,7 +22,15 @@ def execute(filters=None):
         `tabActivity Planning`.name, 
 		
 		ROUND(`contract_amount`,2),
-
+		`hr_cost`,
+		 `eq_pl`,
+		  `eq_upl`,
+		  `eq_pl` + `eq_upl`,
+		   `ma_pl`,
+		    `ma_upl`,
+		    `ma_pl` + `ma_upl`,
+		     `ma_cost`,
+		      `fuel_cost`,
             SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`), 
 		ROUND(`tabActivity Planning`.`overhead`,2),
 		ROUND(SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`)  * (`tabActivity Planning`.`overhead`/100.00),2),
@@ -128,8 +136,24 @@ def execute(filters=None):
 		"""
 						  , {"project":filters.project, "name": filters.name}, as_list=1)
 
-	col = ["Project", "Activity Planning", "Contract Amount","Actual Expense","% Overhead","Overhead Cost","Total Expense",
-		   "Estimated Income", "Actual Income" ]
+	col = ["Project",
+		   "Activity Planning",
+		   "Contract Amount",
+		   "Human Resources Expenses",
+		   "Equipment Expenses (Planned)",
+		   "Equipment Expenses (Unplanned)",
+		   "Equipment Expenses (Total)",
+		   "Machine Expenses (Planned)",
+		   "Machine Expenses (Unplanned)",
+		   "Machine Expenses (Total)",
+		   "Material Expenses",
+		   "Fuel Expenses",
+		   "Actual Expense",
+		   "% Overhead",
+		   "Overhead Cost",
+		   "Total Expense",
+		   "Estimated Income",
+		   "Actual Income" ]
 	data = add_total_row(col, data)
 
 	return columns, data
