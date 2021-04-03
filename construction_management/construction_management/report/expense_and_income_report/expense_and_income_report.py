@@ -23,11 +23,11 @@ def execute(filters=None):
 		
 		ROUND(`contract_amount`,2),
 
-            `expense_repo`.`total_cost` , 
+            SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`), 
 		ROUND(`tabActivity Planning`.`overhead`,2),
-		ROUND(`expense_repo`.`total_cost`  * (`tabActivity Planning`.`overhead`/100.00),2),
+		ROUND(SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`)  * (`tabActivity Planning`.`overhead`/100.00),2),
 
-        ROUND(`expense_repo`.`total_cost`  * (`tabActivity Planning`.`overhead`/100.00)  ,2) + `expense_repo`.`total_cost`  ,
+        ROUND(SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`)  * (`tabActivity Planning`.`overhead`/100.00)  ,2) + SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`)  ,
 		
 		ROUND(`tabActivity Planning`.`contract_amount`,2),
 		
@@ -118,8 +118,7 @@ def execute(filters=None):
             WHERE `tabFuel Log Entry`.`activity`= `tabActivity Planning`.name AND
 
             `tabFuel Log Entry`.`activity` = `tabActivity Planning`.name ),0)) as `fuel_cost`,
-             `tabActivity Planning`.`name` as `activity`,
-              (`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`) as `total_cost`                
+             `tabActivity Planning`.`name` as `activity`             
              FROM `tabActivity Planning`) as `expense_repo` on `expense_repo`.`activity` = `tabActivity Planning`.`name`
         WHERE 
 			project = IFNULL(%(project)s, project LIKE '') 
