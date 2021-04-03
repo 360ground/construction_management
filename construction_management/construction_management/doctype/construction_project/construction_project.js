@@ -60,14 +60,12 @@ frappe.ui.form.on("Construction Project", {
       }
     });
   },
-});
-
-
-frappe.ui.form.on("Construction Project", "validate", function(frm) {
-	if (frm.doc.actual_end_date < frm.doc.actual_start_date) {
-		msgprint(__("Actual end date should be greater than actual start date!"));
-		validated = false;
-	}
+  validate: function(frm){
+    if (new Date(frm.doc.actual_end_date).getMilliseconds() < new Date(frm.doc.actual_start_date).getMilliseconds()) {
+      frappe.throw(__("Actual end date should be greater than actual start date!"));
+      validated = false;
+    }
+  }
 });
 
 
