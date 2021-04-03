@@ -18,6 +18,7 @@
   "contract_amount",
   "cost_overhead",
   "client_details",
+  "mini_financials",
   "client",
   "start_and_end_dates",
   "actual_start_date",
@@ -180,10 +181,17 @@
    "fieldtype": "Percent",
    "label": "% Cost Overhead",
    "reqd": 1
+  },
+  {
+   "fieldname": "mini_financials",
+   "fieldtype": "Table",
+   "label": "Project Financials",
+   "options": "Project Financials",
+   "read_only": 1
   }
  ],
  "is_submittable": 1,
- "modified": "2021-04-03 09:57:52.229162",
+ "modified": "2021-04-03 18:57:34.426191",
  "modified_by": "Administrator",
  "module": "Construction Management",
  "name": "Construction Project",

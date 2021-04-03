@@ -1,0 +1,57 @@
+{
+ "creation": "2021-04-03 18:55:20.212169",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "description",
+  "contract",
+  "previous",
+  "todate",
+  "remaining",
+  "progress"
+ ],
+ "fields": [
+  {
+   "fieldname": "description",
+   "fieldtype": "Read Only",
+   "label": "Description"
+  },
+  {
+   "fieldname": "contract",
+   "fieldtype": "Read Only",
+   "label": "Contract"
+  },
+  {
+   "fieldname": "previous",
+   "fieldtype": "Read Only",
+   "label": "Previous"
+  },
+  {
+   "fieldname": "todate",
+   "fieldtype": "Read Only",
+   "label": "Todate"
+  },
+  {
+   "fieldname": "remaining",
+   "fieldtype": "Read Only",
+   "label": "Remaining"
+  },
+  {
+   "fieldname": "progress",
+   "fieldtype": "Read Only",
+   "label": "% Progress"
+  }
+ ],
+ "istable": 1,
+ "modified": "2021-04-03 18:55:20.212169",
+ "modified_by": "Administrator",
+ "module": "Construction Management",
+ "name": "Project Financials",
+ "owner": "Administrator",
+ "permissions": [],
+ "quick_entry": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "track_changes": 1
+}
