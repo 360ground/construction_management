@@ -38,8 +38,8 @@ frappe.ui.form.on("Activity Planning", {
         },
       },
       callback: function (data) {
-        if (data) {
-          frm.set_value("overhead", data.cost_overhead);
+        if (data.message) {
+          frm.set_value("overhead", data.message.cost_overhead);
         }
       },
     });
