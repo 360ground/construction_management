@@ -1,5 +1,5 @@
 {
- "autoname": "ACTIVITYPLAN.#####",
+ "autoname": "format:ACTP-{#####}",
  "creation": "2017-12-14 19:08:30.788982",
  "doctype": "DocType",
  "editable_grid": 1,
@@ -7,15 +7,15 @@
  "field_order": [
   "project",
   "activity",
-  "start_date",
-  "working_days",
-  "break_date",
   "activity_description",
   "activity_supervisor",
   "supervisor_name",
-  "end_date",
-  "daily_work_hour",
   "activity_progress",
+  "break_date",
+  "start_date",
+  "end_date",
+  "working_days",
+  "daily_work_hour",
   "amount_section",
   "unit",
   "unit_rate",
@@ -111,8 +111,9 @@
   {
    "fetch_from": "activity.unit",
    "fieldname": "unit",
-   "fieldtype": "Read Only",
+   "fieldtype": "Link",
    "label": "Unit",
+   "options": "UOM",
    "read_only": 1,
    "reqd": 1
   },
@@ -121,7 +122,6 @@
    "fieldname": "unit_rate",
    "fieldtype": "Currency",
    "label": "External Unit Rate",
-   "read_only": 1,
    "reqd": 1
   },
   {
@@ -171,8 +171,9 @@
   },
   {
    "fieldname": "daily_load",
-   "fieldtype": "Int",
+   "fieldtype": "Float",
    "label": "Planned Daily Load",
+   "precision": "2",
    "read_only": 1
   },
   {
@@ -224,19 +225,19 @@
   {
    "fieldname": "estimated_income",
    "fieldtype": "Currency",
-   "label": "estimated_income",
+   "label": "Estimated Income",
    "print_hide": 1
   },
   {
    "fieldname": "actual_income",
    "fieldtype": "Currency",
-   "label": "actual_income",
+   "label": "Actual Income",
    "print_hide": 1
   },
   {
    "fieldname": "income_variance",
    "fieldtype": "Currency",
-   "label": "income_variance",
+   "label": "Income Variance",
    "print_hide": 1
   },
   {
@@ -263,7 +264,7 @@
   }
  ],
  "is_submittable": 1,
- "modified": "2021-04-04 00:29:54.566799",
+ "modified": "2021-04-04 00:58:09.601090",
  "modified_by": "Administrator",
  "module": "Construction Management",
  "name": "Activity Planning",
