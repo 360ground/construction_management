@@ -141,17 +141,16 @@ def get_finances_today(project):
             ),0)) as `ma_pl`,
             (SELECT IFNULL((SELECT IFNULL(SUM(`tabMaterial Log Entry`.`qty` * `tabMaterial Log Entry`.`unit_price`), 0) AS material_cost
             FROM `tabMaterial Log Entry`
-            INNER JOIN `tabMaterial Log` ON `tabMaterial Log`.`name` = `tabMaterial Log Entry`.`parent`
+            INNER JOIN `tabMaterial Log` ON `tabMaterial Log`.`name` = `tabMaterial Log Entry`.`parent` AND datediff(CURDATE() , `tabMaterial Log`.`date`) = 0
             WHERE `tabMaterial Log Entry`.`activity`= `tabActivity Planning`.name 
             AND `tabMaterial Log Entry`.`activity` = `tabActivity Planning`.name 
-            AND datediff(CURDATE() , `tabMaterial Log`.`date`) = 0
             ),0)) as `ma_cost`,
             (SELECT IFNULL((SELECT IFNULL(SUM(`tabFuel Log Entry`.`qty` * `tabFuel Log Entry`.`unit_price`), 0) AS fuel_cost
             FROM `tabFuel Log Entry`
-            INNER JOIN `tabMaterial Log` ON `tabMaterial Log`.`name` = `tabFuel Log Entry`.`parent`
+            INNER JOIN `tabMaterial Log` ON `tabMaterial Log`.`name` = `tabFuel Log Entry`.`parent` AND datediff(CURDATE() , `tabMaterial Log`.`date`) = 0
             WHERE `tabFuel Log Entry`.`activity`= `tabActivity Planning`.name 
             AND `tabFuel Log Entry`.`activity` = `tabActivity Planning`.name ),0)
-            AND datediff(CURDATE() , `tabMaterial Log`.`date`) = 0) as `fuel_cost`,
+            ) as `fuel_cost`,
             `tabActivity Planning`.`name` as `activity` 
             FROM `tabActivity Planning`) as `expense_repo` on `expense_repo`.`activity` = `tabActivity Planning`.`name`
     ) as `activity` ON `activity`.`project` = `tabConstruction Project`.`name`
@@ -282,17 +281,15 @@ def get_finances_previous(project):
             ),0)) as `ma_pl`,
             (SELECT IFNULL((SELECT IFNULL(SUM(`tabMaterial Log Entry`.`qty` * `tabMaterial Log Entry`.`unit_price`), 0) AS material_cost
             FROM `tabMaterial Log Entry`
-            INNER JOIN `tabMaterial Log` ON `tabMaterial Log`.`name` = `tabMaterial Log Entry`.`parent`
+            INNER JOIN `tabMaterial Log` ON `tabMaterial Log`.`name` = `tabMaterial Log Entry`.`parent` AND datediff(CURDATE() , `tabMaterial Log`.`date`) < 0
             WHERE `tabMaterial Log Entry`.`activity`= `tabActivity Planning`.name 
             AND `tabMaterial Log Entry`.`activity` = `tabActivity Planning`.name 
-            AND datediff(CURDATE() , `tabMaterial Log`.`date`) < 0
             ),0)) as `ma_cost`,
             (SELECT IFNULL((SELECT IFNULL(SUM(`tabFuel Log Entry`.`qty` * `tabFuel Log Entry`.`unit_price`), 0) AS fuel_cost
             FROM `tabFuel Log Entry`
-            INNER JOIN `tabMaterial Log` ON `tabMaterial Log`.`name` = `tabFuel Log Entry`.`parent`
+            INNER JOIN `tabMaterial Log` ON `tabMaterial Log`.`name` = `tabFuel Log Entry`.`parent` AND datediff(CURDATE() , `tabMaterial Log`.`date`) < 0
             WHERE `tabFuel Log Entry`.`activity`= `tabActivity Planning`.name 
-            AND `tabFuel Log Entry`.`activity` = `tabActivity Planning`.name ),0)
-            AND datediff(CURDATE() , `tabMaterial Log`.`date`) < 0) as `fuel_cost`,
+            AND `tabFuel Log Entry`.`activity` = `tabActivity Planning`.name ),0)) as `fuel_cost`,
             `tabActivity Planning`.`name` as `activity` 
             FROM `tabActivity Planning`) as `expense_repo` on `expense_repo`.`activity` = `tabActivity Planning`.`name`
     ) as `activity` ON `activity`.`project` = `tabConstruction Project`.`name`
