@@ -172,7 +172,8 @@ frappe.ui.form.on("Repair Request", {
 
 });
 
-frappe.ui.form.on("Tyre Replacement", "previous_reading",function (frm, cdt, cdn) {
+
+function update_tyres_used_for(frm, cdt, cdn){
 	var d = locals[cdt][cdn];
 	var cur_reading = d["odometer_engine_reading"];
 	var pre_reading = d["previous_reading"];
@@ -182,6 +183,10 @@ frappe.ui.form.on("Tyre Replacement", "previous_reading",function (frm, cdt, cdn
 		var duration = cur_reading - pre_reading;
 		frappe.model.set_value(d.doctype, d.name, "previous_tyre_used_for", duration);
 	}
+}
+
+frappe.ui.form.on("Tyre Replacement", "previous_reading",function (frm, cdt, cdn) {
+	update_tyres_used_for(frm, cdt, cdn)
 })
 
 frappe.ui.form.on("Tyre Replacement", "odometer_engine_reading", function (frm, cdt, cdn) {
@@ -236,6 +241,7 @@ frappe.ui.form.on("Tyre Replacement", "odometer_engine_reading", function (frm, 
 								"previous_reading",
 								latestoddo
 							);
+							update_tyres_used_for(frm, cdt, cdn)
 							if (curoddo - 1 < latestoddo - 1) {
 								msgprint(
 									"<i>Current Engine Hour \\ Odometer reading less than Previous Value\n<i> -\n" +
@@ -259,6 +265,7 @@ frappe.ui.form.on("Tyre Replacement", "odometer_engine_reading", function (frm, 
 						"previous_reading",
 						latestoddo
 					);
+					update_tyres_used_for(frm, cdt, cdn)
 					if (curoddo - 1 < latestoddo - 1) {
 						msgprint(
 							"<i>Current Engine Hour \\ Odometer reading less than Previous Value\n<i> -\n" +
