@@ -38,7 +38,7 @@ def execute(filters=None):
 		),2)
 		
 		FROM 
-		     `tabActivity Planning`
+		     (`tabActivity Planning`
              Right outer JOIN (SELECT 
              
              (SELECT IFNULL((SELECT IFNULL(SUM( (`tabHuman Resource Request`.`monthly_salary`* `tabHR Log Entry`.`qty`) ), 0) AS hr_cost
@@ -117,7 +117,7 @@ def execute(filters=None):
             INNER JOIN `tabMaterial Log` ON `tabMaterial Log`.`name` = `tabFuel Log Entry`.`parent`
             WHERE `tabFuel Log Entry`.`activity`= `tabActivity Planning`.name AND
 
-            `tabFuel Log Entry`.`activity` = `tabActivity Planning`.name ),0)) as `fuel_cost` , `tabActivity Planning`.`name` as `activity`  FROM `tabActivity Planning`) as `expense_repo` on `expense_repo`.`activity` = `tabActivity Planning`.`name` 
+            `tabFuel Log Entry`.`activity` = `tabActivity Planning`.name ),0)) as `fuel_cost` , `tabActivity Planning`.`name` as `activity`  FROM `tabActivity Planning`) as `expense_repo` on `expense_repo`.`activity` = `tabActivity Planning`.`name`)
 		     right outer join (SELECT  SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost` ) as `total_cost`,  `expense_repo`.`activity` as `activity` FROM `expense_repo`) as `total_expenses` on `total_expenses`.`activity` = `expense_repo`.`name`
         WHERE 
 			project = IFNULL(%(project)s, project LIKE '') 
