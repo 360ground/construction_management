@@ -41,6 +41,8 @@ function calculate_hourly_rate(frm){
 	}
 }
 
+
+
 frappe.ui.form.on('Equipment Contract', {
 	refresh: function(frm) {
 		calculate_hourly_rate(frm)
@@ -53,5 +55,12 @@ frappe.ui.form.on('Equipment Contract', {
 	},
 	dur_unit_rate: function(frm){
 		calculate_hourly_rate(frm)
+	},
+	validate: function(frm){
+		if (new Date(frm.doc.date).getTime() < new Date(frm.doc.start_date).getTime()) {
+			frm.set_value("date","")
+			frappe.throw(__("End date should always be greater than start date."));
+			validated = false;
+		}
 	}
 });
