@@ -27,7 +27,7 @@ def get_finances(project):
     SUM(`tabConstruction Project`.`contract_amount`) as income,
     SUM(`activity`.`complete_expense`) as expense,
     `tabConstruction Project`.`contract_amount` - `activity`.`complete_expense` as profit_etb,
-    (`tabConstruction Project`.`contract_amount` - `activity`.`complete_expense` / `tabConstruction Project`.`contract_amount`) as profit_margin
+    ((`tabConstruction Project`.`contract_amount` - `activity`.`complete_expense`) / `tabConstruction Project`.`contract_amount`) as profit_margin
     FROM (
     `tabConstruction Project`
     Right outer JOIN (SELECT
