@@ -23,7 +23,14 @@ class ConstructionProject(Document):
 def get_finances(project):
     columns, data = [], []
     data  = frappe.db.sql("""
-        SELECT
+    SELECT 
+    SUM(`tabConstruction Project`.`contract_amount`) as income,
+    SUM(`activity`.`complete_expense`) as expense,
+    `tabConstruction Project`.`contract_amount` - `activity`.`complete_expense` as profit_etb,
+    (`tabConstruction Project`.`contract_amount` - `activity`.`complete_expense` / `tabConstruction Project`.`contract_amount`) as profit_margin
+    FROM (
+    `tabConstruction Project`
+    INNER JOIN (SELECT
             `tabActivity Planning`.project,
         `tabActivity Planning`.name, 
         
@@ -41,7 +48,7 @@ def get_finances(project):
         ROUND(`tabActivity Planning`.`overhead`,2),
         ROUND(SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`)  * (`tabActivity Planning`.`overhead`/100.00),2),
 
-        ROUND(SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`)  * (`tabActivity Planning`.`overhead`/100.00)  ,2) + SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`)  ,
+        ROUND(SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`)  * (`tabActivity Planning`.`overhead`/100.00)  ,2) + SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`) as `complete_expense` ,
         
         ROUND(`tabActivity Planning`.`contract_amount`,2),
         
@@ -134,17 +141,18 @@ def get_finances(project):
             FROM `tabFuel Log Entry`
             INNER JOIN `tabMaterial Log` ON `tabMaterial Log`.`name` = `tabFuel Log Entry`.`parent`
             WHERE `tabFuel Log Entry`.`activity`= `tabActivity Planning`.name AND
-
             `tabFuel Log Entry`.`activity` = `tabActivity Planning`.name ),0)) as `fuel_cost`,
-             `tabActivity Planning`.`name` as `activity`             
+             `tabActivity Planning`.`name` as `activity` 
              FROM `tabActivity Planning`) as `expense_repo` on `expense_repo`.`activity` = `tabActivity Planning`.`name`
-        WHERE 
-            project = IFNULL(%(project)s, project LIKE '') 
-        AND
-            name = IFNULL(%(name)s, name LIKE '')
+             WHERE
+             `tabActivity Planning`.`project` = `tabConstruction Project`.`name`
+    ) as `activity` ON `activity`.`project` = `tabConstruction Project`.`name`
+    )
+    WHERE 
+    `tabConstruction Project`.`name` = %(project)s
         
         """
-                      , {"project":project, "name": None}, as_list=1)
+						  , {"project":project, "name": None}, as_list=1)
     col = ["Project",
        "Activity Planning",
        "Contract Amount",
