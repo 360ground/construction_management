@@ -8,7 +8,7 @@ function round(num, decimalPlaces = 0) {
 
 Number.prototype.format = function () {
   return (
-      this.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",")
+      this.toString().replace(/\B(?=(?=\d*\.)(\d{3})+(?!\d))/g, ',')
   );
 };
 
