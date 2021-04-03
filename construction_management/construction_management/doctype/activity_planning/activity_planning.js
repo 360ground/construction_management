@@ -2,13 +2,12 @@
 // For license information, please see license.txt
 
 
-let filterdesignation = [];
 function setFilter(mfrm) {
   console.log("trying")
-  mfrm.set_query("role", "manpower", function (doc) {
+  mfrm.set_query("role", "manpower", function () {
     return {
       filters: {
-        project: cur_frm.doc.project || ""
+        project: cur_frm.doc.project
       }
     }
   });
@@ -24,7 +23,7 @@ frappe.ui.form.on("Activity Planning", {
     frm.set_query("role", "manpower", function (doc) {
       return {
         filters: {
-          project: ""
+          project: null
         }
       }
     });
@@ -73,6 +72,7 @@ frappe.ui.form.on("Activity Planning", {
     setFilter(frm)
   },
   manpower: function (frm) {
+    refresh_field("manpower")
     setFilter(frm)
   },
   contract_quantity: function (frm) {
@@ -103,7 +103,7 @@ frappe.ui.form.on("Manpower Activity Planning", {
     frm.set_query("role", "manpower", function (doc) {
       return {
         filters: {
-          project: ""
+          project: null
         }
       }
     });
