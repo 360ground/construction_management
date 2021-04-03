@@ -5,11 +5,11 @@
 from __future__ import unicode_literals
 import frappe
 from frappe.model.document import Document
-
+import json
 class ConstructionProject(Document):
 	@frappe.whitelist()
 	def helloworld(self):
-		return "you too"
+		return json.dumps(self)
 	pass
 
 
