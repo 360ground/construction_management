@@ -127,7 +127,7 @@ def execute(filters=None):
 		WHERE 
 			project = IFNULL(%(project)s, project LIKE '') 
 		AND
-			`name` = IFNULL(%(name)s, `name` LIKE '')
+			name = IFNULL(%(name)s, name LIKE '')
 		
 		"""
 						  , {"project":filters.project, "name": filters.name}, as_list=1)
