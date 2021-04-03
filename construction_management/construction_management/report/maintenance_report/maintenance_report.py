@@ -29,7 +29,7 @@ def execute(filters=None):
 			`tabRepair Request`.plate_number
 		FROM `tabRepair Request`
 		LEFT JOIN `tabEquipment Log` 
-		ON  `tabEquipment Log`.equipment = `tabRepair Request`.plate_number 
+		ON  `tabEquipment Log`.equipment = `tabRepair Request`.`equipment_profile` 
 		WHERE 
 		project = IFNULL(%(project)s, project LIKE '') 
 		AND
