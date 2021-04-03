@@ -2,7 +2,7 @@
 // For license information, please see license.txt
 
 
-
+let filterdesignation = [];
 function setFilter(mfrm) {
   console.log("trying")
   frappe.call({
