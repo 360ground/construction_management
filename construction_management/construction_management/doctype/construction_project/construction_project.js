@@ -16,6 +16,20 @@ frappe.ui.form.on("Construction Project", {
     console.log(contract_duration, expected_end_date, start, end.getTime(), time_diff, time_diff_days, prog)
     if (!isNaN(prog)) frm.set_value("percent_completed", prog);
     else frm.set_value("percent_completed", 0);
+
+    let heatmap = new frappe.Chart("#heatmap", {
+      type: 'heatmap',
+      title: "Monthly Distribution",
+      data: {
+        dataPoints: {
+          '1524064033': 8
+        }
+      },
+      countLabel: 'Activity',
+      discreteDomains: 1
+    });
+
+
   },
 });
 
