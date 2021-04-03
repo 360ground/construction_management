@@ -1,56 +1,107 @@
 {
  "creation": "2021-04-03 18:55:20.212169",
  "doctype": "DocType",
- "editable_grid": 1,
  "engine": "InnoDB",
  "field_order": [
   "description",
   "contract",
   "previous",
+  "today",
   "todate",
   "remaining",
   "progress"
  ],
  "fields": [
   {
+   "allow_in_quick_entry": 1,
+   "bold": 1,
    "fieldname": "description",
    "fieldtype": "Read Only",
-   "label": "Description"
+   "in_global_search": 1,
+   "in_list_view": 1,
+   "in_preview": 1,
+   "in_standard_filter": 1,
+   "read_only": 1,
+   "reqd": 1,
+   "search_index": 1
   },
   {
+   "allow_in_quick_entry": 1,
+   "bold": 1,
    "fieldname": "contract",
    "fieldtype": "Read Only",
-   "label": "Contract"
+   "in_global_search": 1,
+   "in_list_view": 1,
+   "in_preview": 1,
+   "in_standard_filter": 1,
+   "label": "Contract",
+   "read_only": 1,
+   "reqd": 1,
+   "search_index": 1
   },
   {
    "fieldname": "previous",
    "fieldtype": "Read Only",
-   "label": "Previous"
+   "label": "Previous",
+   "read_only": 1
   },
   {
+   "allow_in_quick_entry": 1,
+   "bold": 1,
    "fieldname": "todate",
    "fieldtype": "Read Only",
-   "label": "Todate"
+   "in_global_search": 1,
+   "in_list_view": 1,
+   "in_preview": 1,
+   "in_standard_filter": 1,
+   "label": "Todate",
+   "read_only": 1,
+   "reqd": 1,
+   "search_index": 1
   },
   {
+   "allow_in_quick_entry": 1,
+   "bold": 1,
    "fieldname": "remaining",
    "fieldtype": "Read Only",
-   "label": "Remaining"
+   "in_global_search": 1,
+   "in_list_view": 1,
+   "in_preview": 1,
+   "in_standard_filter": 1,
+   "label": "Remaining",
+   "read_only": 1,
+   "reqd": 1,
+   "search_index": 1
   },
   {
+   "allow_in_quick_entry": 1,
+   "bold": 1,
    "fieldname": "progress",
    "fieldtype": "Read Only",
-   "label": "% Progress"
+   "in_global_search": 1,
+   "in_list_view": 1,
+   "in_preview": 1,
+   "in_standard_filter": 1,
+   "label": "%",
+   "read_only": 1,
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "today",
+   "fieldtype": "Read Only",
+   "label": "Today",
+   "read_only": 1
   }
  ],
  "istable": 1,
- "modified": "2021-04-03 18:55:20.212169",
+ "modified": "2021-04-03 23:57:29.014223",
  "modified_by": "Administrator",
  "module": "Construction Management",
  "name": "Project Financials",
+ "nsm_parent_field": "parent_project_financials",
  "owner": "Administrator",
  "permissions": [],
- "quick_entry": 1,
  "sort_field": "modified",
  "sort_order": "DESC",
  "track_changes": 1

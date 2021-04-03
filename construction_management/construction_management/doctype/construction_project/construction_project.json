@@ -17,8 +17,8 @@
   "column_break_4",
   "contract_amount",
   "cost_overhead",
-  "client_details",
   "mini_financials",
+  "client_details",
   "client",
   "start_and_end_dates",
   "actual_start_date",
@@ -91,7 +91,8 @@
   },
   {
    "fieldname": "column_break_4",
-   "fieldtype": "Column Break"
+   "fieldtype": "Section Break",
+   "label": "Finances"
   },
   {
    "fieldname": "contract_amount",
@@ -183,15 +184,17 @@
    "reqd": 1
   },
   {
+   "bold": 1,
    "fieldname": "mini_financials",
    "fieldtype": "Table",
-   "label": "Project Financials",
+   "in_preview": 1,
+   "label": "Financial Report",
    "options": "Project Financials",
    "read_only": 1
   }
  ],
  "is_submittable": 1,
- "modified": "2021-04-03 18:57:34.426191",
+ "modified": "2021-04-04 00:00:10.422819",
  "modified_by": "Administrator",
  "module": "Construction Management",
  "name": "Construction Project",
