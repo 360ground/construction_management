@@ -36,6 +36,15 @@ frappe.ui.form.on("Activity Planning", {
   refresh: function (frm) {
     table_fetch_activities(frm);
   },
+  onload: function (frm) {
+    frm.set_query("role", "manpower", function (doc) {
+      return {
+        filters: {
+          designation_name: ["in", ["_"]]
+        }
+      }
+    });
+  },
   activity: function (frm) {
     frappe.call({
       method: "frappe.client.get_list",
