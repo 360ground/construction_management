@@ -30,7 +30,7 @@ def get_finances(project):
     (`tabConstruction Project`.`contract_amount` - `activity`.`complete_expense` / `tabConstruction Project`.`contract_amount`) as profit_margin
     FROM (
     `tabConstruction Project`
-    INNER JOIN (SELECT
+    Right outer JOIN (SELECT
             `tabActivity Planning`.project,
         `tabActivity Planning`.name, 
         
