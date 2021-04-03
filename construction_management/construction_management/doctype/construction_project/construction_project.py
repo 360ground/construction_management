@@ -17,10 +17,10 @@ class ConstructionProject(Document):
     @frappe.whitelist()
     def mini_finance_query(self):
         return {
-            "full": get_finances_full(self.name),
-            "previous": get_finances_previous(self.name),
-            "today": get_finances_today(self.name),
-            "todate": get_finances_todate(self.name)
+            "full": get_finances_full(self.name)[0],
+            "previous": get_finances_previous(self.name)[0],
+            "today": get_finances_today(self.name)[0],
+            "todate": get_finances_todate(self.name)[0]
         }
 
 def get_finances_today(project):
