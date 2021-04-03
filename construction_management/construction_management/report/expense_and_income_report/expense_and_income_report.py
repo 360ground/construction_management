@@ -18,9 +18,10 @@ def execute(filters=None):
 
 	data  = frappe.db.sql("""
 		SELECT 
-		`tabActivity Planning`.project as proj, `tabActivity Planning`.name  as plan, 
+		project,
+		       `name`, 
 		
-		ROUND(`tabActivity Planning`.`contract_amount`,2),
+		ROUND(`contract_amount`,2),
 		 
 		expense, 
 		
@@ -28,19 +29,19 @@ def execute(filters=None):
 
         ROUND(expense * 0.125 ,2) + expense,
 		
-		ROUND(`tabActivity Planning`.`contract_amount`,2),
+		ROUND(`contract_amount`,2),
 		
 		ROUND((select SUM(`tabActivity Planning`.unit_rate * `tabActivity Entry`.`amount` )
 		
 		from 
 		`tabActivity Planning`
 		INNER JOIN `tabActivity Entry` ON `tabActivity Entry`.`activity` = `tabActivity Planning`.`name`
-		WHERE `tabActivity Entry`.`activity`= `tabActivity Planning`.name
+		WHERE `tabActivity Entry`.`activity`= `name`
 		),2)
 		
 		FROM 
 		     `tabActivity Planning`
-             ,INNER JOIN (SELECT ((SELECT IFNULL((SELECT IFNULL(SUM( (`tabHuman Resource Request`.`monthly_salary`* `tabHR Log Entry`.`qty`) ), 0) AS hr_cost
+             INNER JOIN (SELECT ((SELECT IFNULL((SELECT IFNULL(SUM( (`tabHuman Resource Request`.`monthly_salary`* `tabHR Log Entry`.`qty`) ), 0) AS hr_cost
 				FROM `tabHR Log Entry`
 				INNER JOIN `tabHR Log` ON `tabHR Log Entry`.`parent` = `tabHR Log`.`name`
 				INNER JOIN `tabActivity Planning` ON `tabActivity Planning`.`name` = `tabHR Log Entry`.`activity`
