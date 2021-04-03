@@ -25,9 +25,9 @@ def execute(filters=None):
 
             `expense_repo`.`tot_expense` , 
 		ROUND(`tabActivity Planning`.`overhead`,2),
-		ROUND(`expense_repo`.`tot_expense` * `tabActivity Planning`.`overhead`,2),
+		ROUND(`expense_repo`.`tot_expense` * (`tabActivity Planning`.`overhead`/100.00),2),
 
-        ROUND(`expense_repo`.`tot_expense` * `tabActivity Planning`.`overhead`  ,2) + `expense_repo`.`tot_expense` ,
+        ROUND(`expense_repo`.`tot_expense` * (`tabActivity Planning`.`overhead`/100.00)  ,2) + `expense_repo`.`tot_expense` ,
 		
 		ROUND(`tabActivity Planning`.`contract_amount`,2),
 		
