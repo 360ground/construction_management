@@ -126,7 +126,6 @@ frappe.ui.form.on(
     expected_start_date: function (frm) {
       var expected_start_date = frm.doc.expected_start_date;
       var expected_end_date = frm.doc.expected_end_date;
-      b;
       if (
         typeof expected_start_date !== "undefined" &&
         typeof expected_end_date !== "undefined"
