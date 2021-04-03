@@ -29,7 +29,7 @@ def execute(filters=None):
 
         ROUND(0 * 0.125 ,2) + 0,
 		
-		ROUND(`contract_amount`,2),
+		ROUND(`tabActivity Planning`.`contract_amount`,2),
 		
 		ROUND((select SUM(`tabActivity Planning`.unit_rate * `tabActivity Entry`.`amount` )
 		from 
@@ -39,7 +39,7 @@ def execute(filters=None):
 		
 		FROM 
 		     `tabActivity Planning`
-             INNER JOIN (SELECT ((SELECT IFNULL((SELECT IFNULL(SUM( (`tabHuman Resource Request`.`monthly_salary`* `tabHR Log Entry`.`qty`) ), 0) AS hr_cost
+             JOIN (SELECT ((SELECT IFNULL((SELECT IFNULL(SUM( (`tabHuman Resource Request`.`monthly_salary`* `tabHR Log Entry`.`qty`) ), 0) AS hr_cost
 				FROM `tabHR Log Entry`
 				INNER JOIN `tabHR Log` ON `tabHR Log Entry`.`parent` = `tabHR Log`.`name`
 				INNER JOIN `tabActivity Planning` ON `tabActivity Planning`.`name` = `tabHR Log Entry`.`activity`
