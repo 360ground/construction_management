@@ -16,7 +16,16 @@ frappe.ui.form.on("Construction Project", {
     console.log(contract_duration, expected_end_date, start, end.getTime(), time_diff, time_diff_days, prog)
     if (!isNaN(prog)) frm.set_value("percent_completed", prog);
     else frm.set_value("percent_completed", 0);
-
+    frappe.call({
+      method:"helloworld",
+      doc:frm.doc, // place doc here
+      args: {
+        // no need for docs: frm.doc here.
+      },
+      callback:function (r) {
+        console.log(r);
+      }
+    });
   },
 });
 
