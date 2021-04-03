@@ -43,8 +43,12 @@ def execute(filters=None):
 		from 
 		`tabActivity Planning`
 		INNER JOIN `tabActivity Entry` ON `tabActivity Entry`.`activity` = `tabActivity Planning`.name
-		),2)
-		
+		),2),
+		ROUND((select SUM(`tabActivity Planning`.unit_rate * `tabActivity Entry`.`amount` )
+		from 
+		`tabActivity Planning`
+		INNER JOIN `tabActivity Entry` ON `tabActivity Entry`.`activity` = `tabActivity Planning`.name
+		),2) - ROUND(SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`)  * (`tabActivity Planning`.`overhead`/100.00)  ,2) + SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`) 
 		FROM 
 		     `tabActivity Planning`
              Right outer JOIN (SELECT 
@@ -153,7 +157,8 @@ def execute(filters=None):
 		   "Overhead Cost",
 		   "Total Expense",
 		   "Estimated Income",
-		   "Actual Income" ]
+		   "Actual Income",
+		   "Profit"]
 	data = add_total_row(col, data)
 
 	return columns, data
@@ -178,7 +183,8 @@ def get_columns():
 		_("Overhead Cost  ") + ":Currency" + ":150",
 		_("Total Expense   ") + ":Currency" + ":150",
 		_("Estimated Income ") + ":Currency" + ":150",
-		_("Actual Income   ") + ":Currency" + ":150"
+		_("Actual Income   ") + ":Currency" + ":150",
+		_("Profit  ") + ":Currency" + ":150"
 
 	]
 
