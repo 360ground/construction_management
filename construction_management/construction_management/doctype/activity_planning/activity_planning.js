@@ -7,7 +7,7 @@ function setFilter(mfrm) {
   mfrm.set_query("role", "manpower", function () {
     return {
       filters: {
-        project: cur_frm.doc.project
+        project:  ["in",["_",cur_frm.doc.project]]
       }
     }
   });
@@ -23,7 +23,7 @@ frappe.ui.form.on("Activity Planning", {
     frm.set_query("role", "manpower", function (doc) {
       return {
         filters: {
-          project: null
+          project: ["in",["_"]]
         }
       }
     });
@@ -88,7 +88,7 @@ frappe.ui.form.on("Manpower Activity Planning", "onload", function (frm) {
   frm.set_query("role", "manpower", function (doc) {
     return {
       filters: {
-        project: ""
+        project: ["in",["_"]]
       }
     }
   });
@@ -103,7 +103,7 @@ frappe.ui.form.on("Manpower Activity Planning", {
     frm.set_query("role", "manpower", function (doc) {
       return {
         filters: {
-          project: null
+          project: ["in",["_"]]
         }
       }
     });
