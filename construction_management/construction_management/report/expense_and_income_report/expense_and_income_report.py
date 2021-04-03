@@ -22,12 +22,12 @@ def execute(filters=None):
 		       `name`, 
 		
 		ROUND(`contract_amount`,2),
-		 
-		expense, 
-		
-		ROUND(expense * 0.125 ,2) as overhead_cost,
 
-        ROUND(expense * 0.125 ,2) + expense,
+        0, 
+		
+		ROUND(0 * 0.125 ,2) as overhead_cost,
+
+        ROUND(0 * 0.125 ,2) + 0,
 		
 		ROUND(`contract_amount`,2),
 		
