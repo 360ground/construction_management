@@ -17,9 +17,9 @@ def execute(filters=None):
 	columns=get_columns()
 
 	data  = frappe.db.sql("""
-		SELECT 
-		project,
-		       `name`, 
+		SELECT
+            `tabActivity Planning`.project,
+        `tabActivity Planning`.name, 
 		
 		ROUND(`contract_amount`,2),
 
@@ -34,7 +34,7 @@ def execute(filters=None):
 		ROUND((select SUM(`tabActivity Planning`.unit_rate * `tabActivity Entry`.`amount` )
 		from 
 		`tabActivity Planning`
-		INNER JOIN `tabActivity Entry` ON `tabActivity Entry`.`activity` = `name`
+		INNER JOIN `tabActivity Entry` ON `tabActivity Entry`.`activity` = `tabActivity Planning`.name
 		),2)
 		
 		FROM 
