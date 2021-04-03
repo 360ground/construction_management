@@ -23,11 +23,11 @@ def execute(filters=None):
 		
 		ROUND(`contract_amount`,2),
 
-            `tot_expense`, 
+            `expense_repo`.`tot_expense` , 
 		
-		ROUND(`tot_expense` ,2) as overhead_cost,
+		ROUND(`expense_repo`.`tot_expense` ,2) as overhead_cost,
 
-        ROUND(`tot_expense` ,2) + 0,
+        ROUND(`expense_repo`.`tot_expense`  ,2) + 0,
 		
 		ROUND(`tabActivity Planning`.`contract_amount`,2),
 		
