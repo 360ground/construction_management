@@ -10,7 +10,7 @@ class ConstructionProject(Document):
     def helloworld(self):
         return self.name
     @frappe.whitelist()
-    def mini_finance_query(self,type:str):
+    def mini_finance_query(self):
         return get_finances(self.name)
 
 

@@ -17,7 +17,7 @@ frappe.ui.form.on("Construction Project", {
     if (!isNaN(prog)) frm.set_value("percent_completed", prog);
     else frm.set_value("percent_completed", 0);
     frappe.call({
-      method:"helloworld",
+      method:"mini_finance_query",
       doc:frm.doc, // place doc here
       args: {
         // no need for docs: frm.doc here.
