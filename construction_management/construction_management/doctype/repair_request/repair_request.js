@@ -194,7 +194,7 @@ frappe.ui.form.on("Tyre Replacement", "odometer_engine_reading", function (frm, 
 	var itemname;
 	var unitprice;
 	var latestoddo = 0;
-	var lastfuel = 0;F
+	var lastfuel = 0;
 	if ((curoddo || -1) != -1) {
 		frappe.call({
 			method: "frappe.client.get_list",
