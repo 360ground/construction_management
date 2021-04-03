@@ -19,11 +19,21 @@ frappe.ui.form.on("Construction Project", {
     frappe.call({
       method:"mini_finance_query",
       doc:frm.doc, // place doc here
-      args: {
-        // no need for docs: frm.doc here.
-      },
-      callback:function (r) {
-        console.log(r);
+      callback:function (data) {
+        frm.clear_table("mini_financials");
+        data = data.message
+        if(data != null){
+          console.log("hie")
+          const values = [data.full,data.previous,data.today, data.todate]
+          const income = values.reduce((acc,curr)=>{acc.push(curr[0]||0);return acc},[])
+          income.push(...[income[0] - income[3], (((income[0] - income[3]) / (income[0]))*100).toString()+"%"])
+          const expense = values.reduce((acc,curr)=>{acc.push(curr[1]||0);return acc},[])
+          expense.push(...[expense[0] - expense[3], (((expense[0] - expense[3]) / (expense[0]))*100).toString()+"%"])
+          const profit_loss = values.reduce((acc,curr)=>{acc.push(curr[2]||0);return acc},[])
+          profit_loss.push(...[profit_loss[0] - profit_loss[3],(((profit_loss[0] - profit_loss[3]) / (profit_loss[0]))*100).toString()+"%"])
+          const profit_margin = values.reduce((acc,curr)=>{acc.push(((curr[3]||0)*100).toString()+"%");return acc},[])
+          profit_margin.push(...["-", "-"])
+        }
       }
     });
   },
@@ -32,7 +42,7 @@ frappe.ui.form.on("Construction Project", {
 
 frappe.ui.form.on("Construction Project", "validate", function(frm) {
 	if (frm.doc.actual_end_date < frm.doc.actual_start_date) {
-		msgprint(__("Actual end date should be grater than actual start date!"));
+		msgprint(__("Actual end date should be greater than actual start date!"));
 		validated = false;
 	}
 });
