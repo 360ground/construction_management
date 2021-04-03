@@ -30,7 +30,7 @@ def get_finances_today(project):
     SUM(`activity`.`contract_at`) as income,
     SUM(`activity`.`complete_expense`) as expense,
     `activity`.`contract_at` - `activity`.`complete_expense` as profit_etb,
-    ((`activity`.`contract_at` - `activity`.`complete_expense`) / `activity`.`contract_at`) as profit_margin
+    ROUND(((`activity`.`contract_at` - `activity`.`complete_expense`) / `activity`.`contract_at`),2) as profit_margin
     FROM (
     `tabConstruction Project`
     Right outer JOIN (SELECT
@@ -170,7 +170,7 @@ def get_finances_previous(project):
     SUM(`activity`.`contract_at`) as income,
     SUM(`activity`.`complete_expense`) as expense,
     `activity`.`contract_at` - `activity`.`complete_expense` as profit_etb,
-    ((`activity`.`contract_at` - `activity`.`complete_expense`) / `activity`.`contract_at`) as profit_margin
+    ROUND(((`activity`.`contract_at` - `activity`.`complete_expense`) / `activity`.`contract_at`),2) as profit_margin
     FROM (
     `tabConstruction Project`
     Right outer JOIN (SELECT
@@ -309,7 +309,7 @@ def get_finances_todate(project):
     SUM(`activity`.`contract_at`) as income,
     SUM(`activity`.`complete_expense`) as expense,
     `activity`.`contract_at` - `activity`.`complete_expense` as profit_etb,
-    ((`activity`.`contract_at` - `activity`.`complete_expense`) / `activity`.`contract_at`) as profit_margin
+    ROUND(((`activity`.`contract_at` - `activity`.`complete_expense`) / `activity`.`contract_at`),2) as profit_margin
     FROM (
     `tabConstruction Project`
     Right outer JOIN (SELECT
@@ -443,7 +443,7 @@ def get_finances_full(project):
     SUM(`tabConstruction Project`.`contract_amount`) as income,
     SUM(`activity`.`complete_expense`) as expense,
     `tabConstruction Project`.`contract_amount` - `activity`.`complete_expense` as profit_etb,
-    ((`tabConstruction Project`.`contract_amount` - `activity`.`complete_expense`) / `tabConstruction Project`.`contract_amount`) as profit_margin
+    ROUND(((`tabConstruction Project`.`contract_amount` - `activity`.`complete_expense`) / `tabConstruction Project`.`contract_amount`),2) as profit_margin
     FROM (
     `tabConstruction Project`
     Right outer JOIN (SELECT
