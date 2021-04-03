@@ -24,8 +24,6 @@
   "contract_quantity",
   "overhead",
   "contract_amount",
-  "is_custom_contract_amount",
-  "custom_contract_amount",
   "section_break_26",
   "actual_price",
   "variance",
@@ -251,18 +249,6 @@
    "read_only": 1
   },
   {
-   "depends_on": "eval:doc.is_custom_contract_amount == true;",
-   "fieldname": "custom_contract_amount",
-   "fieldtype": "Currency",
-   "label": "Custom contract amount"
-  },
-  {
-   "default": "0",
-   "fieldname": "is_custom_contract_amount",
-   "fieldtype": "Check",
-   "label": "check to change the default activity weight contract amount"
-  },
-  {
    "fetch_from": "activity_supervisor.first_name",
    "fieldname": "supervisor_name",
    "fieldtype": "Data",
@@ -277,7 +263,7 @@
   }
  ],
  "is_submittable": 1,
- "modified": "2021-04-03 18:59:17.317045",
+ "modified": "2021-04-04 00:29:11.540651",
  "modified_by": "Administrator",
  "module": "Construction Management",
  "name": "Activity Planning",
