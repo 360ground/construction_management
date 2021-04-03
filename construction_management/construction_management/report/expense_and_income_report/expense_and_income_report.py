@@ -42,7 +42,7 @@ def execute(filters=None):
              INNER JOIN (SELECT ((SELECT IFNULL((SELECT IFNULL(SUM( (`tabHuman Resource Request`.`monthly_salary`* `tabHR Log Entry`.`qty`) ), 0) AS hr_cost
 				FROM `tabHR Log Entry`
 				INNER JOIN `tabHR Log` ON `tabHR Log Entry`.`parent` = `tabHR Log`.`name`
-				INNER JOIN `tabActivity Planning` ON `tabActivity Planning`.`name` = `tabHR Log Entry`.`activity`
+				INNER JOIN `tabActivity Planning` ON `tabActivity Planning`.name = `tabHR Log Entry`.`activity`
 				INNER JOIN `tabHuman Resource Request` ON `tabHR Log Entry`.`role` = `tabHuman Resource Request`.`designation`
 				WHERE   `tabHR Log`.`project` = IFNULL(NULL,  `tabHR Log`.`project` LIKE '')
 				And 
