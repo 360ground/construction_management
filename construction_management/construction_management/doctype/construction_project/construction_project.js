@@ -45,9 +45,10 @@ frappe.ui.form.on("Construction Project", {
             f.description = key;
             f.contract = data[0];
             f.previous = data[1];
-            f.todate = data[2];
-            f.remaining = data[3];
-            f.progress = data[4];
+            f.today = data[2];
+            f.todate = data[3];
+            f.remaining = data[4];
+            f.progress = data[5];
           })
           refresh_field("mini_financials")
         }
