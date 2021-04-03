@@ -24,7 +24,7 @@ def execute(filters=None):
 		ROUND(`contract_amount`,2),
 
             `expense_repo`.`tot_expense` , 
-		ROUND(12.87),
+		ROUND(12.87,2),
 		ROUND(`expense_repo`.`tot_expense` * 0.128,2),
 
         ROUND(`expense_repo`.`tot_expense`* 0.128  ,2) + `expense_repo`.`tot_expense` ,
