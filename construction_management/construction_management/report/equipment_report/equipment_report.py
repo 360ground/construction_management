@@ -22,21 +22,21 @@ def execute(filters=None):
     equip = "%%"
     proj = "%%"
 
-    if(filters.get("project")):
+    if (filters.get("project")):
         proj = filters.get("project")
-    if(filters.get("activity")):
+    if (filters.get("activity")):
         activ = filters.get("activity")
-    if(filters.get("equipment")):
+    if (filters.get("equipment")):
         equip = filters.get("equipment")
     start_date = "%%"
-    if(filters.get("start_date")):
+    if (filters.get("start_date")):
         start_date = filters.get("start_date")
     end_date = "%%"
-    if(filters.get("end_date")):
+    if (filters.get("end_date")):
         end_date = filters.get("end_date")
 
     data = frappe.db.sql("""
-   		SELECT 
+   		(SELECT 
 		`tabEquipment Log`.`equipment`,
         `tabEquipment Log`.`report_date`,
 		`tabEquipment Log`.`project`,
@@ -52,7 +52,7 @@ def execute(filters=None):
 			FROM
 			((`tabEquipment Log`
 			inner JOIN `tabEquipment Profile`             ON  `tabEquipment Profile`.`name`                        = `tabEquipment Log`.`equipment`)
-			inner JOIN `tabEquipment Contract`  as cost      ON  `cost`.`equipment_profile` = `tabEquipment Log`.`equipment`)
+			inner JOIN `tabEquipment Contract`  as cost      ON  `cost`.`equipment_profile` = `tabEquipment Log`.`equipment`  )
 			inner JOIN `tabEquipment Log Entry Planned`   ON  `tabEquipment Log Entry Planned`.`parent` 		  	= `tabEquipment Log`.`name`
 			WHERE 
 			`tabEquipment Log`.`project` LIKE IFNULL(%(proj)s, `tabEquipment Log`.`project` LIKE '') 
@@ -62,10 +62,10 @@ def execute(filters=None):
 			`tabEquipment Log`.`equipment` LIKE IFNULL(%(eqp)s, `tabEquipment Log`.`equipment` LIKE'')
 			AND
 			IF(ISNULL(%(start_date)s), `tabEquipment Log`.`report_date`  LIKE "%%", `tabEquipment Log`.`report_date` BETWEEN %(start_date)s AND %(end_date)s)
-
+            ORDER BY `cost`.`modified` DESC LIMIT 1)
 			UNION ALL
 			
-			SELECT 
+			(SELECT 
 			`tabEquipment Log`.`equipment`,
 			`tabEquipment Log`.`report_date`,
 			`tabEquipment Log`.`project`,
@@ -89,10 +89,10 @@ def execute(filters=None):
 				`tabEquipment Log`.`equipment` LIKE IFNULL(%(eqp)s, `tabEquipment Log`.`equipment` LIKE'')
 				AND
 				IF(ISNULL(%(start_date)s), `tabEquipment Log`.`report_date`  LIKE "%%", `tabEquipment Log`.`report_date` BETWEEN %(start_date)s AND %(end_date)s)
-	
+	            ORDER BY `cost`.`modified` DESC LIMIT 1)
 			UNION ALL
 
-			SELECT 				
+			(SELECT 				
 			`tabEquipment Log`.`equipment`,
 			`tabEquipment Log`.`report_date`,			
 			`tabEquipment Log`.`project`,
@@ -120,10 +120,10 @@ def execute(filters=None):
 				`tabEquipment Log`.`equipment` LIKE IFNULL(%(eqp)s, `tabEquipment Log`.`equipment` LIKE'')
 				AND
 				IF(ISNULL(%(start_date)s), `tabEquipment Log`.`report_date`  LIKE "%%", `tabEquipment Log`.`report_date` BETWEEN %(start_date)s AND %(end_date)s)
-
+                ORDER BY `cost`.`modified` DESC LIMIT 1)
 		UNION ALL
 		
-		SELECT 
+		(SELECT 
 		`tabEquipment Log`.`equipment`,
         `tabEquipment Log`.`report_date`,
 		`tabEquipment Log`.`project`,
@@ -149,7 +149,7 @@ def execute(filters=None):
 			`tabEquipment Log`.`equipment` LIKE IFNULL(%(eqp)s, `tabEquipment Log`.`equipment` LIKE'')
 			AND
 			IF(ISNULL(%(start_date)s), `tabEquipment Log`.`report_date`  LIKE "%%", `tabEquipment Log`.`report_date` BETWEEN %(start_date)s AND %(end_date)s)
-
+            ORDER BY `cost`.`modified` DESC LIMIT 1)
 		UNION ALL
 		
 		SELECT 
@@ -176,8 +176,9 @@ def execute(filters=None):
 			`tabEquipment Log`.`equipment` LIKE IFNULL(%(eqp)s, `tabEquipment Log`.`equipment` LIKE'')
 			AND
 			IF(ISNULL(%(start_date)s), `tabEquipment Log`.`report_date`  LIKE "%%", `tabEquipment Log`.`report_date` BETWEEN %(start_date)s AND %(end_date)s)
+			ORDER BY `cost`.`modified` DESC LIMIT 1
 	 """, {"proj": proj, "act": activ, "eqp": equip, "start_date": start_date, "end_date": end_date}, as_list=1)
-    col = ["Equipment",  "Date", "Project", "Plate",   "Rate (ETB/~hr)",
+    col = ["Equipment", "Date", "Project", "Plate", "Rate (ETB/~hr)",
            "% Utilization", "Idle Hr", "Working Hr", "Down Hr", "Productivity", "Total Price"]
     data = add_total_row(col, data)
     return columns, data
@@ -201,15 +202,13 @@ def get_columns():
 
 
 def add_total_row(columns, result):
-    total_row = [""]*len(columns)
+    total_row = [""] * len(columns)
     for row in result:
         for i, col in enumerate(columns):
             if isinstance(row[i], int) or isinstance(row[i], float):
                 total_row[i] = flt(total_row[i]) + flt(row[i])
 
     total_row[0] = "<b>Total</b>"
-    if(len(result)>0):
-    	result.append(total_row)
+    if (len(result) > 0):
+        result.append(total_row)
     return result
-
-
