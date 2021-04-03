@@ -33,6 +33,12 @@ function calculate_hourly_rate(frm){
 		frm.set_value("rate", rate)
 		refresh_field("rate")
 	}
+	if(frm.doc.duration != null){
+		if(frm.doc.dur_unit_rate != null){
+			frm.set_value("total_expense", frm.doc.duration*frm.doc.dur_unit_rate)
+			refresh_field("total_expense")
+		}
+	}
 }
 
 frappe.ui.form.on('Equipment Contract', {
