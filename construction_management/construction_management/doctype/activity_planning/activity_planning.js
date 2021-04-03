@@ -1,6 +1,37 @@
 // Copyright (c) 2017, Zoorya Technologies and contributors
 // For license information, please see license.txt
 
+
+
+function setFilter(mfrm) {
+  console.log("trying")
+  frappe.call({
+    method: "frappe.client.get_list",
+    args: {
+      doctype: "Human Resource Request",
+      fields: ["designation","name"],
+      filters: {
+        project: cur_frm.doc.project || "",
+      },
+    },
+    callback: function (data) {
+      if (data) {
+        filterdesignation = data.message.map(v => v.designation)
+        mfrm.set_query("role", "manpower", function () {
+          return {
+            filters: {
+              designation_name: ["in", ["_", ...filterdesignation]]
+            }
+          }
+        });
+      }
+    },
+  });
+
+}
+
+
+
 frappe.ui.form.on("Activity Planning", {
   refresh: function (frm) {
     table_fetch_activities(frm);
@@ -45,6 +76,11 @@ frappe.ui.form.on("Activity Planning", {
         }
       },
     });
+    refresh_field("manpower")
+    setFilter(frm)
+  },
+  manpower: function (frm) {
+    setFilter(frm)
   },
   contract_quantity: function (frm) {
     fetch_contract_value(frm);
@@ -53,6 +89,23 @@ frappe.ui.form.on("Activity Planning", {
     fetch_contract_value(frm)
   }
 });
+
+
+frappe.ui.form.on("Manpower Activity Planning", {
+  refresh: function (frm){
+    setFilter(frm)
+  },
+  onload: function (frm) {
+    setFilter(frm)
+    frm.set_query("role", "manpower", function (doc) {
+      return {
+        filters: {
+          designation_name: ["in", ["_"]]
+        }
+      }
+    });
+  }
+})
 
 frappe.ui.form.on("Activity Planning", {
   working_days: function (frm) {
