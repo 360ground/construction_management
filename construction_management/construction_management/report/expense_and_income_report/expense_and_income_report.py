@@ -119,7 +119,7 @@ def execute(filters=None):
 
             `tabFuel Log Entry`.`activity` = `tabActivity Planning`.name ),0)) as `fuel_cost`,
              `tabActivity Planning`.`name` as `activity`,
-             `total_cost` = SUM(SELECT (`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`))                         
+              SUM(SELECT (`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`)) as `total_cost`                
              FROM `tabActivity Planning`) as `expense_repo` on `expense_repo`.`activity` = `tabActivity Planning`.`name`
         WHERE 
 			project = IFNULL(%(project)s, project LIKE '') 
