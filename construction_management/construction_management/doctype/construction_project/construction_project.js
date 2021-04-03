@@ -33,6 +33,23 @@ frappe.ui.form.on("Construction Project", {
           profit_loss.push(...[profit_loss[0] - profit_loss[3],(((profit_loss[0] - profit_loss[3]) / (profit_loss[0]))*100).toString()+"%"])
           const profit_margin = values.reduce((acc,curr)=>{acc.push(((curr[3]||0)*100).toString()+"%");return acc},[])
           profit_margin.push(...["-", "-"])
+          const renders = {
+            "Income (ETB)": income,
+            "Expense (ETB)": expense,
+            "Profit/Loss (ETB)": profit_loss,
+            "Profit/Loss Margin": profit_margin
+          };
+          Object.keys(renders).map(key=>{
+            var data = renders[key];
+            var f = frm.add_child("mini_financials")
+            f.description = key;
+            f.contract = data[0];
+            f.previous = data[1];
+            f.todate = data[2];
+            f.remaining = data[3];
+            f.progress = data[4];
+          })
+          refresh_field("mini_financials")
         }
       }
     });
