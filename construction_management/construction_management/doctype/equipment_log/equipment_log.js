@@ -15,6 +15,12 @@ function populateUnits(frm){
     Object.values(updatercallables).map(callable=>callable())
 }
 
+
+function populateProductivity(frm,cdt,cdn){
+    var d = locals[cdt][cdn];
+}
+
+
 function setFilter(frm){
     const mappers = [
 
@@ -237,7 +243,7 @@ frappe.ui.form.on(
 
 //////////
 
-var Hourly_Standard = "";
+var Hourly_Standard = null;
 frappe.ui.form.on("Equipment Log", {
   refresh: function (frm) {
     if (frm.doc.type != "Machine") {
@@ -1045,7 +1051,32 @@ frappe.ui.form.on("Machine Log Entry Unplanned", {
 });
 
 const updatercallables = {}
+const productivitycallable = {}
 
+const productivity_tracker = [
+    ["equipment_entry_planned","Equipment Log Entry Planned"],
+    ["equipment_entry_unplanned","Equipment Log Entry Unplanned"],
+    ["machine_entry_planned","Machine Log Entry Planned"],
+    ["machine_entry_unplanned","Machine Log Entry Unplanned"]
+]
+productivity_tracker.map(value => {
+    frappe.ui.form.on(value[1],`${value[0]}_add`, function (frm, cdt, cdn) {
+        productivitycallable[value[0]] = function(){ calculateProductivity(frm,cdt,cdn) }
+    })
+    frappe.ui.form.on(value[1],`${value[0]}_remove`, function (frm, cdt, cdn) {
+        delete productivitycallable[value[0]];
+    })
+    frappe.ui.form.on(value[1],"done_amount", function(frm, cdt,cdn) {
+        calculateProductivity(frm, cdt,cdn)
+    })
+    function calculateProductivity(frm,cdt,cdn){
+        if(Hourly_Standard == null){
+            frappe.msgprint("Fetching Hourly Standard, productivity will be updated when it's available")
+        }else{
+            alert(Hourly_Standard)
+        }
+    }
+})
 
 const mini_tracker = [   ["equipment_entry_planned","Equipment Log Entry Planned"],
     ["equipment_entry_unplanned","Equipment Log Entry Unplanned"],
@@ -1119,9 +1150,11 @@ mini_tracker.map(value => {
     frappe.ui.form.on(value[1], {
         start_time: function (frm, cdt, cdn) {
             manipulateTime(frm,cdt,cdn)
+            productivitycallable[value[0]]()
         },
         end_time:function(frm, cdt, cdn) {
             manipulateTime(frm,cdt,cdn)
+            productivitycallable[value[0]]()
         }
     })
 })
