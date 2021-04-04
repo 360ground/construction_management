@@ -1301,14 +1301,32 @@ frappe.ui.form.on("Machine Log Entry Unplanned", {
         doc.dur_unit = frm.doc.dur_unit
         frm.refresh_field(value[0])
     })
+    function manipulateTime(frm, cdt, cdn){
+        var doc = locals[cdt][cdn];
+        var start = null;
+        var end = null;
+        if((doc.start_time||"").length > 0){
+            start = new Date(doc.start_time)
+        }
+        if((doc.end_time||"").length > 0){
+            end = new Date(doc.end_time)
+        }
+        if((start != null) && (end != null)){
+            if(end.getTime() < start.getTime()){
+                doc.end_time = "";
+                frm.refresh_field(value[0]);
+                frappe.throw(`Start time should be older than end time. ${value[1]}`)
+            }else{
+                alert("hie there")
+            }
+        }
+    }
     frappe.ui.form.on(value[1], {
         start_time: function (frm, cdt, cdn) {
-            var doc = locals[cdt][cdn];
-            console.log(doc)
+            manipulateTime(frm,cdt,cdn)
         },
         end_time:function(frm, cdt, cdn) {
-            var doc = locals[cdt][cdn];
-            console.log(doc)
+            manipulateTime(frm,cdt,cdn)
         }
     })
 })
