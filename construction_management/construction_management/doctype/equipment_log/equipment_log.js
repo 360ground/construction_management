@@ -1331,7 +1331,30 @@ mini_tracker.map(value => {
                 var raw_dur = end.getTime() - start.getTime();
                 var duration = 0;
                 if((frm.doc.dur_rate||"") != ""){
-                    alert("hie there")
+                    switch (frm.doc.dur_unit) {
+                        case "Hourly":{
+                            duration = (raw_dur/(1000*60*60));
+                            break;
+                        }
+                        case "Daily":{
+                            duration = (raw_dur / (1000*60*60*24));
+                            break;
+                        }
+                        case "Weekly":{
+                            duration = (raw_dur / (1000*60*60*24*7));
+                            break;
+                        }
+                        case "Monthly":{
+                            duration = (raw_dur / (1000*60*60*24*7*4));
+                            break;
+                        }
+                        case "Yearly":{
+                            duration = (raw_dur / (1000*60*60*24*365));
+                            break;
+                        }
+                    }
+                    alert(`${duration} ${frm.doc.dur_unit}`)
+                    alert(moment(raw_dur).format('LLLL'))
                 }else{
                     frappe.throw("Set an Equipment Contract before continuing.")
                 }
