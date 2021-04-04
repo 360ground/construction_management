@@ -2,7 +2,7 @@
 // For license information, please see license.txt
 
 var dur_unit
-function populateProjects(frm){
+function populateUnits(frm){
     ["equipment_entry_planned","equipment_entry_unplanned","machine_entry_planned","machine_entry_unplanned"
         ,"equipment_status","machine_status"].map(v=>{
         cur_frm.get_field(v).grid.grid_rows[0].doc.dur_unit = frm.doc.dur_unit
@@ -542,6 +542,7 @@ frappe.ui.form.on("Equipment Log", "plate", function (frm) {
 frappe.ui.form.on("Equipment Log", {
   equipment_contract: function (frm) {
     if ((frm.doc.equipment_contract||"") != "") {
+      populateUnits(frm)
       console.log("++" + typeof frm.doc.equipment_contract);
       frappe.call({
         method: "frappe.client.get_list",
