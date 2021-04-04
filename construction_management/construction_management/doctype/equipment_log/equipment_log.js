@@ -5,8 +5,11 @@ var dur_unit
 function populateUnits(frm){
     ["equipment_entry_planned","equipment_entry_unplanned","machine_entry_planned","machine_entry_unplanned"
         ,"equipment_status","machine_status"].map(v=>{
-        cur_frm.get_field(v).grid.grid_rows[0].doc.dur_unit = frm.doc.dur_unit
-        cur_frm.get_field(v).grid.grid_rows[0].refresh_field("dur_unit")
+        cur_frm.get_field(v).grid.grid_rows.map(grd=>{
+            grd.doc.dur_unit = frm.doc.dur_unit
+            grd.refresh_field("dur_unit")
+        })
+
     })
 }
 
@@ -1294,7 +1297,8 @@ frappe.ui.form.on("Machine Log Entry Unplanned", {
     ["machine_status","Equipment Status Entry"]
 ].map(value => {
     frappe.ui.form.on(value[1],`${value[0]}_add`, function (frm, cdt, cdn) {
-        var d = locals[cdt][cdn];
-        console.log(d)
+        var doc = locals[cdt][cdn];
+        doc.dur_unit = frm.doc.dur_unit
+        frm.refresh_field(value[0])
     })
 })
