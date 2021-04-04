@@ -1301,4 +1301,14 @@ frappe.ui.form.on("Machine Log Entry Unplanned", {
         doc.dur_unit = frm.doc.dur_unit
         frm.refresh_field(value[0])
     })
+    frappe.ui.form.on(value[1], {
+        start_time: function (frm, cdt, cdn) {
+            var doc = locals[cdt][cdn];
+            console.log(doc)
+        },
+        end_time:function(frm, cdt, cdn) {
+            var doc = locals[cdt][cdn];
+            console.log(doc)
+        }
+    })
 })
