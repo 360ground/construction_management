@@ -16,11 +16,6 @@ function populateUnits(frm){
 }
 
 
-function populateProductivity(frm,cdt,cdn){
-    var d = locals[cdt][cdn];
-}
-
-
 function setFilter(frm){
     const mappers = [
 
@@ -41,13 +36,6 @@ function setFilter(frm){
     })
 }
 
-function calculateDuration(key,frm){
-    var durationCalcualtor = {
-        "Equipment Log Entry Planned": () => {
-        }
-    }
-    durationCalcualtor[key]();
-}
 
 /**
  frappe.ui.form.on(
@@ -88,7 +76,7 @@ frappe.ui.form.on("Equipment Log", "validate", function(frm) {
 
 //////////
 
-var Hourly_Standard = null;
+var Unit_Standard = null;
 frappe.ui.form.on("Equipment Log", {
   refresh: function (frm) {
     if (frm.doc.type != "Machine") {
@@ -118,6 +106,30 @@ var status = new Array();
 //var machinerate = 0;
 frappe.ui.form.on("Equipment Log", "equipment_contract", function (frm) {
   if ((frm.doc.equipment_contract || "").length >0) {
+      frappe.call({
+          method: "frappe.client.get_list",
+          args: {
+              doctype: "Equipment Log",
+              fields: ["equipment_contract"],
+              filters: {
+                  equipment_contract: frm.doc.equipment_contract,
+              },
+          },
+          callback: function (dataQ) {
+              var total_avgs = 0;
+              var total = 0;
+              dataQ.message.forEach(function (v) {
+                  total_avgs += v.done_pu;
+                  total += 1;
+              })
+              if(total > 0){
+                  Unit_Standard = (total_avgs/total);
+              }else{
+                  Unit_Standard = -1;
+              }
+              Object.values(productivitycallable).map(v=>v())
+          },
+      });
     if ((frm.doc.report_date || "") !== "") {
       frappe.call({
         "method": "frappe.client.get_list",
@@ -142,25 +154,7 @@ frappe.ui.form.on("Equipment Log", "equipment_contract", function (frm) {
               //
 
                */
-              frappe.call({
-                  method: "frappe.client.get_list",
-                  args: {
-                      doctype: "Equipment Profile",
-                      fields: ["hourly_standard"],
-                      filters: {
-                          name: data.message[0].equipment_profile,
-                      },
-                  },
-                  callback: function (dataQ) {
-                      Hourly_Standard = dataQ.message[0].hourly_standard;
-                      Object.values(productivitycallable).map(v=>v())
 
-                      //alert(JSON.stringify(dataQ.message[0].hourly_standard))
-                  },
-              });
-
-              //
-              //alert(data.hourly_standard)
               if (frm.doc.type == "Machine") {
                   frappe.call({
                       method: "frappe.client.get_list",
@@ -931,7 +925,9 @@ productivity_tracker.map(value => {
             }else{
                 frm.set_value("total_unplanned", total);
             }
+            calculateProductivity(frm, cdt,cdn)
             standard_calc(frm)
+
         },
     });
 
@@ -944,11 +940,77 @@ productivity_tracker.map(value => {
     frappe.ui.form.on(value[1],"done_amount", function(frm, cdt,cdn) {
         calculateProductivity(frm, cdt,cdn)
     })
+
+    if(value[2] == false){
+        frappe.ui.form.on(value[1],"haulage_distance", function(frm, cdt,cdn) {
+            calculateProductivity(frm, cdt,cdn)
+        })
+    }
     function calculateProductivity(frm,cdt,cdn){
-        if(Hourly_Standard == null){
-            frappe.msgprint("Fetching Hourly Standard, productivity will be updated when it's available")
-        }else{
-        }
+        let done_amount;
+        let prod;
+        let calc;
+        const d = locals[cdt][cdn];
+        if(value[2]){ // Machine
+                if(Unit_Standard == null){
+                    frappe.msgprint("Fetching Average Done Per Unit, productivity will be updated when it's available")
+                }else {
+                    const duration = d["duration"];
+                    done_amount = d["done_amount"];
+                    calc = done_amount / duration;
+                    if(Unit_Standard > 0){
+                        prod = (calc * 100) / Unit_Standard;
+                        if ((prod || "") != "") {
+                            frappe.model.set_value(d.doctype, d.name, "productivity", prod);
+                        }
+                    }else{
+                        frappe.model.set_value(d.doctype, d.name, "productivity", "-");
+                    }
+
+
+                }
+            }else { // Equipment
+                if(value[3]){
+                    if(Unit_Standard == null){
+                        frappe.msgprint("Fetching Average Done Per Unit, productivity will be updated when it's available")
+                    }else {
+                        const duration = d["duration"];
+                        done_amount = d["done_amount"];
+                        calc = done_amount / duration;
+                        if(Unit_Standard > 0){
+                            prod = (calc * 100) / Unit_Standard;
+                            if ((prod || "") != "") {
+                                frappe.model.set_value(d.doctype, d.name, "productivity", prod);
+                            }
+                        }else{
+                            frappe.model.set_value(d.doctype, d.name, "productivity", "-");
+                        }
+                    }
+                }else{
+                    const duration = d["duration"];
+                    const done_amount = d["done_amount"];
+                    const haulage_distance = d["haulage_distance"];
+                    let standard = 0;
+                    if (haulage_distance === "0.5") standard = 7.7;
+                    else if (haulage_distance === "1") standard = 5.6;
+                    else if (haulage_distance === "1.5") standard = 4.4;
+                    else if (haulage_distance === "2") standard = 3.6;
+                    else if (haulage_distance === "2.5") standard = 3;
+                    else if (haulage_distance === "3") standard = 2.6;
+                    else if (haulage_distance === "3.5") standard = 2.3;
+                    else if (haulage_distance === "4") standard = 2.1;
+                    else if (haulage_distance === "5") standard = 1.7;
+                    else if (haulage_distance === "7") standard = 1.3;
+                    else if (haulage_distance === "10") standard = 0.9;
+                    else if (haulage_distance === "15") standard = 0.6;
+                    calc = done_amount / duration;
+                    prod = (calc * 100) / standard;
+                    if ((prod || "") != "") {
+                        frappe.model.set_value(d.doctype, d.name, "productivity", prod);
+                    }
+                }
+
+            }
     }
 })
 
@@ -1034,16 +1096,7 @@ mini_tracker.map(value => {
 })
 
 /**
- var d = locals[cdt][cdn];
- var cur_start_time = d["start_time"].replace(":", ".");
- var cur_end_time = d["end_time"].replace(":", ".");
- var done_amount = d["done_amount"];
- var time_diff = Math.abs(
- parseFloat(cur_end_time) - parseFloat(cur_start_time)
- );
- //alert(time_diff)
- var calc = done_amount / time_diff;
- var prod = (calc * 100) / Hourly_Standard;
+
 
 
  frappe.ui.form.on(
