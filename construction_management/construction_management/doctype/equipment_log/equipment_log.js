@@ -1286,8 +1286,6 @@ frappe.ui.form.on("Machine Log Entry Unplanned", {
   },
 });
 
-["equipment_entry_planned","equipment_entry_unplanned","machine_entry_planned","machine_entry_unplanned"
-    ,"equipment_status","machine_status"]
 [   ["equipment_entry_planned","Equipment Log Entry Planned"],
     ["equipment_entry_unplanned","Equipment Log Entry Unplanned"],
     ["machine_entry_planned","Machine Log Entry Planned"],
