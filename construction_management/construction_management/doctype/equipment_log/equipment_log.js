@@ -3,6 +3,7 @@
 
 var dur_unit
 function populateUnits(frm){
+    console.log("Populating units...")
     ["equipment_entry_planned","equipment_entry_unplanned","machine_entry_planned","machine_entry_unplanned"
         ,"equipment_status","machine_status"].map(v=>{
         cur_frm.get_field(v).grid.grid_rows.map(grd=>{
