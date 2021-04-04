@@ -1353,8 +1353,8 @@ mini_tracker.map(value => {
                             break;
                         }
                     }
-                    alert(`${duration} ${frm.doc.dur_unit}`)
-                    alert(moment.duration(raw_dur).humanize(true))
+                    doc.duration = duration.toFixed(2)
+                    frm.refresh_field(value[0]);
                 }else{
                     doc.end_time = "";
                     frm.refresh_field(value[0]);
