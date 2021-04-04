@@ -17,7 +17,6 @@
   "column_break",
   "dur_unit",
   "duration",
-  "dur_unit_rate",
   "rate",
   "total_expense",
   "remark",
@@ -130,12 +129,9 @@
   },
   {
    "fieldname": "rate",
-   "fieldtype": "Float",
-   "in_list_view": 1,
-   "label": "~ Hourly Rate",
-   "read_only": 1,
-   "reqd": 1,
-   "search_index": 1
+   "fieldtype": "Currency",
+   "label": "Rate",
+   "reqd": 1
   },
   {
    "fieldname": "duration",
@@ -171,12 +167,6 @@
    "options": "Hourly\nDaily\nWeekly\nMonthly\nYearly"
   },
   {
-   "fieldname": "dur_unit_rate",
-   "fieldtype": "Currency",
-   "label": "Rate",
-   "reqd": 1
-  },
-  {
    "fieldname": "start_date",
    "fieldtype": "Date",
    "label": "Start Date"
@@ -196,7 +186,7 @@
   }
  ],
  "is_submittable": 1,
- "modified": "2021-04-03 13:38:04.297715",
+ "modified": "2021-04-04 21:51:24.930995",
  "modified_by": "Administrator",
  "module": "Construction Management",
  "name": "Equipment Contract",
