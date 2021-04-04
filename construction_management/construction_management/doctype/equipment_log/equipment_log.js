@@ -1,6 +1,26 @@
 // Copyright (c) 2018, Zoorya Technologies and contributors
 // For license information, please see license.txt
 
+function setFilter(frm){
+    [
+
+        ["activity_planning","equipment_entry_planned"],
+    ["activity","equipment_entry_unplanned"],
+    ["activity_planning","machine_entry_planned"],
+    ["activity","machine_entry_unplanned"]
+
+    ].map(v=>{
+        frm.set_query(v[0], v[1], function () {
+            return {
+                filters: {
+                    project:  cur_frm.doc.project||"_"
+                }
+            }
+        });
+    })
+}
+
+
 frappe.ui.form.on(
   "Equipment Status Entry",
   "equipment_status_add",
@@ -231,7 +251,11 @@ frappe.ui.form.on("Equipment Log", {
       frm.toggle_display("equipment_status", false);
       frm.toggle_display("status_break", false);
     }
+    setFilter(frm)
   },
+  project: function (frm){
+      setFilter(frm)
+  }
 });
 var planned = new Array();
 var unplanned = new Array();
