@@ -43,18 +43,21 @@ function calculateDuration(key,frm){
     durationCalcualtor[key]();
 }
 
-
-frappe.ui.form.on(
-  "Equipment Status Entry",
-  "equipment_status_add",
-  function (frm, cdt, cdn) {
+/**
+ frappe.ui.form.on(
+ "Equipment Status Entry",
+ "equipment_status_add",
+ function (frm, cdt, cdn) {
     var d = locals[cdt][cdn];
     /// var cur_start_time = d["start_time"];
     // console.log(cur_start_time);
     frappe.model.set_value(d.doctype, d.name, "duration", "0");
     // frappe.model.set_value(d.doctype, d.name, "end_time", "");
   }
-);
+ );
+
+ */
+
 
 
 frappe.ui.form.on("Equipment Log", "validate", function(frm) {
@@ -234,28 +237,6 @@ frappe.ui.form.on(
 
 //////////
 
-frappe.ui.form.on(
-  "Equipment Status Entry",
-  "end_time",
-  function (frm, cdt, cdn) {
-    var d = locals[cdt][cdn];
-    var cur_start_time = d["start_time"];
-    var cur_end_time = d["end_time"];
-    console.log(cur_start_time);
-    console.log(cur_end_time);
-    if (
-      typeof cur_start_time !== "undefined" &&
-      typeof cur_end_time !== "undefined"
-    ) {
-      var time_diff = Math.abs(
-        parseFloat(cur_end_time) - parseFloat(cur_start_time)
-      );
-      console.log(time_diff);
-      var durationC = Math.ceil(time_diff / (1000 * 3600 * 24));
-      frappe.model.set_value(d.doctype, d.name, "duration", time_diff);
-    }
-  }
-);
 var Hourly_Standard = "";
 frappe.ui.form.on("Equipment Log", {
   refresh: function (frm) {
@@ -641,46 +622,8 @@ frappe.ui.form.on("Machine Log Entry Planned", {
     refresh_field("machine_total_planned");
   },
 });
-/// Validation Start
-/// equip planned
-frappe.ui.form.on(
-  "Equipment Log Entry Planned",
-  "equipment_entry_planned_add",
-  function (frm, cdt, cdn) {
-    var d = locals[cdt][cdn];
-    var cur_start_time = d["start_time"];
-    var cur_end_time = d["end_time"];
-    // console.log(cur_start_time);
-    //frappe.model.set_value(d.doctype, d.name, "start_time", "");
-    frappe.model.set_value(d.doctype, d.name, "end_time", "");
-  }
-);
 
-frappe.ui.form.on(
-  "Equipment Log Entry Planned",
-  "start_time",
-  function (frm, cdt, cdn) {
-    var d = locals[cdt][cdn];
-    var cur_start_time = d["start_time"];
-    var cur_end_time = d["end_time"];
-    if (cur_start_time != "") {
-      frappe.model.set_value(d.doctype, d.name, "end_time", "");
-    }
-  }
-);
 
-frappe.ui.form.on(
-  "Equipment Log Entry Planned",
-  "end_time",
-  function (frm, cdt, cdn) {
-    var d = locals[cdt][cdn];
-    var cur_start_time = d["start_time"];
-    var cur_end_time = d["end_time"];
-    if (cur_start_time != "") {
-      frappe.model.set_value(d.doctype, d.name, "activity_planning", "");
-    }
-  }
-);
 
 frappe.ui.form.on(
   "Equipment Log Entry Planned",
@@ -688,7 +631,6 @@ frappe.ui.form.on(
   function (frm, cdt, cdn) {
     var d = locals[cdt][cdn];
     var cur_start_time = d["start_time"];
-    var cur_end_time = d["end_time"];
     var cur_end_time = d["end_time"];
     if (
       typeof d["activity_planning"] != "undefined" &&
@@ -760,47 +702,6 @@ frappe.ui.form.on(
   }
 );
 
-/// Equip Unplanned
-
-frappe.ui.form.on(
-  "Equipment Log Entry Unplanned",
-  "equipment_entry_unplanned_add",
-  function (frm, cdt, cdn) {
-    var d = locals[cdt][cdn];
-    var cur_start_time = d["start_time"];
-    var cur_end_time = d["end_time"];
-    // console.log(cur_start_time);
-    //frappe.model.set_value(d.doctype, d.name, "start_time", "");
-    frappe.model.set_value(d.doctype, d.name, "end_time", "");
-  }
-);
-
-frappe.ui.form.on(
-  "Equipment Log Entry Unplanned",
-  "start_time",
-  function (frm, cdt, cdn) {
-    var d = locals[cdt][cdn];
-    var cur_start_time = d["start_time"];
-    var cur_end_time = d["end_time"];
-    if (cur_start_time != "") {
-      frappe.model.set_value(d.doctype, d.name, "end_time", "");
-    }
-  }
-);
-
-frappe.ui.form.on(
-  "Equipment Log Entry Unplanned",
-  "end_time",
-  function (frm, cdt, cdn) {
-    var d = locals[cdt][cdn];
-    var cur_start_time = d["start_time"];
-    var cur_end_time = d["end_time"];
-    if (cur_start_time != "") {
-      frappe.model.set_value(d.doctype, d.name, "activity", "");
-    }
-  }
-);
-
 frappe.ui.form.on(
   "Equipment Log Entry Unplanned",
   "activity",
@@ -864,45 +765,10 @@ frappe.ui.form.on(
   }
 );
 
-//Equip Status
-//to commit
-frappe.ui.form.on(
-  "Equipment Status Entry",
-  "equipment_status_add",
-  function (frm, cdt, cdn) {
-    var d = locals[cdt][cdn];
-    var cur_start_time = d["start_time"];
-    var cur_end_time = d["end_time"];
-    // console.log(cur_start_time);
-    //frappe.model.set_value(d.doctype, d.name, "start_time", "");
-    frappe.model.set_value(d.doctype, d.name, "end_time", "");
-  }
-);
-frappe.ui.form.on(
-  "Equipment Status Entry",
-  "start_time",
-  function (frm, cdt, cdn) {
-    var d = locals[cdt][cdn];
-    var cur_start_time = d["start_time"];
-    var cur_end_time = d["end_time"];
-    if (cur_start_time != "") {
-      frappe.model.set_value(d.doctype, d.name, "end_time", "");
-    }
-  }
-);
 
-frappe.ui.form.on(
-  "Equipment Status Entry",
-  "end_time",
-  function (frm, cdt, cdn) {
-    var d = locals[cdt][cdn];
-    var cur_start_time = d["start_time"];
-    var cur_end_time = d["end_time"];
-    if (cur_start_time != "") {
-      frappe.model.set_value(d.doctype, d.name, "status", "");
-    }
-  }
-);
+
+
+
 
 frappe.ui.form.on("Equipment Status Entry", "status", function (frm, cdt, cdn) {
   var d = locals[cdt][cdn];
@@ -963,49 +829,9 @@ frappe.ui.form.on("Equipment Status Entry", "status", function (frm, cdt, cdn) {
   }
 });
 
-/// Validation End
-///Machine validation start
 
-/// Validation Start
-/// equip planned
-frappe.ui.form.on(
-  "Machine Log Entry Planned",
-  "machine_entry_planned_add",
-  function (frm, cdt, cdn) {
-    var d = locals[cdt][cdn];
-    var cur_start_time = d["start_time"];
-    var cur_end_time = d["end_time"];
-    // console.log(cur_start_time);
-    //frappe.model.set_value(d.doctype, d.name, "start_time", "");
-    frappe.model.set_value(d.doctype, d.name, "end_time", "");
-  }
-);
 
-frappe.ui.form.on(
-  "Machine Log Entry Planned",
-  "start_time",
-  function (frm, cdt, cdn) {
-    var d = locals[cdt][cdn];
-    var cur_start_time = d["start_time"];
-    var cur_end_time = d["end_time"];
-    if (cur_start_time != "") {
-      frappe.model.set_value(d.doctype, d.name, "end_time", "");
-    }
-  }
-);
 
-frappe.ui.form.on(
-  "Machine Log Entry Planned",
-  "end_time",
-  function (frm, cdt, cdn) {
-    var d = locals[cdt][cdn];
-    var cur_start_time = d["start_time"];
-    var cur_end_time = d["end_time"];
-    if (cur_start_time != "") {
-      frappe.model.set_value(d.doctype, d.name, "activity_planning", "");
-    }
-  }
-);
 
 frappe.ui.form.on(
   "Machine Log Entry Planned",
@@ -1074,46 +900,8 @@ frappe.ui.form.on(
   }
 );
 
-/// Equip Unplanned
 
-frappe.ui.form.on(
-  "Machine Log Entry Unplanned",
-  "machine_entry_unplanned_add",
-  function (frm, cdt, cdn) {
-    var d = locals[cdt][cdn];
-    var cur_start_time = d["start_time"];
-    var cur_end_time = d["end_time"];
-    // console.log(cur_start_time);
-    //frappe.model.set_value(d.doctype, d.name, "start_time", "");
-    frappe.model.set_value(d.doctype, d.name, "end_time", "");
-  }
-);
 
-frappe.ui.form.on(
-  "Machine Log Entry Unplanned",
-  "start_time",
-  function (frm, cdt, cdn) {
-    var d = locals[cdt][cdn];
-    var cur_start_time = d["start_time"];
-    var cur_end_time = d["end_time"];
-    if (cur_start_time != "") {
-      frappe.model.set_value(d.doctype, d.name, "end_time", "");
-    }
-  }
-);
-
-frappe.ui.form.on(
-  "Machine Log Entry Unplanned",
-  "end_time",
-  function (frm, cdt, cdn) {
-    var d = locals[cdt][cdn];
-    var cur_start_time = d["start_time"];
-    var cur_end_time = d["end_time"];
-    if (cur_start_time != "") {
-      frappe.model.set_value(d.doctype, d.name, "activity", "");
-    }
-  }
-);
 
 frappe.ui.form.on(
   "Machine Log Entry Unplanned",
@@ -1178,44 +966,8 @@ frappe.ui.form.on(
   }
 );
 
-//Equip Status
-frappe.ui.form.on(
-  "Equipment Status Entry",
-  "machine_status_add",
-  function (frm, cdt, cdn) {
-    var d = locals[cdt][cdn];
-    var cur_start_time = d["start_time"];
-    var cur_end_time = d["end_time"];
-    // console.log(cur_start_time);
-    //frappe.model.set_value(d.doctype, d.name, "start_time", "");
-    frappe.model.set_value(d.doctype, d.name, "end_time", "");
-  }
-);
-frappe.ui.form.on(
-  "Equipment Status Entry",
-  "start_time",
-  function (frm, cdt, cdn) {
-    var d = locals[cdt][cdn];
-    var cur_start_time = d["start_time"];
-    var cur_end_time = d["end_time"];
-    if (cur_start_time != "") {
-      frappe.model.set_value(d.doctype, d.name, "end_time", "");
-    }
-  }
-);
 
-frappe.ui.form.on(
-  "Equipment Status Entry",
-  "end_time",
-  function (frm, cdt, cdn) {
-    var d = locals[cdt][cdn];
-    var cur_start_time = d["start_time"];
-    var cur_end_time = d["end_time"];
-    if (cur_start_time != "") {
-      frappe.model.set_value(d.doctype, d.name, "status", "");
-    }
-  }
-);
+
 
 frappe.ui.form.on("Equipment Status Entry", "status", function (frm, cdt, cdn) {
   var d = locals[cdt][cdn];
