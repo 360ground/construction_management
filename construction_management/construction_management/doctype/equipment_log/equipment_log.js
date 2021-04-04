@@ -9,8 +9,8 @@ function populateUnits(frm){
             grd.doc.dur_unit = frm.doc.dur_unit
             grd.refresh_field("dur_unit")
         })
-
     })
+    Object.values(updatercallables).map(callable=>callable())
 }
 
 function setFilter(frm){
@@ -1289,6 +1289,9 @@ frappe.ui.form.on("Machine Log Entry Unplanned", {
   },
 });
 
+var updatercallables = {}
+
+
 [   ["equipment_entry_planned","Equipment Log Entry Planned"],
     ["equipment_entry_unplanned","Equipment Log Entry Unplanned"],
     ["machine_entry_planned","Machine Log Entry Planned"],
@@ -1296,10 +1299,14 @@ frappe.ui.form.on("Machine Log Entry Unplanned", {
     ["equipment_status","Equipment Status Entry"],
     ["machine_status","Equipment Status Entry"]
 ].map(value => {
+    frappe.ui.form.on(value[1],`${value[0]}_remove`, function(frm, cdt,cdn) {
+        delete updatercallables[value[0]];
+    })
     frappe.ui.form.on(value[1],`${value[0]}_add`, function (frm, cdt, cdn) {
         var doc = locals[cdt][cdn];
         doc.dur_unit = frm.doc.dur_unit
         frm.refresh_field(value[0])
+        updatercallables[value[0]] = function(){ manipulateTime(frm,cdt,cdn) }
     })
     function manipulateTime(frm, cdt, cdn){
         var doc = locals[cdt][cdn];
@@ -1317,7 +1324,13 @@ frappe.ui.form.on("Machine Log Entry Unplanned", {
                 frm.refresh_field(value[0]);
                 frappe.throw(`Start time should be older than end time. ${value[1]}`)
             }else{
-                alert("hie there")
+                var raw_dur = end.getTime() - start.getTime();
+                var duration = 0;
+                if((frm.doc.dur_rate||"") != ""){
+                    alert("hie there")
+                }else{
+                    frappe.throw("Set an Equipment Contract before continuing.")
+                }
             }
         }
     }
