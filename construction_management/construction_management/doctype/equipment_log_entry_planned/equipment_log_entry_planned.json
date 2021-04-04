@@ -5,9 +5,12 @@
  "editable_grid": 1,
  "engine": "InnoDB",
  "field_order": [
+  "activity_planning",
+  "dur_unit",
   "start_time",
   "end_time",
-  "activity_planning",
+  "duration",
+  "cost",
   "haulage_distance",
   "done_amount",
   "station",
@@ -53,7 +56,7 @@
   },
   {
    "fieldname": "done_amount",
-   "fieldtype": "Data",
+   "fieldtype": "Float",
    "in_list_view": 1,
    "label": "Done Quantity",
    "reqd": 1
@@ -98,10 +101,27 @@
    "fieldtype": "Read Only",
    "label": "Productivity",
    "reqd": 1
+  },
+  {
+   "fieldname": "dur_unit",
+   "fieldtype": "Read Only",
+   "label": "Unit",
+   "reqd": 1
+  },
+  {
+   "fieldname": "duration",
+   "fieldtype": "Read Only",
+   "label": "Duration"
+  },
+  {
+   "fieldname": "cost",
+   "fieldtype": "Currency",
+   "label": "Cost",
+   "read_only": 1
   }
  ],
  "istable": 1,
- "modified": "2021-04-01 06:07:14.219205",
+ "modified": "2021-04-04 22:20:59.645261",
  "modified_by": "Administrator",
  "module": "Construction Management",
  "name": "Equipment Log Entry Planned",
