@@ -896,7 +896,7 @@ productivity_tracker.map(value => {
         }
         var tt_ec = 0;
         scans.map(dc=>{
-            frm.doc[dc].forEach(function (m) {
+            (frm.doc[dc]||[]).forEach(function (m) {
                 if((m.done_amount||"") != ""){
                     total_avg += (m.done_amount/m.duration)
                     tt_ec +=1;
