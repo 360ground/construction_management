@@ -1290,16 +1290,17 @@ frappe.ui.form.on("Machine Log Entry Unplanned", {
   },
 });
 
-var updatercallables = {}
+const updatercallables = {}
 
 
-[   ["equipment_entry_planned","Equipment Log Entry Planned"],
+const mini_tracker = [   ["equipment_entry_planned","Equipment Log Entry Planned"],
     ["equipment_entry_unplanned","Equipment Log Entry Unplanned"],
     ["machine_entry_planned","Machine Log Entry Planned"],
     ["machine_entry_unplanned","Machine Log Entry Unplanned"],
     ["equipment_status","Equipment Status Entry"],
     ["machine_status","Equipment Status Entry"]
-].map(value => {
+]
+mini_tracker.map(value => {
     frappe.ui.form.on(value[1],`${value[0]}_remove`, function(frm, cdt,cdn) {
         delete updatercallables[value[0]];
     })
