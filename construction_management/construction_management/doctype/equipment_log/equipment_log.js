@@ -1286,3 +1286,13 @@ frappe.ui.form.on("Machine Log Entry Unplanned", {
   },
 });
 
+
+["Equipment Log Entry Planned","Equipment Log Entry Unplanned","Machine Log Entry Planned","Machine Log Entry Unplanned",
+"Equipment Status Entry"].map(value => {
+    frappe.ui.form.on(value,{
+        onload:function(frm, cdt, cdn){
+            console.log(frm,cdt,cdn)
+            alert(`test ${cdt} ${cdn}`)
+        }
+    })
+})
