@@ -948,7 +948,6 @@ productivity_tracker.map(value => {
         if(Hourly_Standard == null){
             frappe.msgprint("Fetching Hourly Standard, productivity will be updated when it's available")
         }else{
-            alert(Hourly_Standard)
         }
     }
 })
