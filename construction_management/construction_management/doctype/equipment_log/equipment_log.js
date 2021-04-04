@@ -1,6 +1,15 @@
 // Copyright (c) 2018, Zoorya Technologies and contributors
 // For license information, please see license.txt
 
+var dur_unit
+function populateProjects(frm){
+    ["equipment_entry_planned","equipment_entry_unplanned","machine_entry_planned","machine_entry_unplanned"
+        ,"equipment_status","machine_status"].map(v=>{
+        cur_frm.get_field(v).grid.grid_rows[0].doc.dur_unit = frm.doc.dur_unit
+        cur_frm.get_field(v).grid.grid_rows[0].refresh_field("dur_unit")
+    })
+}
+
 function setFilter(frm){
     [
 
@@ -18,6 +27,14 @@ function setFilter(frm){
             }
         });
     })
+}
+
+function calculateDuration(key,frm){
+    var durationCalcualtor = {
+        "Equipment Log Entry Planned": () => {
+        }
+    }
+    durationCalcualtor[key]();
 }
 
 
