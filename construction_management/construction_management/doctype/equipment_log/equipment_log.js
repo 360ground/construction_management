@@ -1356,6 +1356,8 @@ mini_tracker.map(value => {
                     alert(`${duration} ${frm.doc.dur_unit}`)
                     alert(moment(raw_dur).format('LLLL'))
                 }else{
+                    doc.end_time = "";
+                    frm.refresh_field(value[0]);
                     frappe.throw("Set an Equipment Contract before continuing.")
                 }
             }
