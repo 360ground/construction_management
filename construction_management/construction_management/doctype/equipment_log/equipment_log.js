@@ -1294,7 +1294,7 @@ frappe.ui.form.on("Machine Log Entry Unplanned", {
     ["machine_status","Equipment Status Entry"]
 ].map(value => {
     frappe.ui.form.on(value[1],`${value[0]}_add`, function (frm, cdt, cdn) {
-        console.log(frm,cdt,cdn)
-        alert(`test ${cdt} ${cdn}`)
+        var d = locals[cdt][cdn];
+        console.log(d)
     })
 })
