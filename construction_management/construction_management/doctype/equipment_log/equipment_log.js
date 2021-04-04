@@ -4,8 +4,9 @@
 var dur_unit
 function populateUnits(frm){
     console.log("Populating units...")
-    ["equipment_entry_planned","equipment_entry_unplanned","machine_entry_planned","machine_entry_unplanned"
-        ,"equipment_status","machine_status"].map(v=>{
+    const mappers = ["equipment_entry_planned","equipment_entry_unplanned","machine_entry_planned","machine_entry_unplanned"
+        ,"equipment_status","machine_status"]
+    mappers.map(v=>{
         cur_frm.get_field(v).grid.grid_rows.map(grd=>{
             grd.doc.dur_unit = frm.doc.dur_unit
             grd.refresh_field("dur_unit")
@@ -15,14 +16,15 @@ function populateUnits(frm){
 }
 
 function setFilter(frm){
-    [
+    const mappers = [
 
         ["activity_planning","equipment_entry_planned"],
     ["activity","equipment_entry_unplanned"],
     ["activity_planning","machine_entry_planned"],
     ["activity","machine_entry_unplanned"]
 
-    ].map(v=>{
+    ]
+    mappers.map(v=>{
         frm.set_query(v[0], v[1], function () {
             return {
                 filters: {
