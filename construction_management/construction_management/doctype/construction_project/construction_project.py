@@ -199,8 +199,10 @@ def get_finances_previous(project):
 
         ROUND(`hr_cost` +SUM( `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`)  * (`tabActivity Planning`.`overhead`/100.00)  ,4) + `hr_cost` +SUM( `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`) as `complete_expense` ,
 
-        ROUND(((SELECT IF(true,SUM(`contract_amount`),0)  
-          FROM `tabActivity Planning` )),4) as `contract_at`,
+        ROUND(((SELECT IF(SUM((case when (SUM((SELECT ROW_COUNT() FROM ))) is not null then 1 else 0 end)) > 0,SUM(`tabActivity Planning`.`contract_amount`),0)  FROM `tabActivity Planning` 
+        INNER JOIN (SELECT distinct `tabActivity Entry`.`activity` as `activity`, `tabActivity Entry`.`parent` as `parent` FROM `tabActivity Entry`) as `tabActivity Entry` ON `tabActivity Entry`.`activity` = `tabActivity Planning`.name
+        INNER JOIN `tabDaily Entry` ON `tabDaily Entry`.`name` = `tabActivity Entry`.`parent` AND datediff(CURDATE(), `tabDaily Entry`.`date`) > 0
+        )),4) as `contract_at`,
         
         ROUND((select SUM(`tabActivity Planning`.unit_rate * `tabActivity Entry`.`amount` )
         from 
