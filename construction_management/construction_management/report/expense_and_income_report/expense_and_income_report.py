@@ -63,7 +63,7 @@ def execute(filters=None):
             AND `tabHR Log Entry`.`activity` = `tabActivity Planning`.name
             AND `tabHR Log`.`project`=	`tabActivity Planning`.project
             GROUP BY `tabHuman Resource Request`.`project`
-            ),0)) as `hr_cost`, `tabActivity Planning`.`name` as `activity`)   as `hr_repo` ON `hr_repo`.`activity`  =  `tabActivity Planning`.`name`
+            ),0)) as `hr_cost`, `tabActivity Planning`.`name` as `activity` FROM `tabActivity Planning`)   as `hr_repo` ON `hr_repo`.`activity`  =  `tabActivity Planning`.`name`
         Right outer JOIN (SELECT 
             (SELECT IFNULL((SELECT IFNULL(SUM(`cost`) , 0) AS equipment_cost
             FROM `tabEquipment Log`
