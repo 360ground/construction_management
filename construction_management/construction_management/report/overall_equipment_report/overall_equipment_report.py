@@ -37,8 +37,8 @@ def execute(filters=None):
         end_date = filters.get("end_date")
     data = frappe.db.sql("""
      SELECT
-    plat,
-    dat,
+    plat as plat,
+    dat as dat,
     owner,
     COALESCE(`dur_unit`),
     COALESCE(rate),
