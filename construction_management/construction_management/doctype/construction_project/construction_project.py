@@ -94,7 +94,7 @@ def get_finances_today(project):
             FROM `tabMaterial Log Entry`
             INNER JOIN `tabMaterial Log` ON `tabMaterial Log`.`name` = `tabMaterial Log Entry`.`parent`
             WHERE `tabMaterial Log Entry`.`activity`= `tabActivity Planning`.name 
-            AND datediff(CURDATE() , `tabMaterial Log`.`date`) = 0) = 0),0)) as `ma_cost`,   
+            AND datediff(CURDATE() , `tabMaterial Log`.`date`) = 0),0)) as `ma_cost`,   
          SUM(IFNULL((SELECT IFNULL(SUM(`tabFuel Log Entry`.`qty` * `tabFuel Log Entry`.`unit_price`), 0) AS fuel_cost
             FROM `tabFuel Log Entry`
             INNER JOIN `tabMaterial Log` ON `tabMaterial Log`.`name` = `tabFuel Log Entry`.`parent`
