@@ -9,7 +9,7 @@ function setFilter(frm) {
   frm.set_query("activity", "manpower", function () {
     return {
       filters: {
-        project:  cur_frm.doc.project||"_"
+        project:  frm.doc.project || "_"
       }
     }
   });
@@ -74,7 +74,7 @@ frappe.ui.form.on('HR Log', 'onload', function (frm) {
     }
   });
 
-  frm.set_query("activity", "manpower", function (doc) {
+  frm.set_query("activity", "manpower", function () {
     return {
       filters: {
         project: "_"
