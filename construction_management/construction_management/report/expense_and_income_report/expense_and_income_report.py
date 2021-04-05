@@ -64,7 +64,7 @@ def execute(filters=None):
             AND `tabHR Log`.`project`=	`tabActivity Planning`.project
             GROUP BY `tabHuman Resource Request`.`project`
             ),0)) as `hr_cost`, `tabActivity Planning`.`name` as `activity` FROM `tabActivity Planning`)   as `hr_repo` ON `hr_repo`.`activity`  =  `tabActivity Planning`.`name`
-        INNER JOIN (SELECT 
+        Right outer JOIN (SELECT 
             (SELECT IFNULL((SELECT IFNULL(SUM(`cost`) , 0) AS equipment_cost
             FROM `tabEquipment Log`
             LEFT JOIN `tabEquipment Profile` ON `tabEquipment Profile`.`name` = `tabEquipment Log`.`equipment`
@@ -116,9 +116,9 @@ def execute(filters=None):
              FROM `tabActivity Planning`) as `expense_repo` on `expense_repo`.`activity` = `tabActivity Planning`.`name`
 
         WHERE 
-			project = IFNULL(%(project)s, project LIKE "%%") 
+			`tabActivity Planning`.`project` = IFNULL(%(project)s, `tabActivity Planning`.`project` LIKE "%%") 
 		AND
-			`name` = IFNULL(%(name)s, name LIKE "%%")
+			`tabActivity Planning`.`name` = IFNULL(%(name)s, `tabActivity Planning`.`name` LIKE "%%")
 		
 		"""
 						  , {"project":filters.project, "name": filters.name}, as_list=1)
