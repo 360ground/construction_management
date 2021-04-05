@@ -48,9 +48,8 @@ def execute(filters=None):
 		ROUND((TIMESTAMPDIFF(minute,`tabEquipment Log Entry Planned`.`start_time`,`tabEquipment Log Entry Planned`.`end_time`))/60,2) as working_hr,
 		0 as down_hr,
 		ROUND(`tabEquipment Log Entry Planned`.`productivity`,2)  as prod,
-		ROUND(`cost`.`rate`* (
-			((TIMESTAMPDIFF(minute,`tabEquipment Log Entry Planned`.`start_time`,`tabEquipment Log Entry Planned`.`end_time`))/60) ),2)
-			FROM
+		ROUND(`tabEquipment Log Entry Planned`.`cost`,2)
+		FROM
 			((`tabEquipment Log`
 			inner JOIN `tabEquipment Profile`             ON  `tabEquipment Profile`.`name`                        = `tabEquipment Log`.`equipment`)
 			inner JOIN `tabEquipment Contract`  as cost      ON  `cost`.`equipment_profile` = `tabEquipment Log`.`equipment`  and `cost`.`modified` = (SELECT(MAX(`modified`)) FROM `tabEquipment Contract` WHERE `equipment_profile` = `tabEquipment Log`.`equipment`) )
@@ -78,9 +77,8 @@ def execute(filters=None):
 			ROUND((TIMESTAMPDIFF(minute,`tabEquipment Log Entry Unplanned`.`start_time`,`tabEquipment Log Entry Unplanned`.`end_time`))/60,2) as working_hr,
 			0 as down_hr,
 			ROUND(`tabEquipment Log Entry Unplanned`.`productivity`,2) as prod,
-				ROUND(`cost`.`rate`* (
-				((TIMESTAMPDIFF(minute,`tabEquipment Log Entry Unplanned`.`start_time`,`tabEquipment Log Entry Unplanned`.`end_time`))/60) ),2)
-				FROM
+            ROUND(`tabEquipment Log Entry Unplanned`.`cost`,2)
+			FROM
 				((`tabEquipment Log`
 				inner JOIN `tabEquipment Profile`             ON  `tabEquipment Profile`.`name`                        = `tabEquipment Log`.`equipment`)
                 inner JOIN `tabEquipment Contract` as cost   ON  `cost`.`equipment_profile` = `tabEquipment Log`.`equipment` and `cost`.`modified` = (SELECT(MAX(`modified`)) FROM `tabEquipment Contract` WHERE `equipment_profile` = `tabEquipment Log`.`equipment`))
@@ -134,8 +132,7 @@ def execute(filters=None):
 		ROUND((TIMESTAMPDIFF(minute,`tabMachine Log Entry Planned`.`start_time`,`tabMachine Log Entry Planned`.`end_time`))/60,2) as working_hr,
 		0 as down_hr,
 		ROUND(`tabMachine Log Entry Planned`.`productivity`,2)  as prod ,
-		ROUND(`cost`.`rate`* (
-			((TIMESTAMPDIFF(minute,`tabMachine Log Entry Planned`.`start_time`,`tabMachine Log Entry Planned`.`end_time`))/60) ),2)
+        ROUND(`tabMachine Log Entry Planned`.`cost`,2)
 		FROM
 			((`tabEquipment Log`
 			inner JOIN `tabEquipment Profile`             ON  `tabEquipment Profile`.`name`                        = `tabEquipment Log`.`equipment`)
@@ -163,8 +160,7 @@ def execute(filters=None):
 		ROUND((TIMESTAMPDIFF(minute,`tabMachine Log Entry Unplanned`.`start_time`,`tabMachine Log Entry Unplanned`.`end_time`))/60,2) as working_hr,
 		0 as down_hr,
 		ROUND(`tabMachine Log Entry Unplanned`.`productivity`,2) as prod,
-		ROUND(`cost`.`rate`* (
-			((TIMESTAMPDIFF(minute,`tabMachine Log Entry Unplanned`.`start_time`,`tabMachine Log Entry Unplanned`.`end_time`))/60) ),2)
+        ROUND(`tabMachine Log Entry Unplanned`.`cost`,2)
         FROM
 			((`tabEquipment Log`
 			inner JOIN `tabEquipment Profile`             ON  `tabEquipment Profile`.`name`                        = `tabEquipment Log`.`equipment`)

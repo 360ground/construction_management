@@ -1073,7 +1073,15 @@ mini_tracker.map(value => {
                         }
                     }
                     doc.duration = duration.toFixed(2)
-                    doc.cost = (doc.duration * frm.doc.dur_rate).toFixed(2)
+                    var _cost = 0;
+                    if((doc.status||"") == ""){
+                        _cost = (doc.duration * frm.doc.dur_rate).toFixed(2)
+                    }else{
+                        if(doc.status == "Payable Idle"){
+                            _cost = (doc.duration * frm.doc.dur_rate).toFixed(2)
+                        }
+                    }
+                    doc.cost = _cost
                     frm.refresh_field(value[0]);
                 }else{
                     doc.end_time = "";

@@ -74,8 +74,7 @@ def execute(filters=None):
         sum(0) as stdqty,
         0 as unitp,
         sum(0) as eff,
-        ROUND(sum(`cost`.`rate`* (
-        ((TIMESTAMPDIFF(minute,`tabEquipment Log Entry Planned`.`start_time`,`tabEquipment Log Entry Planned`.`end_time`))/60) )),2) as equipcost,
+        ROUND(`tabEquipment Log Entry Planned`.`cost`,2) as equipcost,
         sum(0) as total_cost
         FROM
         ((`tabEquipment Log`
@@ -110,8 +109,7 @@ def execute(filters=None):
         sum(0) as stdqty,
         0 as unitp,
         sum(0) as eff,
-        ROUND(`cost`.`rate`* (
-        ((TIMESTAMPDIFF(minute,`tabEquipment Log Entry Unplanned`.`start_time`,`tabEquipment Log Entry Unplanned`.`end_time`))/60) ),2)as equipcost,
+        ROUND(`tabEquipment Log Entry Unplanned`.`cost`,2) as equipcost,
         sum(0) as total_cost
         FROM
         ((`tabEquipment Log`
