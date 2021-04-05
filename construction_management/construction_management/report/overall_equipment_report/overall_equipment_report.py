@@ -254,11 +254,10 @@ def execute(filters=None):
         0 as equipcost,
         ROUND(sum(`tabFuel Log Entry`.`qty`*`tabFuel Log Entry`.`unit_price`),2) AS total_cost
         FROM
-        (((`tabFuel Log Entry`
+        ((`tabFuel Log Entry`
         INNER JOIN `tabMaterial Log` ON `tabMaterial Log`.`name` = `tabFuel Log Entry`.`parent`)
         inner JOIN `tabEquipment Contract` as cost    ON  `cost`.`equipment_profile` = `tabFuel Log Entry`.`plate` and `cost`.`modified` = (SELECT(MAX(`modified`)) FROM `tabEquipment Contract` WHERE `equipment_profile` = `tabFuel Log Entry`.`plate`))
-        INNER JOIN `tabMaterial Log` ON `tabMaterial Log`.`name` = `tabFuel Log Entry`.`parent`)
-        INNER JOIN `tabEquipment Log` ON `tabEquipment Log`.`equipment` = `tabFuel Log Entry`.`plate` AND `tabEquipment Log`.`report_date` = `tabMaterial Log`.`date`
+        INNER JOIN `tabMaterial Log` ON `tabMaterial Log`.`name` = `tabFuel Log Entry`.`parent`
         WHERE
         `tabFuel Log Entry`.`plate` LIKE IFNULL(%(eqp)s, `tabFuel Log Entry`.`plate` LIKE '')
         AND
