@@ -479,8 +479,8 @@ frappe.ui.form.on(
                         console.log(planned[i][0].end_time)*/
           // if(cur_start_time>=planned[i][0].start_time && cur_start_time<=planned[i][0].end_time )
           if (
-            cur_start_time < planned[i][0].end_time &&
-            planned[i][0].start_time < cur_end_time
+            cur_start_time < (planned[i][0]||{}).end_time &&
+              (planned[i][0]||{}).start_time < cur_end_time
           ) {
             frappe.model.set_value(d.doctype, d.name, "start_time", "");
             msgprint(
@@ -501,8 +501,8 @@ frappe.ui.form.on(
           //if(cur_start_time>=unplanned[i][0].start_time && cur_start_time<=unplanned[i][0].end_time ){
           // (Timestamps[i].start < Timestamps[j].end) && (Timestamps[j].start < Timestamps[i].end)
           if (
-            cur_start_time < unplanned[i][0].end_time &&
-            unplanned[i][0].start_time < cur_end_time
+            cur_start_time < (unplanned[i][0]||{}).end_time &&
+              (unplanned[i][0]||{}).start_time < cur_end_time
           ) {
             frappe.model.set_value(d.doctype, d.name, "start_time", "");
             msgprint(
@@ -518,8 +518,8 @@ frappe.ui.form.on(
       if (typeof status != "undefined") {
         for (var i = 0; i < status.length; i++) {
           if (
-            cur_start_time < status[i][0].end_time &&
-            status[i][0].start_time < cur_end_time
+            cur_start_time < (status[i][0]||{}).end_time &&
+              (status[i][0]||{}).start_time < cur_end_time
           ) {
             frappe.model.set_value(d.doctype, d.name, "start_time", "");
             msgprint(
