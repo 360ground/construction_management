@@ -25,7 +25,7 @@ class ConstructionProject(Document):
         prev = todate - today
         return {
             "full": full,
-            "previous": prev,
+            "previous": [ to-td for (td,to)  in zip(today,todate)],
             "today": today,
             "todate": todate
         }
