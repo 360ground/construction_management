@@ -40,8 +40,8 @@ def execute(filters=None):
     plat as plat,
     dat as dat,
     owner,
-    COALESCE(`dur_unit`),
-   COALESCE(rate),
+    (`dur_unit`),
+   (rate),
     urate,
     sum(idle_hr),
     sum(down_hr),
@@ -239,8 +239,8 @@ def execute(filters=None):
         `tabFuel Log Entry`.`plate` as plat,
         `tabMaterial Log`.`date` as dat,
         `tabEquipment Profile`.`owner` as owner,
-        null as `dur_unit`,
-        null as rate,
+        NULL as `dur_unit`,
+        NULL as rate,
         `cost`.`utilization_factor` as urate,
         sum(0) as idle_hr,
         sum(0) as down_hr,
@@ -254,10 +254,11 @@ def execute(filters=None):
         0 as equipcost,
         ROUND(sum(`tabFuel Log Entry`.`qty`*`tabFuel Log Entry`.`unit_price`),2) AS total_cost
         FROM
-        ((`tabFuel Log Entry`
+        (((`tabFuel Log Entry`
         INNER JOIN `tabMaterial Log` ON `tabMaterial Log`.`name` = `tabFuel Log Entry`.`parent`)
         inner JOIN `tabEquipment Contract` as cost    ON  `cost`.`equipment_profile` = `tabFuel Log Entry`.`plate` and `cost`.`modified` = (SELECT(MAX(`modified`)) FROM `tabEquipment Contract` WHERE `equipment_profile` = `tabFuel Log Entry`.`plate`))
-        INNER JOIN `tabEquipment Profile` ON `tabEquipment Profile`.`name` = `tabFuel Log Entry`.`plate`
+        INNER JOIN `tabMaterial Log` ON `tabMaterial Log`.`name` = `tabFuel Log Entry`.`parent`)
+        INNER JOIN `tabEquipment Log` ON `tabEquipment Log`.`equipment` = `tabFuel Log Entry`.`plate` AND `tabEquipment Log`.`report_date` = `tabMaterial Log`.`date`
         WHERE
         `tabFuel Log Entry`.`plate` LIKE IFNULL(%(eqp)s, `tabFuel Log Entry`.`plate` LIKE '')
         AND
