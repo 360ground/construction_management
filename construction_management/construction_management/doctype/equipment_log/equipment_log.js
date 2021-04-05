@@ -949,7 +949,7 @@ productivity_tracker.map(value => {
         done_amount: function (frm, cdt, cdn) {
             var doc = locals[cdt][cdn];
             if((doc.duration||"") == ""){
-                doc.done_amount;
+                doc.done_amount = "";
                 frm.refresh_field(value[0]);
                 frappe.msgprint("Set Start & End Time First.")
             }
