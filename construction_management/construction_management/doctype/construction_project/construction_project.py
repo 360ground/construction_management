@@ -201,17 +201,7 @@ def get_finances_previous(project):
 
         ROUND(SUM((SELECT IF(SUM(
         (SELECT ROW_COUNT()
-         FROM `tabActivity Entry`
-          WHERE 
-          `tabActivity Entry`.`activity` = `tabActivity Planning`.name
-           AND (IFNULL(SUM(( 
-           SELECT 
-           ROW_COUNT()
-            FROM `tabDaily Entry`
-             WHERE `tabDaily Entry`.`name` = `tabActivity Entry`.`parent` 
-             AND datediff(CURDATE(), `tabDaily Entry`.`date`) > 0
-             )),0)>0)
-          )) > 0,`tabActivity Planning`.`contract_amount`,0)  
+         FROM `tabActivity Entry`)  
           
           FROM `tabActivity Planning` )),4) as `contract_at`,
         
