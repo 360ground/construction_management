@@ -1,5 +1,5 @@
 {
- "autoname": "format:{DD}-{MM}-{YYYY}-REPAIR-{project_name}.{##}",
+ "autoname": "format:{DD}-{MM}-{YY}-REPAIR-{project_name}.{##}",
  "creation": "2018-01-15 15:42:15.465903",
  "doctype": "DocType",
  "document_type": "Document",
@@ -236,7 +236,7 @@
    "reqd": 1
   }
  ],
- "modified": "2021-04-05 11:01:06.592140",
+ "modified": "2021-04-05 21:01:53.035749",
  "modified_by": "Administrator",
  "module": "Construction Management",
  "name": "Repair Request",

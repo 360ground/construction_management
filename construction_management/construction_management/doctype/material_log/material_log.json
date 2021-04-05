@@ -1,5 +1,5 @@
 {
- "autoname": "format:{DD}-{MM}-{YYYY}-MATLOG-{project}.{##}",
+ "autoname": "format:{DD}-{MM}-{YY}-MALOG-{project}.{##}",
  "creation": "2018-01-26 14:59:08.866417",
  "doctype": "DocType",
  "editable_grid": 1,
@@ -98,7 +98,7 @@
   }
  ],
  "is_submittable": 1,
- "modified": "2021-04-05 11:02:18.686191",
+ "modified": "2021-04-05 21:01:32.968751",
  "modified_by": "Administrator",
  "module": "Construction Management",
  "name": "Material Log",

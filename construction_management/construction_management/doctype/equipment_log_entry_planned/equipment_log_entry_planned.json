@@ -6,9 +6,9 @@
  "engine": "InnoDB",
  "field_order": [
   "activity_planning",
-  "dur_unit",
   "start_time",
   "end_time",
+  "dur_unit",
   "duration",
   "cost",
   "haulage_distance",
@@ -110,6 +110,7 @@
   {
    "fieldname": "duration",
    "fieldtype": "Read Only",
+   "in_list_view": 1,
    "label": "Duration"
   },
   {
@@ -119,11 +120,12 @@
    "in_list_view": 1,
    "in_preview": 1,
    "label": "Cost",
-   "read_only": 1
+   "read_only": 1,
+   "reqd": 1
   }
  ],
  "istable": 1,
- "modified": "2021-04-05 01:17:11.765487",
+ "modified": "2021-04-05 20:29:25.426721",
  "modified_by": "Administrator",
  "module": "Construction Management",
  "name": "Equipment Log Entry Planned",

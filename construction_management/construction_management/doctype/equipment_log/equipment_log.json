@@ -1,5 +1,5 @@
 {
- "autoname": "format:{DD}-{MM}-{YYYY}-EQLOG-{project}.{##}",
+ "autoname": "format:{DD}-{MM}-{YY}-EQLOG-{project}.{##}",
  "creation": "2018-01-31 22:52:11.554792",
  "doctype": "DocType",
  "editable_grid": 1,
@@ -38,6 +38,10 @@
   "total_unplanned",
   "status_break",
   "equipment_status",
+  "section_break_34",
+  "html_35",
+  "column_break_36",
+  "total_calc",
   "section_break2",
   "machine_status",
   "project_section",
@@ -259,10 +263,27 @@
    "fieldtype": "Read Only",
    "hidden": 1,
    "label": "Total Work Done (Unplanned)"
+  },
+  {
+   "fieldname": "section_break_34",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "html_35",
+   "fieldtype": "HTML"
+  },
+  {
+   "fieldname": "column_break_36",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "total_calc",
+   "fieldtype": "Read Only",
+   "label": "Total Work Done (Planned + Unplanned)"
   }
  ],
  "is_submittable": 1,
- "modified": "2021-04-05 10:57:39.607226",
+ "modified": "2021-04-05 21:00:02.112469",
  "modified_by": "Administrator",
  "module": "Construction Management",
  "name": "Equipment Log",

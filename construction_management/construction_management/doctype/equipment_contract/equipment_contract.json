@@ -1,5 +1,5 @@
 {
- "autoname": "EC.####",
+ "autoname": "format:EC-{plate}-{####}",
  "creation": "2018-02-02 16:17:31.796012",
  "doctype": "DocType",
  "editable_grid": 1,
@@ -130,7 +130,7 @@
   {
    "fieldname": "rate",
    "fieldtype": "Currency",
-   "label": "Rate",
+   "label": "Unit Rate",
    "reqd": 1
   },
   {
@@ -186,7 +186,7 @@
   }
  ],
  "is_submittable": 1,
- "modified": "2021-04-04 21:51:24.930995",
+ "modified": "2021-04-05 20:47:10.244631",
  "modified_by": "Administrator",
  "module": "Construction Management",
  "name": "Equipment Contract",

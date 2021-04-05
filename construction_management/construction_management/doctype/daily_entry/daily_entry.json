@@ -1,5 +1,5 @@
 {
- "autoname": "format:{DD}-{MM}-{YYYY}-DALOG-{project}.{##}",
+ "autoname": "format:{DD}-{MM}-{YY}-DALOG-{project}.{##}",
  "creation": "2018-01-25 17:42:09.649897",
  "doctype": "DocType",
  "editable_grid": 1,
@@ -12,9 +12,12 @@
   "receiver",
   "activities_section",
   "activities",
+  "section_break_8",
+  "html_9",
+  "section_break_10",
+  "total",
   "project_section",
   "project",
-  "total",
   "amended_from"
  ],
  "fields": [
@@ -95,10 +98,22 @@
    "options": "Employee",
    "reqd": 1,
    "search_index": 1
+  },
+  {
+   "fieldname": "section_break_8",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "html_9",
+   "fieldtype": "HTML"
+  },
+  {
+   "fieldname": "section_break_10",
+   "fieldtype": "Column Break"
   }
  ],
  "is_submittable": 1,
- "modified": "2021-04-05 11:05:36.485736",
+ "modified": "2021-04-05 21:01:00.547787",
  "modified_by": "Administrator",
  "module": "Construction Management",
  "name": "Daily Entry",
