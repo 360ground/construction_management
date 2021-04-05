@@ -32,7 +32,7 @@ frappe.query_reports["Equipment Report"] = {
             "fieldname":"end_date",
             "label": __("End Date"),
             "fieldtype": "Date",
-            "default": new Date()
+            "default": new Date(new Date().getTime()-1000*60*60*24*7)
 		}
 	]
 }
