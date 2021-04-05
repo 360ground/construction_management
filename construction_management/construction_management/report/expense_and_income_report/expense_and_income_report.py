@@ -77,8 +77,7 @@ def execute(filters=None):
             INNER JOIN `tabMaterial Log` ON `tabMaterial Log`.`name` = `tabFuel Log Entry`.`parent`
             WHERE `tabFuel Log Entry`.`activity`= `tabActivity Planning`.name AND
 
-            `tabFuel Log Entry`.`activity` = `tabActivity Planning`.name ),0) as `fuel_cost` ,
-            (`tabActivity Planning`)  AS `tabActivity Planning`
+            `tabFuel Log Entry`.`activity` = `tabActivity Planning`.name ),0) as `fuel_cost`
          FROM 
 		     `tabActivity Planning`
 	      WHERE 
