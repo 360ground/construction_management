@@ -65,8 +65,6 @@ frappe.ui.form.on('Equipment Contract', {
 			frm.set_value("date","")
 			frappe.throw(__("End date should always be greater than start date."));
 			validated = false;
-		}else{
-			calculate_hourly_rate(frm)
 		}
 	}
 });
