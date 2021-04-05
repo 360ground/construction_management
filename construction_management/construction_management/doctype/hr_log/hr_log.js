@@ -5,6 +5,15 @@ var filterdesignation = [];
 
 function setFilter(frm) {
   console.log("trying")
+
+  frm.set_query("activity", "manpower", function () {
+    return {
+      filters: {
+        project:  cur_frm.doc.project||"_"
+      }
+    }
+  });
+
   frappe.call({
     method: "frappe.client.get_list",
     args: {
@@ -33,7 +42,6 @@ function setFilter(frm) {
 
 frappe.ui.form.on('HR Log', {
   refresh: function (frm) {
-    
   },
   project: function (frm) {
     setFilter(frm)
@@ -65,8 +73,14 @@ frappe.ui.form.on('HR Log', 'onload', function (frm) {
       }
     }
   });
-  
-  
+
+  frm.set_query("activity", "manpower", function (doc) {
+    return {
+      filters: {
+        project: "_"
+      }
+    }
+  });
   frm.set_value("date", frappe.datetime.add_days(frappe.datetime.nowdate(), 0));
 })
 
