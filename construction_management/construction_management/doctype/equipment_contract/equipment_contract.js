@@ -37,6 +37,7 @@ function calculate_hourly_rate(frm){
 	 */
 	if(frm.doc.duration != null){
 		if(frm.doc.rate != null){
+
 			frm.set_value("total_expense", frm.doc.duration*frm.doc.rate)
 			refresh_field("total_expense")
 		}
