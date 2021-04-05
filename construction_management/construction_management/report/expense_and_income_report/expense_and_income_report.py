@@ -51,9 +51,7 @@ def execute(filters=None):
 		),2) - (ROUND(SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`)  * (`tabActivity Planning`.`overhead`/100.00)  ,2) + SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`))
 		FROM 
 		     `tabActivity Planning`
-             Right outer JOIN (SELECT 
-             
-             (SELECT IFNULL((SELECT IFNULL(SUM( (`tabHuman Resource Request`.`monthly_salary`* `tabHR Log Entry`.`qty`) ), 0) AS hr_cost
+		INNER JOIN (SELECT (SELECT IFNULL((SELECT IFNULL(SUM( (`tabHuman Resource Request`.`monthly_salary`* `tabHR Log Entry`.`qty`) ), 0) AS hr_cost
 				FROM `tabHR Log Entry`
 				INNER JOIN `tabHR Log` ON `tabHR Log Entry`.`parent` = `tabHR Log`.`name`
 				INNER JOIN `tabActivity Planning` ON `tabActivity Planning`.`name` = `tabHR Log Entry`.`activity`
@@ -65,7 +63,8 @@ def execute(filters=None):
             AND `tabHR Log Entry`.`activity` = `tabActivity Planning`.name
             AND `tabHR Log`.`project`=	`tabActivity Planning`.project
             GROUP BY `tabHuman Resource Request`.`project`
-            ),0)) as `hr_cost`,
+            ),0)) as `hr_cost`, `tabActivity Planning`.`name` as `activity`)   as `hr_repo` ON `hr_repo`.`activity`  =  `tabActivity Planning`.`name`
+        Right outer JOIN (SELECT 
             (SELECT IFNULL((SELECT IFNULL(SUM(`cost`) , 0) AS equipment_cost
             FROM `tabEquipment Log`
             LEFT JOIN `tabEquipment Profile` ON `tabEquipment Profile`.`name` = `tabEquipment Log`.`equipment`
@@ -115,6 +114,7 @@ def execute(filters=None):
             `tabFuel Log Entry`.`activity` = `tabActivity Planning`.name ),0)) as `fuel_cost`,
              `tabActivity Planning`.`name` as `activity`             
              FROM `tabActivity Planning`) as `expense_repo` on `expense_repo`.`activity` = `tabActivity Planning`.`name`
+
         WHERE 
 			project = IFNULL(%(project)s, project LIKE '') 
 		AND
