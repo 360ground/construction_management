@@ -83,12 +83,7 @@ def get_finances_today(project):
             AND `tabHR Log`.`project`=	`tabActivity Planning`.project
             GROUP BY `tabHuman Resource Request`.`project`
             ),0)) as `hr_cost`,
-            (SELECT IFNULL((SELECT IFNULL(SUM(
-
-            ( (select rate From `tabEquipment Contract` where (`tabEquipment Contract`.`contract_status`="Active" And `tabEquipment Contract`.`plate`=`tabEquipment Profile`.`plate`) ORDER BY `tabEquipment Contract`.`modified` DESC LIMIT 1) 
-            * (HOUR(TIMEDIFF(`end_time`, `start_time`)) + (MINUTE(TIMEDIFF(`end_time`, `start_time`)))/100 ))
-
-            ) , 0) AS equipment_cost
+            (SELECT IFNULL((SELECT IFNULL(SUM(`cost`), 0) AS equipment_cost
             FROM `tabEquipment Log`
             LEFT JOIN `tabEquipment Profile` ON `tabEquipment Profile`.`name` = `tabEquipment Log`.`equipment`
             LEFT JOIN `tabEquipment Cost Entry` ON `tabEquipment Profile`.`name` = `tabEquipment Cost Entry`.`parent`
@@ -97,11 +92,7 @@ def get_finances_today(project):
             `tabEquipment Log Entry Planned`.`activity_planning` = `tabActivity Planning`.name
             AND datediff(CURDATE() , `tabEquipment Log`.`report_date`) = 0
             ),0)) as `eq_pl`,
-            (SELECT IFNULL((SELECT IFNULL(SUM(
-
-            ( (select rate From `tabEquipment Contract` where (`tabEquipment Contract`.`contract_status`="Active" And `tabEquipment Contract`.`plate`=`tabEquipment Profile`.`plate`)  ORDER BY `tabEquipment Contract`.`modified` DESC LIMIT 1)
-            * (HOUR(TIMEDIFF(`end_time`, `start_time`)) + (MINUTE(TIMEDIFF(`end_time`, `start_time`)))/100 ))
-            ) , 0) AS equipment_cost
+            (SELECT IFNULL((SELECT IFNULL(SUM(`cost`) , 0) AS equipment_cost
             FROM `tabEquipment Log`
             LEFT JOIN `tabEquipment Profile` ON `tabEquipment Profile`.`name` = `tabEquipment Log`.`equipment`
             LEFT JOIN `tabEquipment Cost Entry` ON `tabEquipment Profile`.`name` = `tabEquipment Cost Entry`.`parent`
@@ -111,11 +102,7 @@ def get_finances_today(project):
             `tabEquipment Log Entry Unplanned`.`activity` = `tabActivity Planning`.name
             AND datediff(CURDATE() , `tabEquipment Log`.`report_date`) = 0
             ),0)) as `eq_upl`,
-            (SELECT IFNULL((SELECT IFNULL(SUM(
-
-            ( (select rate From `tabEquipment Contract` where (`tabEquipment Contract`.`contract_status`="Active" And `tabEquipment Contract`.`plate`=`tabEquipment Profile`.`plate`)  ORDER BY `tabEquipment Contract`.`modified` DESC LIMIT 1)
-            * (HOUR(TIMEDIFF(`end_time`, `start_time`)) + (MINUTE(TIMEDIFF(`end_time`, `start_time`)))/100 ))
-            ) , 0) AS equipment_cost
+            (SELECT IFNULL((SELECT IFNULL(SUM(`cost`) , 0) AS equipment_cost
             FROM `tabEquipment Log`
             LEFT JOIN `tabEquipment Profile` ON `tabEquipment Profile`.`name` = `tabEquipment Log`.`equipment`
             LEFT JOIN `tabEquipment Cost Entry` ON `tabEquipment Profile`.`name` = `tabEquipment Cost Entry`.`parent`
@@ -125,11 +112,7 @@ def get_finances_today(project):
             `tabMachine Log Entry Unplanned`.`activity` = `tabActivity Planning`.name
             AND datediff(CURDATE() , `tabEquipment Log`.`report_date`) = 0
             ),0)) as `ma_upl`,
-            (SELECT IFNULL((SELECT IFNULL(SUM(
-
-            ( (select rate From `tabEquipment Contract` where (`tabEquipment Contract`.`contract_status`="Active" And `tabEquipment Contract`.`plate`=`tabEquipment Profile`.`plate`)  ORDER BY `tabEquipment Contract`.`modified` DESC LIMIT 1)
-            * (HOUR(TIMEDIFF(`end_time`, `start_time`)) + (MINUTE(TIMEDIFF(`end_time`, `start_time`)))/100 ))
-            ) , 0) AS equipment_cost
+            (SELECT IFNULL((SELECT IFNULL(SUM(`cost`) , 0) AS equipment_cost
             FROM `tabEquipment Log`
             LEFT JOIN `tabEquipment Profile` ON `tabEquipment Profile`.`name` = `tabEquipment Log`.`equipment`
             LEFT JOIN `tabEquipment Cost Entry` ON `tabEquipment Profile`.`name` = `tabEquipment Cost Entry`.`parent`
@@ -223,12 +206,7 @@ def get_finances_previous(project):
             AND `tabHR Log`.`project`=	`tabActivity Planning`.project
             GROUP BY `tabHuman Resource Request`.`project`
             ),0)) as `hr_cost`,
-            (SELECT IFNULL((SELECT IFNULL(SUM(
-
-            ( (select rate From `tabEquipment Contract` where (`tabEquipment Contract`.`contract_status`="Active" And `tabEquipment Contract`.`plate`=`tabEquipment Profile`.`plate`) ORDER BY `tabEquipment Contract`.`modified` DESC LIMIT 1) 
-            * (HOUR(TIMEDIFF(`end_time`, `start_time`)) + (MINUTE(TIMEDIFF(`end_time`, `start_time`)))/100 ))
-
-            ) , 0) AS equipment_cost
+            (SELECT IFNULL((SELECT IFNULL(SUM(`cost`) , 0) AS equipment_cost
             FROM `tabEquipment Log`
             LEFT JOIN `tabEquipment Profile` ON `tabEquipment Profile`.`name` = `tabEquipment Log`.`equipment`
             LEFT JOIN `tabEquipment Cost Entry` ON `tabEquipment Profile`.`name` = `tabEquipment Cost Entry`.`parent`
@@ -237,11 +215,7 @@ def get_finances_previous(project):
             `tabEquipment Log Entry Planned`.`activity_planning` = `tabActivity Planning`.name
             AND datediff(CURDATE() , `tabEquipment Log`.`report_date`) > 0
             ),0)) as `eq_pl`,
-            (SELECT IFNULL((SELECT IFNULL(SUM(
-
-            ( (select rate From `tabEquipment Contract` where (`tabEquipment Contract`.`contract_status`="Active" And `tabEquipment Contract`.`plate`=`tabEquipment Profile`.`plate`)  ORDER BY `tabEquipment Contract`.`modified` DESC LIMIT 1)
-            * (HOUR(TIMEDIFF(`end_time`, `start_time`)) + (MINUTE(TIMEDIFF(`end_time`, `start_time`)))/100 ))
-            ) , 0) AS equipment_cost
+            (SELECT IFNULL((SELECT IFNULL(SUM(`cost`) , 0) AS equipment_cost
             FROM `tabEquipment Log`
             LEFT JOIN `tabEquipment Profile` ON `tabEquipment Profile`.`name` = `tabEquipment Log`.`equipment`
             LEFT JOIN `tabEquipment Cost Entry` ON `tabEquipment Profile`.`name` = `tabEquipment Cost Entry`.`parent`
@@ -251,11 +225,7 @@ def get_finances_previous(project):
             `tabEquipment Log Entry Unplanned`.`activity` = `tabActivity Planning`.name
             AND datediff(CURDATE() , `tabEquipment Log`.`report_date`) > 0
             ),0)) as `eq_upl`,
-            (SELECT IFNULL((SELECT IFNULL(SUM(
-
-            ( (select rate From `tabEquipment Contract` where (`tabEquipment Contract`.`contract_status`="Active" And `tabEquipment Contract`.`plate`=`tabEquipment Profile`.`plate`)  ORDER BY `tabEquipment Contract`.`modified` DESC LIMIT 1)
-            * (HOUR(TIMEDIFF(`end_time`, `start_time`)) + (MINUTE(TIMEDIFF(`end_time`, `start_time`)))/100 ))
-            ) , 0) AS equipment_cost
+            (SELECT IFNULL((SELECT IFNULL(SUM(`cost`) , 0) AS equipment_cost
             FROM `tabEquipment Log`
             LEFT JOIN `tabEquipment Profile` ON `tabEquipment Profile`.`name` = `tabEquipment Log`.`equipment`
             LEFT JOIN `tabEquipment Cost Entry` ON `tabEquipment Profile`.`name` = `tabEquipment Cost Entry`.`parent`
@@ -265,11 +235,7 @@ def get_finances_previous(project):
             `tabMachine Log Entry Unplanned`.`activity` = `tabActivity Planning`.name
             AND datediff(CURDATE() , `tabEquipment Log`.`report_date`) > 0
             ),0)) as `ma_upl`,
-            (SELECT IFNULL((SELECT IFNULL(SUM(
-
-            ( (select rate From `tabEquipment Contract` where (`tabEquipment Contract`.`contract_status`="Active" And `tabEquipment Contract`.`plate`=`tabEquipment Profile`.`plate`)  ORDER BY `tabEquipment Contract`.`modified` DESC LIMIT 1)
-            * (HOUR(TIMEDIFF(`end_time`, `start_time`)) + (MINUTE(TIMEDIFF(`end_time`, `start_time`)))/100 ))
-            ) , 0) AS equipment_cost
+            (SELECT IFNULL((SELECT IFNULL(SUM(`cost`) , 0) AS equipment_cost
             FROM `tabEquipment Log`
             LEFT JOIN `tabEquipment Profile` ON `tabEquipment Profile`.`name` = `tabEquipment Log`.`equipment`
             LEFT JOIN `tabEquipment Cost Entry` ON `tabEquipment Profile`.`name` = `tabEquipment Cost Entry`.`parent`
@@ -361,12 +327,7 @@ def get_finances_todate(project):
             AND `tabHR Log`.`project`=	`tabActivity Planning`.project
             GROUP BY `tabHuman Resource Request`.`project`
             ),0)) as `hr_cost`,
-            (SELECT IFNULL((SELECT IFNULL(SUM(
-
-            ( (select rate From `tabEquipment Contract` where (`tabEquipment Contract`.`contract_status`="Active" And `tabEquipment Contract`.`plate`=`tabEquipment Profile`.`plate`) ORDER BY `tabEquipment Contract`.`modified` DESC LIMIT 1) 
-            * (HOUR(TIMEDIFF(`end_time`, `start_time`)) + (MINUTE(TIMEDIFF(`end_time`, `start_time`)))/100 ))
-
-            ) , 0) AS equipment_cost
+            (SELECT IFNULL((SELECT IFNULL(SUM(`cost`) , 0) AS equipment_cost
             FROM `tabEquipment Log`
             LEFT JOIN `tabEquipment Profile` ON `tabEquipment Profile`.`name` = `tabEquipment Log`.`equipment`
             LEFT JOIN `tabEquipment Cost Entry` ON `tabEquipment Profile`.`name` = `tabEquipment Cost Entry`.`parent`
@@ -375,11 +336,7 @@ def get_finances_todate(project):
 
             `tabEquipment Log Entry Planned`.`activity_planning` = `tabActivity Planning`.name
             ),0)) as `eq_pl`,
-            (SELECT IFNULL((SELECT IFNULL(SUM(
-
-            ( (select rate From `tabEquipment Contract` where (`tabEquipment Contract`.`contract_status`="Active" And `tabEquipment Contract`.`plate`=`tabEquipment Profile`.`plate`)  ORDER BY `tabEquipment Contract`.`modified` DESC LIMIT 1)
-            * (HOUR(TIMEDIFF(`end_time`, `start_time`)) + (MINUTE(TIMEDIFF(`end_time`, `start_time`)))/100 ))
-            ) , 0) AS equipment_cost
+            (SELECT IFNULL((SELECT IFNULL(SUM(`cost`) , 0) AS equipment_cost
             FROM `tabEquipment Log`
             LEFT JOIN `tabEquipment Profile` ON `tabEquipment Profile`.`name` = `tabEquipment Log`.`equipment`
             LEFT JOIN `tabEquipment Cost Entry` ON `tabEquipment Profile`.`name` = `tabEquipment Cost Entry`.`parent`
@@ -388,11 +345,7 @@ def get_finances_todate(project):
 
             `tabEquipment Log Entry Unplanned`.`activity` = `tabActivity Planning`.name
             ),0)) as `eq_upl`,
-            (SELECT IFNULL((SELECT IFNULL(SUM(
-
-            ( (select rate From `tabEquipment Contract` where (`tabEquipment Contract`.`contract_status`="Active" And `tabEquipment Contract`.`plate`=`tabEquipment Profile`.`plate`)  ORDER BY `tabEquipment Contract`.`modified` DESC LIMIT 1)
-            * (HOUR(TIMEDIFF(`end_time`, `start_time`)) + (MINUTE(TIMEDIFF(`end_time`, `start_time`)))/100 ))
-            ) , 0) AS equipment_cost
+            (SELECT IFNULL((SELECT IFNULL(SUM(`cost`) , 0) AS equipment_cost
             FROM `tabEquipment Log`
             LEFT JOIN `tabEquipment Profile` ON `tabEquipment Profile`.`name` = `tabEquipment Log`.`equipment`
             LEFT JOIN `tabEquipment Cost Entry` ON `tabEquipment Profile`.`name` = `tabEquipment Cost Entry`.`parent`
@@ -401,11 +354,7 @@ def get_finances_todate(project):
 
             `tabMachine Log Entry Unplanned`.`activity` = `tabActivity Planning`.name
             ),0)) as `ma_upl`,
-            (SELECT IFNULL((SELECT IFNULL(SUM(
-
-            ( (select rate From `tabEquipment Contract` where (`tabEquipment Contract`.`contract_status`="Active" And `tabEquipment Contract`.`plate`=`tabEquipment Profile`.`plate`)  ORDER BY `tabEquipment Contract`.`modified` DESC LIMIT 1)
-            * (HOUR(TIMEDIFF(`end_time`, `start_time`)) + (MINUTE(TIMEDIFF(`end_time`, `start_time`)))/100 ))
-            ) , 0) AS equipment_cost
+            (SELECT IFNULL((SELECT IFNULL(SUM(`cost`) , 0) AS equipment_cost
             FROM `tabEquipment Log`
             LEFT JOIN `tabEquipment Profile` ON `tabEquipment Profile`.`name` = `tabEquipment Log`.`equipment`
             LEFT JOIN `tabEquipment Cost Entry` ON `tabEquipment Profile`.`name` = `tabEquipment Cost Entry`.`parent`
@@ -495,12 +444,7 @@ def get_finances_full(project):
             AND `tabHR Log`.`project`=	`tabActivity Planning`.project
             GROUP BY `tabHuman Resource Request`.`project`
             ),0)) as `hr_cost`,
-            (SELECT IFNULL((SELECT IFNULL(SUM(
-
-            ( (select rate From `tabEquipment Contract` where (`tabEquipment Contract`.`contract_status`="Active" And `tabEquipment Contract`.`plate`=`tabEquipment Profile`.`plate`) ORDER BY `tabEquipment Contract`.`modified` DESC LIMIT 1) 
-            * (HOUR(TIMEDIFF(`end_time`, `start_time`)) + (MINUTE(TIMEDIFF(`end_time`, `start_time`)))/100 ))
-
-            ) , 0) AS equipment_cost
+            (SELECT IFNULL((SELECT IFNULL(SUM(`cost`) , 0) AS equipment_cost
             FROM `tabEquipment Log`
             LEFT JOIN `tabEquipment Profile` ON `tabEquipment Profile`.`name` = `tabEquipment Log`.`equipment`
             LEFT JOIN `tabEquipment Cost Entry` ON `tabEquipment Profile`.`name` = `tabEquipment Cost Entry`.`parent`
@@ -509,11 +453,7 @@ def get_finances_full(project):
 
             `tabEquipment Log Entry Planned`.`activity_planning` = `tabActivity Planning`.name
             ),0)) as `eq_pl`,
-            (SELECT IFNULL((SELECT IFNULL(SUM(
-
-            ( (select rate From `tabEquipment Contract` where (`tabEquipment Contract`.`contract_status`="Active" And `tabEquipment Contract`.`plate`=`tabEquipment Profile`.`plate`)  ORDER BY `tabEquipment Contract`.`modified` DESC LIMIT 1)
-            * (HOUR(TIMEDIFF(`end_time`, `start_time`)) + (MINUTE(TIMEDIFF(`end_time`, `start_time`)))/100 ))
-            ) , 0) AS equipment_cost
+            (SELECT IFNULL((SELECT IFNULL(SUM(`cost`) , 0) AS equipment_cost
             FROM `tabEquipment Log`
             LEFT JOIN `tabEquipment Profile` ON `tabEquipment Profile`.`name` = `tabEquipment Log`.`equipment`
             LEFT JOIN `tabEquipment Cost Entry` ON `tabEquipment Profile`.`name` = `tabEquipment Cost Entry`.`parent`
@@ -522,11 +462,7 @@ def get_finances_full(project):
 
             `tabEquipment Log Entry Unplanned`.`activity` = `tabActivity Planning`.name
             ),0)) as `eq_upl`,
-            (SELECT IFNULL((SELECT IFNULL(SUM(
-
-            ( (select rate From `tabEquipment Contract` where (`tabEquipment Contract`.`contract_status`="Active" And `tabEquipment Contract`.`plate`=`tabEquipment Profile`.`plate`)  ORDER BY `tabEquipment Contract`.`modified` DESC LIMIT 1)
-            * (HOUR(TIMEDIFF(`end_time`, `start_time`)) + (MINUTE(TIMEDIFF(`end_time`, `start_time`)))/100 ))
-            ) , 0) AS equipment_cost
+            (SELECT IFNULL((SELECT IFNULL(SUM(`cost`) , 0) AS equipment_cost
             FROM `tabEquipment Log`
             LEFT JOIN `tabEquipment Profile` ON `tabEquipment Profile`.`name` = `tabEquipment Log`.`equipment`
             LEFT JOIN `tabEquipment Cost Entry` ON `tabEquipment Profile`.`name` = `tabEquipment Cost Entry`.`parent`
@@ -535,11 +471,7 @@ def get_finances_full(project):
 
             `tabMachine Log Entry Unplanned`.`activity` = `tabActivity Planning`.name
             ),0)) as `ma_upl`,
-            (SELECT IFNULL((SELECT IFNULL(SUM(
-
-            ( (select rate From `tabEquipment Contract` where (`tabEquipment Contract`.`contract_status`="Active" And `tabEquipment Contract`.`plate`=`tabEquipment Profile`.`plate`)  ORDER BY `tabEquipment Contract`.`modified` DESC LIMIT 1)
-            * (HOUR(TIMEDIFF(`end_time`, `start_time`)) + (MINUTE(TIMEDIFF(`end_time`, `start_time`)))/100 ))
-            ) , 0) AS equipment_cost
+            (SELECT IFNULL((SELECT IFNULL(SUM(`cost`) , 0) AS equipment_cost
             FROM `tabEquipment Log`
             LEFT JOIN `tabEquipment Profile` ON `tabEquipment Profile`.`name` = `tabEquipment Log`.`equipment`
             LEFT JOIN `tabEquipment Cost Entry` ON `tabEquipment Profile`.`name` = `tabEquipment Cost Entry`.`parent`

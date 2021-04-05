@@ -47,7 +47,7 @@ def execute(filters=None):
     sum(down_hr),
     sum(working_hr),
     round((sum(working_hr)/(sum(down_hr)+sum(working_hr)+sum(idle_hr))) *100,2),
-    (sum(working_hr)+sum(idle_hr))*rate,
+    sum(equipcost),
     unit,
     sum(qty),
     sum(qtyp),
@@ -144,9 +144,7 @@ def execute(filters=None):
         sum(0) as stdqty,
         0 as unitp,
         sum(0) as eff,
-        `cost`.`rate`* ((IF(  STRCMP(`tabEquipment Status Entry`.`status`,"Payable Idle") = 0,(
-        TIMESTAMPDIFF(minute,`tabEquipment Status Entry`.`start_time`,`tabEquipment Status Entry`.`end_time`)/60),0))
-        ) as equipcost,
+        ROUND(`tabEquipment Status Entry`.`cost`,2) as equipcost,
         sum(0) as total_cost
         FROM
         ((`tabEquipment Log`
@@ -181,8 +179,7 @@ def execute(filters=None):
                 sum(0) as stdqty,
                 0 as unitp,
                 sum(0) as eff,
-                ROUND(sum(`cost`.`rate`* (
-                ((TIMESTAMPDIFF(minute,`tabMachine Log Entry Planned`.`start_time`,`tabMachine Log Entry Planned`.`end_time`))/60) )),2) as equipcost,
+                ROUND(`tabMachine Log Entry Planned`.`cost`,2) as equipcost,
                 sum(0) as total_cost
                 FROM
                 ((`tabEquipment Log`
@@ -222,8 +219,7 @@ def execute(filters=None):
                 sum(0) as stdqty,
                 0 as unitp,
                 sum(0) as eff,
-                ROUND(`cost`.`rate`* (
-                ((TIMESTAMPDIFF(minute,`tabMachine Log Entry Unplanned`.`start_time`,`tabMachine Log Entry Unplanned`.`end_time`))/60) ),2)as equipcost,
+                ROUND(`tabMachine Log Entry Unplanned`.`cost`,2) as equipcost,
                 sum(0) as total_cost
                 FROM
                 ((`tabEquipment Log`
