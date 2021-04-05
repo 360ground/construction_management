@@ -40,8 +40,8 @@ def execute(filters=None):
     plat as plat,
     dat as dat,
     owner,
-    (`dur_unit`),
-   (rate),
+    COALESCE(`dur_unit`),
+    COALESCE(rate),
     urate,
     sum(idle_hr),
     sum(down_hr),
@@ -232,7 +232,7 @@ def execute(filters=None):
                 IF(ISNULL(%(start_date)s), `tabEquipment Log`.`report_date`  LIKE "%%", `tabEquipment Log`.`report_date` BETWEEN %(start_date)s AND %(end_date)s)
                 GROUP BY dat,plat
                 )
-        union 
+        union All
          
         (
         SELECT
@@ -257,7 +257,7 @@ def execute(filters=None):
         ((`tabFuel Log Entry`
         INNER JOIN `tabMaterial Log` ON `tabMaterial Log`.`name` = `tabFuel Log Entry`.`parent`)
         inner JOIN `tabEquipment Contract` as cost    ON  `cost`.`equipment_profile` = `tabFuel Log Entry`.`plate` and `cost`.`modified` = (SELECT(MAX(`modified`)) FROM `tabEquipment Contract` WHERE `equipment_profile` = `tabFuel Log Entry`.`plate`))
-        INNER JOIN `tabMaterial Log` ON `tabMaterial Log`.`name` = `tabFuel Log Entry`.`parent`
+        INNER JOIN `tabEquipment Profile` ON `tabEquipment Profile`.`name` = `tabFuel Log Entry`.`plate`
         WHERE
         `tabFuel Log Entry`.`plate` LIKE IFNULL(%(eqp)s, `tabFuel Log Entry`.`plate` LIKE '')
         AND
@@ -271,7 +271,7 @@ def execute(filters=None):
            
         )
     as table1
-    GROUP BY `dat`,plat
+    GROUP BY dat,plat
     """, {"proj": proj, "act": activ, "plt": equip, "futyp": fuletype, "eqp": equip, "start_date": start_date, "end_date": end_date}, as_list=1)
     
     col = ["Plate", "Date", "Ownership", "Unit", "Rate(ETB/unit)", "% Utilization",  "Idle", "Down", "Working", "% Availability", "Total Working (ETB)", "Energy Unit", "Total Energy Unit", "Actual (Energy Unit/hr)",
