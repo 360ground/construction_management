@@ -5,7 +5,7 @@ frappe.ui.form.on('Daily Entry', {
 	refresh: function (frm) {
 		var total = 0;
 		frm.doc.activities.map(v=>{
-			total += amount||0;
+			total += v.amount||0;
 		})
 		frm.set_value("total",total)
 	}
