@@ -74,15 +74,16 @@ def execute(filters=None):
             INNER JOIN `tabMaterial Log` ON `tabMaterial Log`.`name` = `tabFuel Log Entry`.`parent`
             WHERE `tabFuel Log Entry`.`activity`= `tabActivity Planning`.name AND
             `tabFuel Log Entry`.`activity` = `tabActivity Planning`.name ),0) as `fuel_cost`,
-         `tabActivity Planning`.`project` as `project`   
+         `tabActivity Planning`.`project` as `project`,
+         (SELECT * FROM `tabActivity Planning`) as `activity`
          FROM 
 		     `tabActivity Planning`
 		 GROUP BY 
 		    `project` 
          )
 		SELECT
-            0,
-        0, 
+            `project`,
+        `activity`.`name`, 
 		
 		ROUND(0,2),
 		SUM(`hr_cost`),
