@@ -270,6 +270,7 @@ def execute(filters=None):
         )
            
         )
+    as table1
     GROUP BY plat
     """, {"proj": proj, "act": activ, "plt": equip, "futyp": fuletype, "eqp": equip, "start_date": start_date, "end_date": end_date}, as_list=1)
     
