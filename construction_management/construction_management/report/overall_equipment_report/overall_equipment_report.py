@@ -40,8 +40,8 @@ def execute(filters=None):
     plat as plat,
     dat as dat,
     owner,
-    COALESCE(`dur_unit`),
-    COALESCE(rate),
+    `dur_unit`,
+    rate,
     urate,
     sum(idle_hr),
     sum(down_hr),
@@ -271,7 +271,7 @@ def execute(filters=None):
            
         )
     as table1
-    GROUP BY plat
+    GROUP BY `dur_unit`,plat
     """, {"proj": proj, "act": activ, "plt": equip, "futyp": fuletype, "eqp": equip, "start_date": start_date, "end_date": end_date}, as_list=1)
     
     col = ["Plate", "Date", "Ownership", "Unit", "Rate(ETB/unit)", "% Utilization",  "Idle", "Down", "Working", "% Availability", "Total Working (ETB)", "Energy Unit", "Total Energy Unit", "Actual (Energy Unit/hr)",
