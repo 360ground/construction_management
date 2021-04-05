@@ -1,5 +1,5 @@
 {
- "autoname": "HRLOG.#####",
+ "autoname": "format:{DD}-{MM}-{YYYY}-HRLOG-{project}.{##}",
  "creation": "2018-03-20 10:54:36.546413",
  "doctype": "DocType",
  "editable_grid": 1,
@@ -84,7 +84,7 @@
   }
  ],
  "is_submittable": 1,
- "modified": "2021-04-03 05:39:37.078049",
+ "modified": "2021-04-05 11:00:10.042252",
  "modified_by": "Administrator",
  "module": "Construction Management",
  "name": "HR Log",

@@ -1,5 +1,5 @@
 {
- "autoname": "EQUIPMENTMVV.#####",
+ "autoname": "format:{DD}-{MM}-{YYYY}-MVMT-{project}.{##}",
  "creation": "2018-02-01 10:07:00.999094",
  "doctype": "DocType",
  "editable_grid": 1,
@@ -80,7 +80,7 @@
   }
  ],
  "is_submittable": 1,
- "modified": "2021-04-01 19:54:36.482853",
+ "modified": "2021-04-05 11:00:32.837089",
  "modified_by": "Administrator",
  "module": "Construction Management",
  "name": "Equipment Movement",

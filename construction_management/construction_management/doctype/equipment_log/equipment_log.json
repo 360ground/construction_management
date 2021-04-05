@@ -1,5 +1,5 @@
 {
- "autoname": "EQUIPMENTLOG.#####",
+ "autoname": "format:{DD}-{MM}-{YYYY}-EQLOG-{project}.{##}",
  "creation": "2018-01-31 22:52:11.554792",
  "doctype": "DocType",
  "editable_grid": 1,
@@ -17,24 +17,27 @@
   "driver",
   "column_break_5",
   "type",
+  "dur_unit",
+  "dur_rate",
+  "done_pu",
   "equipment_planned_activity",
   "equipment_entry_planned",
-  "equipment_unplanned_activity",
-  "equipment_entry_unplanned",
-  "status_break",
-  "equipment_status",
   "machine_planned_activity",
   "machine_entry_planned",
   "section_break_15",
   "html_15",
   "column_break_16",
-  "machine_total_planned",
+  "total_planned",
+  "equipment_unplanned_activity",
+  "equipment_entry_unplanned",
   "machine_unplanned_activity",
   "machine_entry_unplanned",
   "section_break_19",
   "html_21",
   "column_break_22",
-  "machine_total_unplanned",
+  "total_unplanned",
+  "status_break",
+  "equipment_status",
   "section_break2",
   "machine_status",
   "project_section",
@@ -136,12 +139,6 @@
    "fieldtype": "Column Break"
   },
   {
-   "fieldname": "machine_total_planned",
-   "fieldtype": "Read Only",
-   "hidden": 1,
-   "label": "Total Work Done (Planned)"
-  },
-  {
    "fieldname": "machine_unplanned_activity",
    "fieldtype": "Section Break",
    "label": "Machine Unplanned Activity"
@@ -163,12 +160,6 @@
   {
    "fieldname": "column_break_22",
    "fieldtype": "Column Break"
-  },
-  {
-   "fieldname": "machine_total_unplanned",
-   "fieldtype": "Read Only",
-   "hidden": 1,
-   "label": "Total Work Done (Unplanned)"
   },
   {
    "fieldname": "section_break2",
@@ -236,10 +227,42 @@
    "label": "Receiver",
    "options": "Employee",
    "reqd": 1
+  },
+  {
+   "fetch_from": "equipment_contract.dur_unit",
+   "fieldname": "dur_unit",
+   "fieldtype": "Read Only",
+   "label": "Unit"
+  },
+  {
+   "fetch_from": "equipment_contract.rate",
+   "fieldname": "dur_rate",
+   "fieldtype": "Currency",
+   "label": "Unit Rate",
+   "read_only": 1
+  },
+  {
+   "fieldname": "done_pu",
+   "fieldtype": "Float",
+   "label": "Average Done Per Unit",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "total_planned",
+   "fieldtype": "Read Only",
+   "hidden": 1,
+   "label": "Total Work Done (Planned)"
+  },
+  {
+   "fieldname": "total_unplanned",
+   "fieldtype": "Read Only",
+   "hidden": 1,
+   "label": "Total Work Done (Unplanned)"
   }
  ],
  "is_submittable": 1,
- "modified": "2021-04-04 18:27:45.533745",
+ "modified": "2021-04-05 10:57:39.607226",
  "modified_by": "Administrator",
  "module": "Construction Management",
  "name": "Equipment Log",

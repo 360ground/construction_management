@@ -8,14 +8,14 @@
   "dur_unit",
   "start_time",
   "end_time",
-  "status",
   "duration",
+  "status",
   "cost"
  ],
  "fields": [
   {
    "fieldname": "start_time",
-   "fieldtype": "Time",
+   "fieldtype": "Datetime",
    "in_list_view": 1,
    "label": "Start Time",
    "reqd": 1,
@@ -23,7 +23,7 @@
   },
   {
    "fieldname": "end_time",
-   "fieldtype": "Time",
+   "fieldtype": "Datetime",
    "in_list_view": 1,
    "label": "End Time",
    "reqd": 1,
@@ -41,11 +41,14 @@
   {
    "fieldname": "duration",
    "fieldtype": "Read Only",
-   "label": "Duration"
+   "in_list_view": 1,
+   "label": "Duration",
+   "reqd": 1
   },
   {
    "fieldname": "dur_unit",
    "fieldtype": "Read Only",
+   "in_list_view": 1,
    "label": "Unit",
    "reqd": 1
   },
@@ -57,7 +60,7 @@
   }
  ],
  "istable": 1,
- "modified": "2021-04-04 22:34:30.441401",
+ "modified": "2021-04-05 03:45:29.250968",
  "modified_by": "Administrator",
  "module": "Construction Management",
  "name": "Equipment Status Entry",

@@ -1,5 +1,5 @@
 {
- "autoname": "format:ACTP-{#####}",
+ "autoname": "format:{DD}-{MM}-{YYYY}-ACTP-{project}.{##}",
  "creation": "2017-12-14 19:08:30.788982",
  "doctype": "DocType",
  "editable_grid": 1,
@@ -263,7 +263,7 @@
   }
  ],
  "is_submittable": 1,
- "modified": "2021-04-04 17:26:55.151719",
+ "modified": "2021-04-05 11:01:52.891261",
  "modified_by": "Administrator",
  "module": "Construction Management",
  "name": "Activity Planning",
