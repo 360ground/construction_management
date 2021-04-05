@@ -75,7 +75,7 @@ def execute(filters=None):
             WHERE `tabFuel Log Entry`.`activity`= `tabActivity Planning`.name AND
             `tabFuel Log Entry`.`activity` = `tabActivity Planning`.name ),0) as `fuel_cost`,
          `tabActivity Planning`.`project` as `project`,
-         (SELECT * FROM `tabActivity Planning`) as `activity`
+         `tabActivity Planning`.`name` as `act_name`
          FROM 
 		     `tabActivity Planning`
 		 GROUP BY 
@@ -83,7 +83,7 @@ def execute(filters=None):
          )
 		SELECT
             `project`,
-        `activity`.`name`, 
+        `act_name`, 
 		
 		ROUND(0,2),
 		SUM(`hr_cost`),
@@ -98,12 +98,12 @@ def execute(filters=None):
             SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`), 
 		ROUND(0,2),
 		ROUND(SUM( `hr_cost` +`eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`)  * (0/100.00),2),
-        ROUND(SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`)  * (0/100.00)  ,2) + `hr_cost` + SUM(`eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`)  ,
+        ROUND(SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`)  * (0/100.00)  ,2) + SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`)  ,
 		
 		ROUND(0,2),
 		
 		ROUND(0,2),
-		ROUND(0,2) - (ROUND(SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`)  * (0/100.00)  ,2) + `hr_cost` +SUM( `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`))
+		ROUND(0,2) - (ROUND(SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`)  * (0/100.00)  ,2) + SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`))
 		
 		FROM 
 		`expenses_repo`
