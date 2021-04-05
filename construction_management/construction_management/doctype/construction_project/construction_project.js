@@ -38,13 +38,13 @@ frappe.ui.form.on("Construction Project", {
           console.log("hie")
           const values = [data.full,data.previous,data.today, data.todate]
           const income = values.reduce((acc,curr)=>{acc.push((round(curr[0]||0,2)));return acc},[])
-          income.push(...[((income[0] - income[3])), (round(((income[0] - income[3]) / income[0])*100,2)).toString()+"%"])
+          income.push(...[((income[0] - income[3])), (round(((income[0] - income[3]) / income[0])*100,2)||0).toString()+"%"])
           const expense = values.reduce((acc,curr)=>{acc.push((round(curr[1]||0,2)));return acc},[])
-          expense.push(...[((expense[0] - expense[3])), (round(((expense[0] - expense[3]) / (expense[0]))*100,2)).toString()+"%"])
+          expense.push(...[((expense[0] - expense[3])), (round(((expense[0] - expense[3]) / (expense[0]))*100,2)||0).toString()+"%"])
           const profit_loss = values.reduce((acc,curr)=>{acc.push((round(curr[2]||0,2)));return acc},[])
-          profit_loss.push(...[((profit_loss[0] - profit_loss[3])),(round(((profit_loss[0] - profit_loss[3]) / (profit_loss[0]))*100,2)).toString()+"%"])
-          const profit_margin = values.reduce((acc,curr)=>{acc.push((round((curr[3]||0)*100,2)).toString()+"%");return acc},[])
-          profit_margin.push(...[(round(((profit_loss[0] - profit_loss[3]) / (income[0] - income[3]))*100,2)).toString()+"%" , "-"])
+          profit_loss.push(...[((profit_loss[0] - profit_loss[3])),(round(((profit_loss[0] - profit_loss[3]) / (profit_loss[0]))*100,2)||0).toString()+"%"])
+          const profit_margin = values.reduce((acc,curr)=>{acc.push((round((curr[3]||0)*100,2)||0).toString()+"%");return acc},[])
+          profit_margin.push(...[(round(((profit_loss[0] - profit_loss[3]) / (income[0] - income[3]))*100,2)||0).toString()+"%" , "-"])
           const renders = {
             "Income (ETB)": income,
             "Expense (ETB)": expense,
