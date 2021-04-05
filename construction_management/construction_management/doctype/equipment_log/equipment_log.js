@@ -17,6 +17,37 @@ function populateUnits(frm){
 
 
 function setFilter(frm){
+    if((cur_frm.doc.project||"").length == 0){
+        frm.set_query("equipment_contract", function () {
+            return {
+                filters: {
+                    equipment_profile: ["in",["_"]]
+                }
+            }
+        });
+    }
+
+    frappe.call({
+        method: "frappe.client.get_list",
+        args: {
+            doctype: "Equipment Movement",
+            fields: ["equipment_profile"],
+            filters: {
+                project: cur_frm.doc.project||"",
+            },
+        },
+        callback: function (data) {
+            var profiles = data.message.map(v=>v.equipment_profile)
+            frm.set_query("equipment_contract", function () {
+                return {
+                    filters: {
+                        equipment_profile: ["in",["_",...profiles]]
+                    }
+                }
+            });
+        },
+    });
+
     const mappers = [
 
         ["activity_planning","equipment_entry_planned"],
@@ -1072,7 +1103,7 @@ mini_tracker.map(value => {
                             break;
                         }
                     }
-                    doc.duration = duration.toFixed(2)
+                    doc.duration = duration.toFixed(2) + 1
                     var _cost = 0;
                     if((doc.status||"") == ""){
                         _cost = (doc.duration * frm.doc.dur_rate).toFixed(2)
