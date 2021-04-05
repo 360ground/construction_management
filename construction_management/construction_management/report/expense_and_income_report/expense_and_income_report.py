@@ -80,11 +80,6 @@ def execute(filters=None):
             `tabFuel Log Entry`.`activity` = `tabActivity Planning`.name ),0) as `fuel_cost`
          FROM 
 		     `tabActivity Planning`
-	      WHERE 
-			`tabActivity Planning`.`project` = IFNULL(%(project)s, `tabActivity Planning`.`project` LIKE "%%") 
-		  AND
-			`tabActivity Planning`.`name` = IFNULL(%(name)s, `tabActivity Planning`.`name` LIKE "%%")
-            
          )
 		SELECT
             0,
