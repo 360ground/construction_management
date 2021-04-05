@@ -17,6 +17,66 @@ def execute(filters=None):
 	columns=get_columns()
 
 	data  = frappe.db.sql("""
+	    WITH 
+	   `hr_cost` as  (SELECT (SELECT IFNULL((SELECT IFNULL(SUM( (`tabHuman Resource Request`.`monthly_salary`* `tabHR Log Entry`.`qty`) ), 0) AS hr_cost
+				FROM `tabHR Log Entry`
+				INNER JOIN `tabHR Log` ON `tabHR Log Entry`.`parent` = `tabHR Log`.`name`
+				INNER JOIN `tabActivity Planning` ON `tabActivity Planning`.`name` = `tabHR Log Entry`.`activity`
+				INNER JOIN `tabHuman Resource Request` ON `tabHR Log Entry`.`role` = `tabHuman Resource Request`.`designation`
+				WHERE   `tabHR Log`.`project` = IFNULL(NULL,  `tabHR Log`.`project` LIKE '')
+				And 
+				`tabHuman Resource Request`.`project` = IFNULL(%(project)s,  `tabHuman Resource Request`.`project` LIKE '')
+            AND `tabHuman Resource Request`.`project` = `tabActivity Planning`.project
+            AND `tabHR Log Entry`.`activity` = `tabActivity Planning`.name
+            AND `tabHR Log`.`project`=	`tabActivity Planning`.project
+            GROUP BY `tabHuman Resource Request`.`project`
+            ),0))),
+        `eq_pl` as  (SELECT IFNULL((SELECT IFNULL(SUM(`cost`) , 0) AS equipment_cost
+            FROM `tabEquipment Log`
+            LEFT JOIN `tabEquipment Profile` ON `tabEquipment Profile`.`name` = `tabEquipment Log`.`equipment`
+            LEFT JOIN `tabEquipment Cost Entry` ON `tabEquipment Profile`.`name` = `tabEquipment Cost Entry`.`parent`
+            LEFT JOIN `tabEquipment Log Entry Planned` ON `tabEquipment Log Entry Planned`.`parent` = `tabEquipment Log`.`name`
+            WHERE
+            `tabEquipment Log Entry Planned`.`activity_planning` = `tabActivity Planning`.name
+            ),0)),
+        `eq_upl` as (SELECT IFNULL((SELECT IFNULL(SUM(`cost`) , 0) AS equipment_cost
+            FROM `tabEquipment Log`
+            LEFT JOIN `tabEquipment Profile` ON `tabEquipment Profile`.`name` = `tabEquipment Log`.`equipment`
+            LEFT JOIN `tabEquipment Cost Entry` ON `tabEquipment Profile`.`name` = `tabEquipment Cost Entry`.`parent`
+            LEFT JOIN `tabEquipment Log Entry Unplanned` ON `tabEquipment Log Entry Unplanned`.`parent` = `tabEquipment Log`.`name`
+            WHERE
+
+            `tabEquipment Log Entry Unplanned`.`activity` = `tabActivity Planning`.name
+            ),0)), 
+        `ma_upl` as   (SELECT IFNULL((SELECT IFNULL(SUM(`cost`) , 0) AS equipment_cost
+            FROM `tabEquipment Log`
+            LEFT JOIN `tabEquipment Profile` ON `tabEquipment Profile`.`name` = `tabEquipment Log`.`equipment`
+            LEFT JOIN `tabEquipment Cost Entry` ON `tabEquipment Profile`.`name` = `tabEquipment Cost Entry`.`parent`
+            LEFT JOIN `tabMachine Log Entry Unplanned` ON `tabMachine Log Entry Unplanned`.`parent` = `tabEquipment Log`.`name`
+            WHERE
+
+            `tabMachine Log Entry Unplanned`.`activity` = `tabActivity Planning`.name
+            ),0)),
+        `ma_pl` as (SELECT IFNULL((SELECT IFNULL(SUM(`cost`) , 0) AS equipment_cost
+            FROM `tabEquipment Log`
+            LEFT JOIN `tabEquipment Profile` ON `tabEquipment Profile`.`name` = `tabEquipment Log`.`equipment`
+            LEFT JOIN `tabEquipment Cost Entry` ON `tabEquipment Profile`.`name` = `tabEquipment Cost Entry`.`parent`
+            LEFT JOIN `tabMachine Log Entry Planned` ON `tabMachine Log Entry Planned`.`parent` = `tabEquipment Log`.`name`
+            WHERE
+
+            `tabMachine Log Entry Planned`.`activity_planning` = `tabActivity Planning`.name
+            ),0)), 
+         `ma_cost` as (SELECT IFNULL((SELECT IFNULL(SUM(`tabMaterial Log Entry`.`qty` * `tabMaterial Log Entry`.`unit_price`), 0) AS material_cost
+            FROM `tabMaterial Log Entry`
+            INNER JOIN `tabMaterial Log` ON `tabMaterial Log`.`name` = `tabMaterial Log Entry`.`parent`
+            WHERE `tabMaterial Log Entry`.`activity`= `tabActivity Planning`.name AND
+            `tabMaterial Log Entry`.`activity` = `tabActivity Planning`.name ),0)),   
+          `fuel_cost`  as (SELECT IFNULL((SELECT IFNULL(SUM(`tabFuel Log Entry`.`qty` * `tabFuel Log Entry`.`unit_price`), 0) AS fuel_cost
+            FROM `tabFuel Log Entry`
+            INNER JOIN `tabMaterial Log` ON `tabMaterial Log`.`name` = `tabFuel Log Entry`.`parent`
+            WHERE `tabFuel Log Entry`.`activity`= `tabActivity Planning`.name AND
+
+            `tabFuel Log Entry`.`activity` = `tabActivity Planning`.name ),0)) 
 		SELECT
             `tabActivity Planning`.project,
         `tabActivity Planning`.name, 
@@ -51,73 +111,6 @@ def execute(filters=None):
 		),2) - (ROUND(`hr_cost` +SUM( `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`)  * (`tabActivity Planning`.`overhead`/100.00)  ,2) + `hr_cost` +SUM( `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`))
 		FROM 
 		     `tabActivity Planning`
-		INNER JOIN (SELECT (SELECT IFNULL((SELECT IFNULL(SUM( (`tabHuman Resource Request`.`monthly_salary`* `tabHR Log Entry`.`qty`) ), 0) AS hr_cost
-				FROM `tabHR Log Entry`
-				INNER JOIN `tabHR Log` ON `tabHR Log Entry`.`parent` = `tabHR Log`.`name`
-				INNER JOIN `tabActivity Planning` ON `tabActivity Planning`.`name` = `tabHR Log Entry`.`activity`
-				INNER JOIN `tabHuman Resource Request` ON `tabHR Log Entry`.`role` = `tabHuman Resource Request`.`designation`
-				WHERE   `tabHR Log`.`project` = IFNULL(NULL,  `tabHR Log`.`project` LIKE '')
-				And 
-				`tabHuman Resource Request`.`project` = IFNULL(%(project)s,  `tabHuman Resource Request`.`project` LIKE '')
-            AND `tabHuman Resource Request`.`project` = `tabActivity Planning`.project
-            AND `tabHR Log Entry`.`activity` = `tabActivity Planning`.name
-            AND `tabHR Log`.`project`=	`tabActivity Planning`.project
-            GROUP BY `tabHuman Resource Request`.`project`
-            ),0)) as `hr_cost`, `tabActivity Planning`.`name` as `activity` FROM `tabActivity Planning`)   as `hr_repo` ON `hr_repo`.`activity`  =  `tabActivity Planning`.`name`
-        
-        INNER JOIN (SELECT IFNULL((SELECT IFNULL(SUM(`cost`) , 0) AS equipment_cost
-            FROM `tabEquipment Log`
-            LEFT JOIN `tabEquipment Profile` ON `tabEquipment Profile`.`name` = `tabEquipment Log`.`equipment`
-            LEFT JOIN `tabEquipment Cost Entry` ON `tabEquipment Profile`.`name` = `tabEquipment Cost Entry`.`parent`
-            LEFT JOIN `tabEquipment Log Entry Planned` ON `tabEquipment Log Entry Planned`.`parent` = `tabEquipment Log`.`name`
-            WHERE
-
-            `tabEquipment Log Entry Planned`.`activity_planning` = `tabActivity Planning`.name
-            ),0)) as `eq_pl`
-        
-        INNER JOIN (SELECT IFNULL((SELECT IFNULL(SUM(`cost`) , 0) AS equipment_cost
-            FROM `tabEquipment Log`
-            LEFT JOIN `tabEquipment Profile` ON `tabEquipment Profile`.`name` = `tabEquipment Log`.`equipment`
-            LEFT JOIN `tabEquipment Cost Entry` ON `tabEquipment Profile`.`name` = `tabEquipment Cost Entry`.`parent`
-            LEFT JOIN `tabEquipment Log Entry Unplanned` ON `tabEquipment Log Entry Unplanned`.`parent` = `tabEquipment Log`.`name`
-            WHERE
-
-            `tabEquipment Log Entry Unplanned`.`activity` = `tabActivity Planning`.name
-            ),0)) as `eq_upl`
-            
-        INNER JOIN  (SELECT IFNULL((SELECT IFNULL(SUM(`cost`) , 0) AS equipment_cost
-            FROM `tabEquipment Log`
-            LEFT JOIN `tabEquipment Profile` ON `tabEquipment Profile`.`name` = `tabEquipment Log`.`equipment`
-            LEFT JOIN `tabEquipment Cost Entry` ON `tabEquipment Profile`.`name` = `tabEquipment Cost Entry`.`parent`
-            LEFT JOIN `tabMachine Log Entry Unplanned` ON `tabMachine Log Entry Unplanned`.`parent` = `tabEquipment Log`.`name`
-            WHERE
-
-            `tabMachine Log Entry Unplanned`.`activity` = `tabActivity Planning`.name
-            ),0)) as `ma_upl`   
-            
-        INNER JOIN  (SELECT IFNULL((SELECT IFNULL(SUM(`cost`) , 0) AS equipment_cost
-            FROM `tabEquipment Log`
-            LEFT JOIN `tabEquipment Profile` ON `tabEquipment Profile`.`name` = `tabEquipment Log`.`equipment`
-            LEFT JOIN `tabEquipment Cost Entry` ON `tabEquipment Profile`.`name` = `tabEquipment Cost Entry`.`parent`
-            LEFT JOIN `tabMachine Log Entry Planned` ON `tabMachine Log Entry Planned`.`parent` = `tabEquipment Log`.`name`
-            WHERE
-
-            `tabMachine Log Entry Planned`.`activity_planning` = `tabActivity Planning`.name
-            ),0)) as `ma_pl`
-            
-        INNER JOIN  (SELECT IFNULL((SELECT IFNULL(SUM(`tabMaterial Log Entry`.`qty` * `tabMaterial Log Entry`.`unit_price`), 0) AS material_cost
-            FROM `tabMaterial Log Entry`
-            INNER JOIN `tabMaterial Log` ON `tabMaterial Log`.`name` = `tabMaterial Log Entry`.`parent`
-            WHERE `tabMaterial Log Entry`.`activity`= `tabActivity Planning`.name AND
-            `tabMaterial Log Entry`.`activity` = `tabActivity Planning`.name ),0)) as `ma_cost`
-               
-        INNER JOIN (SELECT IFNULL((SELECT IFNULL(SUM(`tabFuel Log Entry`.`qty` * `tabFuel Log Entry`.`unit_price`), 0) AS fuel_cost
-            FROM `tabFuel Log Entry`
-            INNER JOIN `tabMaterial Log` ON `tabMaterial Log`.`name` = `tabFuel Log Entry`.`parent`
-            WHERE `tabFuel Log Entry`.`activity`= `tabActivity Planning`.name AND
-
-            `tabFuel Log Entry`.`activity` = `tabActivity Planning`.name ),0)) as `fuel_cost`
-            
 
         WHERE 
 			`tabActivity Planning`.`project` = IFNULL(%(project)s, `tabActivity Planning`.`project` LIKE "%%") 
