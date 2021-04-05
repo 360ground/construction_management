@@ -109,14 +109,14 @@ def execute(filters=None):
 		`tabActivity Planning`
 		INNER JOIN `tabActivity Entry` ON `tabActivity Entry`.`activity` = `tabActivity Planning`.name
 		WHERE 
-			`tabActivity Planning`.`project` = `project`
+			`tabActivity Planning`.`project` = `expenses_repo`.`project`
 		),2),
 		ROUND((select SUM(`tabActivity Planning`.unit_rate * `tabActivity Entry`.`amount` )
 		from 
 		`tabActivity Planning`
 		INNER JOIN `tabActivity Entry` ON `tabActivity Entry`.`activity` = `tabActivity Planning`.name
 		WHERE 
-			`tabActivity Planning`.`project` = `project`
+			`tabActivity Planning`.`project` = `expenses_repo`.`project`
 		),2) - (ROUND(SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`)  * (`overhead`/100.00)  ,2) + SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`))
 		
 		FROM 
