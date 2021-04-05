@@ -88,8 +88,8 @@ def execute(filters=None):
             
          )
 		SELECT
-            `tabActivity Planning`.project,
-        `tabActivity Planning`.name, 
+            0,
+        0, 
 		
 		ROUND(`contract_amount`,2),
 		SUM(`hr_cost`),
@@ -102,23 +102,15 @@ def execute(filters=None):
 		     SUM(`ma_cost`),
 		      SUM(`fuel_cost`),
             SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`), 
-		ROUND(`tabActivity Planning`.`overhead`,2),
-		ROUND(SUM( `hr_cost` +`eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`)  * (`tabActivity Planning`.`overhead`/100.00),2),
+		ROUND(0,2),
+		ROUND(SUM( `hr_cost` +`eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`)  * (0/100.00),2),
 
-        ROUND(SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`)  * (`tabActivity Planning`.`overhead`/100.00)  ,2) + `hr_cost` + SUM(`eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`)  ,
+        ROUND(SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`)  * (0/100.00)  ,2) + `hr_cost` + SUM(`eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`)  ,
 		
-		ROUND(`tabActivity Planning`.`contract_amount`,2),
+		ROUND(0,2),
 		
-		ROUND((select SUM(`tabActivity Planning`.unit_rate * `tabActivity Entry`.`amount` )
-		from 
-		`tabActivity Planning`
-		INNER JOIN `tabActivity Entry` ON `tabActivity Entry`.`activity` = `tabActivity Planning`.name
-		),2),
-		ROUND((select SUM(`tabActivity Planning`.unit_rate * `tabActivity Entry`.`amount` )
-		from 
-		`tabActivity Planning`
-		INNER JOIN `tabActivity Entry` ON `tabActivity Entry`.`activity` = `tabActivity Planning`.name
-		),2) - (ROUND(SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`)  * (`tabActivity Planning`.`overhead`/100.00)  ,2) + `hr_cost` +SUM( `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`))
+		ROUND(0,2),
+		ROUND(0,2) - (ROUND(SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`)  * (0/100.00)  ,2) + `hr_cost` +SUM( `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`))
 		
 		FROM 
 		`expenses_repo`
