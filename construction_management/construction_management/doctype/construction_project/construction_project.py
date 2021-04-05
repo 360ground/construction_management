@@ -98,14 +98,7 @@ def get_finances_today(project):
          `tabActivity Planning`.`project` as `project`,
          `tabActivity Planning`.`name` as `act_name`,
         SUM(`tabActivity Planning`.`contract_amount`) as `contract_amount`,
-         `tabActivity Planning`.`overhead` as `overhead`,
-        SUM(ROUND(((SELECT IF(SUM((case when `tabDaily Entry`.`name` is not null then 1 else 0 end)) > 0,SUM(`tabActivity Planning`.`contract_amount`),0)
-        FROM `tabActivity Planning` 
-        INNER JOIN `tabActivity Entry` ON `tabActivity Entry`.`activity` = `tabActivity Planning`.name
-        INNER JOIN `tabDaily Entry` ON `tabDaily Entry`.`name` = `tabActivity Entry`.`parent` AND datediff(CURDATE(), `tabDaily Entry`.`date`) = 0
-        WHERE
-        `tabActivity Planning`.`project` = `project`
-        )),4)) as `contract_at`
+         `tabActivity Planning`.`overhead` as `overhead`
         FROM 
 		     `tabActivity Planning`
 	     WHERE 
@@ -114,10 +107,39 @@ def get_finances_today(project):
 		    `tabActivity Planning`.`project`
     )
     SELECT 
-    SUM(`contract_at`) as income,
+    SUM(ROUND(((SELECT IF(SUM((case when `tabDaily Entry`.`name` is not null then 1 else 0 end)) > 0,SUM(`tabActivity Planning`.`contract_amount`),0)
+        FROM `tabActivity Planning` 
+        INNER JOIN `tabActivity Entry` ON `tabActivity Entry`.`activity` = `tabActivity Planning`.name
+        INNER JOIN `tabDaily Entry` ON `tabDaily Entry`.`name` = `tabActivity Entry`.`parent` AND datediff(CURDATE(), `tabDaily Entry`.`date`) = 0
+        WHERE
+        `tabActivity Planning`.`project` = `project`
+        )),4)) as income,
     (ROUND(SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`)  * (`overhead`/100.00)  ,2) + SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`) ) as expense,
-    SUM(`contract_at`) - (ROUND(SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`)  * (`overhead`/100.00)  ,2) + SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`) ) as profit_etb,
-    ROUND(((`contract_at` - (ROUND(SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`)  * (`overhead`/100.00)  ,2) + SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`) )) / SUM(`contract_at`)),4) as profit_margin
+    SUM(ROUND(((SELECT IF(SUM((case when `tabDaily Entry`.`name` is not null then 1 else 0 end)) > 0,SUM(`tabActivity Planning`.`contract_amount`),0)
+        FROM `tabActivity Planning` 
+        INNER JOIN `tabActivity Entry` ON `tabActivity Entry`.`activity` = `tabActivity Planning`.name
+        INNER JOIN `tabDaily Entry` ON `tabDaily Entry`.`name` = `tabActivity Entry`.`parent` AND datediff(CURDATE(), `tabDaily Entry`.`date`) = 0
+        WHERE
+        `tabActivity Planning`.`project` = `project`
+        )),4)) - (ROUND(SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`)  * (`overhead`/100.00)  ,2) + SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`) ) as profit_etb,
+    ROUND(((
+    SUM(ROUND(((SELECT IF(SUM((case when `tabDaily Entry`.`name` is not null then 1 else 0 end)) > 0,SUM(`tabActivity Planning`.`contract_amount`),0)
+        FROM `tabActivity Planning` 
+        INNER JOIN `tabActivity Entry` ON `tabActivity Entry`.`activity` = `tabActivity Planning`.name
+        INNER JOIN `tabDaily Entry` ON `tabDaily Entry`.`name` = `tabActivity Entry`.`parent` AND datediff(CURDATE(), `tabDaily Entry`.`date`) = 0
+        WHERE
+        `tabActivity Planning`.`project` = `project`
+        )),4))
+    - (ROUND(SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`)  * (`overhead`/100.00)  ,2) + SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`) )) / 
+    SUM(ROUND(((SELECT IF(SUM((case when `tabDaily Entry`.`name` is not null then 1 else 0 end)) > 0,SUM(`tabActivity Planning`.`contract_amount`),0)
+        FROM `tabActivity Planning` 
+        INNER JOIN `tabActivity Entry` ON `tabActivity Entry`.`activity` = `tabActivity Planning`.name
+        INNER JOIN `tabDaily Entry` ON `tabDaily Entry`.`name` = `tabActivity Entry`.`parent` AND datediff(CURDATE(), `tabDaily Entry`.`date`) = 0
+        WHERE
+        `tabActivity Planning`.`project` = `project`
+        )),4))
+    
+    ),4) as profit_margin
     FROM 
     `expenses_repo` 
         """, {"project": project, "name": None}, as_list=1)
