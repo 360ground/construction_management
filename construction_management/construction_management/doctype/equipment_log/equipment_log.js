@@ -921,11 +921,13 @@ productivity_tracker.map(value => {
             scans = ["equipment_entry_planned","equipment_entry_unplanned"]
         }
         var tt_ec = 0;
+        var total_val =0;
         scans.map(dc=>{
             (frm.doc[dc]||[]).forEach(function (m) {
                 if((m.done_amount||"") != ""){
                     total_avg += (m.done_amount/m.duration)
                     tt_ec +=1;
+                    total_val += m.done_amount;
                 }
             });
         })
@@ -933,7 +935,12 @@ productivity_tracker.map(value => {
             total_avg = (total_avg/tt_ec);
             frm.set_value("done_pu", total_avg);
             frm.refresh_field("done_pu")
+        }else{
+            frm.set_value("done_pu", 0);
+            frm.refresh_field("done_pu")
         }
+        frm.set_value("total_calc", total_val);
+        frm.refresh_field("total_calc")
 
 
     }
