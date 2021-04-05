@@ -22,7 +22,6 @@ def execute(filters=None):
 	   IFNULL((SELECT IFNULL(SUM( (`tabHuman Resource Request`.`monthly_salary`* `tabHR Log Entry`.`qty`) ), 0) AS hr_cost
 				FROM `tabHR Log Entry`
 				INNER JOIN `tabHR Log` ON `tabHR Log Entry`.`parent` = `tabHR Log`.`name`
-				INNER JOIN `tabActivity Planning` ON `tabActivity Planning`.`name` = `tabHR Log Entry`.`activity`
 				INNER JOIN `tabHuman Resource Request` ON `tabHR Log Entry`.`role` = `tabHuman Resource Request`.`designation`
 				WHERE   `tabHR Log`.`project` = IFNULL(NULL,  `tabHR Log`.`project` LIKE '')
 				And 
@@ -80,8 +79,12 @@ def execute(filters=None):
          `tabActivity Planning`.`overhead` as `overhead`
          FROM 
 		     `tabActivity Planning`
+	     WHERE 
+			`tabActivity Planning`.`project` = IFNULL(%(project)s, `tabActivity Planning`.`project` LIKE '') 
+		 AND
+			`tabActivity Planning`.`name` = IFNULL(%(name)s, `tabActivity Planning`.`name` LIKE '')
 		 GROUP BY 
-		    `project` 
+		    `tabActivity Planning`.`project`
          )
 		SELECT
         `project`,
@@ -108,11 +111,15 @@ def execute(filters=None):
 		from 
 		`tabActivity Planning`
 		INNER JOIN `tabActivity Entry` ON `tabActivity Entry`.`activity` = `tabActivity Planning`.name
+		WHERE 
+			`tabActivity Planning`.`project` = `project`
 		),2),
 		ROUND((select SUM(`tabActivity Planning`.unit_rate * `tabActivity Entry`.`amount` )
 		from 
 		`tabActivity Planning`
 		INNER JOIN `tabActivity Entry` ON `tabActivity Entry`.`activity` = `tabActivity Planning`.name
+		WHERE 
+			`tabActivity Planning`.`project` = `project`
 		),2) - (ROUND(SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`)  * (`overhead`/100.00)  ,2) + SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`))
 		
 		FROM 
