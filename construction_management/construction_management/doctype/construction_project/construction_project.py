@@ -51,7 +51,7 @@ def get_finances_today(project):
         ROUND(`tabActivity Planning`.`overhead`,4),
         ROUND(SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`)  * (`tabActivity Planning`.`overhead`/100.00),4),
 
-        ROUND(SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`)  * (`tabActivity Planning`.`overhead`/100.00)  ,4) + SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`) as `complete_expense` ,
+        ROUND(`hr_cost` +SUM( `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`)  * (`tabActivity Planning`.`overhead`/100.00)  ,4) + `hr_cost` + SUM(`eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`) as `complete_expense` ,
         
         ROUND(`tabActivity Planning`.`contract_amount`,4) as `contract_at`,
         
@@ -174,7 +174,7 @@ def get_finances_previous(project):
         ROUND(`tabActivity Planning`.`overhead`,4),
         ROUND(SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`)  * (`tabActivity Planning`.`overhead`/100.00),4),
 
-        ROUND(SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`)  * (`tabActivity Planning`.`overhead`/100.00)  ,4) + SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`) as `complete_expense` ,
+        ROUND(`hr_cost` +SUM( `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`)  * (`tabActivity Planning`.`overhead`/100.00)  ,4) + `hr_cost` +SUM( `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`) as `complete_expense` ,
         
         ROUND(`tabActivity Planning`.`contract_amount`,4) as `contract_at`,
         
@@ -296,7 +296,7 @@ def get_finances_todate(project):
         ROUND(`tabActivity Planning`.`overhead`,4),
         ROUND(SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`)  * (`tabActivity Planning`.`overhead`/100.00),4),
 
-        ROUND(SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`)  * (`tabActivity Planning`.`overhead`/100.00)  ,4) + SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`) as `complete_expense` ,
+        ROUND(`hr_cost` +SUM( `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`)  * (`tabActivity Planning`.`overhead`/100.00)  ,4) + `hr_cost` +SUM( `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`) as `complete_expense` ,
         
         ROUND(`tabActivity Planning`.`contract_amount`,4) as `contract_at`,
         
