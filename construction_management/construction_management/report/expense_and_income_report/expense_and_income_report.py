@@ -23,10 +23,7 @@ def execute(filters=None):
 				FROM `tabHR Log Entry`
 				INNER JOIN `tabHR Log` ON `tabHR Log Entry`.`parent` = `tabHR Log`.`name`
 				INNER JOIN `tabHuman Resource Request` ON `tabHR Log Entry`.`role` = `tabHuman Resource Request`.`designation`
-				WHERE   `tabHR Log`.`project` = IFNULL(NULL,  `tabHR Log`.`project` LIKE '')
-				And 
-				`tabHuman Resource Request`.`project` = IFNULL(%(project)s,  `tabHuman Resource Request`.`project` LIKE '')
-            AND `tabHuman Resource Request`.`project` = `tabActivity Planning`.project
+				WHERE   `tabHuman Resource Request`.`project` = `tabActivity Planning`.project
             AND `tabHR Log Entry`.`activity` = `tabActivity Planning`.name
             AND `tabHR Log`.`project`=	`tabActivity Planning`.project
             GROUP BY `tabHuman Resource Request`.`project`

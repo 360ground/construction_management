@@ -48,10 +48,7 @@ def get_finances_today(project):
 				FROM `tabHR Log Entry`
 				INNER JOIN `tabHR Log` ON `tabHR Log Entry`.`parent` = `tabHR Log`.`name`
 				INNER JOIN `tabHuman Resource Request` ON `tabHR Log Entry`.`role` = `tabHuman Resource Request`.`designation`
-				WHERE   `tabHR Log`.`project` = IFNULL(NULL,  `tabHR Log`.`project` LIKE '')
-				And 
-				`tabHuman Resource Request`.`project` = IFNULL(%(project)s,  `tabHuman Resource Request`.`project` LIKE '')
-            AND `tabHuman Resource Request`.`project` = `tabActivity Planning`.project
+				WHERE   `tabHuman Resource Request`.`project` = `tabActivity Planning`.project
             AND `tabHR Log Entry`.`activity` = `tabActivity Planning`.name
             AND `tabHR Log`.`project`=	`tabActivity Planning`.project
             GROUP BY `tabHuman Resource Request`.`project`
@@ -102,11 +99,13 @@ def get_finances_today(project):
          `tabActivity Planning`.`name` as `act_name`,
         SUM(`tabActivity Planning`.`contract_amount`) as `contract_amount`,
          `tabActivity Planning`.`overhead` as `overhead`,
-        ROUND(((SELECT IF(SUM((case when `tabDaily Entry`.`name` is not null then 1 else 0 end)) > 0,SUM(`tabActivity Planning`.`contract_amount`),0)
+        SUM(ROUND(((SELECT IF(SUM((case when `tabDaily Entry`.`name` is not null then 1 else 0 end)) > 0,SUM(`tabActivity Planning`.`contract_amount`),0)
         FROM `tabActivity Planning` 
         INNER JOIN `tabActivity Entry` ON `tabActivity Entry`.`activity` = `tabActivity Planning`.name
         INNER JOIN `tabDaily Entry` ON `tabDaily Entry`.`name` = `tabActivity Entry`.`parent` AND datediff(CURDATE(), `tabDaily Entry`.`date`) = 0
-        )),4) as `contract_at`
+        WHERE
+        `tabActivity Planning`.`project` = `project`
+        )),4)) as `contract_at`
         FROM 
 		     `tabActivity Planning`
 	     WHERE 
@@ -138,10 +137,7 @@ def get_finances_todate(project):
 				FROM `tabHR Log Entry`
 				INNER JOIN `tabHR Log` ON `tabHR Log Entry`.`parent` = `tabHR Log`.`name`
 				INNER JOIN `tabHuman Resource Request` ON `tabHR Log Entry`.`role` = `tabHuman Resource Request`.`designation`
-				WHERE   `tabHR Log`.`project` = IFNULL(NULL,  `tabHR Log`.`project` LIKE '')
-				And 
-				`tabHuman Resource Request`.`project` = IFNULL(%(project)s,  `tabHuman Resource Request`.`project` LIKE '')
-            AND `tabHuman Resource Request`.`project` = `tabActivity Planning`.project
+				WHERE `tabHuman Resource Request`.`project` = `tabActivity Planning`.project
             AND `tabHR Log Entry`.`activity` = `tabActivity Planning`.name
             AND `tabHR Log`.`project`=	`tabActivity Planning`.project
             GROUP BY `tabHuman Resource Request`.`project`
@@ -335,10 +331,7 @@ def get_finances_full(project):
 				FROM `tabHR Log Entry`
 				INNER JOIN `tabHR Log` ON `tabHR Log Entry`.`parent` = `tabHR Log`.`name`
 				INNER JOIN `tabHuman Resource Request` ON `tabHR Log Entry`.`role` = `tabHuman Resource Request`.`designation`
-				WHERE   `tabHR Log`.`project` = IFNULL(NULL,  `tabHR Log`.`project` LIKE '')
-				And 
-				`tabHuman Resource Request`.`project` = IFNULL(%(project)s,  `tabHuman Resource Request`.`project` LIKE '')
-            AND `tabHuman Resource Request`.`project` = `tabActivity Planning`.project
+				WHERE  `tabHuman Resource Request`.`project` = `tabActivity Planning`.project
             AND `tabHR Log Entry`.`activity` = `tabActivity Planning`.name
             AND `tabHR Log`.`project`=	`tabActivity Planning`.project
             GROUP BY `tabHuman Resource Request`.`project`
