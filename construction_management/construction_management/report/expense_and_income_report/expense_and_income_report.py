@@ -75,17 +75,19 @@ def execute(filters=None):
             WHERE `tabFuel Log Entry`.`activity`= `tabActivity Planning`.name AND
             `tabFuel Log Entry`.`activity` = `tabActivity Planning`.name ),0) as `fuel_cost`,
          `tabActivity Planning`.`project` as `project`,
-         `tabActivity Planning`.`name` as `act_name`
+         `tabActivity Planning`.`name` as `act_name`,
+        `tabActivity Planning`.`contract_amount` as `contract_amount`,
+         `tabActivity Planning`.`overhead` as `overhead`
          FROM 
 		     `tabActivity Planning`
 		 GROUP BY 
 		    `project` 
          )
 		SELECT
-            `project`,
+        `project`,
         `act_name`, 
 		
-		ROUND(0,2),
+		ROUND(`contract_amount`,2),
 		SUM(`hr_cost`),
 		 SUM(`eq_pl`),
 		  SUM(`eq_upl`),
@@ -96,14 +98,22 @@ def execute(filters=None):
 		     SUM(`ma_cost`),
 		      SUM(`fuel_cost`),
             SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`), 
-		ROUND(0,2),
-		ROUND(SUM( `hr_cost` +`eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`)  * (0/100.00),2),
-        ROUND(SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`)  * (0/100.00)  ,2) + SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`)  ,
+		ROUND(`overhead`,2),
+		ROUND(SUM( `hr_cost` +`eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`)  * (`overhead`/100.00),2),
+        ROUND(SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`)  * (`overhead`/100.00)  ,2) + SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`)  ,
 		
-		ROUND(0,2),
+		ROUND(`contract_amount`,2),
 		
-		ROUND(0,2),
-		ROUND(0,2) - (ROUND(SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`)  * (0/100.00)  ,2) + SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`))
+		ROUND((select SUM(`tabActivity Planning`.unit_rate * `tabActivity Entry`.`amount` )
+		from 
+		`tabActivity Planning`
+		INNER JOIN `tabActivity Entry` ON `tabActivity Entry`.`activity` = `tabActivity Planning`.name
+		),2),
+		ROUND((select SUM(`tabActivity Planning`.unit_rate * `tabActivity Entry`.`amount` )
+		from 
+		`tabActivity Planning`
+		INNER JOIN `tabActivity Entry` ON `tabActivity Entry`.`activity` = `tabActivity Planning`.name
+		),2) - (ROUND(SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`)  * (`overhead`/100.00)  ,2) + SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`))
 		
 		FROM 
 		`expenses_repo`
