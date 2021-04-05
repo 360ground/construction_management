@@ -53,7 +53,7 @@ def get_finances_today(project):
 
         ROUND(`hr_cost` +SUM( `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`)  * (`tabActivity Planning`.`overhead`/100.00)  ,4) + `hr_cost` + SUM(`eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`) as `complete_expense` ,
         
-        ROUND(`tabActivity Planning`.`contract_amount`,4) as `contract_at`,
+        ROUND(SUM(`tabActivity Planning`.`contract_amount`),4) as `contract_at`,
         
         ROUND((select SUM(`tabActivity Planning`.unit_rate * `tabActivity Entry`.`amount` )
         from 
@@ -176,7 +176,7 @@ def get_finances_previous(project):
 
         ROUND(`hr_cost` +SUM( `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`)  * (`tabActivity Planning`.`overhead`/100.00)  ,4) + `hr_cost` +SUM( `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`) as `complete_expense` ,
         
-        ROUND(`tabActivity Planning`.`contract_amount`,4) as `contract_at`,
+        ROUND(SUM(`tabActivity Planning`.`contract_amount`),4) as `contract_at`,
         
         ROUND((select SUM(`tabActivity Planning`.unit_rate * `tabActivity Entry`.`amount` )
         from 
@@ -298,7 +298,7 @@ def get_finances_todate(project):
 
         ROUND(`hr_cost` +SUM( `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`)  * (`tabActivity Planning`.`overhead`/100.00)  ,4) + `hr_cost` +SUM( `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`) as `complete_expense` ,
         
-        ROUND(`tabActivity Planning`.`contract_amount`,4) as `contract_at`,
+        ROUND(SUM(`tabActivity Planning`.`contract_amount`),4) as `contract_at`,
         
         ROUND((select SUM(`tabActivity Planning`.unit_rate * `tabActivity Entry`.`amount` )
         from 
