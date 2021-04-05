@@ -15,13 +15,6 @@ const format = function (val) {
 
 frappe.ui.form.on("Construction Project", {
   refresh: function (frm) {
-    frappe.call({
-      method: "metadata",
-      doc: frm.doc, // place doc here
-      callback: function (data) {
-        console.log(data)
-      }
-    });
     //fetch_activity_planning(frm);
     var contract_duration = frm.doc.contract_duration;
     var expected_end_date = frm.doc.expected_end_date;
