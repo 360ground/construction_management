@@ -5,47 +5,35 @@
 import frappe
 from frappe.model.document import Document
 import json
-from frappe.utils import flt,cstr
+from frappe.utils import flt, cstr
 from frappe.modules import scrub, get_module_path
 from frappe.utils import flt, cint, get_html_format
 from frappe.translate import send_translations
+
 
 class ConstructionProject(Document):
     @frappe.whitelist()
     def helloworld(self):
         return self.name
-    @frappe.whitelist()
-    def metadata(self):
-        return frappe.db.sql("""(SELECT 
- CAST(CONCAT('{"columns": [',IFNULL(@cols,''),'], "indexes": [',IFNULL(@indexes,''),'], "tables":[',IFNULL(@tbls,''),'], "server_name": "', @@hostname, '", "version": "', VERSION(), '"}') AS CHAR) as metadata_json
-FROM
- (SELECT (@cols:=NULL),
- (SELECT (0) FROM information_schema.columns cols
- WHERE table_schema = database()
- AND (0x00) IN (@cols:=CONCAT_WS(',', @cols, CONCAT('{"schema":"',cols.table_schema,'","table":"',cols.table_name,'","name":"', cols.column_name, '","type":"', cols.column_type, '","nullable":', IF(cols.IS_NULLABLE = 'YES', 'true', 'false'), ',"collation":"', IFNULL(cols.COLLATION_NAME, ''), '"}'))))
- ) cols,
- (SELECT (@indexes:=NULL),
- (SELECT (0) FROM information_schema.statistics indexes
- WHERE table_schema = database()
- AND (0x00) IN (@indexes:=CONCAT_WS(',', @indexes, CONCAT('{"schema":"',indexes.table_schema,'","table":"',indexes.table_name,'","name":"', indexes.index_name, '","column":"', indexes.column_name, '","index_type":"', LOWER(indexes.index_type), '","cardinality":', indexes.cardinality, ',"unique":', IF(indexes.non_unique = 1, 'false', 'true'), '}'))))
- ) indexes,
- (SELECT (@tbls:=NULL),
- (SELECT (0) FROM information_schema.tables tbls
- WHERE table_schema = database()
- AND (0x00) IN (@tbls:=CONCAT_WS(',', @tbls, CONCAT('{', '"schema":"', `TABLE_SCHEMA`, '",', '"table":"', `TABLE_NAME`, '",', '"rows":', IFNULL(`TABLE_ROWS`, 0), ', "type":"', IFNULL(`TABLE_TYPE`, ''), '",', '"engine":"', IFNULL(`ENGINE`, ''), '",', '"collation":"', IFNULL(`TABLE_COLLATION`, ''), '"}'))))
- tbls) x);""", as_list=1)
+
     @frappe.whitelist()
     def mini_finance_query(self):
+        full = get_finances_full(self.name)[0]
+
+        today = get_finances_today(self.name)[0]
+        todate = get_finances_todate(self.name)[0]
+        prev = todate - today
         return {
-            "full": get_finances_full(self.name)[0],
-            "previous": get_finances_previous(self.name)[0],
-            "today": get_finances_today(self.name)[0],
-            "todate": get_finances_todate(self.name)[0]
+            "full": full,
+            "previous": prev,
+            "today": today,
+            "todate": todate
         }
+
 
 def get_finances_today(project):
     columns, data = [], []
-    data  = frappe.db.sql("""
+    data = frappe.db.sql("""
     SELECT 
     SUM(`activity`.`contract_at`) as income,
     SUM(`activity`.`complete_expense`) as expense,
@@ -73,7 +61,7 @@ def get_finances_today(project):
 
         ROUND(`hr_cost` +SUM( `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`)  * (`tabActivity Planning`.`overhead`/100.00)  ,4) + `hr_cost` + SUM(`eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`) as `complete_expense` ,
         
-        ROUND(SUM((SELECT IF(SUM((case when `tabDaily Entry`.`name` is not null then 1 else 0 end)) > 0,`tabActivity Planning`.`contract_amount`,0) FROM `tabActivity Planning` 
+        ROUND(((SELECT IF(SUM((case when `tabDaily Entry`.`name` is not null then 1 else 0 end)) > 0,SUM(`tabActivity Planning`.`contract_amount`),0) FROM `tabActivity Planning` 
         INNER JOIN `tabActivity Entry` ON `tabActivity Entry`.`activity` = `tabActivity Planning`.name
         INNER JOIN `tabDaily Entry` ON `tabDaily Entry`.`name` = `tabActivity Entry`.`parent` AND datediff(CURDATE(), `tabDaily Entry`.`date`) = 0
         )),4) as `contract_at`,
@@ -165,13 +153,15 @@ def get_finances_today(project):
     `tabConstruction Project`.`name` = %(project)s
         
         """
-                          , {"project":project, "name": None}, as_list=1)
+                         , {"project": project, "name": None}, as_list=1)
 
     return data
 
+
+# Deprecated
 def get_finances_previous(project):
     columns, data = [], []
-    data  = frappe.db.sql("""
+    data = frappe.db.sql("""
     SELECT 
     SUM(`activity`.`contract_at`) as income,
     SUM(`activity`.`complete_expense`) as expense,
@@ -290,13 +280,14 @@ def get_finances_previous(project):
     `tabConstruction Project`.`name` = %(project)s
         
         """
-                          , {"project":project, "name": None}, as_list=1)
+                         , {"project": project, "name": None}, as_list=1)
 
     return data
 
+
 def get_finances_todate(project):
     columns, data = [], []
-    data  = frappe.db.sql("""
+    data = frappe.db.sql("""
     SELECT 
     SUM(`activity`.`contract_at`) as income,
     SUM(`activity`.`complete_expense`) as expense,
@@ -407,13 +398,14 @@ def get_finances_todate(project):
     `tabConstruction Project`.`name` = %(project)s
         
         """
-                          , {"project":project, "name": None}, as_list=1)
+                         , {"project": project, "name": None}, as_list=1)
 
     return data
 
+
 def get_finances_full(project):
     columns, data = [], []
-    data  = frappe.db.sql("""
+    data = frappe.db.sql("""
     SELECT 
     SUM(`tabConstruction Project`.`contract_amount`) as income,
     SUM(`activity`.`complete_expense`) as expense,
@@ -524,18 +516,19 @@ def get_finances_full(project):
     `tabConstruction Project`.`name` = %(project)s
         
         """
-                          , {"project":project, "name": None}, as_list=1)
+                         , {"project": project, "name": None}, as_list=1)
 
     return data
 
+
 def add_total_row(columns, result):
-    total_row = [""]*len(columns)
+    total_row = [""] * len(columns)
     for row in result:
         for i, col in enumerate(columns):
             if isinstance(row[i], int) or isinstance(row[i], float):
                 total_row[i] = round(flt(total_row[i]) + flt(row[i]), 2)
 
     total_row[0] = "<b>Total</b>"
-    if(len(result)>0):
+    if (len(result) > 0):
         result.append(total_row)
     return result
