@@ -90,7 +90,7 @@ def execute(filters=None):
             0,
         0, 
 		
-		ROUND(`contract_amount`,2),
+		ROUND(0,2),
 		SUM(`hr_cost`),
 		 SUM(`eq_pl`),
 		  SUM(`eq_upl`),
