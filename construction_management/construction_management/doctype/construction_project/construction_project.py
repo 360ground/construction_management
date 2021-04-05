@@ -349,7 +349,7 @@ def get_finances_full(project):
          `tabActivity Planning`.`name` as `act_name`,
         SUM(`tabActivity Planning`.`contract_amount`) as `contract_amount`,
          `tabActivity Planning`.`overhead` as `overhead`,
-         (SELECT `contract_amount` FROM `tabConstruction Project` WHERE `name` = `tabActivity Planning`.`name`) as full_contract
+         (SELECT `tabConstruction Project`.`contract_amount` FROM `tabConstruction Project` WHERE `tabConstruction Project`.`name` = `tabActivity Planning`.`name`) as full_contract
          FROM 
 		     `tabActivity Planning`
 	     WHERE 
@@ -358,10 +358,10 @@ def get_finances_full(project):
 		    `tabActivity Planning`.`project`
     )
     SELECT 
-    SUM(`full_contract`) as income,
+    `full_contract` as income,
     (ROUND(SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`)  * (`overhead`/100.00)  ,2) + SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`) ) as expense,
-    `tabConstruction Project`.`contract_amount` - (ROUND(SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`)  * (`overhead`/100.00)  ,2) + SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`) ) as profit_etb,
-    ROUND(((`tabConstruction Project`.`contract_amount` - (ROUND(SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`)  * (`overhead`/100.00)  ,2) + SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`) )) / `tabConstruction Project`.`contract_amount`),4) as profit_margin
+    `full_contract` - (ROUND(SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`)  * (`overhead`/100.00)  ,2) + SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`) ) as profit_etb,
+    ROUND(((`full_contract` - (ROUND(SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`)  * (`overhead`/100.00)  ,2) + SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`) )) / `full_contract`),4) as profit_margin
     FROM 
     `expenses_repo` 
         """
