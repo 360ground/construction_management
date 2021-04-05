@@ -232,7 +232,7 @@ def execute(filters=None):
                 IF(ISNULL(%(start_date)s), `tabEquipment Log`.`report_date`  LIKE "%%", `tabEquipment Log`.`report_date` BETWEEN %(start_date)s AND %(end_date)s)
                 GROUP BY dat,plat
                 )
-        union All
+        union 
          
         (
         SELECT
