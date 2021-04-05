@@ -13,9 +13,9 @@ from frappe.translate import send_translations
 
 def run_catching(fun):
     try:
-        fun()
+        return fun()
     except:
-        print("Exceptiob")
+        return None
 
 
 class ConstructionProject(Document):
