@@ -92,7 +92,7 @@ def execute(filters=None):
         `tabActivity Planning`.name, 
 		
 		ROUND(`contract_amount`,2),
-		`hr_cost`,
+		SUM(`hr_cost`),
 		 SUM(`eq_pl`),
 		  SUM(`eq_upl`),
 		  SUM(`eq_pl` + `eq_upl`),
@@ -101,11 +101,11 @@ def execute(filters=None):
 		    SUM(`ma_pl` + `ma_upl`),
 		     SUM(`ma_cost`),
 		      SUM(`fuel_cost`),
-           `hr_cost` + SUM( `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`), 
+            SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`), 
 		ROUND(`tabActivity Planning`.`overhead`,2),
-		ROUND(`hr_cost` +SUM( `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`)  * (`tabActivity Planning`.`overhead`/100.00),2),
+		ROUND(SUM( `hr_cost` +`eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`)  * (`tabActivity Planning`.`overhead`/100.00),2),
 
-        ROUND(`hr_cost` +SUM( `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`)  * (`tabActivity Planning`.`overhead`/100.00)  ,2) + `hr_cost` + SUM(`eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`)  ,
+        ROUND(SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`)  * (`tabActivity Planning`.`overhead`/100.00)  ,2) + `hr_cost` + SUM(`eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`)  ,
 		
 		ROUND(`tabActivity Planning`.`contract_amount`,2),
 		
@@ -118,7 +118,7 @@ def execute(filters=None):
 		from 
 		`tabActivity Planning`
 		INNER JOIN `tabActivity Entry` ON `tabActivity Entry`.`activity` = `tabActivity Planning`.name
-		),2) - (ROUND(`hr_cost` +SUM( `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`)  * (`tabActivity Planning`.`overhead`/100.00)  ,2) + `hr_cost` +SUM( `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`))
+		),2) - (ROUND(SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`)  * (`tabActivity Planning`.`overhead`/100.00)  ,2) + `hr_cost` +SUM( `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`))
 		
 		FROM 
 		`expenses_repo`
