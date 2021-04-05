@@ -40,6 +40,7 @@ def execute(filters=None):
     plat,
     dat,
     owner,
+    `dur_unit`,
     rate,
     urate,
     sum(idle_hr),
@@ -61,6 +62,7 @@ def execute(filters=None):
         `tabEquipment Log`.`equipment` as plat,
         `tabEquipment Log`.`report_date` as dat,
         `tabEquipment Profile`.`owner` as owner,
+        `cost`.`dur_unit` as `dur_unit`,
         `cost`.`rate` as rate,
         `cost`.`utilization_factor` as urate,
         sum(0) as idle_hr,
@@ -96,6 +98,7 @@ def execute(filters=None):
         `tabEquipment Log`.`equipment` as plat,
         `tabEquipment Log`.`report_date` as dat,
         `tabEquipment Profile`.`owner` as owner,
+        `cost`.`dur_unit` as `dur_unit`,
         `cost`.`rate` as rate,
         `cost`.`utilization_factor` as urate,
         sum(0) as idle_hr,
@@ -129,6 +132,7 @@ def execute(filters=None):
         `tabEquipment Log`.`equipment` as plat,
         `tabEquipment Log`.`report_date` as dat,
         `tabEquipment Profile`.`owner` as owner,
+        `cost`.`dur_unit` as `dur_unit`,
         `cost`.`rate` as rate,
         `cost`.`utilization_factor` as urate,
         sum(IF(  STRCMP(`tabEquipment Status Entry`.`status`,"Payable Idle") = 0,(
@@ -167,6 +171,7 @@ def execute(filters=None):
                 `tabEquipment Log`.`equipment` as plat,
                 `tabEquipment Log`.`report_date` as dat,
                 `tabEquipment Profile`.`owner` as owner,
+                `cost`.`dur_unit` as `dur_unit`,
                 `cost`.`rate` as rate,
                 `cost`.`utilization_factor` as urate,
                 sum(0) as idle_hr,
@@ -207,6 +212,7 @@ def execute(filters=None):
                 `tabEquipment Log`.`equipment` as plat,
                 `tabEquipment Log`.`report_date` as dat,
                 `tabEquipment Profile`.`owner` as owner,
+                `cost`.`dur_unit` as `dur_unit`,
                 `cost`.`rate` as rate,
                 `cost`.`utilization_factor` as urate,
                 sum(0) as idle_hr,
@@ -241,6 +247,7 @@ def execute(filters=None):
         `tabFuel Log Entry`.`plate` as plat,
         `tabMaterial Log`.`date` as dat,
         `tabEquipment Profile`.`owner` as owner,
+        `cost`.`dur_unit` as `dur_unit`,
         `cost`.`rate` as rate,
         `cost`.`utilization_factor` as urate,
         sum(0) as idle_hr,
@@ -275,8 +282,8 @@ def execute(filters=None):
     GROUP BY dat,plat
     """, {"proj": proj, "act": activ, "plt": equip, "futyp": fuletype, "eqp": equip, "start_date": start_date, "end_date": end_date}, as_list=1)
     
-    col = ["Plate", "Date", "Ownership", "Rate(ETB/~hr)", "% Utilization",  "Idle Hr", "Down Hr", "Working Hr", "% Availability", "Total Working", "Energy Unit", "Total Energy Unit", "Actual (Energy Unit/hr)",
-           "Standard (Energy Unit/hr)", "Rate (per Energy Unit)", "% Energy Efficiency", "Total Fuel Price"]
+    col = ["Plate", "Date", "Ownership", "Unit", "Rate(ETB/unit)", "% Utilization",  "Idle", "Down", "Working", "% Availability", "Total Working (ETB)", "Energy Unit", "Total Energy Unit", "Actual (Energy Unit/hr)",
+           "Standard (Energy Unit/unit)", "Rate (per Energy Unit)", "% Energy Efficiency", "Total Fuel Price"]
     data = add_total_row(col, data)
     return columns, data
 
@@ -286,13 +293,14 @@ def get_columns():
         _("Plate") + ":Link/Equipment Profile:150",
         _("Date") + ":Data:80",
         _("Ownership") + ":Data:75",
-        _("Rate(ETB/~hr)") + ":Currency:100",
+        _("Unit") + ":Data:75",
+        _("Rate(ETB/unit)") + ":Currency:100",
         _("% Utilization") + ":data:100",
-        _("Idle Hr") + ":Data:70",
-        _("Down Hr") + ":Data:80",
-        _("Working Hr") + ":Data:100",
+        _("Idle") + ":Data:70",
+        _("Down") + ":Data:80",
+        _("Working") + ":Data:100",
         _("% Availability") + ":data:100",
-        _("Total Working") + ":Currency:100",
+        _("Total Working (ETB)") + ":Currency:100",
         _("Energy Unit") + ":Data:75",
         _("Total Energy Unit") + ":Data:75",
         _("Actual (Energy Unit/hr)") + ":150",
