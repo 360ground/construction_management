@@ -30,7 +30,7 @@ class ConstructionProject(Document):
         today = get_finances_today(self.name)[0]
         todate = get_finances_todate(self.name)[0]
         prev = [run_catching(lambda: to - (0 if (td < 0) else td)) for td, to in zip(today, todate)]
-        prev[3] = (prev[0] - prev[1]) / (prev[0])
+        prev[3] = run_catching(lambda: (prev[0] - prev[1]) / (prev[0]))
         return {
             "full": full,
             "previous": prev,
