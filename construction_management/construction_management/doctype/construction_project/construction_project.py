@@ -349,7 +349,7 @@ def get_finances_full(project):
          `tabActivity Planning`.`name` as `act_name`,
         SUM(`tabActivity Planning`.`contract_amount`) as `contract_amount`,
          `tabActivity Planning`.`overhead` as `overhead`,
-         (SELECT `tabConstruction Project`.`contract_amount` FROM `tabConstruction Project` WHERE `tabConstruction Project`.`name` = `tabActivity Planning`.`name`) as full_contract
+         SUM(SELECT `contract_amount` FROM `tabConstruction Project` WHERE `tabConstruction Project`.`name` = `tabActivity Planning`.`name`) as full_contract
          FROM 
 		     `tabActivity Planning`
 	     WHERE 
