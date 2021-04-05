@@ -110,7 +110,7 @@ frappe.ui.form.on("Equipment Log", "equipment_contract", function (frm) {
           method: "frappe.client.get_list",
           args: {
               doctype: "Equipment Log",
-              fields: ["equipment_contract"],
+              fields: ["done_pu"],
               filters: {
                   equipment_contract: frm.doc.equipment_contract,
               },
