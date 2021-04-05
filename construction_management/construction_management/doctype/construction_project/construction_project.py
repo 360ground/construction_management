@@ -53,7 +53,7 @@ def get_finances_today(project):
 
         ROUND(`hr_cost` +SUM( `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`)  * (`tabActivity Planning`.`overhead`/100.00)  ,4) + `hr_cost` + SUM(`eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`) as `complete_expense` ,
         
-        ROUND(SUM(SELECT `contract_amount` FROM `tabActivity Planning` WHERE
+        ROUND(SUM(SELECT `tabActivity Planning`.`contract_amount` FROM `tabActivity Planning` WHERE
                   SUM(SELECT ROW_COUNT() FROM `tabActivity Entry` WHERE
                   (`tabActivity Entry`.`activity` = `tabActivity Planning`.`name` AND
                    SUM(SELECT ROW_COUNT() FROM `tabDaily Entry` WHERE
@@ -182,7 +182,7 @@ def get_finances_previous(project):
 
         ROUND(`hr_cost` +SUM( `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`)  * (`tabActivity Planning`.`overhead`/100.00)  ,4) + `hr_cost` +SUM( `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`) as `complete_expense` ,
 
-        ROUND(SUM(SELECT `contract_amount` FROM `tabActivity Planning` WHERE
+        ROUND(SUM(SELECT `tabActivity Planning`.`contract_amount` FROM `tabActivity Planning` WHERE
                       SUM(SELECT ROW_COUNT() FROM `tabActivity Entry` WHERE
                           (`tabActivity Entry`.`activity` = `tabActivity Planning`.`name` AND
                            SUM(SELECT ROW_COUNT() FROM `tabDaily Entry` WHERE
