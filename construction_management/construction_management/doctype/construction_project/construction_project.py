@@ -24,7 +24,7 @@ class ConstructionProject(Document):
         todate = get_finances_todate(self.name)[0]
         return {
             "full": full,
-            "previous": [ to-td for (td,to)  in zip(today,todate)],
+            "previous": [ to-td for td,to  in zip(today,todate)],
             "today": today,
             "todate": todate
         }
