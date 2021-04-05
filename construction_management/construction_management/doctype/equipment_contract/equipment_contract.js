@@ -36,8 +36,8 @@ function calculate_hourly_rate(frm){
 	}
 	 */
 	if(frm.doc.duration != null){
-		if(frm.doc.dur_unit_rate != null){
-			frm.set_value("total_expense", frm.doc.duration*frm.doc.dur_unit_rate)
+		if(frm.doc.rate != null){
+			frm.set_value("total_expense", frm.doc.duration*frm.doc.rate)
 			refresh_field("total_expense")
 		}
 	}
@@ -60,9 +60,12 @@ frappe.ui.form.on('Equipment Contract', {
 	},
 	validate: function(frm){
 		if (new Date(frm.doc.date).getTime() < new Date(frm.doc.start_date).getTime()) {
+
 			frm.set_value("date","")
 			frappe.throw(__("End date should always be greater than start date."));
 			validated = false;
+		}else{
+			calculate_hourly_rate(frm)
 		}
 	}
 });

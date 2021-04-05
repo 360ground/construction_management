@@ -86,15 +86,40 @@ function setFilter(frm){
 
 
 frappe.ui.form.on("Equipment Log", "validate", function(frm) {
+
     if(frm.doc.type == "Machine"){
         if (((frm.doc.machine_entry_planned||[]).length == 0) && ((frm.doc.machine_entry_unplanned||[]).length == 0) ) {
             frappe.msgprint(__("Either a planned or unplanned machine entry is required."));
             frappe.validated = false;
+        }else{
+            try{
+                Object.values(updatercallables).map(callable=>callable())
+
+            }catch (e) {
+
+            }
+            try {
+                Object.values(productivitycallable).map(v=>v())
+            }catch (e) {
+
+            }
         }
     }else{
         if (((frm.doc.equipment_entry_planned||[]).length == 0) && ((frm.doc.equipment_entry_unplanned||[]).length == 0) ) {
             frappe.msgprint(__("Either a planned or unplanned equipment entry is required."));
             frappe.validated = false;
+        }else{
+            try{
+                Object.values(updatercallables).map(callable=>callable())
+
+            }catch (e) {
+
+            }
+            try {
+                Object.values(productivitycallable).map(v=>v())
+            }catch (e) {
+
+            }
         }
     }
 
