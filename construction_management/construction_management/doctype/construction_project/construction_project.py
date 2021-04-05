@@ -201,7 +201,10 @@ def get_finances_previous(project):
 
         ROUND(SUM((SELECT IF(SUM(
         (SELECT ROW_COUNT()
-         FROM `tabActivity Entry`)  
+         FROM `tabActivity Entry`
+          WHERE 
+          `tabActivity Entry`.`activity` = `tabActivity Planning`.name
+          )) > 0,`tabActivity Planning`.`contract_amount`,0)  
           
           FROM `tabActivity Planning` )),4) as `contract_at`,
         
