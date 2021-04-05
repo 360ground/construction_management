@@ -41,6 +41,7 @@ def execute(filters=None):
         `tabEquipment Log`.`report_date`,
 		`tabEquipment Log`.`project`,
 		`tabEquipment Profile`.`owner`,
+		`cost`.`dur_unit`,
 		`cost`.`rate`,
         `cost`.`utilization_factor`,
 		0 as idle_hr,
@@ -172,8 +173,8 @@ def execute(filters=None):
 			AND
 			IF(ISNULL(%(start_date)s), `tabEquipment Log`.`report_date`  LIKE "%%", `tabEquipment Log`.`report_date` BETWEEN %(start_date)s AND %(end_date)s)
 	 """, {"proj": proj, "act": activ, "eqp": equip, "start_date": start_date, "end_date": end_date}, as_list=1)
-    col = ["Equipment", "Date", "Project", "Plate", "Rate (ETB/~hr)",
-           "% Utilization", "Idle Hr", "Working Hr", "Down Hr", "Productivity", "Total Price"]
+    col = ["Equipment", "Date", "Project", "Ownership", "Unit", "Rate (ETB/unit)",
+           "% Utilization", "Idle Hr", "Working Hr", "Down Hr", "Productivity", "Total Price (ETB)"]
     data = add_total_row(col, data)
     return columns, data
 
@@ -184,13 +185,14 @@ def get_columns():
         _("Date") + ":Data:90",
         _("Project") + ":Link/Construction Project:150",
         _("Ownership") + ":Data:75",
-        _("Rate (ETB/~hr)") + ":Currency:100",
+        _("Unit") + ":Data:75",
+        _("Rate (ETB/unit)") + ":Currency:100",
         _("% Utilization") + ":data:100",
-        _("Idle Hr") + ":Data:70",
-        _("Working Hr") + ":Data:100",
-        _("Down Hr") + ":Data:80",
+        _("Idle") + ":Data:70",
+        _("Working") + ":Data:100",
+        _("Down") + ":Data:80",
         _("Productivity %") + ":Data:130",
-        _("Total Price") + ":Currency:130"
+        _("Total Price (ETB)") + ":Currency:130"
     ]
     return columns
 
