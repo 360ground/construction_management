@@ -53,13 +53,12 @@ def get_finances_today(project):
 
         ROUND(`hr_cost` +SUM( `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`)  * (`tabActivity Planning`.`overhead`/100.00)  ,4) + `hr_cost` + SUM(`eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`) as `complete_expense` ,
         
-        ROUND(SUM(SELECT `tabActivity Planning`.`contract_amount` FROM `tabActivity Planning` WHERE
-                  SUM(SELECT ROW_COUNT() FROM `tabActivity Entry` WHERE
-                  (`tabActivity Entry`.`activity` = `tabActivity Planning`.`name` AND
-                   SUM(SELECT ROW_COUNT() FROM `tabDaily Entry` WHERE
-                       (`tabDaily Entry`.`name` = `tabActivity Planning`.`parent` AND
-                        datediff(CURDATE(), `tabDaily Entry`.`date`) = 0)) > 0)
-                  )> 0),4) as `contract_at`,
+        ROUND(SUM(SELECT IF(COUNT(`tabDaily Entry`) > 0,`tabActivity Planning`.`contract_amount`,0)  FROM `tabActivity Planning` 
+        INNER JOIN `tabActivity Entry` ON `tabActivity Entry`.`activity` = `tabActivity Planning`.name
+        INNER JOIN `tabDaily Entry` ON `tabDaily Entry`.`name` = `tabActivity Entry`.`parent`
+        WHERE
+        datediff(CURDATE(), `tabDaily Entry`.`date`) = 0),4)
+        ,
         
         ROUND((select SUM(`tabActivity Planning`.unit_rate * `tabActivity Entry`.`amount` )
         from 
@@ -182,13 +181,11 @@ def get_finances_previous(project):
 
         ROUND(`hr_cost` +SUM( `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`)  * (`tabActivity Planning`.`overhead`/100.00)  ,4) + `hr_cost` +SUM( `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`) as `complete_expense` ,
 
-        ROUND(SUM(SELECT `tabActivity Planning`.`contract_amount` FROM `tabActivity Planning` WHERE
-                      SUM(SELECT ROW_COUNT() FROM `tabActivity Entry` WHERE
-                          (`tabActivity Entry`.`activity` = `tabActivity Planning`.`name` AND
-                           SUM(SELECT ROW_COUNT() FROM `tabDaily Entry` WHERE
-                               (`tabDaily Entry`.`name` = `tabActivity Planning`.`parent` AND
-                                datediff(CURDATE(), `tabDaily Entry`.`date`) > 0)) > 0)
-                          )> 0),4) as `contract_at`,
+        ROUND(SUM(SELECT IF(COUNT(`tabDaily Entry`) > 0,`tabActivity Planning`.`contract_amount`,0)  FROM `tabActivity Planning` 
+        INNER JOIN `tabActivity Entry` ON `tabActivity Entry`.`activity` = `tabActivity Planning`.name
+        INNER JOIN `tabDaily Entry` ON `tabDaily Entry`.`name` = `tabActivity Entry`.`parent`
+        WHERE
+        datediff(CURDATE(), `tabDaily Entry`.`date`) > 0),4),
         
         ROUND((select SUM(`tabActivity Planning`.unit_rate * `tabActivity Entry`.`amount` )
         from 
