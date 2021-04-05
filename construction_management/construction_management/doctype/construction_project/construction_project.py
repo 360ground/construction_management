@@ -22,6 +22,7 @@ class ConstructionProject(Document):
 
         today = get_finances_today(self.name)[0]
         todate = get_finances_todate(self.name)[0]
+        raise Exception(json.dumps(today))
         return {
             "full": full,
             "previous": [ to-td for td,to  in zip(today,todate)],
