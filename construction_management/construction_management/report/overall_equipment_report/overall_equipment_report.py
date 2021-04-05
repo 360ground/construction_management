@@ -239,7 +239,7 @@ def execute(filters=None):
         `tabFuel Log Entry`.`plate` as plat,
         `tabMaterial Log`.`date` as dat,
         `tabEquipment Profile`.`owner` as owner,
-        "-" as `dur_unit`,
+        null as `dur_unit`,
         0 as rate,
         `cost`.`utilization_factor` as urate,
         sum(0) as idle_hr,
