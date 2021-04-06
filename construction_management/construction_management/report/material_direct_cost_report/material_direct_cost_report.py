@@ -21,6 +21,7 @@ def execute(filters=None):
             SELECT
             `tabMaterial Log Entry`.`activity` as `act`,
              `tabMaterial Log Entry`.`item` as `item_n`, 
+             `tabMaterial Log Entry`.`unit`,
             `tabMaterial Log Entry`.`qty`, 
             `tabItem Price`.`price_list_rate`, 
             `tabMaterial Log Entry`.`qty` * `tabItem Price`.`price_list_rate` AS material_cost
@@ -41,6 +42,7 @@ def execute(filters=None):
             `tabMaterial Log`.`project` as `prj`,
             `tabMaterial Log Entry`.`activity` as `act`,
              `tabMaterial Log Entry`.`item` as `item_n`, 
+             `tabMaterial Log Entry`.`unit`,
             (`tabMaterial Log Entry`.`qty`), 
             `tabItem Price`.`price_list_rate`, 
             (`tabMaterial Log Entry`.`qty` * `tabItem Price`.`price_list_rate`) AS material_cost
@@ -62,6 +64,7 @@ def get_columnsa():
         _("Item      ") + ":Link/Item:150",
         _("Unit       ") + ":Data:100",
         _("Qty       ") + ":Data:150",
+        _("Rate       ") + ":Data:120",
         _("Cost       ") + ":Currency:150",
     ]
 
@@ -73,6 +76,7 @@ def get_columnsb():
         _("Project      ") + ":Link/Construction Project:150",
         _("Activity      ") + ":Link/Activity Planning:150",
         _("Item      ") + ":Link/Item:150",
+        _("Unit       ") + ":Data:100",
         _("Qty       ") + ":Data:150",
         _("Rate       ") + ":Data:120",
         _("Cost       ") + ":Currency:150",
