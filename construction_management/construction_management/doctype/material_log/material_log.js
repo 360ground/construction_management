@@ -1,8 +1,60 @@
 // Copyright (c) 2018, Zoorya Technologies and contributors
 // For license information, please see license.txt
+function setFilter(frm){
+  if((cur_frm.doc.project||"").length == 0){
+    frm.set_query("plate","fuel_log_table", function () {
+      return {
+        filters: {
+          name: ["in",["_"]]
+        }
+      }
+    });
+  }
+
+  frappe.call({
+    method: "frappe.client.get_list",
+    args: {
+      doctype: "Equipment Movement",
+      fields: ["equipment_profile"],
+      filters: {
+        project: cur_frm.doc.project||"",
+      },
+    },
+    callback: function (data) {
+      var profiles = data.message.map(v=>v.equipment_profile)
+      frm.set_query("plate","fuel_log_table", function () {
+        return {
+          filters: {
+            name: ["in",["_",...profiles]]
+          }
+        }
+      });
+    },
+  });
+
+  const mappers = [
+    ["activity","materials"],
+    ["activity","fuel_log_table"]
+  ]
+  mappers.map(v=>{
+    frm.set_query(v[0], v[1], function () {
+      return {
+        filters: {
+          project:  cur_frm.doc.project||"_"
+        }
+      }
+    });
+  })
+}
+
+
+
+
 
 frappe.ui.form.on("Material Log", {
   validate: function (frm) {},
+  refresh: function (frm){setFilter(frm)},
+  project: function (frm) {setFilter(frm)}
 });
 
 
