@@ -46,7 +46,7 @@ def execute(filters=None):
 			IF(%(project)s IS NULL, `tabHR Log`.`project` LIKE "%%" ,`tabHR Log`.`project` = %(project)s)
 			AND IF(%(activity_planning)s IS NULL, `tabHR Log Entry`.`activity` LIKE "%%" ,`tabHR Log Entry`.`activity` = %(activity_planning)s)
 			AND IF(ISNULL(%(start_date)s), `tabHR Log`.`date`  LIKE '', `tabHR Log`.`date` BETWEEN %(start_date)s AND %(end_date)s)
-			GROUP BY (`des` & report_date)
+			GROUP BY `des`,report_date
             """, {"project": filters.project, "activity_planning": filters.activity_planning,
                   "start_date": filters.start_date, "end_date": filters.end_date}, as_list=1)
 
@@ -57,7 +57,7 @@ def execute(filters=None):
     else:
         data = frappe.db.sql("""
             SELECT 
-            `tabHR Log`.`project`, 
+            `tabHR Log`.`project` as `prjct`, 
             `tabActivity Planning`.`name` AS `plan` , 
             `tabHR Log`.`date` AS report_date ,
             `tabDesignation`.`name` AS `des`, 
@@ -85,7 +85,7 @@ def execute(filters=None):
             IF(%(project)s IS NULL, `tabHR Log`.`project` LIKE "%%" ,`tabHR Log`.`project` = %(project)s)
             AND IF(%(activity_planning)s IS NULL, `tabHR Log Entry`.`activity` LIKE "%%" ,`tabHR Log Entry`.`activity` = %(activity_planning)s)
 			AND IF(ISNULL(%(start_date)s), `tabHR Log`.`date`  LIKE '', `tabHR Log`.`date` BETWEEN %(start_date)s AND %(end_date)s)
-			GROUP BY (`des` & report_date)
+			GROUP BY `prjct`,`des`,report_date
             """, {"project": filters.project, "activity_planning": filters.activity_planning,
                   "start_date": filters.start_date, "end_date": filters.end_date}, as_list=1)
 
