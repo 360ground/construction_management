@@ -12,6 +12,10 @@ function calculateTotal(frm){
 
 
 frappe.ui.form.on('Activity Item', {
+	validate: function(frm){
+		calculateTotal(frm)
+		frappe.validated = true;
+	},
 	refresh: function(frm) {
 		calculateTotal(frm)
 	},
