@@ -8,8 +8,7 @@ frappe.query_reports["Material Direct Cost Report"] = {
 			"fieldname":"project",
 			"label":__("Project"),
 			"fieldtype": "Link",
-			"options": "Construction Project",
-			"default": frappe.defaults.get_user_default("project")
+			"options": "Construction Project"
 		},
 		{
             "fieldname":"start_date",
@@ -21,7 +20,7 @@ frappe.query_reports["Material Direct Cost Report"] = {
             "fieldname":"end_date",
             "label": __("End Date"),
             "fieldtype": "Date",
-            "default": new Date()
+            "default": new Date(new Date().getTime()+1000*60*60*24*7)
 		},
 		{
 			"fieldname":"activity_planning",
