@@ -40,13 +40,12 @@ def execute(filters=None):
             FROM `tabHR Log Entry`
             INNER JOIN `tabHR Log` ON `tabHR Log Entry`.`parent` = `tabHR Log`.`name`
             INNER JOIN `tabActivity Planning` ON `tabActivity Planning`.`name` = `tabHR Log Entry`.`activity`
-            INNER JOIN `tabHuman Resource Request` ON `tabHR Log`.`project` = `tabHuman Resource Request`.`project`
+            INNER JOIN `tabHuman Resource Request` ON `tabHR Log`.`project` = `tabHuman Resource Request`.`project` AND `tabHuman Resource Request`.`designation` = `tabHR Log Entry`.`role`
             INNER JOIN `tabDesignation` ON `tabHuman Resource Request`.`designation` = `tabDesignation`.`name`
             WHERE 
-			`tabHR Log`.`project` = IFNULL(%(project)s,  `tabHR Log`.`project` LIKE '') 
-			AND `tabHR Log Entry`.`activity` = IFNULL(%(activity_planning)s,  `tabHR Log`.`project` LIKE '') 
+			IF(%(project)s IS NULL, `tabHR Log`.`project` LIKE "%%" ,`tabHR Log`.`project` = %(project)s)
+			AND IF(%(activity_planning)s IS NULL, `tabHR Log Entry`.`activity` LIKE "%%" ,`tabHR Log Entry`.`activity` = %(activity_planning)s)
 			AND IF(ISNULL(%(start_date)s), `tabHR Log`.`date`  LIKE '', `tabHR Log`.`date` BETWEEN %(start_date)s AND %(end_date)s)
-			AND `tabHuman Resource Request`.`designation` = `tabHR Log Entry`.`role`
 			GROUP BY (`des` & report_date)
             """, {"project": filters.project, "activity_planning": filters.activity_planning,
                   "start_date": filters.start_date, "end_date": filters.end_date}, as_list=1)
@@ -80,13 +79,12 @@ def execute(filters=None):
             FROM `tabHR Log Entry`
             INNER JOIN `tabHR Log` ON `tabHR Log Entry`.`parent` = `tabHR Log`.`name`
             INNER JOIN `tabActivity Planning` ON `tabActivity Planning`.`name` = `tabHR Log Entry`.`activity`
-            INNER JOIN `tabHuman Resource Request` ON `tabHR Log Entry`.`role` = `tabHuman Resource Request`.`designation`
+            INNER JOIN `tabHuman Resource Request` ON `tabHR Log Entry`.`role` = `tabHuman Resource Request`.`designation` AND `tabHuman Resource Request`.`project` = `tabHR Log`.`project`
             INNER JOIN `tabDesignation` ON `tabHuman Resource Request`.`designation` = `tabDesignation`.`name`
             WHERE 
-            `tabHR Log`.`project` = IFNULL(%(project)s,  `tabHR Log`.`project` LIKE '') 
-            AND `tabHR Log Entry`.`activity` = IFNULL(%(activity_planning)s,  `tabHR Log`.`project` LIKE '')
+            IF(%(project)s IS NULL, `tabHR Log`.`project` LIKE "%%" ,`tabHR Log`.`project` = %(project)s)
+            AND IF(%(activity_planning)s IS NULL, `tabHR Log Entry`.`activity` LIKE "%%" ,`tabHR Log Entry`.`activity` = %(activity_planning)s)
 			AND IF(ISNULL(%(start_date)s), `tabHR Log`.`date`  LIKE '', `tabHR Log`.`date` BETWEEN %(start_date)s AND %(end_date)s)
-			AND `tabHuman Resource Request`.`project` = `tabHR Log`.`project`
 			GROUP BY (`des` & report_date)
             """, {"project": filters.project, "activity_planning": filters.activity_planning,
                   "start_date": filters.start_date, "end_date": filters.end_date}, as_list=1)
