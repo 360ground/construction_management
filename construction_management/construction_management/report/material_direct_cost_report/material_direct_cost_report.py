@@ -31,6 +31,7 @@ def execute(filters=None):
             INNER JOIN `tabItem Price` ON `tabItem Price`.`item_code` = `tabMaterial Log Entry`.`item`
             WHERE
             IF(%(activity_planning)s IS NULL,  `tabMaterial Log Entry`.`activity` LIKE "%%", `tabMaterial Log Entry`.`activity` = %(activity_planning)s)            
+            AND `tabMaterial Log`.`project` = IFNULL(%(project)s,  `tabMaterial Log`.`project` LIKE "%%")
             """, {"project": filters.project, "material": filters.material,
                   "activity_planning": filters.activity_planning, "start_date": filters.start_date,
                   "end_date": filters.end_date}, as_list=1)
