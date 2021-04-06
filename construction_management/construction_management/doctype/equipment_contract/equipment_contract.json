@@ -1,5 +1,5 @@
 {
- "autoname": "format:EC-{plate}-{####}",
+ "autoname": "format:{plate}-{####}",
  "creation": "2018-02-02 16:17:31.796012",
  "doctype": "DocType",
  "editable_grid": 1,
@@ -186,7 +186,7 @@
   }
  ],
  "is_submittable": 1,
- "modified": "2021-04-05 20:47:10.244631",
+ "modified": "2021-04-05 21:14:05.376236",
  "modified_by": "Administrator",
  "module": "Construction Management",
  "name": "Equipment Contract",

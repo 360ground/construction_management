@@ -1,5 +1,4 @@
 {
- "actions": [],
  "autoname": "field:activity_code",
  "creation": "2018-01-25 11:49:55.938974",
  "doctype": "DocType",
@@ -8,38 +7,24 @@
  "field_order": [
   "activity_code",
   "activity",
-  "column_break_3",
+  "financial_information_section",
   "unit",
   "unit_rate",
+  "internal_unit_rate",
+  "column_break_7",
+  "ttl_qty",
+  "amount",
   "description_section",
   "description",
+  "standard_information_section",
+  "equipment_standard",
+  "manpower_standard",
+  "material_standard",
   "group",
   "activity_group",
   "amended_from"
  ],
- "permissions": [
-  {
-   "amend": 1, 
-   "apply_user_permissions": 0, 
-   "cancel": 1, 
-   "create": 1, 
-   "delete": 1, 
-   "email": 1, 
-   "export": 1, 
-   "if_owner": 0, 
-   "import": 0, 
-   "permlevel": 0, 
-   "print": 1, 
-   "read": 1, 
-   "report": 1, 
-   "role": "System Manager", 
-   "set_user_permissions": 0, 
-   "share": 1, 
-   "submit": 1, 
-   "write": 1
-  }
-], 
-"fields": [
+ "fields": [
   {
    "fieldname": "activity_code",
    "fieldtype": "Data",
@@ -54,10 +39,6 @@
    "in_list_view": 1,
    "label": "Activity",
    "reqd": 1
-  },
-  {
-   "fieldname": "column_break_3",
-   "fieldtype": "Column Break"
   },
   {
    "fieldname": "unit",
@@ -107,17 +88,81 @@
    "options": "Activity Item",
    "print_hide": 1,
    "read_only": 1
+  },
+  {
+   "fieldname": "financial_information_section",
+   "fieldtype": "Section Break",
+   "label": "Financial Information"
+  },
+  {
+   "fieldname": "internal_unit_rate",
+   "fieldtype": "Currency",
+   "label": "Internal Unit Rate",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_7",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "ttl_qty",
+   "fieldtype": "Float",
+   "label": "Quantity",
+   "reqd": 1
+  },
+  {
+   "fieldname": "amount",
+   "fieldtype": "Currency",
+   "label": "Amount",
+   "read_only": 1
+  },
+  {
+   "fieldname": "standard_information_section",
+   "fieldtype": "Section Break",
+   "label": "Standard Information"
+  },
+  {
+   "fieldname": "equipment_standard",
+   "fieldtype": "Table",
+   "label": "Equipment Standard",
+   "options": "Equipment Standard"
+  },
+  {
+   "fieldname": "manpower_standard",
+   "fieldtype": "Table",
+   "label": "Manpower Standard",
+   "options": "Man Power Standard"
+  },
+  {
+   "fieldname": "material_standard",
+   "fieldtype": "Table",
+   "label": "Material Standard",
+   "options": "Material Standard"
   }
  ],
  "is_submittable": 1,
- "links": [],
- "modified": "2021-02-24 09:35:41.258458",
+ "modified": "2021-04-06 23:28:26.889744",
  "modified_by": "Administrator",
  "module": "Construction Management",
  "name": "Activity Item",
  "owner": "Administrator",
-
- "quick_entry": 1,
+ "permissions": [
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  }
+ ],
  "search_fields": "activity",
  "sort_field": "modified",
  "sort_order": "DESC",

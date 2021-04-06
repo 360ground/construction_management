@@ -1,0 +1,48 @@
+{
+ "autoname": "format:EQS-{type}-{unit}-{######}",
+ "creation": "2021-04-06 22:55:33.509235",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "eq_type",
+  "unit",
+  "qty"
+ ],
+ "fields": [
+  {
+   "fieldname": "unit",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Unit",
+   "options": "Hour\nDay\nWeek\nMonth\nYear",
+   "reqd": 1
+  },
+  {
+   "fieldname": "qty",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Standard Qty",
+   "reqd": 1
+  },
+  {
+   "fieldname": "eq_type",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Equipment Type",
+   "options": "Equipment Type",
+   "reqd": 1
+  }
+ ],
+ "istable": 1,
+ "modified": "2021-04-06 23:18:04.503027",
+ "modified_by": "Administrator",
+ "module": "Construction Management",
+ "name": "Equipment Standard",
+ "owner": "Administrator",
+ "permissions": [],
+ "quick_entry": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "track_changes": 1
+}

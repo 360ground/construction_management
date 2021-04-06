@@ -54,6 +54,8 @@
    "fieldname": "report_date",
    "fieldtype": "Date",
    "in_list_view": 1,
+   "in_preview": 1,
+   "in_standard_filter": 1,
    "label": "Report Date",
    "reqd": 1
   },
@@ -283,7 +285,7 @@
   }
  ],
  "is_submittable": 1,
- "modified": "2021-04-05 21:00:02.112469",
+ "modified": "2021-04-05 21:14:53.448970",
  "modified_by": "Administrator",
  "module": "Construction Management",
  "name": "Equipment Log",
@@ -305,9 +307,9 @@
    "write": 1
   }
  ],
- "search_fields": "project",
+ "search_fields": "project,report_date",
  "sort_field": "modified",
  "sort_order": "DESC",
- "title_field": "project",
+ "title_field": "report_date",
  "track_changes": 1
 }
