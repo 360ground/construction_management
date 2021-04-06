@@ -16,22 +16,7 @@ from frappe.permissions import get_role_permissions
 
 
 def execute(filters=None):
-    project = ""
-    start_date = ""
-    end_date = ""
-    material = "%%"
-
-    if(filters.get("start_date")):
-        start_date = filters.get("start_date")
-    if(filters.get("material")):
-        material = filters.get("material")
-    if(filters.get("end_date")):
-        end_date = filters.get("end_date")
-
-    if(filters.get("project")):
-        project = filters.get("project")
-    data = []
-    if(project != ""):
+    if(filters.project != None):
         data = frappe.db.sql("""
             SELECT`tabMaterial Log Entry`.`activity`,
             `tabItem Price`.`item_name`,
@@ -47,12 +32,11 @@ def execute(filters=None):
             AND `tabMaterial Log`.`project` = IFNULL(%(project)s,  `tabMaterial Log`.`project` LIKE '') 
             AND IF(ISNULL(%(start_date)s), `tabMaterial Log`.`date`  LIKE '', `tabMaterial Log`.`date` BETWEEN %(start_date)s AND %(end_date)s)
             
-            """, {"project": filters.project,  "material": material, "activity_planning": filters.activity_planning, "start_date": start_date, "end_date": end_date}, as_list=1)
+            """, {"project": filters.project,  "material": filters.material, "activity_planning": filters.activity_planning, "start_date": filters.start_date, "end_date": filters.end_date}, as_list=1)
 
         col = get_columnsa()
         data = add_total_row(col, data)
         return col, data
-
     else:
         data = frappe.db.sql("""
             SELECT `tabMaterial Log`.`project`,
@@ -68,10 +52,9 @@ def execute(filters=None):
             WHERE 
             `tabMaterial Log Entry`.`item` = IFNULL(%(material)s,  `tabMaterial Log Entry`.`item` LIKE '') AND
             `tabMaterial Log Entry`.`activity` = IFNULL(%(activity_planning)s,  `tabMaterial Log`.`project` LIKE '') AND 
-            `tabMaterial Log`.`project` = IFNULL(%(project)s,  `tabMaterial Log`.`project` LIKE '') AND 
             IF(ISNULL(%(start_date)s), `tabMaterial Log`.`date`  LIKE '', `tabMaterial Log`.`date` BETWEEN %(start_date)s AND %(end_date)s)
             
-            """, {"project": filters.project, "material": material, "activity_planning": filters.activity_planning, "start_date": filters.start_date, "end_date": filters.end_date}, as_list=1)
+            """, {"material": filters.material, "activity_planning": filters.activity_planning, "start_date": filters.start_date, "end_date": filters.end_date}, as_list=1)
 
         col = get_columnsb()
         data = add_total_row(col, data)
