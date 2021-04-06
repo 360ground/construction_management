@@ -28,9 +28,6 @@ def execute(filters=None):
             INNER JOIN `tabActivity Planning` ON `tabMaterial Log Entry`.`activity` = `tabActivity Planning`.`name`
             INNER JOIN `tabMaterial Log` ON `tabMaterial Log`.`name` = `tabMaterial Log Entry`.`parent`
             INNER JOIN `tabItem Price` ON `tabItem Price`.`item_code` = `tabMaterial Log Entry`.`item`
-            WHERE 
-            `tabMaterial Log Entry`.`activity` = IFNULL(%(activity_planning)s,  `tabMaterial Log Entry`.`activity` LIKE '') 
-            AND `tabMaterial Log`.`project` = IFNULL(%(project)s,  `tabMaterial Log`.`project` LIKE '') 
             GROUP BY `act`,`item_n`
             """, {"project": filters.project, "material": filters.material,
                   "activity_planning": filters.activity_planning, "start_date": filters.start_date,
@@ -52,9 +49,6 @@ def execute(filters=None):
             INNER JOIN `tabActivity Planning` ON `tabMaterial Log Entry`.`activity` = `tabActivity Planning`.`name`
             INNER JOIN `tabMaterial Log` ON `tabMaterial Log`.`name` = `tabMaterial Log Entry`.`parent`
             INNER JOIN `tabItem Price` ON `tabItem Price`.`item_code` = `tabMaterial Log Entry`.`item`
-            WHERE 
-            `tabMaterial Log Entry`.`item` = IFNULL(%(material)s,  `tabMaterial Log Entry`.`item` LIKE '') AND
-            `tabMaterial Log Entry`.`activity` = IFNULL(%(activity_planning)s,  `tabMaterial Log Entry`.`activity` LIKE '') 
             GROUP BY `prj`, `act`,`item_n`
             """, {"material": filters.material, "activity_planning": filters.activity_planning,
                   "start_date": filters.start_date, "end_date": filters.end_date}, as_list=1)
