@@ -25,7 +25,7 @@ def execute(filters=None):
         FROM `tabHR Log` 
         INNER JOIN `tabHR Log Entry`  ON  `tabHR Log`.`name` = `tabHR Log Entry`.`parent`
         WHERE
-        IF(%(project)s IS NULL, `tabHR Log`.`project` LIKE "%%" ,`tabHR Log`.`project`
+        IF(%(project)s IS NULL, `tabHR Log`.`project` LIKE "%%" ,`tabHR Log`.`project`)
         AND 
         IF(ISNULL(%(start_date)s) OR ISNULL(%(end_date)s), `tabHR Log`.`date`  LIKE "%%", `tabHR Log`.`date` BETWEEN  %(start_date)s AND %(end_date)s)
     """, {"project": filters.project, "start_date": filters.start_date, "end_date": filters.end_date,
