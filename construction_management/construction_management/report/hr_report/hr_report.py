@@ -16,9 +16,14 @@ from frappe.permissions import get_role_permissions
 def execute(filters=None):
     columns = get_columns()
     data = frappe.db.sql("""
-        SELECT `tabHR Log`.`project`,`tabHR Log Entry`.`activity`, `tabHR Log`.`date`,`tabHR Log Entry`.`role`,`tabHR Log Entry`.`qty` 
-        FROM `tabHR Log` LEFT JOIN `tabHR Log Entry` 
-        ON  `tabHR Log`.`name` = `tabHR Log Entry`.`parent`
+        SELECT 
+        `tabHR Log`.`project`,
+        `tabHR Log Entry`.`activity`,
+        `tabHR Log`.`date`,
+        `tabHR Log Entry`.`role`,
+        `tabHR Log Entry`.`qty` 
+        FROM `tabHR Log` 
+        INNER JOIN `tabHR Log Entry`  ON  `tabHR Log`.`name` = `tabHR Log Entry`.`parent`
         WHERE
         `tabHR Log`.`project` = IFNULL(%(project)s, `tabHR Log`.`project` LIKE "%%") 
         AND
