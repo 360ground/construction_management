@@ -115,7 +115,7 @@ def get_columnsa():
 def get_columnsb():
     columns = [
         _("Project      ") + ":Link/Construction Project:150",
-        _("Plan      ") + ":Data:150",
+        _("Plan      ") + ":Link/Activity Planning:150",
         _("Date      ") + ":Date:150",
         _("Role       ") + ":Data:100",
         _("Qty       ") + ":Data:100",

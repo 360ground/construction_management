@@ -77,9 +77,9 @@ def execute(filters=None):
          FROM 
 		     `tabActivity Planning`
 	     WHERE 
-			`tabActivity Planning`.`project` = IFNULL(%(project)s, `tabActivity Planning`.`project` LIKE '') 
+	     IF(%(project)s IS NULL, `tabActivity Planning`.`project` LIKE "%%", `tabActivity Planning`.`project` = %(project)s)
 		 AND
-			`tabActivity Planning`.`name` = IFNULL(%(name)s, `tabActivity Planning`.`name` LIKE '')
+		 IF(%(name)s IS NULL, `tabActivity Planning`.`name` LIKE "%%", `tabActivity Planning`.`name` = %(name)s)
 		 GROUP BY 
 		    `tabActivity Planning`.`project`
          )
