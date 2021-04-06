@@ -66,7 +66,7 @@ def execute(filters=None):
             INNER JOIN `tabMaterial Log` ON `tabMaterial Log`.`name` = `tabMaterial Log Entry`.`parent`
             INNER JOIN `tabItem Price` ON `tabItem Price`.`item_code` = `tabMaterial Log Entry`.`item`
             WHERE 
-            `tabMaterial Log Entry`.`item`  like IFNULL(%(material)s,  `tabMaterial Log Entry`.`item` LIKE '') AND
+            `tabMaterial Log Entry`.`item` = IFNULL(%(material)s,  `tabMaterial Log Entry`.`item` LIKE '') AND
             `tabMaterial Log Entry`.`activity` = IFNULL(%(activity_planning)s,  `tabMaterial Log`.`project` LIKE '') AND 
             `tabMaterial Log`.`project` = IFNULL(%(project)s,  `tabMaterial Log`.`project` LIKE '') AND 
             IF(ISNULL(%(start_date)s), `tabMaterial Log`.`date`  LIKE '', `tabMaterial Log`.`date` BETWEEN %(start_date)s AND %(end_date)s)

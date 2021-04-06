@@ -314,7 +314,7 @@ frappe.ui.form.on(
 
     var working_days = frm.doc.working_days;
     var daily_work_hour = frm.doc.daily_work_hour;
-    if ((working_days || "").length > 0) {
+    if ((working_days || null) > 0) {
       var daily_equipment_hour = hour / working_days;
     frappe.model.set_value(
       d.doctype,
