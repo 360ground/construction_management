@@ -28,7 +28,6 @@ def execute(filters=None):
             INNER JOIN `tabActivity Planning` ON `tabMaterial Log Entry`.`activity` = `tabActivity Planning`.`name`
             INNER JOIN `tabMaterial Log` ON `tabMaterial Log`.`name` = `tabMaterial Log Entry`.`parent`
             INNER JOIN `tabItem Price` ON `tabItem Price`.`item_code` = `tabMaterial Log Entry`.`item`
-            GROUP BY `act`,`item_n`
             """, {"project": filters.project, "material": filters.material,
                   "activity_planning": filters.activity_planning, "start_date": filters.start_date,
                   "end_date": filters.end_date}, as_list=1)
@@ -42,14 +41,13 @@ def execute(filters=None):
             `tabMaterial Log`.`project` as `prj`,
             `tabMaterial Log Entry`.`activity` as `act`,
              `tabMaterial Log Entry`.`item` as `item_n`, 
-            SUM(`tabMaterial Log Entry`.`qty`), 
+            (`tabMaterial Log Entry`.`qty`), 
             `tabItem Price`.`price_list_rate`, 
-            SUM(`tabMaterial Log Entry`.`qty` * `tabItem Price`.`price_list_rate`) AS material_cost
+            (`tabMaterial Log Entry`.`qty` * `tabItem Price`.`price_list_rate`) AS material_cost
             FROM `tabMaterial Log Entry`
             INNER JOIN `tabActivity Planning` ON `tabMaterial Log Entry`.`activity` = `tabActivity Planning`.`name`
             INNER JOIN `tabMaterial Log` ON `tabMaterial Log`.`name` = `tabMaterial Log Entry`.`parent`
             INNER JOIN `tabItem Price` ON `tabItem Price`.`item_code` = `tabMaterial Log Entry`.`item`
-            GROUP BY `prj`, `act`,`item_n`
             """, {"material": filters.material, "activity_planning": filters.activity_planning,
                   "start_date": filters.start_date, "end_date": filters.end_date}, as_list=1)
 
