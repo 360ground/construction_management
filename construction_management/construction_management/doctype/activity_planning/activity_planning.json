@@ -94,7 +94,8 @@
   {
    "fieldname": "daily_work_hour",
    "fieldtype": "Data",
-   "label": "Daily Work Hour"
+   "label": "Daily Work Hour",
+   "precision": "1"
   },
   {
    "fieldname": "activity_progress",
@@ -125,6 +126,7 @@
   },
   {
    "default": "0.0",
+   "fetch_from": "activity.internal_unit_rate",
    "fieldname": "working_unit_rate",
    "fieldtype": "Currency",
    "label": "Internal Unit Rate"
@@ -134,7 +136,8 @@
    "fieldtype": "Column Break"
   },
   {
-   "default": "0.0",
+   "fetch_from": "activity.ttl_qty",
+   "fetch_if_empty": 1,
    "fieldname": "contract_quantity",
    "fieldtype": "Float",
    "label": "Contract Quantity",
@@ -263,7 +266,7 @@
   }
  ],
  "is_submittable": 1,
- "modified": "2021-04-05 21:00:42.264715",
+ "modified": "2021-04-06 23:55:09.072538",
  "modified_by": "Administrator",
  "module": "Construction Management",
  "name": "Activity Planning",
