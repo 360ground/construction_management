@@ -8,15 +8,13 @@ frappe.query_reports["HR Report"] = {
 			"fieldname":"project",
 			"label":__("Project"),
 			"fieldtype": "Link",
-			"options": "Construction Project",
-			"default": frappe.defaults.get_user_default("project")
+			"options": "Construction Project"
 		},
 		{
 			"fieldname":"activity",
 			"label":__("Activity Planning"),
 			"fieldtype": "Link",
-			"options": "Activity Planning",
-			"default": frappe.defaults.get_user_default("Activity Planning")
+			"options": "Activity Planning"
 		},
 		{
             "fieldname":"start_date",
