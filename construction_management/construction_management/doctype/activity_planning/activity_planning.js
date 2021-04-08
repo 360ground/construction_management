@@ -49,7 +49,7 @@ frappe.ui.form.on("Activity Planning", {
   },
   activity: function (frm) {
     frappe.call({
-      method: "frappe.client.get_list",
+      method: "frappe.client.get_value",
       args: {
         doctype: "Activity Item",
         fields: ["unit", "unit_rate", "description","overhead_standard"],
@@ -59,7 +59,7 @@ frappe.ui.form.on("Activity Planning", {
       },
       callback: function (data) {
         if (data) {
-          data = data.message[0];
+          data = data.message;
           if (data) {
             frm.set_value("activity_description", data.description);
             frm.set_value("unit", data.unit);
