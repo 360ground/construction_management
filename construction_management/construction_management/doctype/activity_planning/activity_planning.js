@@ -48,36 +48,38 @@ frappe.ui.form.on("Activity Planning", {
     computeOverheadCost(frm)
   },
   activity: function (frm) {
-    frappe.call({
-      method: "frappe.client.get_value",
-      args: {
-        doctype: "Activity Item",
-        fields: ["unit", "unit_rate", "description","overhead_standard"],
-        filters: {
-          name: frm.doc.activity,
+    if((frm.doc.activity||"").length>0){
+      frappe.call({
+        method: "frappe.client.get",
+        args: {
+          doctype: "Activity Item",
+          filters: {
+            name: frm.doc.activity,
+          },
         },
-      },
-      callback: function (data) {
-        if (data) {
-          data = data.message;
+        callback: function (data) {
           if (data) {
-            frm.set_value("activity_description", data.description);
-            frm.set_value("unit", data.unit);
-            frm.set_value("unit_rate", data.unit_rate);
-            frm.clear_table("overhead_costs");
+            data = data.message;
+            if (data) {
+              frm.set_value("activity_description", data.description);
+              frm.set_value("unit", data.unit);
+              frm.set_value("unit_rate", data.unit_rate);
+              frm.clear_table("overhead_costs");
 
-            $.each(data.overhead_standard, function (i, d) {
-              var c = frm.add_child("overhead_costs");
-              c.title = data.overhead_standard[i].title;
-              c.amount = data.overhead_standard[i].amount;
-            });
+              $.each(data.overhead_standard, function (i, d) {
+                var c = frm.add_child("overhead_costs");
+                c.title = data.overhead_standard[i].title;
+                c.amount = data.overhead_standard[i].amount;
+              });
 
-            refresh_field("overhead_costs");
-            frm.layout.refresh_sections();
+              refresh_field("overhead_costs");
+              frm.layout.refresh_sections();
+            }
           }
-        }
-      },
-    });
+        },
+      });
+    }
+
   },
   project: function (frm) { //overhead
     refresh_field("manpower")
