@@ -8,6 +8,7 @@
   "project_name",
   "status",
   "project_type",
+  "warehouse",
   "column_break_3",
   "expected_start_date",
   "expected_end_date",
@@ -16,7 +17,6 @@
   "percent_completed",
   "column_break_4",
   "contract_amount",
-  "cost_overhead",
   "mini_financials",
   "client_details",
   "client",
@@ -176,14 +176,6 @@
    "label": "Contact Person Name"
   },
   {
-   "default": "12.8",
-   "description": "Overridable in Activity Planning ",
-   "fieldname": "cost_overhead",
-   "fieldtype": "Percent",
-   "label": "% Cost Overhead",
-   "reqd": 1
-  },
-  {
    "bold": 1,
    "fieldname": "mini_financials",
    "fieldtype": "Table",
@@ -191,10 +183,17 @@
    "label": "Financial Report",
    "options": "Project Financials",
    "read_only": 1
+  },
+  {
+   "fieldname": "warehouse",
+   "fieldtype": "Link",
+   "label": "Project Warehouse",
+   "options": "Warehouse",
+   "reqd": 1
   }
  ],
  "is_submittable": 1,
- "modified": "2021-04-04 00:40:12.108024",
+ "modified": "2021-04-09 01:24:48.861843",
  "modified_by": "Administrator",
  "module": "Construction Management",
  "name": "Construction Project",

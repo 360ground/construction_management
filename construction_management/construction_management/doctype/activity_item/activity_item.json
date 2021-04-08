@@ -20,6 +20,11 @@
   "equipment_standard",
   "manpower_standard",
   "material_standard",
+  "overhead_standard",
+  "section_break_17",
+  "html_18",
+  "column_break_19",
+  "total_overhead_standard",
   "group",
   "activity_group",
   "amended_from"
@@ -138,10 +143,36 @@
    "fieldtype": "Table",
    "label": "Material Standard",
    "options": "Material Standard"
+  },
+  {
+   "fieldname": "overhead_standard",
+   "fieldtype": "Table",
+   "label": "Standard Overhead",
+   "options": "Overhead Cost"
+  },
+  {
+   "fieldname": "section_break_17",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "html_18",
+   "fieldtype": "HTML"
+  },
+  {
+   "fieldname": "column_break_19",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0.0",
+   "fieldname": "total_overhead_standard",
+   "fieldtype": "Currency",
+   "label": "Total Overhead",
+   "read_only": 1,
+   "reqd": 1
   }
  ],
  "is_submittable": 1,
- "modified": "2021-04-06 23:28:26.889744",
+ "modified": "2021-04-09 02:18:26.808322",
  "modified_by": "Administrator",
  "module": "Construction Management",
  "name": "Activity Item",
