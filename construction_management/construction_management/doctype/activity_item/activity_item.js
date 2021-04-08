@@ -13,10 +13,12 @@ function calculateTotal(frm){
 
 frappe.ui.form.on('Activity Item', {
 	validate: function(frm){
+		computeOverheadCost(frm)
 		calculateTotal(frm)
 		frappe.validated = true;
 	},
 	refresh: function(frm) {
+		computeOverheadCost(frm)
 		calculateTotal(frm)
 	},
 	ttl_qty: function(frm){
@@ -24,5 +26,28 @@ frappe.ui.form.on('Activity Item', {
 	},
 	unit_rate: function(frm){
 		calculateTotal(frm)
-	},
+	}
 });
+
+
+
+function computeOverheadCost(frm){
+	let total = 0;
+	frm.doc.overhead_costs.map(costing=>{
+		total += (costing.amount||0)
+	})
+	frm.set_value("total_overhead", total);
+}
+
+
+frappe.ui.form.on("Overhead Cost", {
+	overhead_costs: function (frm) {
+		computeOverheadCost(frm)
+	},
+	refresh:function (frm) {
+		computeOverheadCost(frm)
+	},
+	onload:function (frm) {
+		computeOverheadCost(frm)
+	}
+})

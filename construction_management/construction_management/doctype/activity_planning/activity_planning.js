@@ -14,18 +14,45 @@ function setFilter(mfrm) {
 }
 
 
+function computeOverheadCost(frm){
+  let total = 0;
+  frm.doc.overhead_costs.map(costing=>{
+    total += (costing.amount||0)
+  })
+  frm.set_value("total_overhead", total);
+}
+
+
+frappe.ui.form.on("Overhead Cost", {
+  overhead_costs: function (frm) {
+    computeOverheadCost(frm)
+  },
+  refresh:function (frm) {
+    computeOverheadCost(frm)
+  },
+  onload:function (frm) {
+    computeOverheadCost(frm)
+  }
+})
+
+
 
 frappe.ui.form.on("Activity Planning", {
+  validate: function(frm){
+    computeOverheadCost(frm)
+    frappe.validated = true;
+  },
   refresh: function (frm) {
     table_fetch_activities(frm);
     setFilter(frm)
+    computeOverheadCost(frm)
   },
   activity: function (frm) {
     frappe.call({
       method: "frappe.client.get_list",
       args: {
         doctype: "Activity Item",
-        fields: ["unit", "unit_rate", "description"],
+        fields: ["unit", "unit_rate", "description","overhead_standard"],
         filters: {
           name: frm.doc.activity,
         },
@@ -37,29 +64,22 @@ frappe.ui.form.on("Activity Planning", {
             frm.set_value("activity_description", data.description);
             frm.set_value("unit", data.unit);
             frm.set_value("unit_rate", data.unit_rate);
+            frm.clear_table("overhead_costs");
+
+            $.each(data.overhead_standard, function (i, d) {
+              var c = frm.add_child("overhead_costs");
+              c.title = data.overhead_standard[i].title;
+              c.amount = data.overhead_standard[i].amount;
+            });
+
+            refresh_field("overhead_costs");
+            frm.layout.refresh_sections();
           }
         }
       },
     });
   },
-  project: function (frm) {
-    frappe.call({
-      method: "frappe.client.get",
-      args: {
-        doctype: "Construction Project",
-        fields: ["cost_overhead"],
-        filters: {
-          name: frm.doc.project,
-        },
-      },
-      callback: function (data) {
-        if (data.message) {
-          if((data.message.cost_overhead || 0) > 0){
-            frm.set_value("overhead", data.message.cost_overhead);
-          }
-        }
-      },
-    });
+  project: function (frm) { //overhead
     refresh_field("manpower")
     setFilter(frm)
   },
