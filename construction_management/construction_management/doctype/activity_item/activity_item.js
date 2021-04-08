@@ -30,7 +30,6 @@ frappe.ui.form.on('Activity Item', {
 });
 
 
-
 function computeOverheadCost(frm){
 	let total = 0;
 	frm.doc.overhead_standard.map(costing=>{
