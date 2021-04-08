@@ -66,12 +66,14 @@ frappe.ui.form.on("Activity Planning", {
               frm.set_value("unit_rate", data.unit_rate);
               frm.clear_table("overhead_costs");
 
+              let total = 0;
               $.each(data.overhead_standard, function (i, d) {
                 var c = frm.add_child("overhead_costs");
                 c.title = data.overhead_standard[i].title;
                 c.amount = data.overhead_standard[i].amount;
+                total += (data.overhead_standard[i].amount||0)
               });
-
+              frm.set_value("total_overhead", total);
               refresh_field("overhead_costs");
               frm.layout.refresh_sections();
             }
