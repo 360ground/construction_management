@@ -16,7 +16,7 @@ function setFilter(mfrm) {
 
 function computeOverheadCost(frm){
   let total = 0;
-  frm.doc.overhead_costs.map(costing=>{
+  (frm.doc.overhead_costs||[]).map(costing=>{
     total += (costing.amount||0)
   })
   frm.set_value("total_overhead", total);
