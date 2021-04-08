@@ -24,7 +24,7 @@ function computeOverheadCost(frm){
 
 
 frappe.ui.form.on("Overhead Cost", {
-  overhead_costs: function (frm) {
+  amount: function (frm) {
     computeOverheadCost(frm)
   },
   refresh:function (frm) {
