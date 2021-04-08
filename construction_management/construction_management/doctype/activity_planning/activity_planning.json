@@ -22,7 +22,6 @@
   "working_unit_rate",
   "amount_column",
   "contract_quantity",
-  "overhead",
   "contract_amount",
   "section_break_26",
   "actual_price",
@@ -36,7 +35,13 @@
   "manpower",
   "material_section",
   "material",
-  "section_break_36",
+  "overhead_section",
+  "overhead_costs",
+  "total_overhead_section",
+  "html_34",
+  "column_break_35",
+  "total_overhead",
+  "financial_summary_section",
   "estimated_income",
   "actual_income",
   "income_variance",
@@ -193,7 +198,6 @@
   {
    "fieldname": "equipment_planning",
    "fieldtype": "Table",
-   "label": "Equipment Planning",
    "options": "Equipment Activity Planning"
   },
   {
@@ -204,7 +208,6 @@
   {
    "fieldname": "manpower",
    "fieldtype": "Table",
-   "label": "Manpower",
    "options": "Manpower Activity Planning"
   },
   {
@@ -215,32 +218,27 @@
   {
    "fieldname": "material",
    "fieldtype": "Table",
-   "label": "Material",
    "options": "Material Activity Planning"
-  },
-  {
-   "collapsible": 1,
-   "fieldname": "section_break_36",
-   "fieldtype": "Section Break",
-   "label": "  "
   },
   {
    "fieldname": "estimated_income",
    "fieldtype": "Currency",
    "label": "Estimated Income",
-   "print_hide": 1
+   "read_only": 1
   },
   {
    "fieldname": "actual_income",
    "fieldtype": "Currency",
    "label": "Actual Income",
-   "print_hide": 1
+   "print_hide": 1,
+   "read_only": 1
   },
   {
    "fieldname": "income_variance",
    "fieldtype": "Currency",
    "label": "Income Variance",
-   "print_hide": 1
+   "print_hide": 1,
+   "read_only": 1
   },
   {
    "fieldname": "amended_from",
@@ -259,14 +257,44 @@
    "read_only": 1
   },
   {
-   "fieldname": "overhead",
-   "fieldtype": "Percent",
-   "label": "% Cost Overhead",
+   "fieldname": "overhead_section",
+   "fieldtype": "Section Break",
+   "label": "Overhead Costs"
+  },
+  {
+   "fieldname": "overhead_costs",
+   "fieldtype": "Table",
+   "options": "Overhead Cost"
+  },
+  {
+   "fieldname": "total_overhead_section",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "html_34",
+   "fieldtype": "HTML"
+  },
+  {
+   "fieldname": "column_break_35",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0.0",
+   "fieldname": "total_overhead",
+   "fieldtype": "Currency",
+   "label": "Total Overhead Costs",
+   "read_only": 1,
    "reqd": 1
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "financial_summary_section",
+   "fieldtype": "Section Break",
+   "label": "Financial Summary"
   }
  ],
  "is_submittable": 1,
- "modified": "2021-04-06 23:55:09.072538",
+ "modified": "2021-04-09 01:47:05.019903",
  "modified_by": "Administrator",
  "module": "Construction Management",
  "name": "Activity Planning",
