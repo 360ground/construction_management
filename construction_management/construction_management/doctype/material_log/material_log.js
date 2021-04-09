@@ -14,7 +14,14 @@ function setFilter(frm){
       }
     });
   }
-
+  material_amounts = {}
+  frm.set_query("item","materials", function () {
+    return {
+      filters: {
+        name: ["in",["_"]]
+      }
+    }
+  });
   frappe.call({
     method: "frappe.client.get_list",
     args: {
@@ -87,13 +94,6 @@ frappe.ui.form.on("Material Log", {
   validate: function (frm) {},
   refresh: function (frm){
   setFilter(frm);
-  frm.set_query("item","materials", function () {
-    return {
-      filters: {
-        name: ["in",["_",...items]]
-      }
-    }
-  });
   },
   project: function (frm) {setFilter(frm)}
 });
