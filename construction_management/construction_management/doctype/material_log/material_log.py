@@ -7,10 +7,36 @@ import frappe
 from frappe import _,msgprint
 from frappe.model.document import Document
 import json
-class MaterialLog(Document):
-	def run_before_save_methods(self):
-		deductables = {}
-		material_log = self.get_value("materials")
-		fuel_log = self.get_value("fuel_log_table")
-		frappe.throw(json.dumps([material_log,fuel_log]))
 
+from typing import List
+
+
+class MaterialLog(Document):
+	def create_stock_entries(self, document: List[Document], qtyfield: str, itemfield: str):
+		returnables = []
+		for doc in document:
+			unit = doc.get("unit")
+			item = doc.get(itemfield)
+			qty = float(doc.get(qtyfield))
+			returnables += [{
+				"item_code": item,
+				"uom": unit,
+				"s_warehouse": self.get("project_warehouse"),
+				"qty": qty,
+				"conversion_factor": float(1)
+			}]
+		return returnables
+
+	def run_before_save_methods(self):
+		material_log = self.get("materials")
+		fuel_log = self.get("fuel_log_table")
+		items = []
+		items += self.create_stock_entries(material_log, "qty", "item")
+		items += self.create_stock_entries(fuel_log, "qty", "fuel_item")
+		warehouse = frappe.db.get_value('Warehouse', self.get("project_warehouse"), ['company'], as_dict=1)
+		transaction = frappe.new_doc("Stock Entry")
+		transaction.stock_entry_type = "Material Issue"
+		transaction.items = items
+		transaction.company =warehouse.company
+		transaction.title = "Material Issue - " + self.name
+		transaction.insert()
