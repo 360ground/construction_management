@@ -1,5 +1,9 @@
 // Copyright (c) 2018, Zoorya Technologies and contributors
 // For license information, please see license.txt
+
+
+var material_amounts = {}
+
 function setFilter(frm){
   if((cur_frm.doc.project||"").length == 0){
     frm.set_query("plate","fuel_log_table", function () {
@@ -10,6 +14,32 @@ function setFilter(frm){
       }
     });
   }
+
+  frappe.call({
+    method: "frappe.client.get_list",
+    args: {
+      doctype: "Bin",
+      fields: ["item_code","actual_qty"],
+      filters: {
+        project: cur_frm.doc.project_warehouse||"",
+      },
+    },
+    callback: function (data) {
+      const items = data.message.map(v => {
+        material_amounts[v.item_code] = v.actual_qty
+        return v.item_code
+      });
+      frm.set_query("item","materials", function () {
+        return {
+          filters: {
+            name: ["in",["_",...items]]
+          }
+        }
+      });
+
+    },
+  });
+
 
   frappe.call({
     method: "frappe.client.get_list",
@@ -48,30 +78,60 @@ function setFilter(frm){
 }
 
 
+function validateMaterial(frm,cdt,cdn){
 
+}
 
 
 frappe.ui.form.on("Material Log", {
   validate: function (frm) {},
-  refresh: function (frm){setFilter(frm)},
+  refresh: function (frm){
+  setFilter(frm);
+  frm.set_query("item","materials", function () {
+    return {
+      filters: {
+        name: ["in",["_",...items]]
+      }
+    }
+  });
+  },
   project: function (frm) {setFilter(frm)}
 });
 
 
 
+var eq_to_item = {}
 
 
+function predicateFuelRequirement(frm, cdt, cdn){
+  const d = locals[cdt][cdn];
+  const qty = d["qty"];
+  const itemname = eq_to_item[d["plate"]];
+  if((qty||"") != ""){
+    if((material_amounts[itemname]||0) < 1){
+      frappe.throw(`It seems that you don't have enough ${itemname} in the project's warehouse.`)
+    }else{
+      if((material_amounts[itemname]||0) < qty){
+        d.qty = "";
+        frm.refresh_field("fuel_log_table");
+        frappe.throw(`It seems that you don't have enough ${itemname} in the project's warehouse to fill the required ${qty} units.`)
+      }
+    }
+  }
+}
+frappe.ui.form.on("Fuel Log Entry", "qty", function (frm, cdt, cdn) {
+  predicateFuelRequirement(frm,cdt,cdn)
+})
 
 frappe.ui.form.on("Fuel Log Entry", "plate", function (frm, cdt, cdn) {
   var d = locals[cdt][cdn];
   var plate = d["plate"];
+
   var fueltype;
   var itemname;
   var unitprice;
   var latestoddo = 0;
-
   if ((plate || "").length < 1) return
-    
   frappe.call({
     method: "frappe.client.get",
     args: {
@@ -90,6 +150,13 @@ frappe.ui.form.on("Fuel Log Entry", "plate", function (frm, cdt, cdn) {
         callback: function (data2) {
           itemname = data2.message.item;
           if ((itemname || "").length < 1) return
+          eq_to_item[plate] = itemname;
+          if((material_amounts[itemname]||0) < 1){
+            frappe.throw(`It seems that you don't have enough ${fueltype} in the project's warehouse.`)
+            return
+          }else{
+            predicateFuelRequirement(frm,cdt,cdn)
+          }
           frappe.call({
             method: "frappe.client.get_value",
             args: {
@@ -113,7 +180,7 @@ frappe.ui.form.on("Fuel Log Entry", "plate", function (frm, cdt, cdn) {
                   doc.item_code = itemname
                 });
                 frappe.show_alert({
-                  message: __("The Item you selcect doesn't have Item Price, Create one for it in the dialog"),
+                  message: __("The Item you select doesn't have Item Price, Create one for it in the dialog"),
                   indicator: 'orange'
                 }, 10);
               }
@@ -157,11 +224,37 @@ frappe.ui.form.on("Material Log Entry", "activity", function (frm, cdt, cdn) {
   });
 });
 
+function predicateMaterialRequirement(frm, cdt, cdn){
+  const d = locals[cdt][cdn];
+  const qty = d["qty"];
+  const itemname = d.item;
+  if((qty||"") != ""){
+    if((material_amounts[itemname]||0) < 1){
+      frappe.throw(`It seems that you don't have enough ${itemname} in the project's warehouse.`)
+    }else{
+      if((material_amounts[itemname]||0) < qty){
+        d.qty = "";
+        frm.refresh_field("fuel_log_table");
+        frappe.throw(`It seems that you don't have enough ${itemname} in the project's warehouse to fill the required ${itemname}.`)
+      }
+    }
+  }
+}
+
+frappe.ui.form.on("Material Log Entry","qty",function (frm, cdt, cdn) {
+  predicateMaterialRequirement(frm, cdt, cdn)
+})
+
 frappe.ui.form.on("Material Log Entry", "item", function (frm, cdt, cdn) {
   var doc = locals[cdt][cdn];
   var item = doc["item"];
   var unitprice;
-
+  if((material_amounts[item]||0) < 1){
+    frappe.throw(`It seems that you don't have enough ${item} in the project's warehouse.`)
+    return
+  }else {
+    predicateMaterialRequirement(frm, cdt, cdn)
+  }
   frappe.call({
     method: "frappe.client.get_value",
     args: {
@@ -181,7 +274,7 @@ frappe.ui.form.on("Material Log Entry", "item", function (frm, cdt, cdn) {
           doc.item_code = item
         });
         frappe.show_alert({
-          message:__("The Item you selcect doesn't have Item Price, Create one for it in the dialog"),
+          message:__("The Item you select doesn't have Item Price, Create one for it in the dialog"),
           indicator:'orange'
         }, 10);
       }
@@ -211,8 +304,6 @@ frappe.ui.form.on("Material Log Entry", "item", function (frm, cdt, cdn) {
 frappe.ui.form.on("Material Log", "onload", function (frm) {
   frm.set_value("date", frappe.datetime.add_days(frappe.datetime.nowdate(), 0));
 });
-
-
 
 
 
