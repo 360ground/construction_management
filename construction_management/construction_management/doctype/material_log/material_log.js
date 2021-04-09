@@ -21,7 +21,7 @@ function setFilter(frm){
       doctype: "Bin",
       fields: ["item_code","actual_qty"],
       filters: {
-        project: cur_frm.doc.project_warehouse||"",
+        warehouse: cur_frm.doc.project_warehouse||"",
       },
     },
     callback: function (data) {
