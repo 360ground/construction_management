@@ -8,4 +8,6 @@ from frappe import _,msgprint
 from frappe.model.document import Document
 
 class MaterialLog(Document):
-	pass
+	def run_post_save_methods(self):
+		deductables = {}
+		self.

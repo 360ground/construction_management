@@ -4,6 +4,11 @@
 
 var material_amounts = {}
 
+function deductAmount(item_code){
+
+}
+
+
 function setFilter(frm){
   if((cur_frm.doc.project||"").length == 0){
     frm.set_query("plate","fuel_log_table", function () {
@@ -151,6 +156,7 @@ frappe.ui.form.on("Fuel Log Entry", "plate", function (frm, cdt, cdn) {
           filters: { fuel_type: fueltype },
         },
         callback: function (data2) {
+          d.fuel_item = data2.message.item;
           itemname = data2.message.item;
           if ((itemname || "").length < 1) return
           eq_to_item[plate] = itemname;
