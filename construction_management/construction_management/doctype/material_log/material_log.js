@@ -29,6 +29,8 @@ function setFilter(frm){
     }
   });
 
+  setFilterExclusive(frm)
+
   frappe.call({
     method: "frappe.client.get_list",
     args: {
@@ -77,6 +79,7 @@ function setFilterExclusive(frm){
       },
     },
     callback: function (data) {
+      material_amounts = {}
       const items = data.message.map(v => {
         material_amounts[v.item_code] = v.actual_qty
         return v.item_code
