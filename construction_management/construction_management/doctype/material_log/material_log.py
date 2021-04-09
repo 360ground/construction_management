@@ -39,5 +39,4 @@ class MaterialLog(Document):
 		transaction.items = items
 		transaction.company =warehouse.company
 		transaction.title = "Material Issue - " + self.name
-		transaction.update_if_missing(True)
 		transaction.insert()
