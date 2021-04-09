@@ -156,7 +156,12 @@ frappe.ui.form.on("Fuel Log Entry", "plate", function (frm, cdt, cdn) {
           filters: { fuel_type: fueltype },
         },
         callback: function (data2) {
-          d.fuel_item = data2.message.item;
+          frappe.model.set_value(
+              d.doctype,
+              d.name,
+              "fuel_item",
+              data2.message.item
+          );
           itemname = data2.message.item;
           if ((itemname || "").length < 1) return
           eq_to_item[plate] = itemname;
