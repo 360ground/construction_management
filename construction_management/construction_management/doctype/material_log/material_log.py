@@ -8,6 +8,6 @@ from frappe import _,msgprint
 from frappe.model.document import Document
 
 class MaterialLog(Document):
-	def run_post_save_methods(self):
+	def run_before_save_methods(self):
 		deductables = {}
-		self.
+		frappe.throw("You can't do this now yet.")
