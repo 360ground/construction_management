@@ -114,7 +114,7 @@ function predicateFuelRequirement(frm, cdt, cdn){
       if((material_amounts[itemname]||0) < qty){
         d.qty = "";
         frm.refresh_field("fuel_log_table");
-        frappe.throw(`It seems that you don't have enough ${itemname} in the project's warehouse to fill the required ${qty} units.`)
+        frappe.throw(`It seems that you don't have enough ${itemname} (${material_amounts[itemname]||0}) in the project's warehouse to fill the required ${qty} units.`)
       }
     }
   }
@@ -235,7 +235,7 @@ function predicateMaterialRequirement(frm, cdt, cdn){
       if((material_amounts[itemname]||0) < qty){
         d.qty = "";
         frm.refresh_field("fuel_log_table");
-        frappe.throw(`It seems that you don't have enough ${itemname} in the project's warehouse to fill the required ${itemname}.`)
+        frappe.throw(`It seems that you don't have enough ${itemname} (${material_amounts[itemname]||0}) in the project's warehouse to fill the required ${itemname}.`)
       }
     }
   }
