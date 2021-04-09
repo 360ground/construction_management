@@ -73,7 +73,7 @@ def execute(filters=None):
          `tabActivity Planning`.`project` as `project`,
          `tabActivity Planning`.`name` as `act_name`,
         SUM(`tabActivity Planning`.`contract_amount`) as `contract_amount`,
-         `tabActivity Planning`.`overhead` as `overhead`
+         `tabActivity Planning`.`total_overhead` as `overhead`
          FROM 
 		     `tabActivity Planning`
 	     WHERE 
@@ -99,8 +99,7 @@ def execute(filters=None):
 		      SUM(`fuel_cost`),
             SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`), 
 		ROUND(`overhead`,2),
-		ROUND(SUM( `hr_cost` +`eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`)  * (`overhead`/100.00),2),
-        ROUND(SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`)  * (`overhead`/100.00)  ,2) + SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`)  ,
+        ROUND(SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`)  + `overhead` ,2) + SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`)  ,
 		
 		ROUND(SUM(`contract_amount`),2),
 		
@@ -117,7 +116,7 @@ def execute(filters=None):
 		INNER JOIN `tabActivity Entry` ON `tabActivity Entry`.`activity` = `tabActivity Planning`.name
 		WHERE 
 			`tabActivity Planning`.`project` = `expenses_repo`.`project`
-		),2) - (ROUND(SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`)  * (`overhead`/100.00)  ,2) + SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`))
+		),2) - (ROUND(SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`)  + `overhead`  ,2) + SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`))
 		
 		FROM 
 		`expenses_repo`
@@ -139,7 +138,6 @@ def execute(filters=None):
 		   "Material Expenses",
 		   "Fuel Expenses",
 		   "Actual Expense",
-		   "% Overhead",
 		   "Overhead Cost",
 		   "Total Expense",
 		   "Estimated Income",
@@ -165,8 +163,7 @@ def get_columns():
 		_("Material Expenses       ")+ ":Currency" + ":150",
 		_("Fuel Expenses    ")+ ":Currency" + ":150",
 		_("Actual Expense   ") + ":Currency" + ":150",
-		_("% Overhead    ") + ":Percent:150",
-		_("Overhead Cost  ") + ":Currency" + ":150",
+		_("Overhead Cost   ") + ":Currency:150",
 		_("Total Expense   ") + ":Currency" + ":150",
 		_("Estimated Income ") + ":Currency" + ":150",
 		_("Actual Income   ") + ":Currency" + ":150",
