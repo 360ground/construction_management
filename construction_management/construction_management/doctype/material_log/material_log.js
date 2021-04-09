@@ -107,17 +107,20 @@ function predicateFuelRequirement(frm, cdt, cdn){
   const d = locals[cdt][cdn];
   const qty = d["qty"];
   const itemname = eq_to_item[d["plate"]];
-  if((qty||"") != ""){
-    if((material_amounts[itemname]||0) < 1){
-      frappe.throw(`It seems that you don't have enough ${itemname} in the project's warehouse.`)
-    }else{
-      if((material_amounts[itemname]||0) < qty){
-        d.qty = "";
-        frm.refresh_field("fuel_log_table");
-        frappe.throw(`It seems that you don't have enough ${itemname} (${material_amounts[itemname]||0}) in the project's warehouse to fill the required ${qty} units.`)
+  if((itemname||"").length >0){
+    if((qty||"") != ""){
+      if((material_amounts[itemname]||0) < 1){
+        frappe.throw(`It seems that you don't have enough ${itemname} in the project's warehouse.`)
+      }else{
+        if((material_amounts[itemname]||0) < qty){
+          d.qty = "";
+          frm.refresh_field("fuel_log_table");
+          frappe.throw(`It seems that you don't have enough ${itemname} (${material_amounts[itemname]||0}) in the project's warehouse to fill the required ${qty} units.`)
+        }
       }
     }
   }
+
 }
 frappe.ui.form.on("Fuel Log Entry", "qty", function (frm, cdt, cdn) {
   predicateFuelRequirement(frm,cdt,cdn)
@@ -228,17 +231,20 @@ function predicateMaterialRequirement(frm, cdt, cdn){
   const d = locals[cdt][cdn];
   const qty = d["qty"];
   const itemname = d.item;
-  if((qty||"") != ""){
-    if((material_amounts[itemname]||0) < 1){
-      frappe.throw(`It seems that you don't have enough ${itemname} in the project's warehouse.`)
-    }else{
-      if((material_amounts[itemname]||0) < qty){
-        d.qty = "";
-        frm.refresh_field("fuel_log_table");
-        frappe.throw(`It seems that you don't have enough ${itemname} (${material_amounts[itemname]||0}) in the project's warehouse to fill the required ${itemname}.`)
+  if((itemname||"").length >0){
+    if((qty||"") != ""){
+      if((material_amounts[itemname]||0) < 1){
+        frappe.throw(`It seems that you don't have enough ${itemname} in the project's warehouse.`)
+      }else{
+        if((material_amounts[itemname]||0) < qty){
+          d.qty = "";
+          frm.refresh_field("fuel_log_table");
+          frappe.throw(`It seems that you don't have enough ${itemname} (${material_amounts[itemname]||0}) in the project's warehouse to fill the required ${itemname}.`)
+        }
       }
     }
   }
+
 }
 
 frappe.ui.form.on("Material Log Entry","qty",function (frm, cdt, cdn) {
@@ -249,11 +255,13 @@ frappe.ui.form.on("Material Log Entry", "item", function (frm, cdt, cdn) {
   var doc = locals[cdt][cdn];
   var item = doc["item"];
   var unitprice;
-  if((material_amounts[item]||0) < 1){
-    frappe.throw(`It seems that you don't have enough ${item} in the project's warehouse.`)
-    return
-  }else {
-    predicateMaterialRequirement(frm, cdt, cdn)
+  if((item||"").length >0){
+    if((material_amounts[item]||0) < 1){
+      frappe.throw(`It seems that you don't have enough ${item} in the project's warehouse.`)
+      return
+    }else {
+      predicateMaterialRequirement(frm, cdt, cdn)
+    }
   }
   frappe.call({
     method: "frappe.client.get_value",
