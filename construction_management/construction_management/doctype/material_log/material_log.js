@@ -61,6 +61,7 @@ function setFilter(frm){
 }
 
 function setFilterExclusive(frm){
+  console.log("hi")
   frappe.call({
     method: "frappe.client.get_list",
     args: {
@@ -94,7 +95,7 @@ frappe.ui.form.on("Material Log", {
   setFilter(frm);
   },
   project: function (frm) {setFilter(frm)},
-  project_warehouse: function (frm) {setFilterExclusive(frm)},
+  project_warehouse: function (frm) {setFilterExclusive(frm)}
 });
 
 
