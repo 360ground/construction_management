@@ -284,9 +284,9 @@ def get_finances_full(project):
     )
     SELECT 
     `full_contract` as income,
-    (ROUND(SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`)  + `overhead`  ,2) + SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`) ) as expense,
-    `full_contract` - (ROUND(SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`)  + `overhead` ,2) + SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`) ) as profit_etb,
-    ROUND(((`full_contract` - (ROUND(SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`)  + `overhead`  ,2) + SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`) )) / `full_contract`),4) as profit_margin
+    (ROUND(SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`)  + `overhead`  ,2) ) as expense,
+    `full_contract` - (ROUND(SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`)  + `overhead` ,2) ) as profit_etb,
+    ROUND(((`full_contract` - (ROUND(SUM(`hr_cost` + `eq_pl` + `eq_upl` + `ma_pl` + `ma_upl` + `ma_cost` + `fuel_cost`)  + `overhead`  ,2) )) / `full_contract`),4) as profit_margin
     FROM 
     `expenses_repo` 
         """
