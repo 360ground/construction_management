@@ -14,6 +14,7 @@ function setFilter(frm){
       }
     });
   }
+
   material_amounts = {}
   frm.set_query("item","materials", function () {
     return {
@@ -22,31 +23,6 @@ function setFilter(frm){
       }
     }
   });
-  frappe.call({
-    method: "frappe.client.get_list",
-    args: {
-      doctype: "Bin",
-      fields: ["item_code","actual_qty"],
-      filters: {
-        warehouse: cur_frm.doc.project_warehouse||"",
-      },
-    },
-    callback: function (data) {
-      const items = data.message.map(v => {
-        material_amounts[v.item_code] = v.actual_qty
-        return v.item_code
-      });
-      frm.set_query("item","materials", function () {
-        return {
-          filters: {
-            name: ["in",["_",...items]]
-          }
-        }
-      });
-
-    },
-  });
-
 
   frappe.call({
     method: "frappe.client.get_list",
@@ -84,18 +60,41 @@ function setFilter(frm){
   })
 }
 
+function setFilterExclusive(frm){
+  frappe.call({
+    method: "frappe.client.get_list",
+    args: {
+      doctype: "Bin",
+      fields: ["item_code","actual_qty"],
+      filters: {
+        warehouse: cur_frm.doc.project_warehouse||"",
+      },
+    },
+    callback: function (data) {
+      const items = data.message.map(v => {
+        material_amounts[v.item_code] = v.actual_qty
+        return v.item_code
+      });
+      frm.set_query("item","materials", function () {
+        return {
+          filters: {
+            name: ["in",["_",...items]]
+          }
+        }
+      });
 
-function validateMaterial(frm,cdt,cdn){
+    },
+  });
 
 }
-
 
 frappe.ui.form.on("Material Log", {
   validate: function (frm) {},
   refresh: function (frm){
   setFilter(frm);
   },
-  project: function (frm) {setFilter(frm)}
+  project: function (frm) {setFilter(frm)},
+  project_warehouse: function (frm) {setFilterExclusive(frm)},
 });
 
 
