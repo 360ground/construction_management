@@ -36,7 +36,7 @@ class MaterialLog(Document):
 		warehouse = frappe.db.get_value('Warehouse', self.get("project_warehouse"), ['company'], as_dict=1)
 		transaction  = frappe.new_doc("Stock Entry")
 		transaction.stock_entry_type = "Material Issue"
-		transaction.items = items
+		transaction.append("items", *items)
 		transaction.company =warehouse.company
 		transaction.title = "Material Issue - " + self.name
 		transaction.insert()
