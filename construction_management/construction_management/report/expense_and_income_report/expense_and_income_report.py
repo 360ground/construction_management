@@ -80,7 +80,8 @@ def execute(filters=None):
 	     IF(%(project)s IS NULL, `tabActivity Planning`.`project` LIKE "%%", `tabActivity Planning`.`project` = %(project)s)
 		 AND
 		 IF(%(name)s IS NULL, `tabActivity Planning`.`name` LIKE "%%", `tabActivity Planning`.`name` = %(name)s)
-
+		 GROUP BY 
+		    `tabActivity Planning`.`name`
          )
          
 		SELECT
@@ -121,7 +122,7 @@ def execute(filters=None):
 		FROM 
 		`expenses_repo`
 		GROUP BY 
-		(`expenses_repo`.`project`, `expenses_repo`.`act_name`)
+		`expenses_repo`.`act_name`
 		"""
 						  , {"project":filters.project, "name": filters.name}, as_list=1)
 
