@@ -81,7 +81,7 @@ def execute(filters=None):
 		 AND
 		 IF(%(name)s IS NULL, `tabActivity Planning`.`name` LIKE "%%", `tabActivity Planning`.`name` = %(name)s)
 		 GROUP BY 
-		    `tabActivity Planning`.`project`
+		    `tabActivity Planning`.`project`, `tabActivity Planning`.`name`
          )
 		SELECT
         `project`,
