@@ -83,6 +83,7 @@ def execute(filters=None):
 		 GROUP BY 
 		    `tabActivity Planning`.`project` & `tabActivity Planning`.`name`
          )
+         
 		SELECT
         `project`,
         `act_name`, 
