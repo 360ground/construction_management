@@ -28,7 +28,7 @@ class MaterialLog(Document):
         return returnables
 
     def submit(self):
-        super(Document).submit()
+        self._submit()
         material_log = self.get("materials")
         fuel_log = self.get("fuel_log_table")
         items = []
