@@ -20,14 +20,18 @@ function setFilter(frm){
     });
   }
 
-  material_amounts = {}
-  frm.set_query("item","materials", function () {
-    return {
-      filters: {
-        name: ["in",["_"]]
+  if((cur_frm.doc.project_warehouse||"").length == 0){
+    material_amounts = {}
+    frm.set_query("item","materials", function () {
+      return {
+        filters: {
+          name: ["in",["_"]]
+        }
       }
-    }
-  });
+    });
+  }
+
+
 
   setFilterExclusive(frm)
 
@@ -97,12 +101,41 @@ function setFilterExclusive(frm){
 
 }
 
+
+function setProjectWarehouse(frm){
+  if((frm.doc.project_warehouse || "").length < 1){
+    if((frm.doc.project || "").length >0){
+      frappe.call({
+        method: "frappe.client.get_value",
+        args: {
+          doctype: "Construction Project",
+          fieldname: ["warehouse"],
+          name:frm.doc.project
+        },
+        callback:function(data){
+          frm.set_value("project_warehouse",data.message.warehouse)
+          setFilter(frm);
+        }
+      })
+    }
+  }
+
+}
+
 frappe.ui.form.on("Material Log", {
   validate: function (frm) {},
-  refresh: function (frm){
-  setFilter(frm);
+  onload: function (frm){
+    setFilter(frm);
+    setProjectWarehouse(frm)
   },
-  project: function (frm) {setFilter(frm)},
+  refresh: function (frm){
+    setFilter(frm);
+    setProjectWarehouse(frm)
+  },
+  project: function (frm) {
+    setFilter(frm)
+    setProjectWarehouse(frm)
+  },
   project_warehouse: function (frm) {setFilterExclusive(frm)}
 });
 
