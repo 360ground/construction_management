@@ -41,3 +41,4 @@ class MaterialLog(Document):
         transaction.company = warehouse.company
         transaction.title = "Material Issue - " + self.name
         transaction.insert()
+        transaction.submit()
