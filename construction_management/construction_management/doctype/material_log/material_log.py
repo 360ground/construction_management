@@ -37,7 +37,7 @@ class MaterialLog(Document):
 		transaction  = frappe.new_doc("Stock Entry")
 		transaction.stock_entry_type = "Material Issue"
 		for appendable in items:
-			transaction.append("items", transaction)
+			transaction.append("items", appendable)
 		transaction.company =warehouse.company
 		transaction.title = "Material Issue - " + self.name
 		transaction.insert()
