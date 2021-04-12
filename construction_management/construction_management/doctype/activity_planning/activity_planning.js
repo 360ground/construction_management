@@ -14,38 +14,16 @@ function setFilter(mfrm) {
 }
 
 
-function computeOverheadCost(frm){
-  let total = 0;
-  (frm.doc.overhead_costs||[]).map(costing=>{
-    total += (costing.amount||0)
-  })
-  frm.set_value("total_overhead", total);
-}
 
 
-frappe.ui.form.on("Overhead Cost", {
-  amount: function (frm) {
-    computeOverheadCost(frm)
-  },
-  refresh:function (frm) {
-    computeOverheadCost(frm)
-  },
-  onload:function (frm) {
-    computeOverheadCost(frm)
-  }
-})
+
 
 
 
 frappe.ui.form.on("Activity Planning", {
-  validate: function(frm){
-    computeOverheadCost(frm)
-    frappe.validated = true;
-  },
   refresh: function (frm) {
     table_fetch_activities(frm);
     setFilter(frm)
-    computeOverheadCost(frm)
   },
   activity: function (frm) {
     if((frm.doc.activity||"").length>0){
@@ -66,14 +44,11 @@ frappe.ui.form.on("Activity Planning", {
               frm.set_value("unit_rate", data.unit_rate);
               frm.clear_table("overhead_costs");
 
-              let total = 0;
               $.each(data.overhead_standard, function (i, d) {
                 var c = frm.add_child("overhead_costs");
                 c.title = data.overhead_standard[i].title;
                 c.amount = data.overhead_standard[i].amount;
-                total += (data.overhead_standard[i].amount||0)
               });
-              frm.set_value("total_overhead", total);
               refresh_field("overhead_costs");
               frm.layout.refresh_sections();
             }
