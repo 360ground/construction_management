@@ -37,10 +37,6 @@
   "material",
   "overhead_section",
   "overhead_costs",
-  "total_overhead_section",
-  "html_34",
-  "column_break_35",
-  "total_overhead",
   "financial_summary_section",
   "estimated_income",
   "actual_income",
@@ -264,27 +260,7 @@
   {
    "fieldname": "overhead_costs",
    "fieldtype": "Table",
-   "options": "Overhead Cost"
-  },
-  {
-   "fieldname": "total_overhead_section",
-   "fieldtype": "Section Break"
-  },
-  {
-   "fieldname": "html_34",
-   "fieldtype": "HTML"
-  },
-  {
-   "fieldname": "column_break_35",
-   "fieldtype": "Column Break"
-  },
-  {
-   "default": "0.0",
-   "fieldname": "total_overhead",
-   "fieldtype": "Currency",
-   "label": "Total Overhead Costs",
-   "read_only": 1,
-   "reqd": 1
+   "options": "Material Standard"
   },
   {
    "collapsible": 1,
@@ -294,7 +270,7 @@
   }
  ],
  "is_submittable": 1,
- "modified": "2021-04-09 01:47:05.019903",
+ "modified": "2021-04-12 13:51:24.928470",
  "modified_by": "Administrator",
  "module": "Construction Management",
  "name": "Activity Planning",

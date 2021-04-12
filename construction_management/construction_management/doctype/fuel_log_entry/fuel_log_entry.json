@@ -13,6 +13,7 @@
   "note",
   "previous_reading",
   "odometer_reading_engine_hour",
+  "fuel_item",
   "amended_from"
  ],
  "fields": [
@@ -85,11 +86,19 @@
    "in_list_view": 1,
    "label": "Unit",
    "reqd": 1
+  },
+  {
+   "fieldname": "fuel_item",
+   "fieldtype": "Link",
+   "hidden": 1,
+   "label": "Fuel Item",
+   "options": "Item",
+   "read_only": 1
   }
  ],
  "is_submittable": 1,
  "istable": 1,
- "modified": "2021-04-03 16:16:51.084000",
+ "modified": "2021-04-09 05:48:54.693189",
  "modified_by": "Administrator",
  "module": "Construction Management",
  "name": "Fuel Log Entry",

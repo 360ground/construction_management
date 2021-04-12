@@ -16,6 +16,7 @@
   "fuel_log_table",
   "project_section",
   "project",
+  "project_warehouse",
   "amended_from"
  ],
  "fields": [
@@ -95,10 +96,19 @@
    "label": "Receiver",
    "options": "Employee",
    "reqd": 1
+  },
+  {
+   "fetch_from": "project.warehouse",
+   "fieldname": "project_warehouse",
+   "fieldtype": "Link",
+   "label": "Project Warehouse",
+   "options": "Warehouse",
+   "read_only": 1,
+   "reqd": 1
   }
  ],
  "is_submittable": 1,
- "modified": "2021-04-05 21:01:32.968751",
+ "modified": "2021-04-09 04:20:30.210437",
  "modified_by": "Administrator",
  "module": "Construction Management",
  "name": "Material Log",
