@@ -40,6 +40,16 @@ def execute(filters=None):
            `contract_amount` as `contract_amount`,
            `contract_quantity` as `contract_quantity`,
            (SELECT SUM(`tabActivity Entry`.`amount`) FROM `tabActivity Entry` WHERE `tabActivity Entry`.`parent` = `tabDaily Entry`.`name`) as `today_amount`,
+           (SELECT SUM(`tabActivity Entry`.`amount`)
+            FROM `tabActivity Entry`
+                  INNER JOIN `tabDaily Entry` ON `tabDaily Entry`.`name` = `tabActivity Entry`.`parent`
+            WHERE IF(ISNULL(%(start_date)s), `tabDaily Entry`.`date` < report_date, `tabDaily Entry`.`date` BETWEEN (%(start_date)s) AND report_date) 
+              AND `tabActivity Entry`.`activity` = plan) as `total_done_amount`,
+           (SELECT ROW_COUNT()
+            FROM `tabActivity Entry`
+                     INNER JOIN `tabDaily Entry` ON `tabDaily Entry`.`name` = `tabActivity Entry`.`parent`
+            WHERE IF(ISNULL(%(start_date)s), `tabDaily Entry`.`date` < report_date, `tabDaily Entry`.`date` BETWEEN (%(start_date)s) AND report_date)
+              AND `tabActivity Entry`.`activity` = plan) as `total_done_count`,
            (SELECT IFNULL((SELECT IFNULL(SUM((`tabHuman Resource Request`.`monthly_salary` * `tabHR Log Entry`.`qty`)),
                                          0) AS hr_cost
                            FROM `tabHR Log Entry`
@@ -124,52 +134,33 @@ def execute(filters=None):
     AND `tabDaily Entry`.`project` = IFNULL(%(project)s, `tabDaily Entry`.`project` LIKE '')
     )
 
-SELECT `tabDaily Entry`.`date` as report_date,
+SELECT report_date,
 
-       `tabActivity Planning`.`name` as plan,
+       plan,
 
-       `tabActivity Item`.`activity`,
+       `act_item`,
 
-       `tabActivity Item`.`unit`,
+       `act_unit`,
 
-       `tabActivity Item`.`unit_rate`,
+       `act_rate`,
 
        `contract_amount`,
 
        `contract_quantity`,
 
-       `tabActivity Entry`.`amount`,
+       `today_amount`,
 
 
-       (SELECT SUM(`tabActivity Entry`.`amount`)
-        FROM `tabDaily Entry`
-                 INNER JOIN `tabActivity Entry` ON `tabActivity Entry`.`parent` = `tabDaily Entry`.`name`
-        WHERE IF(ISNULL(%(start_date)s), `tabDaily Entry`.`date` < report_date,
-                 `tabDaily Entry`.`date` BETWEEN %(start_date)s AND report_date)
-          AND `tabDaily Entry`.`project` = IFNULL(%(project)s, `tabDaily Entry`.`project` LIKE '')
-       ) /
-       (SELECT COUNT(*)
-        FROM `tabDaily Entry`
-        WHERE IF(ISNULL(%(start_date)s), `tabDaily Entry`.`date` < report_date,
-                 `tabDaily Entry`.`date` BETWEEN %(start_date)s AND report_date)
-          AND `tabDaily Entry`.`project` = IFNULL(%(project)s, `tabDaily Entry`.`project` LIKE '')
-       ),
+       total_done_amount/total_done_count,
 
 
-       `contract_quantity` -
-       (SELECT SUM(`tabActivity Entry`.`amount`)
-        FROM `tabDaily Entry`
-                 INNER JOIN `tabActivity Entry` ON `tabActivity Entry`.`parent` = `tabDaily Entry`.`name`
-        WHERE IF(ISNULL(%(start_date)s), `tabDaily Entry`.`date` < report_date,
-                 `tabDaily Entry`.`date` BETWEEN %(start_date)s AND report_date)
-          AND `tabDaily Entry`.`project` = IFNULL(%(project)s, `tabDaily Entry`.`project` LIKE '')
-       ),
+       `contract_quantity` - `total_done_amount`,
 
 
-       `tabActivity Item`.`unit_rate` * `tabActivity Entry`.`amount`,
+       `tabActivity Item`.`unit_rate` * `total_done_amount`,
 
 
-       `data_repo`.`total_expenses`
+       `total_expenses`
 
 
 FROM data_repo

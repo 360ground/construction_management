@@ -17,7 +17,7 @@ function validateReportDate(frm){
 				callback: function (data) {
 					if(data.message.length >0 ){
 						frm.set_value("date","")
-						frappe.throw(`DailyEntry already exists for ${date}`)
+						frappe.throw(`DailyEntry for Project: ${project} already exists for ${date}`)
 					}
 				}
 			})
