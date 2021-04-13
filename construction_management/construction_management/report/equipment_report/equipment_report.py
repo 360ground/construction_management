@@ -181,11 +181,11 @@ SELECT
     `eq_dur`,
     `eq_durate`,
     `cost_util`,
-       SUM(idle_hr),
-       SUM(working_hr),
-       SUM(down_hr),
-       SUM(prod),
-       SUM(costing)
+      ROUND(SUM(idle_hr),3),
+      ROUND(SUM(working_hr),3),
+      ROUND(SUM(down_hr),3),
+       ROUND(SUM(prod),2),
+    ROUND(SUM(costing),2)
 FROM data_repo
 GROUP BY `eq_dt` , `eq_op`,`eq_pr`""", {"proj": proj, "act": activ, "eqp": equip, "start_date": start_date, "end_date": end_date}, as_list=1)
     col = ["Equipment", "Date", "Project", "Ownership", "Unit", "Rate (ETB/unit)",
