@@ -1,23 +1,18 @@
 // Copyright (c) 2018, Zoorya Technologies and contributors
 // For license information, please see license.txt
 
-frappe.ui.form.on('Daily Entry', {
-	refresh: function (frm) {
-		var total = 0;
-		frm.doc.activities.map(v=>{
-			total += v.amount||0;
-		})
-		frm.set_value("total",total)
-	},
-	date: function (frm) {
-		const date = frm.doc.date;
+
+function validateReportDate(frm){
+	const date = frm.doc.date;
+	const project = frm.doc.project;
+	if((project || "").length >0 ){
 		if((date || "").length >0 ){
 			frappe.call({
 				method: "frappe.client.get_list",
 				args: {
 					doctype: "Daily Entry",
-					filters: { date : date },
-					fields: ["date"]
+					filters: { date : date, project:project },
+					fields: ["date","project"]
 				},
 				callback: function (data) {
 					if(data.message.length >0 ){
@@ -27,6 +22,24 @@ frappe.ui.form.on('Daily Entry', {
 				}
 			})
 		}
+	}
+
+}
+
+
+frappe.ui.form.on('Daily Entry', {
+	refresh: function (frm) {
+		var total = 0;
+		frm.doc.activities.map(v=>{
+			total += v.amount||0;
+		})
+		frm.set_value("total",total)
+	},
+	date: function (frm) {
+		validateReportDate(frm)
+	},
+	project: function(frm) {
+		validateReportDate(frm)
 	}
 });
 
