@@ -165,7 +165,8 @@ SELECT report_date,
        `act_rate` * `total_done_amount`,
 
 
-       `total_expenses`
+       `total_expenses`,
+       `activity_group` as `activity_group`
 
 
 FROM data_repo
