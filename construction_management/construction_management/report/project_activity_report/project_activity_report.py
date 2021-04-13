@@ -135,10 +135,7 @@ def execute(filters=None):
     )
 
 SELECT report_date,
-
-       plan,
-
-       `act_item`,
+       CONCAT("<a href='http://", plan.part_no_url, "' target='_blank'>",`act_item`,"</a>") as "Link::100",
 
        `act_unit`,
 
@@ -245,8 +242,7 @@ FROM data_repo
 def get_columns():
     columns = [
         _("Date   ") + ":Data" + ":150",
-        _("Planning   ") + ":Link/Activity Planning:150",
-        _("Activity    ") + ":Link/Activity Item:150",
+        _("Planning   "),
         _("Unit   ") + ":Data" + ":150",
         _("Rate  ") + ":Currency" + ":150",
         _("Planned Amount ") + ":Currency" + ":150",
