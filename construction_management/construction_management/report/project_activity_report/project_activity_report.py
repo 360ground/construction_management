@@ -244,12 +244,12 @@ def get_columns():
         _("Planning   ") + ":Link/Activity Planning:150",
         _("Activity    ") + ":Link/Activity Item:150",
         _("Unit   ") + ":Data" + ":150",
-        _("Rate   ") + ":Currency" + ":150",
-        _("Planned Amount   ") + ":Currency" + ":150",
-        _("Planned Qty   ") + ":Currency" + ":150",
-        _("Executed Qty   ") + ":Currency" + ":150",
+        _("Rate  ") + ":Currency" + ":150",
+        _("Planned Amount ") + ":Currency" + ":150",
+        _("Planned Qty   ") + ":Float" + ":150",
+        _("Executed Qty   ") + ":Float" + ":150",
         _("Daily Load Avg   ") + ":Data" + ":150",
-        _("Remaining Qty  ") + ":Currency" + ":150",
+        _("Remaining Qty  ") + ":Float" + ":150",
         _("Income   ") + ":Currency" + ":150",
         _("Expense  ") + ":Currency" + ":150",
     ]
@@ -265,6 +265,7 @@ def add_total_row(columns, result):
 
     total_row[0] = "<b>Total</b>"
     if len(result)>0:
+        result.append([""]*len(columns))
         result.append(total_row)
     return result
 
