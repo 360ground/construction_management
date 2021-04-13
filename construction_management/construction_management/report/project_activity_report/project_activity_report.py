@@ -17,6 +17,7 @@ def act_plan_item_to_link(data, i):
     for b in range(len(data)):
         [plan,desc] = data[b][i].split("$%$")
         data[b][i] = "<a href='"+frappe.utils.get_url_to_form("Activity Planning",plan)+"'>"+desc+"</a>"
+        frappe.throw(data[b][i] )
     return data
 
 
@@ -142,7 +143,7 @@ def execute(filters=None):
     )
 
 SELECT report_date,
-       plan+"$%$"+`act_item`,
+       CONCAT(plan,"$%$",`act_item`) as "Link::160",
 
        `act_unit`,
 
@@ -247,7 +248,7 @@ FROM data_repo
 def get_columns():
     columns = [
         _("Date   ") + ":Data" + ":150",
-        _("Planning   "),
+        _("Planning   ")+ ":Link" + ":150",
         _("Unit   ") + ":Data" + ":150",
         _("Rate  ") + ":Currency" + ":150",
         _("Planned Amount ") + ":Currency" + ":150",
