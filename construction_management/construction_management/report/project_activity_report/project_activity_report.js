@@ -35,26 +35,5 @@ frappe.query_reports["Project Activity Report"] = {
 			"fieldtype": "Link",
 			"options": "Activity Group"
 		},
-	],
-	"formatter": function (value, row, columnDef, dataContext, default_formatter) {
-		if (columnDef.fieldname == "grname") {
-			value = dataContext.grname;
-			columnDef.is_tree = true;
-			console.log("we need you here")
-		}
-
-		if (!dataContext.activity_group) {
-
-			var $value = $(document.createTextNode(value)).css("font-weight", "bold");
-			if (dataContext.warn_if_negative && dataContext[columnDef.fieldname] < 0) {
-				$value.addClass("text-danger");
-			}
-			value = $value.wrap("<p></p>").parent().html();
-		}
-		return value
-	},
-	"tree": true,
-	"name_field": "grname",
-	"parent_field": "activity_group",
-	"initial_depth": 1
+	]
 }

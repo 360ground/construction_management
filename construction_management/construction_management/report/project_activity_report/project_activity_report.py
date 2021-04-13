@@ -172,21 +172,10 @@ FROM data_repo
             """, {"start_date": filters.start_date, "end_date": filters.end_date, "project": filters.project}, as_list=1)
         data = act_plan_item_to_link(data,1)
 
-        col =  get_columns() #["Date", "Planning", "Activity", "Unit", "Rate", "Planned Amount", "Planned Qty",
+        col = get_columns() #["Date", "Planning", "Activity", "Unit", "Rate", "Planned Amount", "Planned Qty",
                #"Executed Qty", "Daily Load Avg", "Remaining Qty", "Income", "Expense"]
         data = add_total_row(col, data)
-        return [{
-            "fieldname": "name",
-            "label": _("Name"),
-            "fieldtype": "Data",
-            "width": 120
-        },
-        {
-                       "fieldname": "activity_group",
-                       "label": _("Group"),
-                       "fieldtype": "Data",
-                       "width": 120
-                   }], [{"activity_group":"Construction & Stuff #2","name":"Rami",'indent': 0, 'has_value': True},{"activity_group":"Construction & Stuff","name":"Rami",'indent': 0, 'has_value': True}, {"grname": "Construction & Stuff"},{"grname": "Construction & Stuff #2", "activity_group":"Construction & Stuff"}]
+        return col, data
     # else:
     # 	data = []
     # 	data = frappe.db.sql("""
