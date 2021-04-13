@@ -174,7 +174,7 @@ def execute(filters=None):
 )
 
 SELECT * FROM data_repo
-GROUP BY data_repo.`eq_dt` and data_repo.`eq_op`""", {"proj": proj, "act": activ, "eqp": equip, "start_date": start_date, "end_date": end_date}, as_list=1)
+GROUP BY data_repo.`eq_dt` , data_repo.`eq_op`, data_repo.`eq_pr`""", {"proj": proj, "act": activ, "eqp": equip, "start_date": start_date, "end_date": end_date}, as_list=1)
     col = ["Equipment", "Date", "Project", "Ownership", "Unit", "Rate (ETB/unit)",
            "% Utilization", "Idle Hr", "Working Hr", "Down Hr", "Productivity", "Total Price (ETB)"]
     data = add_total_row(col, data)
