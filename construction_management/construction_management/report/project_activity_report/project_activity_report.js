@@ -44,8 +44,7 @@ frappe.query_reports["Project Activity Report"] = {
 
 		if (!dataContext.activity_group) {
 
-			var $value = $.create("p").css("font-weight", "bold");
-			$value.append(value)
+			var $value = $(document.createTextNode(value)).css("font-weight", "bold");
 			if (dataContext.warn_if_negative && dataContext[columnDef.fieldname] < 0) {
 				$value.addClass("text-danger");
 			}
