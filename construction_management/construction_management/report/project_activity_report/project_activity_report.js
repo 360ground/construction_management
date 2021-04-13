@@ -36,13 +36,13 @@ frappe.query_reports["Project Activity Report"] = {
 			"options": "Activity Group"
 		},
 	],
-	"formatter": function (row, cell, value, columnDef, dataContext, default_formatter) {
+	"formatter": function (value, row, columnDef, dataContext, default_formatter) {
 		if (columnDef.df.fieldname == "group_name") {
 			value = dataContext.group_name;
 			columnDef.df.is_tree = true;
 		}
 
-		value = default_formatter(row, cell, value, columnDef, dataContext);
+		value = default_formatter(value, row, columnDef, dataContext, default_formatter);
 		if (!dataContext.parent_account) {
 			var $value = $(value).css("font-weight", "bold");
 			if (dataContext.warn_if_negative && dataContext[columnDef.df.fieldname] < 0) {
