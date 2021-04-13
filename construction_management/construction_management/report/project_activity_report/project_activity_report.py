@@ -13,6 +13,13 @@ import frappe.desk.reportview
 from frappe.permissions import get_role_permissions
 
 
+def act_plan_item_to_link(data, i):
+    for b in range(len(data)):
+        [plan,desc] = data[b][i].split("$%$")
+        data[b][i] = "<a href='"+frappe.utils.get_url_to_form("Activity Planning",plan)+"'>"+desc+"</a>"
+    return data
+
+
 def execute(filters=None):
 
     project = "%%"
@@ -135,7 +142,7 @@ def execute(filters=None):
     )
 
 SELECT report_date,
-       CONCAT("<a href='http://", plan.part_no_url, "' target='_blank'>",`act_item`,"</a>") as "Link::100",
+       CONCAT(plan,"$%$",`act_item`) as "Link::160",
 
        `act_unit`,
 
@@ -163,10 +170,8 @@ SELECT report_date,
 FROM data_repo
 
             """, {"start_date": filters.start_date, "end_date": filters.end_date, "project": filters.project}, as_list=1)
+        data = act_plan_item_to_link(data,1)
 
-        print("=================")
-        print(data)
-        print("=================")
         col =  get_columns() #["Date", "Planning", "Activity", "Unit", "Rate", "Planned Amount", "Planned Qty",
                #"Executed Qty", "Daily Load Avg", "Remaining Qty", "Income", "Expense"]
         data = add_total_row(col, data)
@@ -242,7 +247,7 @@ FROM data_repo
 def get_columns():
     columns = [
         _("Date   ") + ":Data" + ":150",
-        _("Planning   "),
+        _("Planning   ")+ ":Link" + ":150",
         _("Unit   ") + ":Data" + ":150",
         _("Rate  ") + ":Currency" + ":150",
         _("Planned Amount ") + ":Currency" + ":150",
