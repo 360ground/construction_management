@@ -240,7 +240,7 @@ def execute(filters=None):
 
 def get_columns():
     columns = [
-        _("Date   ") + ":Date" + ":150",
+        _("Date   ") + ":Data" + ":150",
         _("Planning   ") + ":Link/Activity Planning:150",
         _("Activity    ") + ":Link/Activity Item:150",
         _("Unit   ") + ":Data" + ":150",
