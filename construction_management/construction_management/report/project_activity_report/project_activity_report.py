@@ -142,7 +142,7 @@ def execute(filters=None):
     )
 
 SELECT report_date,
-       CONCAT(plan,"$%$",`act_item`),
+       plan+"$%$"+`act_item`,
 
        `act_unit`,
 
