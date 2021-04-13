@@ -173,8 +173,21 @@ def execute(filters=None):
 
 )
 
-SELECT * FROM data_repo
-""", {"proj": proj, "act": activ, "eqp": equip, "start_date": start_date, "end_date": end_date}, as_list=1)
+SELECT
+    `eq_op`,
+    `eq_dt`,
+    `eq_pr`,
+    `eq_ow`,
+    `eq_dur`,
+    `eq_durate`,
+    `cost_util`,
+       SUM(idle_hr),
+       SUM(working_hr),
+       SUM(down_hr),
+       SUM(prod),
+       SUM(costing)
+FROM data_repo
+GROUP BY `eq_dt` , `eq_op`,`eq_pr`""", {"proj": proj, "act": activ, "eqp": equip, "start_date": start_date, "end_date": end_date}, as_list=1)
     col = ["Equipment", "Date", "Project", "Ownership", "Unit", "Rate (ETB/unit)",
            "% Utilization", "Idle Hr", "Working Hr", "Down Hr", "Productivity", "Total Price (ETB)"]
     data = add_total_row(col, data)
