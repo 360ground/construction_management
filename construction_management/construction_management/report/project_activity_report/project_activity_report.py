@@ -248,7 +248,7 @@ FROM data_repo
 def get_columns():
     columns = [
         _("Date   ") + ":Data" + ":150",
-        _("Planning   ")+ ":Data" + ":150",
+        _("Planning   ")+ ":Link" + ":150",
         _("Unit   ") + ":Data" + ":150",
         _("Rate  ") + ":Currency" + ":150",
         _("Planned Amount ") + ":Currency" + ":150",
