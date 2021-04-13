@@ -166,8 +166,8 @@ def execute(filters=None):
         print("=================")
         print(data)
         print("=================")
-        col = ["Date", "Planning", "Activity", "Unit", "Rate", "Planned Amount", "Planned Qty",
-               "Executed Qty", "Daily Load Avg", "Remaining Qty", "Income", "Expense"]
+        col =  get_columns() #["Date", "Planning", "Activity", "Unit", "Rate", "Planned Amount", "Planned Qty",
+               #"Executed Qty", "Daily Load Avg", "Remaining Qty", "Income", "Expense"]
         data = add_total_row(col, data)
         return col, data
     # else:
