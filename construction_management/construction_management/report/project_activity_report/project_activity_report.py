@@ -39,7 +39,7 @@ def execute(filters=None):
            `tabActivity Item`.`unit_rate` as `act_rate`,
            `contract_amount` as `contract_amount`,
            `contract_quantity` as `contract_quantity`,
-           (SELECT SUM(`tabActivity Entry`.`amount`) FROM `tabActivity Entry` WHERE `tabActivity Entry`.`parent` = `tabDaily Entry`.`name`) as `today_amount`,
+           (SELECT SUM(`tabActivity Entry`.`amount`) FROM `tabActivity Entry` WHERE `tabActivity Entry`.`parent` = `tabDaily Entry`.`name` AND `tabActivity Entry`.`activity` = plan) as `today_amount`,
            (SELECT SUM(`tabActivity Entry`.`amount`)
             FROM `tabActivity Entry`
                   INNER JOIN `tabDaily Entry` ON `tabDaily Entry`.`name` = `tabActivity Entry`.`parent`
