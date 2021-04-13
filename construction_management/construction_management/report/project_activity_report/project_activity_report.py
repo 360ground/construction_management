@@ -165,9 +165,7 @@ SELECT report_date,
        `act_rate` * `total_done_amount`,
 
 
-       `total_expenses`,
-       `activity_group` as `activity_group`
-
+       `total_expenses`
 
 FROM data_repo
 
@@ -177,7 +175,7 @@ FROM data_repo
         col =  get_columns() #["Date", "Planning", "Activity", "Unit", "Rate", "Planned Amount", "Planned Qty",
                #"Executed Qty", "Daily Load Avg", "Remaining Qty", "Income", "Expense"]
         data = add_total_row(col, data)
-        return col, data
+        return ["parent"], {"parent":[["parent"]]}
     # else:
     # 	data = []
     # 	data = frappe.db.sql("""
@@ -258,7 +256,7 @@ def get_columns():
         _("Daily Load Avg   ") + ":Data" + ":150",
         _("Remaining Qty  ") + ":Float" + ":150",
         _("Income   ") + ":Currency" + ":150",
-        _("Expense  ") + ":Currency" + ":150",
+        _("Expense  ") + ":Currency" + ":150"
     ]
     return columns
 
