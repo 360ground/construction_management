@@ -37,7 +37,7 @@ frappe.query_reports["Project Activity Report"] = {
 		},
 	],
 	"formatter": function (value, row, columnDef, dataContext, default_formatter) {
-		if (columnDef.fieldname == "group_name") {
+		if (columnDef.fieldname == "name") {
 			value = dataContext.group_name;
 			columnDef.is_tree = true;
 		}
