@@ -180,11 +180,11 @@ SELECT
     `eq_ow`,
     `eq_dur`,
     `eq_durate`,
-    `cost_util`,
+    CONCAT(`cost_util`,'%'),
       ROUND(SUM(idle_hr),3),
       ROUND(SUM(working_hr),3),
       ROUND(SUM(down_hr),3),
-       ROUND(SUM(prod),2),
+       CONCAT(ROUND(SUM(prod),2),'%'),
     ROUND(SUM(costing),2)
 FROM data_repo
 GROUP BY `eq_dt` , `eq_op`,`eq_pr`""", {"proj": proj, "act": activ, "eqp": equip, "start_date": start_date, "end_date": end_date}, as_list=1)
@@ -217,7 +217,7 @@ def add_total_row(columns, result):
     for row in result:
         for i, col in enumerate(columns):
             if isinstance(row[i], int) or isinstance(row[i], float):
-                total_row[i] = flt(total_row[i]) + flt(row[i])
+                round(flt(total_row[i]) + flt(row[i]),2)
 
     total_row[0] = "<b>Total</b>"
     if (len(result) > 0):
