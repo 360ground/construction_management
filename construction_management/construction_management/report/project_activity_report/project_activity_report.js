@@ -37,18 +37,17 @@ frappe.query_reports["Project Activity Report"] = {
 		},
 	],
 	"formatter": function (value, row, columnDef, dataContext, default_formatter) {
-		if (columnDef.df.fieldname == "group_name") {
+		if (columnDef.fieldname == "group_name") {
 			value = dataContext.group_name;
-			columnDef.df.is_tree = true;
+			columnDef.is_tree = true;
 		}
 
-		value = default_formatter(value, row, columnDef, dataContext, default_formatter);
-		if (!dataContext.parent_account) {
+		value = default_formatter(value, row, columnDef, dataContext);
+		if (!dataContext.activity_group) {
 			var $value = $(value).css("font-weight", "bold");
-			if (dataContext.warn_if_negative && dataContext[columnDef.df.fieldname] < 0) {
+			if (dataContext.warn_if_negative && dataContext[columnDef.fieldname] < 0) {
 				$value.addClass("text-danger");
 			}
-
 			value = $value.wrap("<p></p>").parent().html();
 		}
 		return value
