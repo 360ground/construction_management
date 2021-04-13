@@ -53,17 +53,12 @@ def execute(filters=None):
                 (SELECT SUM(`tabActivity Entry`.`amount`)
                 FROM `tabDaily Entry`
                 INNER JOIN `tabActivity Entry` ON `tabActivity Entry`.`parent` = `tabDaily Entry`.`name`
-                INNER JOIN `tabActivity Planning` ON `tabActivity Entry`.`activity` = `tabActivity Planning`.`name`
-                INNER JOIN `tabActivity Item` ON `tabActivity Item`.`name` = `tabActivity Planning`.`activity`
                 WHERE IF(ISNULL(%(start_date)s), `tabDaily Entry`.`date` < report_date, `tabDaily Entry`.`date` BETWEEN %(start_date)s AND report_date) AND `tabDaily Entry`.`project` = IFNULL(%(project)s,  `tabDaily Entry`.`project` LIKE '')
-                AND `tabActivity Planning`.`name` = plan) / 
+                ) / 
                 (SELECT COUNT(*) 
                 FROM `tabDaily Entry`
-                INNER JOIN `tabActivity Entry` ON `tabActivity Entry`.`parent` = `tabDaily Entry`.`name`
-                INNER JOIN `tabActivity Planning` ON `tabActivity Entry`.`activity` = `tabActivity Planning`.`name`
-                INNER JOIN `tabActivity Item` ON `tabActivity Item`.`name` = `tabActivity Planning`.`activity`
                 WHERE IF(ISNULL(%(start_date)s), `tabDaily Entry`.`date` < report_date, `tabDaily Entry`.`date` BETWEEN %(start_date)s AND report_date) AND `tabDaily Entry`.`project` = IFNULL(%(project)s,  `tabDaily Entry`.`project` LIKE '')
-                AND `tabActivity Planning`.`name` = plan) ,
+                ) ,
 
                 
 
@@ -71,10 +66,8 @@ def execute(filters=None):
                 (SELECT SUM(`tabActivity Entry`.`amount`)
                 FROM `tabDaily Entry`
                 INNER JOIN `tabActivity Entry` ON `tabActivity Entry`.`parent` = `tabDaily Entry`.`name`
-                INNER JOIN `tabActivity Planning` ON `tabActivity Entry`.`activity` = `tabActivity Planning`.`name`
-                INNER JOIN `tabActivity Item` ON `tabActivity Item`.`name` = `tabActivity Planning`.`activity`
                 WHERE IF(ISNULL(%(start_date)s), `tabDaily Entry`.`date` < report_date, `tabDaily Entry`.`date` BETWEEN %(start_date)s AND report_date) AND `tabDaily Entry`.`project` = IFNULL(%(project)s,  `tabDaily Entry`.`project` LIKE '') 
-                AND `tabActivity Planning`.`name` = plan),
+                ),
                 
 
                 `tabActivity Item`.`unit_rate`* `tabActivity Entry`.`amount`,
