@@ -30,130 +30,150 @@ def execute(filters=None):
 
     if(project != ""):
         data = []
-        data = frappe.db.sql("""
-            SELECT 
-            
-            `tabDaily Entry`.`date` as report_date, 
-            
-            `tabActivity Planning`.`name` as plan, 
-            
-            `tabActivity Item`.`activity`, 
-            
-            `tabActivity Item`.`unit`, 
-            
-            `tabActivity Item`.`unit_rate`,
-             
-            `contract_amount`, 
-            
-            `contract_quantity`,
-            
-                `tabActivity Entry`.`amount`,
-                
+        data = frappe.db.sql("""WITH 
+    data_repo as (
+    SELECT `tabDaily Entry`.`date` as report_date,
+           `tabActivity Planning`.`name` as plan,
+           `tabActivity Item`.`activity` as act_item,
+           `tabActivity Item`.`unit` as `act_unit`,
+           `tabActivity Item`.`unit_rate` as `act_rate`,
+           `contract_amount` as `contract_amount`,
+           `contract_quantity` as `contract_quantity`,
+           (SELECT SUM(`tabActivity Entry`.`amount`) FROM `tabActivity Entry` WHERE `tabActivity Entry`.`parent` = `tabDaily Entry`.`name`) as `today_amount`,
+           (SELECT IFNULL((SELECT IFNULL(SUM((`tabHuman Resource Request`.`monthly_salary` * `tabHR Log Entry`.`qty`)),
+                                         0) AS hr_cost
+                           FROM `tabHR Log Entry`
+                                    INNER JOIN `tabHR Log` ON `tabHR Log Entry`.`parent` = `tabHR Log`.`name`
+                                    INNER JOIN `tabActivity Planning`
+                                               ON `tabActivity Planning`.`name` = `tabHR Log Entry`.`activity`
+                                    INNER JOIN `tabHuman Resource Request`
+                                               ON `tabHR Log Entry`.`role` = `tabHuman Resource Request`.`designation`
+                           WHERE `tabHR Log`.`date` = report_date
+                             AND `tabHR Log`.`project` = IFNULL(%(project)s, `tabHR Log`.`project` LIKE '')
+                             And `tabHuman Resource Request`.`project` =
+                                 IFNULL(%(project)s, `tabHuman Resource Request`.`project` LIKE '')
+                             AND `tabHuman Resource Request`.`project` = `tabDaily Entry`.`project`
+                             AND `tabHR Log Entry`.`activity` = plan
+                           GROUP BY `tabHuman Resource Request`.`project`
+                          ), 0)) +
+           (SELECT IFNULL((SELECT IFNULL(SUM(`cost`), 0) AS equipment_cost
+                           FROM `tabEquipment Log`
+                                    LEFT JOIN `tabEquipment Profile`
+                                              ON `tabEquipment Profile`.`name` = `tabEquipment Log`.`equipment`
+                                    LEFT JOIN `tabEquipment Cost Entry`
+                                              ON `tabEquipment Profile`.`name` = `tabEquipment Cost Entry`.`parent`
+                                    LEFT JOIN `tabEquipment Log Entry Planned`
+                                              ON `tabEquipment Log Entry Planned`.`parent` = `tabEquipment Log`.`name`
+                           WHERE `tabEquipment Log Entry Planned`.`activity_planning` = plan
+                             AND `tabEquipment Log`.`report_date` = report_date), 0))
+               +
+           (SELECT IFNULL((SELECT IFNULL(SUM(`cost`), 0) AS equipment_cost
+                           FROM `tabEquipment Log`
+                                    LEFT JOIN `tabEquipment Profile`
+                                              ON `tabEquipment Profile`.`name` = `tabEquipment Log`.`equipment`
+                                    LEFT JOIN `tabEquipment Cost Entry`
+                                              ON `tabEquipment Profile`.`name` = `tabEquipment Cost Entry`.`parent`
+                                    LEFT JOIN `tabEquipment Log Entry Unplanned`
+                                              ON `tabEquipment Log Entry Unplanned`.`parent` = `tabEquipment Log`.`name`
+                           WHERE `tabEquipment Log Entry Unplanned`.`activity` = plan
+                             AND `tabEquipment Log`.`report_date` = report_date), 0))
+               +
+           (SELECT IFNULL((SELECT IFNULL(SUM(`cost`), 0) AS equipment_cost
+                           FROM `tabEquipment Log`
+                                    LEFT JOIN `tabEquipment Profile`
+                                              ON `tabEquipment Profile`.`name` = `tabEquipment Log`.`equipment`
+                                    LEFT JOIN `tabEquipment Cost Entry`
+                                              ON `tabEquipment Profile`.`name` = `tabEquipment Cost Entry`.`parent`
+                                    LEFT JOIN `tabMachine Log Entry Unplanned`
+                                              ON `tabMachine Log Entry Unplanned`.`parent` = `tabEquipment Log`.`name`
+                           WHERE `tabMachine Log Entry Unplanned`.`activity` = plan
+                             AND `tabEquipment Log`.`report_date` = report_date), 0))
+               +
+           (SELECT IFNULL((SELECT IFNULL(SUM(`cost`), 0) AS equipment_cost
+                           FROM `tabEquipment Log`
+                                    LEFT JOIN `tabEquipment Profile`
+                                              ON `tabEquipment Profile`.`name` = `tabEquipment Log`.`equipment`
+                                    LEFT JOIN `tabEquipment Cost Entry`
+                                              ON `tabEquipment Profile`.`name` = `tabEquipment Cost Entry`.`parent`
+                                    LEFT JOIN `tabMachine Log Entry Planned`
+                                              ON `tabMachine Log Entry Planned`.`parent` = `tabEquipment Log`.`name`
+                           WHERE `tabMachine Log Entry Planned`.`activity_planning` = plan
+                             AND `tabEquipment Log`.`report_date` = report_date), 0))
+               +
+           (SELECT IFNULL((SELECT IFNULL(SUM(`tabMaterial Log Entry`.`qty` * `tabMaterial Log Entry`.`unit_price`),
+                                         0) AS material_cost
+                           FROM `tabMaterial Log Entry`
+                                    INNER JOIN `tabMaterial Log`
+                                               ON `tabMaterial Log`.`name` = `tabMaterial Log Entry`.`parent`
+                           WHERE `tabMaterial Log Entry`.`activity` = plan
+                             AND `tabMaterial Log`.`date` = report_date
+                             AND `tabMaterial Log Entry`.`activity` = plan), 0))
+               +
+           (SELECT IFNULL((SELECT IFNULL(SUM(`tabFuel Log Entry`.`qty` * `tabFuel Log Entry`.`unit_price`), 0) AS fuel_cost
+                           FROM `tabFuel Log Entry`
+                                    INNER JOIN `tabMaterial Log` ON `tabMaterial Log`.`name` = `tabFuel Log Entry`.`parent`
+                           WHERE `tabFuel Log Entry`.`activity` = plan
+                             AND `tabMaterial Log`.`date` = report_date
+                             AND `tabFuel Log Entry`.`activity` = plan), 0)) as total_expenses
+    FROM `tabDaily Entry`
+    INNER JOIN `tabActivity Entry` ON `tabActivity Entry`.`parent` = `tabDaily Entry`.`name`
+    INNER JOIN `tabActivity Planning` ON `tabActivity Entry`.`activity` = `tabActivity Planning`.`name`
+    INNER JOIN `tabActivity Item` ON `tabActivity Item`.`name` = `tabActivity Planning`.`activity`
+    WHERE IF(ISNULL(%(start_date)s), `tabDaily Entry`.`date` LIKE '',
+             `tabDaily Entry`.`date` BETWEEN %(start_date)s AND %(end_date)s)
+    AND `tabDaily Entry`.`project` = IFNULL(%(project)s, `tabDaily Entry`.`project` LIKE '')
+    )
 
-                (SELECT SUM(`tabActivity Entry`.`amount`)
-                FROM `tabDaily Entry`
-                INNER JOIN `tabActivity Entry` ON `tabActivity Entry`.`parent` = `tabDaily Entry`.`name`
-                WHERE IF(ISNULL(%(start_date)s), `tabDaily Entry`.`date` < report_date, `tabDaily Entry`.`date` BETWEEN %(start_date)s AND report_date) AND `tabDaily Entry`.`project` = IFNULL(%(project)s,  `tabDaily Entry`.`project` LIKE '')
-                ) / 
-                (SELECT COUNT(*) 
-                FROM `tabDaily Entry`
-                WHERE IF(ISNULL(%(start_date)s), `tabDaily Entry`.`date` < report_date, `tabDaily Entry`.`date` BETWEEN %(start_date)s AND report_date) AND `tabDaily Entry`.`project` = IFNULL(%(project)s,  `tabDaily Entry`.`project` LIKE '')
-                ) ,
+SELECT `tabDaily Entry`.`date` as report_date,
 
-                
+       `tabActivity Planning`.`name` as plan,
 
-                `contract_quantity`-
-                (SELECT SUM(`tabActivity Entry`.`amount`)
-                FROM `tabDaily Entry`
-                INNER JOIN `tabActivity Entry` ON `tabActivity Entry`.`parent` = `tabDaily Entry`.`name`
-                WHERE IF(ISNULL(%(start_date)s), `tabDaily Entry`.`date` < report_date, `tabDaily Entry`.`date` BETWEEN %(start_date)s AND report_date) AND `tabDaily Entry`.`project` = IFNULL(%(project)s,  `tabDaily Entry`.`project` LIKE '') 
-                ),
-                
+       `tabActivity Item`.`activity`,
 
-                `tabActivity Item`.`unit_rate`* `tabActivity Entry`.`amount`,
+       `tabActivity Item`.`unit`,
+
+       `tabActivity Item`.`unit_rate`,
+
+       `contract_amount`,
+
+       `contract_quantity`,
+
+       `tabActivity Entry`.`amount`,
 
 
+       (SELECT SUM(`tabActivity Entry`.`amount`)
+        FROM `tabDaily Entry`
+                 INNER JOIN `tabActivity Entry` ON `tabActivity Entry`.`parent` = `tabDaily Entry`.`name`
+        WHERE IF(ISNULL(%(start_date)s), `tabDaily Entry`.`date` < report_date,
+                 `tabDaily Entry`.`date` BETWEEN %(start_date)s AND report_date)
+          AND `tabDaily Entry`.`project` = IFNULL(%(project)s, `tabDaily Entry`.`project` LIKE '')
+       ) /
+       (SELECT COUNT(*)
+        FROM `tabDaily Entry`
+        WHERE IF(ISNULL(%(start_date)s), `tabDaily Entry`.`date` < report_date,
+                 `tabDaily Entry`.`date` BETWEEN %(start_date)s AND report_date)
+          AND `tabDaily Entry`.`project` = IFNULL(%(project)s, `tabDaily Entry`.`project` LIKE '')
+       ),
 
-                (SELECT IFNULL((SELECT IFNULL(SUM( (`tabHuman Resource Request`.`monthly_salary`* `tabHR Log Entry`.`qty`) ), 0) AS hr_cost
-                FROM `tabHR Log Entry`
-                INNER JOIN `tabHR Log` ON `tabHR Log Entry`.`parent` = `tabHR Log`.`name`
-                INNER JOIN `tabActivity Planning` ON `tabActivity Planning`.`name` = `tabHR Log Entry`.`activity`
-                INNER JOIN `tabHuman Resource Request` ON `tabHR Log Entry`.`role` = `tabHuman Resource Request`.`designation`
-                WHERE  `tabHR Log`.`date` = report_date AND `tabHR Log`.`project` = IFNULL(%(project)s,  `tabHR Log`.`project` LIKE '')
-                And 
-                `tabHuman Resource Request`.`project` = IFNULL(%(project)s,  `tabHuman Resource Request`.`project` LIKE '')
-                AND `tabHuman Resource Request`.`project` = `tabDaily Entry`.`project`
-                AND `tabHR Log Entry`.`activity` = plan
-                GROUP BY `tabHuman Resource Request`.`project`
-                ),0))+
-                
-                (SELECT IFNULL((SELECT IFNULL(SUM(`cost`) , 0) AS equipment_cost
-                FROM `tabEquipment Log`
-                LEFT JOIN `tabEquipment Profile` ON `tabEquipment Profile`.`name` = `tabEquipment Log`.`equipment`
-                LEFT JOIN `tabEquipment Cost Entry` ON `tabEquipment Profile`.`name` = `tabEquipment Cost Entry`.`parent`
-                LEFT JOIN `tabEquipment Log Entry Planned` ON `tabEquipment Log Entry Planned`.`parent` = `tabEquipment Log`.`name`
-                WHERE 
-                
-                 `tabEquipment Log Entry Planned`.`activity_planning` = plan 
-                 AND 
-                 `tabEquipment Log`.`report_date` = report_date ),0))
-                
-                +
-                (SELECT IFNULL((SELECT IFNULL(SUM(`cost`) , 0) AS equipment_cost
-                FROM `tabEquipment Log`
-                LEFT JOIN `tabEquipment Profile` ON `tabEquipment Profile`.`name` = `tabEquipment Log`.`equipment`
-                LEFT JOIN `tabEquipment Cost Entry` ON `tabEquipment Profile`.`name` = `tabEquipment Cost Entry`.`parent`
-                LEFT JOIN `tabEquipment Log Entry Unplanned` ON `tabEquipment Log Entry Unplanned`.`parent` = `tabEquipment Log`.`name`
-                WHERE 
-                
-                 `tabEquipment Log Entry Unplanned`.`activity` = plan 
-                 AND 
-                 `tabEquipment Log`.`report_date` = report_date ),0))
-                +
-                (SELECT IFNULL((SELECT IFNULL(SUM(`cost`) , 0) AS equipment_cost
-                FROM `tabEquipment Log`
-                LEFT JOIN `tabEquipment Profile` ON `tabEquipment Profile`.`name` = `tabEquipment Log`.`equipment`
-                LEFT JOIN `tabEquipment Cost Entry` ON `tabEquipment Profile`.`name` = `tabEquipment Cost Entry`.`parent`
-                LEFT JOIN `tabMachine Log Entry Unplanned` ON `tabMachine Log Entry Unplanned`.`parent` = `tabEquipment Log`.`name`
-                WHERE 
-                
-                 `tabMachine Log Entry Unplanned`.`activity` = plan 
-                 AND 
-                 `tabEquipment Log`.`report_date` = report_date ),0))
-                +
-            
-                (SELECT IFNULL((SELECT IFNULL(SUM(`cost`) , 0) AS equipment_cost
-                FROM `tabEquipment Log`
-                LEFT JOIN `tabEquipment Profile` ON `tabEquipment Profile`.`name` = `tabEquipment Log`.`equipment`
-                LEFT JOIN `tabEquipment Cost Entry` ON `tabEquipment Profile`.`name` = `tabEquipment Cost Entry`.`parent`
-                LEFT JOIN `tabMachine Log Entry Planned` ON `tabMachine Log Entry Planned`.`parent` = `tabEquipment Log`.`name`
-                WHERE 
-                
-                 `tabMachine Log Entry Planned`.`activity_planning` = plan 
-                 AND 
-                 `tabEquipment Log`.`report_date` = report_date ),0))
-+
-                (SELECT IFNULL((SELECT IFNULL(SUM(`tabMaterial Log Entry`.`qty` * `tabMaterial Log Entry`.`unit_price`), 0) AS material_cost
-                FROM `tabMaterial Log Entry`
-                INNER JOIN `tabMaterial Log` ON `tabMaterial Log`.`name` = `tabMaterial Log Entry`.`parent`
-                WHERE `tabMaterial Log Entry`.`activity`= plan AND 
-                `tabMaterial Log`.`date`=  report_date AND 
-                `tabMaterial Log Entry`.`activity` = plan ),0))
-                +
-                (SELECT IFNULL((SELECT IFNULL(SUM(`tabFuel Log Entry`.`qty` * `tabFuel Log Entry`.`unit_price`), 0) AS fuel_cost
-                FROM `tabFuel Log Entry`
-                INNER JOIN `tabMaterial Log` ON `tabMaterial Log`.`name` = `tabFuel Log Entry`.`parent`
-                WHERE `tabFuel Log Entry`.`activity`= plan AND 
-                `tabMaterial Log`.`date`=  report_date AND 
-                `tabFuel Log Entry`.`activity` = plan ),0))
-                
-                
 
-            FROM `tabDaily Entry` 
-            INNER JOIN `tabActivity Entry` ON `tabActivity Entry`.`parent` = `tabDaily Entry`.`name`
-            INNER JOIN `tabActivity Planning` ON `tabActivity Entry`.`activity` = `tabActivity Planning`.`name`
-            INNER JOIN `tabActivity Item` ON `tabActivity Item`.`name` = `tabActivity Planning`.`activity`
-            WHERE IF(ISNULL(%(start_date)s), `tabDaily Entry`.`date`  LIKE '', `tabDaily Entry`.`date` BETWEEN %(start_date)s AND %(end_date)s) AND `tabDaily Entry`.`project` = IFNULL(%(project)s,  `tabDaily Entry`.`project` LIKE '')
+       `contract_quantity` -
+       (SELECT SUM(`tabActivity Entry`.`amount`)
+        FROM `tabDaily Entry`
+                 INNER JOIN `tabActivity Entry` ON `tabActivity Entry`.`parent` = `tabDaily Entry`.`name`
+        WHERE IF(ISNULL(%(start_date)s), `tabDaily Entry`.`date` < report_date,
+                 `tabDaily Entry`.`date` BETWEEN %(start_date)s AND report_date)
+          AND `tabDaily Entry`.`project` = IFNULL(%(project)s, `tabDaily Entry`.`project` LIKE '')
+       ),
+
+
+       `tabActivity Item`.`unit_rate` * `tabActivity Entry`.`amount`,
+
+
+       `data_repo`.`total_expenses`
+
+
+FROM data_repo
+
             """, {"start_date": filters.start_date, "end_date": filters.end_date, "project": filters.project}, as_list=1)
 
         print("=================")
