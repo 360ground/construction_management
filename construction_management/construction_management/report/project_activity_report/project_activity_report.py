@@ -186,7 +186,7 @@ FROM data_repo
             "label": _("Name"),
             "fieldtype": "Data",
             "width": 120
-        }], [{"activity_group":"Construction & Stuff","name":"Rami"}]
+        }], [{"activity_group":"Construction & Stuff","name":"Rami",'indent': 0, 'has_value': True}]
     # else:
     # 	data = []
     # 	data = frappe.db.sql("""
