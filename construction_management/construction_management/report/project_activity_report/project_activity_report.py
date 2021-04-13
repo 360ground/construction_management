@@ -35,16 +35,17 @@ def execute(filters=None):
     if(filters.get("project")):
         project = filters.get("project")
 
-    frappe.throw(filters.show_dates)
-
-
-    if(project != ""):
-        data = []
-        data = frappe.db.sql("""WITH 
+    sql_dependency = """WITH 
     data_repo as (
     SELECT `tabDaily Entry`.`date` as report_date,
            `tabActivity Planning`.`name` as plan,
            `tabActivity Item`.`activity` as act_item,
+           `tabActivity Planning`.`start_date` as `pl_st`,
+           `tabActivity Planning`.`end_date` as `pl_en`,
+            DATEDIFF(`tabActivity Planning`.`start_date`,`tabActivity Planning`.`end_date`) as `pl_dur`,
+            `tabActivity Planning`.`start_date` as `act_st`,
+           `tabActivity Planning`.`end_date` as `act_en`,
+            DATEDIFF(`tabActivity Planning`.`start_date`,`tabActivity Planning`.`end_date`) as `act_dur`,
            `tabActivity Item`.`unit` as `act_unit`,
            `tabActivity Item`.`unit_rate` as `act_rate`,
            `contract_amount` as `contract_amount`,
@@ -144,7 +145,11 @@ def execute(filters=None):
              `tabDaily Entry`.`date` BETWEEN %(start_date)s AND %(end_date)s)
     AND `tabDaily Entry`.`project` = IFNULL(%(project)s, `tabDaily Entry`.`project` LIKE '')
     )
+"""
 
+    data = []
+    if(filters.show_dates != 1):
+        data = frappe.db.sql(sql_dependency + """
 SELECT report_date,
        CONCAT(plan,"&&||",`act_item`) as "Link::100",
 
@@ -173,12 +178,50 @@ SELECT report_date,
 FROM data_repo
 
             """, {"start_date": filters.start_date, "end_date": filters.end_date, "project": filters.project}, as_list=1)
-        data = act_plan_item_to_link(data,1)
+    else:
+        data = frappe.db.sql( sql_dependency + """
+SELECT report_date,
+       CONCAT(plan,"&&||",`act_item`) as "Link::100",
+       `pla_st`,
+       `pla_en`,
+       `pla_dur`,
+       `act_st`,
+       `act_en`,
+       `act_dur`,
+       `act_unit`,
 
-        col = get_columns() #["Date", "Planning", "Activity", "Unit", "Rate", "Planned Amount", "Planned Qty",
+       `act_rate`,
+
+       `contract_amount`,
+
+       `contract_quantity`,
+
+       `today_amount`,
+
+
+       total_done_amount/total_done_count,
+
+
+       `contract_quantity` - `total_done_amount`,
+
+
+       `act_rate` * `total_done_amount`,
+
+
+       `total_expenses`
+
+FROM data_repo
+
+            """, {"start_date": filters.start_date, "end_date": filters.end_date, "project": filters.project}, as_list=1)
+    data = act_plan_item_to_link(data,1)
+
+    col = get_columns_withdates() if(filters.show_dates == 1) else get_columns() #["Date", "Planning", "Activity", "Unit", "Rate", "Planned Amount", "Planned Qty",
                #"Executed Qty", "Daily Load Avg", "Remaining Qty", "Income", "Expense"]
-        data = add_total_row(col, data)
-        return col, data
+    data = add_total_row(col, data)
+    return col, data
+
+
+
     # else:
     # 	data = []
     # 	data = frappe.db.sql("""
