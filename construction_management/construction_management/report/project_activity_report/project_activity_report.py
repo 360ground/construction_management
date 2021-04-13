@@ -35,6 +35,9 @@ def execute(filters=None):
     if(filters.get("project")):
         project = filters.get("project")
 
+    frappe.throw(filters.show_dates)
+
+
     if(project != ""):
         data = []
         data = frappe.db.sql("""WITH 
@@ -242,6 +245,29 @@ FROM data_repo
     # 	col = get_columns()
     # 	data = add_total_row(col, data)
     # 	return col, data;
+
+
+def get_columns_withdates():
+    columns = [
+        _("Date   ") + ":Data" + ":150",
+        _("Planning   "),
+        _("Planned Start Date   ") + ":Date"+":150",
+        _("Planned End Date   ") + ":Date"+":150",
+        _("Planned Duration (Days)   ")+ ":Float"+":150",
+        _("Actual Start Date   ")+ ":Date"+":150",
+        _("Actual End Date    ")+ ":Date"+":150",
+        _("Actual Duration (Days)  ")+ ":Float"+":150",
+        _("Unit   ") + ":Data" + ":150",
+        _("Rate  ") + ":Currency" + ":150",
+        _("Planned Amount ") + ":Currency" + ":150",
+        _("Planned Qty   ") + ":Float" + ":150",
+        _("Executed Qty   ") + ":Float" + ":150",
+        _("Daily Load Avg   ") + ":Data" + ":150",
+        _("Remaining Qty  ") + ":Float" + ":150",
+        _("Income   ") + ":Currency" + ":150",
+        _("Expense  ") + ":Currency" + ":150"
+    ]
+    return columns
 
 
 def get_columns():
