@@ -180,11 +180,11 @@ SELECT
     `eq_ow`,
     `eq_dur`,
     `eq_durate`,
-    CONCAT(`cost_util`,' '),
+    CONCAT(ROUND(`cost_util`,2),' %'),
       ROUND(SUM(idle_hr),3),
       ROUND(SUM(working_hr),3),
       ROUND(SUM(down_hr),3),
-       CONCAT(ROUND(SUM(prod),2),' '),
+       CONCAT(ROUND(SUM(prod),2),' %'),
     ROUND(SUM(costing),2)
 FROM data_repo
 GROUP BY `eq_dt` , `eq_op`,`eq_pr`
