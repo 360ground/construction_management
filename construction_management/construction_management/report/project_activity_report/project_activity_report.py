@@ -157,7 +157,7 @@ SELECT report_date,
        `contract_quantity` - `total_done_amount`,
 
 
-       `tabActivity Item`.`unit_rate` * `total_done_amount`,
+       `act_rate` * `total_done_amount`,
 
 
        `total_expenses`
