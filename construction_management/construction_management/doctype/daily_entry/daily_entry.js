@@ -11,20 +11,22 @@ frappe.ui.form.on('Daily Entry', {
 	},
 	date: function (frm) {
 		const date = frm.doc.date;
-		frappe.call({
-			method: "frappe.client.get_list",
-			args: {
-				doctype: "Daily Entry",
-				filters: { date : date },
-				fields: ["date"]
-			},
-			callback: function (data) {
-				if(data.message.length >0 ){
-					frm.set_value("date","")
-					frappe.throw(`DailyEntry already exists for ${date}`)
+		if((date || "").length >0 ){
+			frappe.call({
+				method: "frappe.client.get_list",
+				args: {
+					doctype: "Daily Entry",
+					filters: { date : date },
+					fields: ["date"]
+				},
+				callback: function (data) {
+					if(data.message.length >0 ){
+						frm.set_value("date","")
+						frappe.throw(`DailyEntry already exists for ${date}`)
+					}
 				}
-			}
-		})
+			})
+		}
 	}
 });
 
