@@ -217,7 +217,7 @@ def add_total_row(columns, result):
     for row in result:
         for i, col in enumerate(columns):
             if isinstance(row[i], int) or isinstance(row[i], float):
-                total_row[i] = "<b>"+str(round(flt(total_row[i]) + flt(row[i]),2))+"</b>"
+                total_row[i] = str(round(flt(total_row[i]) + flt(row[i]),2))
 
     total_row[0] = "<b>Total</b>"
     if (len(result) > 0):
