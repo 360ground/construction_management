@@ -45,7 +45,7 @@ def execute(filters=None):
                   INNER JOIN `tabDaily Entry` ON `tabDaily Entry`.`name` = `tabActivity Entry`.`parent`
             WHERE IF(ISNULL(%(start_date)s), `tabDaily Entry`.`date` < report_date, `tabDaily Entry`.`date` BETWEEN (%(start_date)s) AND report_date) 
               AND `tabActivity Entry`.`activity` = plan) as `total_done_amount`,
-           (SELECT ROW_COUNT()
+           (SELECT COUNT(*)
             FROM `tabActivity Entry`
                      INNER JOIN `tabDaily Entry` ON `tabDaily Entry`.`name` = `tabActivity Entry`.`parent`
             WHERE IF(ISNULL(%(start_date)s), `tabDaily Entry`.`date` < report_date, `tabDaily Entry`.`date` BETWEEN (%(start_date)s) AND report_date)
