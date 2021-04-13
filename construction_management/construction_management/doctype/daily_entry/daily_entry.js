@@ -14,7 +14,7 @@ frappe.ui.form.on('Daily Entry', {
 		frappe.call({
 			method: "frappe.client.get_list",
 			args: {
-				doctype: "Item Price",
+				doctype: "Daily Entry",
 				filters: { date : date },
 				fields: ["date"]
 			},
