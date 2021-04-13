@@ -175,7 +175,12 @@ FROM data_repo
         col =  get_columns() #["Date", "Planning", "Activity", "Unit", "Rate", "Planned Amount", "Planned Qty",
                #"Executed Qty", "Daily Load Avg", "Remaining Qty", "Income", "Expense"]
         data = add_total_row(col, data)
-        return ["parent"], {"parent":[["parent"]]}
+        return [{
+            "fieldname": "name",
+            "label": _("Name"),
+            "fieldtype": "Data",
+            "width": 120
+        },], [{"activity_group":"Construction & Stuff","name":"Rami"}]
     # else:
     # 	data = []
     # 	data = frappe.db.sql("""
