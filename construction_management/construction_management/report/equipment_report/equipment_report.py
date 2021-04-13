@@ -180,15 +180,15 @@ SELECT
     `eq_ow`,
     `eq_dur`,
     `eq_durate`,
-    CONCAT(ROUND(`cost_util`,2),' %'),
+    CONCAT(ROUND(`cost_util`,2),%(per_char)s),
       ROUND(SUM(idle_hr),3),
       ROUND(SUM(working_hr),3),
       ROUND(SUM(down_hr),3),
-       CONCAT(ROUND(SUM(prod),2),' %'),
+       CONCAT(ROUND(SUM(prod),2),%(per_char)s),
     ROUND(SUM(costing),2)
 FROM data_repo
 GROUP BY `eq_dt` , `eq_op`,`eq_pr`
-""", {"proj": proj, "act": activ, "eqp": equip, "start_date": start_date, "end_date": end_date}, as_list=1)
+""", {"proj": proj, "act": activ, "eqp": equip, "start_date": start_date, "end_date": end_date,"per_char":"%"}, as_list=1)
     col = ["Equipment", "Date", "Project", "Ownership", "Unit", "Rate (ETB/unit)",
            "% Utilization", "Idle Hr", "Working Hr", "Down Hr", "Productivity", "Total Price (ETB)"]
     data = add_total_row(col, data)
