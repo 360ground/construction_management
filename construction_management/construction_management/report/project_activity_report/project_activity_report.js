@@ -54,7 +54,7 @@ frappe.query_reports["Project Activity Report"] = {
 		return value
 	},
 	"tree": true,
-	"name_field": "group_name",
+	"name_field": "name",
 	"parent_field": "activity_group",
 	"initial_depth": 1
 }
