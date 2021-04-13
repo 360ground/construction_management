@@ -35,140 +35,140 @@ def execute(filters=None):
     if (filters.get("end_date")):
         end_date = filters.get("end_date")
 
-    data = frappe.db.sql("""
-   		SELECT 
-		`tabEquipment Log`.`equipment`,
-        `tabEquipment Log`.`report_date`,
-		`tabEquipment Log`.`project`,
-		`tabEquipment Profile`.`owner`,
-		`tabEquipment Log`.`dur_unit`,
-		`tabEquipment Log`.`dur_rate`,
-        `cost`.`utilization_factor`,
-		0 as idle_hr,
-		`tabEquipment Log Entry Planned`.`duration` as working_hr,
-		0 as down_hr,
-		ROUND(`tabEquipment Log Entry Planned`.`productivity`,2)  as prod,
-		ROUND(`tabEquipment Log Entry Planned`.`cost`,2)
-		FROM
-			((`tabEquipment Log`
-			inner JOIN `tabEquipment Profile`             ON  `tabEquipment Profile`.`name`                        = `tabEquipment Log`.`equipment`)
-			inner JOIN `tabEquipment Contract`  as cost      ON  `cost`.`equipment_profile` = `tabEquipment Log`.`equipment`  and `cost`.`modified` = (SELECT(MAX(`modified`)) FROM `tabEquipment Contract` WHERE `equipment_profile` = `tabEquipment Log`.`equipment`) )
-			inner JOIN `tabEquipment Log Entry Planned`   ON  `tabEquipment Log Entry Planned`.`parent` 		  	= `tabEquipment Log`.`name`
-			WHERE 
-			`tabEquipment Log`.`project` LIKE IFNULL(%(proj)s, `tabEquipment Log`.`project` LIKE '') 
-			AND
-			`tabEquipment Log Entry Planned`.`activity_planning` LIKE IFNULL(%(act)s, `tabEquipment Log Entry Planned`.`activity_planning` LIKE '')
-			AND
-			`tabEquipment Log`.`equipment` LIKE IFNULL(%(eqp)s, `tabEquipment Log`.`equipment` LIKE'')
-			AND
-			IF(ISNULL(%(start_date)s), `tabEquipment Log`.`report_date`  LIKE "%%", `tabEquipment Log`.`report_date` BETWEEN %(start_date)s AND %(end_date)s)
-			
-   		UNION ALL
-			
-		SELECT 
-			`tabEquipment Log`.`equipment`,
-			`tabEquipment Log`.`report_date`,
-			`tabEquipment Log`.`project`,
-			`tabEquipment Profile`.`owner`,
-            `tabEquipment Log`.`dur_unit`,
-			`tabEquipment Log`.`dur_rate`,
-			`cost`.`utilization_factor`,
-			0 as idle_hr,
-			`tabEquipment Log Entry Unplanned`.`duration` as working_hr,
-			0 as down_hr,
-			ROUND(`tabEquipment Log Entry Unplanned`.`productivity`,2) as prod,
-            ROUND(`tabEquipment Log Entry Unplanned`.`cost`,2)
-			FROM
-				((`tabEquipment Log`
-				inner JOIN `tabEquipment Profile`             ON  `tabEquipment Profile`.`name`                        = `tabEquipment Log`.`equipment`)
-                inner JOIN `tabEquipment Contract` as cost   ON  `cost`.`equipment_profile` = `tabEquipment Log`.`equipment` and `cost`.`modified` = (SELECT(MAX(`modified`)) FROM `tabEquipment Contract` WHERE `equipment_profile` = `tabEquipment Log`.`equipment`))
-				inner JOIN `tabEquipment Log Entry Unplanned` ON  `tabEquipment Log Entry Unplanned`.`parent`		 = `tabEquipment Log`.`name`
-				WHERE 
-				`tabEquipment Log`.`project` LIKE IFNULL(%(proj)s, `tabEquipment Log`.`project` LIKE '') 
-				AND
-				`tabEquipment Log`.`equipment` LIKE IFNULL(%(eqp)s, `tabEquipment Log`.`equipment` LIKE'')
-				AND
-				IF(ISNULL(%(start_date)s), `tabEquipment Log`.`report_date`  LIKE "%%", `tabEquipment Log`.`report_date` BETWEEN %(start_date)s AND %(end_date)s)
-			UNION ALL
-        SELECT 				
-			`tabEquipment Log`.`equipment`,
-			`tabEquipment Log`.`report_date`,			
-			`tabEquipment Log`.`project`,
-			`tabEquipment Profile`.`owner`,
-            `tabEquipment Log`.`dur_unit`,
-			`tabEquipment Log`.`dur_rate`,
-            `cost`.`utilization_factor`,
-			IF(  STRCMP(`tabEquipment Status Entry`.`status`,"Payable Idle") = 0,(`tabEquipment Status Entry`.`duration`),0) as idle_hr,
-			0 as working_hr,
-			IF(  STRCMP(`tabEquipment Status Entry`.`status`,"Down") = 0,(`tabEquipment Status Entry`.`duration`),0) as down_hr,
-			0  as prod,
-			ROUND(`tabEquipment Status Entry`.`cost`,2)
-			FROM
-				((`tabEquipment Log`
-				inner JOIN `tabEquipment Profile`             ON  `tabEquipment Profile`.`name`                        = `tabEquipment Log`.`equipment`)
-                inner JOIN `tabEquipment Contract` as cost   ON  `cost`.`equipment_profile` = `tabEquipment Log`.`equipment` and `cost`.`modified` = (SELECT(MAX(`modified`)) FROM `tabEquipment Contract` WHERE `equipment_profile` = `tabEquipment Log`.`equipment`))
-				inner JOIN `tabEquipment Status Entry`        ON  `tabEquipment Status Entry`.`parent` 				 = `tabEquipment Log`.`name`
-				WHERE 
-				`tabEquipment Log`.`project` LIKE IFNULL(%(proj)s, `tabEquipment Log`.`project` LIKE '') 
-				AND
-				`tabEquipment Log`.`equipment` LIKE IFNULL(%(eqp)s, `tabEquipment Log`.`equipment` LIKE'')
-				AND
-				IF(ISNULL(%(start_date)s), `tabEquipment Log`.`report_date`  LIKE "%%", `tabEquipment Log`.`report_date` BETWEEN %(start_date)s AND %(end_date)s)
-		UNION ALL
-		
-		SELECT 
-		`tabEquipment Log`.`equipment`,
-        `tabEquipment Log`.`report_date`,
-		`tabEquipment Log`.`project`,
-		`tabEquipment Profile`.`owner`,
-        `tabEquipment Log`.`dur_unit`,
-		`tabEquipment Log`.`dur_rate`,
-        `cost`.`utilization_factor`,
-		0 as idle_hr,
-		`tabMachine Log Entry Planned`.`duration` as working_hr,
-		0 as down_hr,
-		ROUND(`tabMachine Log Entry Planned`.`productivity`,2)  as prod ,
-        ROUND(`tabMachine Log Entry Planned`.`cost`,2)
-		FROM
-			((`tabEquipment Log`
-			inner JOIN `tabEquipment Profile`             ON  `tabEquipment Profile`.`name`                        = `tabEquipment Log`.`equipment`)
-            inner JOIN `tabEquipment Contract` as cost   ON  `cost`.`equipment_profile` = `tabEquipment Log`.`equipment` and `cost`.`modified` = (SELECT(MAX(`modified`)) FROM `tabEquipment Contract` WHERE `equipment_profile` = `tabEquipment Log`.`equipment`))
-			inner JOIN `tabMachine Log Entry Planned`   ON  `tabMachine Log Entry Planned`.`parent` 		  	= `tabEquipment Log`.`name`
-			WHERE 
-			`tabEquipment Log`.`project` LIKE IFNULL(%(proj)s, `tabEquipment Log`.`project` LIKE '') 
-			AND
-			`tabMachine Log Entry Planned`.`activity_planning` LIKE IFNULL(%(act)s, `tabMachine Log Entry Planned`.`activity_planning` LIKE '')
-			AND
-			`tabEquipment Log`.`equipment` LIKE IFNULL(%(eqp)s, `tabEquipment Log`.`equipment` LIKE'')
-			AND
-			IF(ISNULL(%(start_date)s), `tabEquipment Log`.`report_date`  LIKE "%%", `tabEquipment Log`.`report_date` BETWEEN %(start_date)s AND %(end_date)s)
-		UNION ALL
-		
-		SELECT  
-		`tabEquipment Log`.`equipment`,
-        `tabEquipment Log`.`report_date`,
-		`tabEquipment Log`.`project`,
-		`tabEquipment Profile`.`owner`,
-        `tabEquipment Log`.`dur_unit`,
-		`tabEquipment Log`.`dur_rate`,
-		`cost`.`utilization_factor`,
-		0 as idle_hr,
-		`tabMachine Log Entry Unplanned`.`duration` as working_hr,
-		0 as down_hr,
-		ROUND(`tabMachine Log Entry Unplanned`.`productivity`,2) as prod,
-        ROUND(`tabMachine Log Entry Unplanned`.`cost`,2)
-        FROM
-			((`tabEquipment Log`
-			inner JOIN `tabEquipment Profile`             ON  `tabEquipment Profile`.`name`                        = `tabEquipment Log`.`equipment`)
-            inner JOIN `tabEquipment Contract` as cost   ON  `cost`.`equipment_profile` = `tabEquipment Log`.`equipment` and `cost`.`modified` = (SELECT(MAX(`modified`)) FROM `tabEquipment Contract` WHERE `equipment_profile` = `tabEquipment Log`.`equipment`))       
-			inner JOIN `tabMachine Log Entry Unplanned` ON  `tabMachine Log Entry Unplanned`.`parent`		 = `tabEquipment Log`.`name`
-			WHERE 
-			`tabEquipment Log`.`project` LIKE IFNULL(%(proj)s, `tabEquipment Log`.`project` LIKE '') 
-			AND
-			`tabEquipment Log`.`equipment` LIKE IFNULL(%(eqp)s, `tabEquipment Log`.`equipment` LIKE'')
-			AND
-			IF(ISNULL(%(start_date)s), `tabEquipment Log`.`report_date`  LIKE "%%", `tabEquipment Log`.`report_date` BETWEEN %(start_date)s AND %(end_date)s)
-	 """, {"proj": proj, "act": activ, "eqp": equip, "start_date": start_date, "end_date": end_date}, as_list=1)
+    data = frappe.db.sql("""SELECT `tabEquipment Log`.`equipment` as `eq_op`,
+       `tabEquipment Log`.`report_date` as `eq_dt`,
+       `tabEquipment Log`.`project`,
+       `tabEquipment Profile`.`owner`,
+       `tabEquipment Log`.`dur_unit`,
+       `tabEquipment Log`.`dur_rate`,
+       `cost`.`utilization_factor`,
+       0                                                         as idle_hr,
+       `tabEquipment Log Entry Planned`.`duration`               as working_hr,
+       0                                                         as down_hr,
+       ROUND(`tabEquipment Log Entry Planned`.`productivity`, 2) as prod,
+       ROUND(`tabEquipment Log Entry Planned`.`cost`, 2)
+FROM ((`tabEquipment Log`
+    inner JOIN `tabEquipment Profile` ON `tabEquipment Profile`.`name` = `tabEquipment Log`.`equipment`)
+    inner JOIN `tabEquipment Contract` as cost ON `cost`.`equipment_profile` = `tabEquipment Log`.`equipment` and
+                                                  `cost`.`modified` = (SELECT(MAX(`modified`))
+                                                                       FROM `tabEquipment Contract`
+                                                                       WHERE `equipment_profile` = `tabEquipment Log`.`equipment`) )
+         inner JOIN `tabEquipment Log Entry Planned`
+                    ON `tabEquipment Log Entry Planned`.`parent` = `tabEquipment Log`.`name`
+WHERE `tabEquipment Log`.`project` LIKE IFNULL(%(proj)s, `tabEquipment Log`.`project` LIKE '')
+  AND `tabEquipment Log Entry Planned`.`activity_planning` LIKE
+      IFNULL(%(act)s, `tabEquipment Log Entry Planned`.`activity_planning` LIKE '')
+  AND `tabEquipment Log`.`equipment` LIKE IFNULL(%(eqp)s, `tabEquipment Log`.`equipment` LIKE '')
+  AND IF(ISNULL(%(start_date)s), `tabEquipment Log`.`report_date` LIKE "%%",
+         `tabEquipment Log`.`report_date` BETWEEN %(start_date)s AND %(end_date)s)
+
+UNION ALL
+
+SELECT `tabEquipment Log`.`equipment`,
+       `tabEquipment Log`.`report_date`,
+       `tabEquipment Log`.`project`,
+       `tabEquipment Profile`.`owner`,
+       `tabEquipment Log`.`dur_unit`,
+       `tabEquipment Log`.`dur_rate`,
+       `cost`.`utilization_factor`,
+       0                                                           as idle_hr,
+       `tabEquipment Log Entry Unplanned`.`duration`               as working_hr,
+       0                                                           as down_hr,
+       ROUND(`tabEquipment Log Entry Unplanned`.`productivity`, 2) as prod,
+       ROUND(`tabEquipment Log Entry Unplanned`.`cost`, 2)
+FROM ((`tabEquipment Log`
+    inner JOIN `tabEquipment Profile` ON `tabEquipment Profile`.`name` = `tabEquipment Log`.`equipment`)
+    inner JOIN `tabEquipment Contract` as cost ON `cost`.`equipment_profile` = `tabEquipment Log`.`equipment` and
+                                                  `cost`.`modified` = (SELECT(MAX(`modified`))
+                                                                       FROM `tabEquipment Contract`
+                                                                       WHERE `equipment_profile` = `tabEquipment Log`.`equipment`))
+         inner JOIN `tabEquipment Log Entry Unplanned`
+                    ON `tabEquipment Log Entry Unplanned`.`parent` = `tabEquipment Log`.`name`
+WHERE `tabEquipment Log`.`project` LIKE IFNULL(%(proj)s, `tabEquipment Log`.`project` LIKE '')
+  AND `tabEquipment Log`.`equipment` LIKE IFNULL(%(eqp)s, `tabEquipment Log`.`equipment` LIKE '')
+  AND IF(ISNULL(%(start_date)s), `tabEquipment Log`.`report_date` LIKE "%%",
+         `tabEquipment Log`.`report_date` BETWEEN %(start_date)s AND %(end_date)s)
+UNION ALL
+SELECT `tabEquipment Log`.`equipment`,
+       `tabEquipment Log`.`report_date`,
+       `tabEquipment Log`.`project`,
+       `tabEquipment Profile`.`owner`,
+       `tabEquipment Log`.`dur_unit`,
+       `tabEquipment Log`.`dur_rate`,
+       `cost`.`utilization_factor`,
+       IF(STRCMP(`tabEquipment Status Entry`.`status`, "Payable Idle") = 0, (`tabEquipment Status Entry`.`duration`),
+          0)                                                                                                     as idle_hr,
+       0                                                                                                         as working_hr,
+       IF(STRCMP(`tabEquipment Status Entry`.`status`, "Down") = 0, (`tabEquipment Status Entry`.`duration`),
+          0)                                                                                                     as down_hr,
+       0                                                                                                         as prod,
+       ROUND(`tabEquipment Status Entry`.`cost`, 2)
+FROM ((`tabEquipment Log`
+    inner JOIN `tabEquipment Profile` ON `tabEquipment Profile`.`name` = `tabEquipment Log`.`equipment`)
+    inner JOIN `tabEquipment Contract` as cost ON `cost`.`equipment_profile` = `tabEquipment Log`.`equipment` and
+                                                  `cost`.`modified` = (SELECT(MAX(`modified`))
+                                                                       FROM `tabEquipment Contract`
+                                                                       WHERE `equipment_profile` = `tabEquipment Log`.`equipment`))
+         inner JOIN `tabEquipment Status Entry` ON `tabEquipment Status Entry`.`parent` = `tabEquipment Log`.`name`
+WHERE `tabEquipment Log`.`project` LIKE IFNULL(%(proj)s, `tabEquipment Log`.`project` LIKE '')
+  AND `tabEquipment Log`.`equipment` LIKE IFNULL(%(eqp)s, `tabEquipment Log`.`equipment` LIKE '')
+  AND IF(ISNULL(%(start_date)s), `tabEquipment Log`.`report_date` LIKE "%%",
+         `tabEquipment Log`.`report_date` BETWEEN %(start_date)s AND %(end_date)s)
+UNION ALL
+
+SELECT `tabEquipment Log`.`equipment`,
+       `tabEquipment Log`.`report_date`,
+       `tabEquipment Log`.`project`,
+       `tabEquipment Profile`.`owner`,
+       `tabEquipment Log`.`dur_unit`,
+       `tabEquipment Log`.`dur_rate`,
+       `cost`.`utilization_factor`,
+       0                                                       as idle_hr,
+       `tabMachine Log Entry Planned`.`duration`               as working_hr,
+       0                                                       as down_hr,
+       ROUND(`tabMachine Log Entry Planned`.`productivity`, 2) as prod,
+       ROUND(`tabMachine Log Entry Planned`.`cost`, 2)
+FROM ((`tabEquipment Log`
+    inner JOIN `tabEquipment Profile` ON `tabEquipment Profile`.`name` = `tabEquipment Log`.`equipment`)
+    inner JOIN `tabEquipment Contract` as cost ON `cost`.`equipment_profile` = `tabEquipment Log`.`equipment` and
+                                                  `cost`.`modified` = (SELECT(MAX(`modified`))
+                                                                       FROM `tabEquipment Contract`
+                                                                       WHERE `equipment_profile` = `tabEquipment Log`.`equipment`))
+         inner JOIN `tabMachine Log Entry Planned`
+                    ON `tabMachine Log Entry Planned`.`parent` = `tabEquipment Log`.`name`
+WHERE `tabEquipment Log`.`project` LIKE IFNULL(%(proj)s, `tabEquipment Log`.`project` LIKE '')
+  AND `tabMachine Log Entry Planned`.`activity_planning` LIKE
+      IFNULL(%(act)s, `tabMachine Log Entry Planned`.`activity_planning` LIKE '')
+  AND `tabEquipment Log`.`equipment` LIKE IFNULL(%(eqp)s, `tabEquipment Log`.`equipment` LIKE '')
+  AND IF(ISNULL(%(start_date)s), `tabEquipment Log`.`report_date` LIKE "%%",
+         `tabEquipment Log`.`report_date` BETWEEN %(start_date)s AND %(end_date)s)
+UNION ALL
+
+SELECT `tabEquipment Log`.`equipment`,
+       `tabEquipment Log`.`report_date`,
+       `tabEquipment Log`.`project`,
+       `tabEquipment Profile`.`owner`,
+       `tabEquipment Log`.`dur_unit`,
+       `tabEquipment Log`.`dur_rate`,
+       `cost`.`utilization_factor`,
+       0                                                         as idle_hr,
+       `tabMachine Log Entry Unplanned`.`duration`               as working_hr,
+       0                                                         as down_hr,
+       ROUND(`tabMachine Log Entry Unplanned`.`productivity`, 2) as prod,
+       ROUND(`tabMachine Log Entry Unplanned`.`cost`, 2)
+FROM ((`tabEquipment Log`
+    inner JOIN `tabEquipment Profile` ON `tabEquipment Profile`.`name` = `tabEquipment Log`.`equipment`)
+    inner JOIN `tabEquipment Contract` as cost ON `cost`.`equipment_profile` = `tabEquipment Log`.`equipment` and
+                                                  `cost`.`modified` = (SELECT(MAX(`modified`))
+                                                                       FROM `tabEquipment Contract`
+                                                                       WHERE `equipment_profile` = `tabEquipment Log`.`equipment`))
+         inner JOIN `tabMachine Log Entry Unplanned`
+                    ON `tabMachine Log Entry Unplanned`.`parent` = `tabEquipment Log`.`name`
+WHERE `tabEquipment Log`.`project` LIKE IFNULL(%(proj)s, `tabEquipment Log`.`project` LIKE '')
+  AND `tabEquipment Log`.`equipment` LIKE IFNULL(%(eqp)s, `tabEquipment Log`.`equipment` LIKE '')
+  AND IF(ISNULL(%(start_date)s), `tabEquipment Log`.`report_date` LIKE "%%",
+         `tabEquipment Log`.`report_date` BETWEEN %(start_date)s AND %(end_date)s)
+GROUP BY (`eq_op` & `eq_dt`)	 """, {"proj": proj, "act": activ, "eqp": equip, "start_date": start_date, "end_date": end_date}, as_list=1)
     col = ["Equipment", "Date", "Project", "Ownership", "Unit", "Rate (ETB/unit)",
            "% Utilization", "Idle Hr", "Working Hr", "Down Hr", "Productivity", "Total Price (ETB)"]
     data = add_total_row(col, data)
