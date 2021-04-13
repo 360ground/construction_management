@@ -173,7 +173,11 @@ SELECT report_date,
        `act_rate` * `total_done_amount`,
 
 
-       `total_expenses`
+       `total_expenses`,
+       
+       `plan`,
+       
+       `act_item`
 
 FROM data_repo
 
@@ -208,7 +212,11 @@ SELECT report_date,
        `act_rate` * `total_done_amount`,
 
 
-       `total_expenses`
+       `total_expenses`,
+       
+       `plan`,
+       
+       `act_item`
 
 FROM data_repo
 
@@ -308,7 +316,19 @@ def get_columns_withdates():
         _("Daily Load Avg   ") + ":Data" + ":150",
         _("Remaining Qty  ") + ":Float" + ":150",
         _("Income   ") + ":Currency" + ":150",
-        _("Expense  ") + ":Currency" + ":150"
+        _("Expense  ") + ":Currency" + ":150",
+        {
+            "fieldname":"parent_activity",
+            "fieldtype":"Data",
+            "hidden": 1,
+            "print_hide":1,
+        },
+        {
+            "fieldname":"activity_description",
+            "fieldtype":"Data",
+            "hidden": 1,
+            "print_hide":1,
+        }
     ]
     return columns
 
@@ -325,7 +345,19 @@ def get_columns():
         _("Daily Load Avg   ") + ":Data" + ":150",
         _("Remaining Qty  ") + ":Float" + ":150",
         _("Income   ") + ":Currency" + ":150",
-        _("Expense  ") + ":Currency" + ":150"
+        _("Expense  ") + ":Currency" + ":150",
+        {
+            "fieldname":"parent_activity",
+            "fieldtype":"Data",
+            "hidden": 1,
+            "print_hide":1,
+        },
+        {
+            "fieldname":"activity_description",
+            "fieldtype":"Data",
+            "hidden": 1,
+            "print_hide":1,
+        }
     ]
     return columns
 

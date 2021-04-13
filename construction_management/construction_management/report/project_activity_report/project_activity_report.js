@@ -40,5 +40,9 @@ frappe.query_reports["Project Activity Report"] = {
 			"label":__("Show Dates"),
 			"fieldtype": "Check"
 		},
-	]
+	],
+	"tree": true,
+	"name_field": "activity_description",
+	"parent_field": "parent_activity",
+	"initial_depth": 3
 }
