@@ -37,9 +37,10 @@ frappe.query_reports["Project Activity Report"] = {
 		},
 	],
 	"formatter": function (value, row, columnDef, dataContext, default_formatter) {
-		if (columnDef.fieldname == "name") {
-			value = dataContext.name;
+		if (columnDef.fieldname == "grname") {
+			value = dataContext.grname;
 			columnDef.is_tree = true;
+			console.log("we need you here")
 		}
 
 		if (!dataContext.activity_group) {
@@ -53,7 +54,7 @@ frappe.query_reports["Project Activity Report"] = {
 		return value
 	},
 	"tree": true,
-	"name_field": "name",
+	"name_field": "grname",
 	"parent_field": "activity_group",
 	"initial_depth": 1
 }
