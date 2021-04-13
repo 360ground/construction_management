@@ -42,6 +42,7 @@ frappe.query_reports["Project Activity Report"] = {
 			columnDef.is_tree = true;
 		}
 
+		value = default_formatter(value, row, columnDef, dataContext);
 		if (!dataContext.activity_group) {
 			var $value = $(value).css("font-weight", "bold");
 			if (dataContext.warn_if_negative && dataContext[columnDef.fieldname] < 0) {
