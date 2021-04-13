@@ -176,12 +176,6 @@ FROM data_repo
                #"Executed Qty", "Daily Load Avg", "Remaining Qty", "Income", "Expense"]
         data = add_total_row(col, data)
         return [{
-            "fieldname": "activity_group",
-            "label": _("Group"),
-            "fieldtype": "Link",
-            "options":"Activity Item Group",
-            "width": 120
-        },{
             "fieldname": "name",
             "label": _("Name"),
             "fieldtype": "Data",
