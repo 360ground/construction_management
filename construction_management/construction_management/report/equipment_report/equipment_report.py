@@ -187,7 +187,7 @@ SELECT
        CONCAT(ROUND(SUM(prod),2),%(per_char)s),
     ROUND(SUM(costing),2)
 FROM data_repo
-GROUP BY `eq_dt` , `eq_op`,`eq_pr`
+GROUP BY `eq_dt` , `eq_op`,`eq_pr`,`eq_dur`
 """, {"proj": proj, "act": activ, "eqp": equip, "start_date": start_date, "end_date": end_date,"per_char":"%"}, as_list=1)
     col = ["Equipment", "Date", "Project", "Ownership", "Unit", "Rate (ETB/unit)",
            "% Utilization", "Idle Hr", "Working Hr", "Down Hr", "Productivity", "Total Price (ETB)"]
