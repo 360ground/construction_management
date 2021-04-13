@@ -16,7 +16,6 @@ from frappe.permissions import get_role_permissions
 def act_plan_item_to_link(data, i):
     for b in range(len(data)):
         [plan,desc] = data[b][i].split("&&||")
-        frappe.throw(data[b][i] )
         data[b][i] = "<a href='"+frappe.utils.get_url_to_form("Activity Planning",plan)+"'>"+desc+"</a>"
     return data
 
@@ -143,7 +142,7 @@ def execute(filters=None):
     )
 
 SELECT report_date,
-       CONCAT(plan,"&&||",`act_item`) as "Link::160",
+       CONCAT(plan,"&&||",`act_item`),
 
        `act_unit`,
 
@@ -248,7 +247,7 @@ FROM data_repo
 def get_columns():
     columns = [
         _("Date   ") + ":Data" + ":150",
-        _("Planning   ")+ ":Link" + ":150",
+        _("Planning   ")+ ":Data" + ":150",
         _("Unit   ") + ":Data" + ":150",
         _("Rate  ") + ":Currency" + ":150",
         _("Planned Amount ") + ":Currency" + ":150",
