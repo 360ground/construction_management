@@ -36,7 +36,6 @@ frappe.query_reports["Project Activity Report"] = {
 			"options": "Activity Group"
 		},
 	],
-	"treeView": true,
 	"name_field": "group_name",
 	"parent_field": "activity_group",
 	"initial_depth": 1
