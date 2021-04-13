@@ -17,7 +17,6 @@ def act_plan_item_to_link(data, i):
     for b in range(len(data)):
         [plan,desc] = data[b][i].split("&&||")
         data[b][i] = "<a href='"+frappe.utils.get_url_to_form("Activity Planning",plan)+"'>"+desc+"</a>"
-        frappe.throw(data[b][i] )
     return data
 
 
