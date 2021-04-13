@@ -221,5 +221,6 @@ def add_total_row(columns, result):
 
     total_row[0] = "<b>Total</b>"
     if (len(result) > 0):
+        result.append([""] * len(columns))
         result.append(total_row)
     return result
