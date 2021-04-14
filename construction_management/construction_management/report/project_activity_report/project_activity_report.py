@@ -15,8 +15,8 @@ from itertools import groupby
 
 summables = ["pla_amt","income","expense"]
 group_cache = {}
-def summedrows(title,data:list):
-    _sum = {"planning": title}
+def summedrows(title, indent,data:list):
+    _sum = {"planning": title, "indent":indent}
     for summer in summables:
         _sum[summer] = 0
     for row in data:
@@ -29,7 +29,7 @@ def postprocesstree(data: list):
     pdata = []
     ci = 0
     for key, group in groupby(data, lambda x: x['project']):
-        pdata.append(summedrows("<a href='" + frappe.utils.get_url_to_form("Construction Project", key) + "'>" + key + "</a>",group))
+        pdata.append(summedrows("<a href='" + frappe.utils.get_url_to_form("Construction Project", key) + "'>" + key + "</a>",ci,group))
         ci = 1
         for row in group:
             row['indent'] = ci
