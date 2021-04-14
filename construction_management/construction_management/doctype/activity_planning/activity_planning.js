@@ -75,10 +75,17 @@ frappe.ui.form.on("Activity Planning", {
   },
   is_group: function(frm){
     let group = ((frm.doc.is_group || 0)===1)
+    let real_fields = (frm.meta.fields||[]).map(field=>field.fieldname)
     if(group){
-
+      (real_fields.filter(v=>always_visible.indexOf(v))).map(field=>{
+        frm.toggle_display(field,false)
+      })
+    }else{
+      (real_fields.filter(v=>always_visible.indexOf(v))).map(field=>{
+        frm.toggle_display(field,true)
+      })
     }
-    console.log("Hie")
+
   }
 });
 
