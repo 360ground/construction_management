@@ -193,6 +193,9 @@ frappe.ui.form.on("Activity Planning", {
   },
   start_date: function (frm) {
     timeManipulator(frm)
+  },
+  on_save: function(frm){
+    throw "hie"
   }
   
 });
