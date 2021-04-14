@@ -14,7 +14,7 @@ from frappe.permissions import get_role_permissions
 
 
 def sumrows(data:list):
-
+    return data
 
 def postprocesstree(data: list):
 
