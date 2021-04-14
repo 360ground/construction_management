@@ -29,9 +29,7 @@ frappe.query_reports["Project Activity Report"] = {
         },
     ],
     "formatter": function (value, row, column, data, default_formatter) {
-        if (data && column.fieldname == "planning") {
-            column.is_tree = true;
-        }
+        column.is_tree = true;
         value = default_formatter(value, row, column, data);
 
         if (data && data.is_group) {
