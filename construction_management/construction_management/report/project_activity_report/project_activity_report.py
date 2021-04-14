@@ -354,8 +354,10 @@ def get_columns_withdates():
     columns = [
         {
                       "fieldname":"activity",
-                      "fieldtype":"Data",
-            "label":_("Plan")
+                      "fieldtype":"Link",
+            "label":_("Planning"),
+            "options": "Activity Planning",
+            "width":150
         },{
             "fieldname":"planning",
             "fieldtype":"HTML",
@@ -497,8 +499,10 @@ def get_columns():
     columns = [
         {
             "fieldname":"activity",
-            "fieldtype":"Data",
-            "label":_("Plan")
+            "fieldtype":"Link",
+            "label":_("Planning"),
+            "options": "Activity Planning",
+            "width":150
         },
         {
             "fieldname":"planning",
