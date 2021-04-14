@@ -17,12 +17,13 @@ summables = ["pla_amt","income","expense"]
 group_cache = {}
 def summedrows(title, indent,data:list):
     _sum = {"planning": title, "indent":indent, "is_group":True,"has_value":True}
+    _smtemp = {}
     for summer in summables:
-        _sum[summer] = 0
+        _smtemp[summer] = 0
     for row in data:
         for summer in summables:
-            _sum[summer] += row[summer]
-
+            _smtemp[summer] += row[summer]
+    _sum = {"total_vals":_smtemp}
     return _sum
 
 def postprocesstree(data: list):
