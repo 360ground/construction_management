@@ -28,8 +28,9 @@ def get_events(start, end, filters=None):
 		where ((ifnull(start_date, '0000-00-00')!= '0000-00-00') \
 				and (start_date <= %(end)s) \
 			or ((ifnull(end_date, '0000-00-00')!= '0000-00-00') \
-				and end_date >= %(start)s))
-	    and is_group is not 1
+				and end_date >= %(start)s)
+				)
+	    and is_group != 1
 				
 		{conditions}""".format(conditions=conditions), {
 			"start": start,
