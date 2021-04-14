@@ -45,8 +45,6 @@ frappe.query_reports["Project Activity Report"] = {
 		if (data && column.fieldname=="activity") {
 			value = data.activity_title || value;
 
-			column.link_onclick =
-				"erpnext.financial_statements.open_general_ledger(" + JSON.stringify(data) + ")";
 			column.is_tree = true;
 		}
 
