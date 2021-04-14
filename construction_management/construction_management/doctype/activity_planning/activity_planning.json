@@ -8,7 +8,7 @@
   "project",
   "activity",
   "activity_description",
-  "parent_group",
+  "activity_group",
   "activity_supervisor",
   "supervisor_name",
   "activity_progress",
@@ -260,14 +260,14 @@
   {
    "fetch_from": "activity.activity_group",
    "fetch_if_empty": 1,
-   "fieldname": "parent_group",
+   "fieldname": "activity_group",
    "fieldtype": "Link",
    "label": "Parent Group",
    "options": "Activity Item Group"
   }
  ],
  "is_submittable": 1,
- "modified": "2021-04-15 01:24:07.948660",
+ "modified": "2021-04-15 01:34:55.275248",
  "modified_by": "Administrator",
  "module": "Construction Management",
  "name": "Activity Planning",
