@@ -225,7 +225,7 @@ FROM data_repo
 
     col = get_columns_withdates() if(filters.show_dates == 1) else get_columns() #["Date", "Planning", "Activity", "Unit", "Rate", "Planned Amount", "Planned Qty",
                #"Executed Qty", "Daily Load Avg", "Remaining Qty", "Income", "Expense"]
-    data = add_total_row(col, data)
+    #data = add_total_row(col, data)
     return col, data
 
 
