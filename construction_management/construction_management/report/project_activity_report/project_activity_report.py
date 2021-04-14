@@ -363,7 +363,9 @@ def get_columns_withdates():
         _("Status  ") + ":HTML" + ":150",
         {
             "fieldname":"activity",
-            "fieldtype":"Data"
+            "fieldtype":"Data",
+            "hidden": 1,
+            "print_hide":1,
         },
         {
             "fieldname":"parent_activity",
@@ -399,7 +401,9 @@ def get_columns():
         _("Status  ") + ":HTML" + ":150",
         {
             "fieldname":"activity",
-            "fieldtype":"Data"
+            "fieldtype":"Data",
+            "hidden": 1,
+            "print_hide":1,
         },
         {
             "fieldname":"parent_activity",
