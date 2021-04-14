@@ -1,5 +1,5 @@
 {
- "autoname": "format:MPS-{type}-{unit}-{######}",
+ "autoname": "format:MPS-{mat_type}-{unit}-{######}",
  "creation": "2021-04-06 23:05:47.410356",
  "doctype": "DocType",
  "editable_grid": 1,
@@ -7,6 +7,7 @@
  "field_order": [
   "mat_type",
   "unit",
+  "unit_price",
   "qty"
  ],
  "fields": [
@@ -32,10 +33,18 @@
    "label": "Item",
    "options": "Item",
    "reqd": 1
+  },
+  {
+   "fieldname": "unit_price",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Unit Price",
+   "read_only": 1,
+   "reqd": 1
   }
  ],
  "istable": 1,
- "modified": "2021-04-06 23:18:56.631610",
+ "modified": "2021-04-12 14:18:36.189485",
  "modified_by": "Administrator",
  "module": "Construction Management",
  "name": "Material Standard",

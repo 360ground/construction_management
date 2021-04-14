@@ -35,8 +35,6 @@
   "manpower",
   "material_section",
   "material",
-  "overhead_section",
-  "overhead_costs",
   "financial_summary_section",
   "estimated_income",
   "actual_income",
@@ -65,7 +63,7 @@
   },
   {
    "fieldname": "working_days",
-   "fieldtype": "Data",
+   "fieldtype": "Float",
    "label": "Working Days",
    "reqd": 1
   },
@@ -253,16 +251,6 @@
    "read_only": 1
   },
   {
-   "fieldname": "overhead_section",
-   "fieldtype": "Section Break",
-   "label": "Overhead Costs"
-  },
-  {
-   "fieldname": "overhead_costs",
-   "fieldtype": "Table",
-   "options": "Material Standard"
-  },
-  {
    "collapsible": 1,
    "fieldname": "financial_summary_section",
    "fieldtype": "Section Break",
@@ -270,10 +258,11 @@
   }
  ],
  "is_submittable": 1,
- "modified": "2021-04-12 13:51:24.928470",
+ "modified": "2021-04-14 21:29:13.073825",
  "modified_by": "Administrator",
  "module": "Construction Management",
  "name": "Activity Planning",
+ "nsm_parent_field": "parent_activity_planning",
  "owner": "Administrator",
  "permissions": [
   {
