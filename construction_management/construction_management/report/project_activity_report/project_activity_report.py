@@ -35,13 +35,7 @@ def execute(filters=None):
     if(filters.get("project")):
         project = filters.get("project")
 
-    sql_dependency = """Create or replace Function statusText(last_date date, total_days float) RETURNS varchar
-BEGIN
-
-    RETURN last_date;
-END;
-
-
+    sql_dependency = """
 WITH data_repo as (
     SELECT `tabDaily Entry`.`date`                                           as report_date,
            `tabActivity Planning`.`name`                                     as plan,
@@ -203,7 +197,10 @@ SELECT report_date,
        `total_expenses`,
        
        CONCAT(ROUND((`today_amount`/(total_done_amount/total_done_count))*100,2), %(per_char)s),
-       statusText(`act_en`,`pla_dur`),
+       (IF(((DATEDIFF(current_date, act_en) / pla_dur) * 100) > 95, '<b style="color:green">Healthy</b>',
+                                         IF(((DATEDIFF(current_date, act_en) / pla_dur) * 100) BETWEEN 95 AND 80, '<b style="color:orange">At risk</b>',
+                                            '<b style="color:red">Halted</b>'
+       ))),
        
        `plan`,
        
@@ -245,7 +242,10 @@ SELECT report_date,
 
        `total_expenses`,
        CONCAT(ROUND((`today_amount`/(total_done_amount/total_done_count))*100,2), %(per_char)s),
-       statusText(`act_en`,`pla_dur`),
+       (IF(((DATEDIFF(current_date, act_en) / pla_dur) * 100) > 95, '<b style="color:green">Healthy</b>',
+                                         IF(((DATEDIFF(current_date, act_en) / pla_dur) * 100) BETWEEN 95 AND 80, '<b style="color:orange">At risk</b>',
+                                            '<b style="color:red">Halted</b>'
+                                             ))),
        
        `plan`,
        
