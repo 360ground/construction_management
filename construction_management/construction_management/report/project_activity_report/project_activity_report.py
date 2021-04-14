@@ -172,9 +172,7 @@ WITH data_repo as (
     data = []
     if(filters.show_dates != 1):
         data = frappe.db.sql(sql_dependency + """
-SELECT 
-       `plan` as `activity`,
-report_date,
+SELECT report_date,
        CONCAT(plan,"&&||",`act_item`) as "Link::100",
 
        `act_unit`,
@@ -206,6 +204,7 @@ report_date,
                                             '<b style="color:red">Halted</b>'
        ))),
        
+       `plan` as `activity`,
        
        `parent_activity` as `parent_activity`,
       
@@ -216,10 +215,7 @@ FROM data_repo
             """, {"start_date": filters.start_date, "end_date": filters.end_date, "project": filters.project,"per_char":"%"}, as_list=1)
     else:
         data = frappe.db.sql( sql_dependency + """
-SELECT 
-       `plan` as `activity`,
-
-report_date,
+SELECT report_date,
        CONCAT(plan,"&&||",`act_item`) as "Link::100",
        `pla_st`,
        `pla_en`,
@@ -255,6 +251,7 @@ report_date,
                                             '<b style="color:red">Halted</b>'
                                              ))),
        
+       `plan` as `activity`,
        
       `parent_activity` as `parent_activity`,
       
@@ -263,7 +260,7 @@ report_date,
 FROM data_repo
 
             """, {"start_date": filters.start_date, "end_date": filters.end_date, "project": filters.project,"per_char":"%"}, as_list=1)
-    data = act_plan_item_to_link(data,2)
+    data = act_plan_item_to_link(data,1)
 
     col = get_columns_withdates() if(filters.show_dates == 1) else get_columns() #["Date", "Planning", "Activity", "Unit", "Rate", "Planned Amount", "Planned Qty",
                #"Executed Qty", "Daily Load Avg", "Remaining Qty", "Income", "Expense"]
@@ -342,10 +339,6 @@ FROM data_repo
 
 def get_columns_withdates():
     columns = [
-        {
-            "fieldname":"activity",
-            "fieldtype":"Data"
-        },
         _("Date   ") + ":Data" + ":150",
         _("Planning   "),
         _("Planned Start Date   ") + ":Date"+":200",
@@ -367,6 +360,12 @@ def get_columns_withdates():
         _("Efficiency  ") + ":Data" + ":150",
         _("Status  ") + ":HTML" + ":150",
         {
+            "fieldname":"activity",
+            "fieldtype":"Data",
+            "hidden": 1,
+            "print_hide":1,
+        },
+        {
             "fieldname":"parent_activity",
             "fieldtype":"Data",
             "hidden": 1,
@@ -384,10 +383,6 @@ def get_columns_withdates():
 
 def get_columns():
     columns = [
-        {
-            "fieldname":"activity",
-            "fieldtype":"Data"
-        },
         _("Date   ") + ":Data" + ":150",
         _("Planning   "),
         _("Unit   ") + ":Data" + ":150",
@@ -403,7 +398,19 @@ def get_columns():
         _("Efficiency  ") + ":Data" + ":150",
         _("Status  ") + ":HTML" + ":150",
         {
+            "fieldname":"activity",
+            "fieldtype":"Data",
+            "hidden": 1,
+            "print_hide":1,
+        },
+        {
             "fieldname":"parent_activity",
+            "fieldtype":"Data",
+            "hidden": 1,
+            "print_hide":1,
+        },
+        {
+            "fieldname":"activity_title",
             "fieldtype":"Data",
             "hidden": 1,
             "print_hide":1,
