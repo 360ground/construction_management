@@ -16,7 +16,12 @@ from itertools import groupby
 summables = ["pla_amt","income","expense"]
 group_cache = {}
 def summedrows(title, indent,data:list):
-    _sum = {"planning": title, "indent":indent}
+    _sum = {"planning": title, "indent":indent, "is_group":True}
+    for summer in summables:
+        _sum[summer] = 0
+    for row in data:
+        for summer in summables:
+            _sum[summer] += row[summer]
 
     return _sum
 
