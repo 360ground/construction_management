@@ -340,8 +340,18 @@ FROM data_repo
 
 def get_columns_withdates():
     columns = [
-        _("Planning   ")+ ":HTML" + ":150",
-        _("Date   ") + ":Data" + ":150",
+        {
+            "fieldname":"planning",
+            "fieldtype":"HTML",
+            "label":_("Planning"),
+            "width":150
+        },
+        {
+            "fieldname":"date",
+            "fieldtype":"Date",
+            "label":_("Report Date"),
+            "width":150
+        },
         _("Planned Start Date   ") + ":Date"+":200",
         _("Planned End Date   ") + ":Date"+":200",
         _("Planned Duration (Days)   ")+ ":Float"+":250",
@@ -384,10 +394,30 @@ def get_columns_withdates():
 
 def get_columns():
     columns = [
-        _("Planning   ")+ ":HTML" + ":150",
-        _("Date   ") + ":Data" + ":150",
-        _("Unit   ") + ":Data" + ":150",
-        _("Rate  ") + ":Currency" + ":150",
+        {
+            "fieldname":"planning",
+            "fieldtype":"HTML",
+            "label":_("Planning"),
+            "width":150
+        },
+        {
+            "fieldname":"date",
+            "fieldtype":"Date",
+            "label":_("Report Date"),
+            "width":150
+        },
+        {
+            "fieldname":"unit",
+            "fieldtype":"Data",
+            "label":_("Unit"),
+            "width":150
+        },
+        {
+            "fieldname":"rate",
+            "fieldtype":"Currency",
+            "label":_("Rate"),
+            "width":150
+        },
         _("Planned Amount ") + ":Currency" + ":150",
         _("Planned Qty   ") + ":Float" + ":150",
         _("Executed Qty   ") + ":Float" + ":150",
