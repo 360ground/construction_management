@@ -77,11 +77,11 @@ frappe.ui.form.on("Activity Planning", {
     let group = ((frm.doc.is_group || 0)===1)
     let real_fields = (frm.meta.fields||[]).map(field=>field.fieldname)
     if(group){
-      (real_fields.filter(v=>(always_visible.indexOf(v)===-1)).map(field=>{
+      real_fields.filter(v=>(always_visible.indexOf(v)===-1)).map(field=>{
         frm.toggle_display(field,false)
       })
     }else{
-      (real_fields.filter(v=>(always_visible.indexOf(v)===-1))).map(field=>{
+      real_fields.filter(v=>(always_visible.indexOf(v)===-1)).map(field=>{
         frm.toggle_display(field,true)
       })
     }
