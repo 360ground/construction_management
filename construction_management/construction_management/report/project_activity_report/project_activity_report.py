@@ -206,7 +206,9 @@ SELECT report_date,
        
        `plan` as `activity`,
        
-       `parent_activity` as `parent_activity`
+       `parent_activity` as `parent_activity`,
+      
+      `act_item` as `activity_title`
 
 FROM data_repo
 
@@ -251,7 +253,9 @@ SELECT report_date,
        
        `plan` as `activity`,
        
-      `parent_activity` as `parent_activity`
+      `parent_activity` as `parent_activity`,
+      
+      `act_item` as `activity_title`
 
 FROM data_repo
 
@@ -363,6 +367,12 @@ def get_columns_withdates():
         },
         {
             "fieldname":"parent_activity",
+            "fieldtype":"Data",
+            "hidden": 1,
+            "print_hide":1,
+        },
+        {
+            "fieldname":"activity_title",
             "fieldtype":"Data",
             "hidden": 1,
             "print_hide":1,
