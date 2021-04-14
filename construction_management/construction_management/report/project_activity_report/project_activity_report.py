@@ -39,9 +39,9 @@ def execute(filters=None):
     Create or replace Function statusText(last_date date, total_days float) RETURNS  varchar
      BEGIN 
      DECLARE date_prg float DEFAULT 50;
-     RETURN (IF(date_prg > 95, "<b style='color:green'>Healthy</b>",
-     IF(date_prg BETWEEN 95 AND 80, "<b style='color:orange'>At risk</b>",
-     "<b style='color:red'>Halted</b>"
+     RETURN (IF(date_prg > 95, '<b style="color:green">Healthy</b>',
+     IF(date_prg BETWEEN 95 AND 80, '<b style="color:orange">At risk</b>',
+     '<b style="color:red">Halted</b>'
      )
      ));
      END
