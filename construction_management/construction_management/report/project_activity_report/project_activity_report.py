@@ -16,7 +16,7 @@ from itertools import groupby
 summables = ["pla_amt","income","expense"]
 group_cache = {}
 def summedrows(title, indent,data:list):
-    _sum = {"planning": title, "indent":indent, "is_group":True}
+    _sum = {"planning": title, "indent":indent, "is_group":True,"has_value"True}
     for summer in summables:
         _sum[summer] = 0
     for row in data:
@@ -33,6 +33,7 @@ def postprocesstree(data: list):
         ci = 1
         for row in group:
             row['indent'] = ci
+            row['has_value'] = True
             pdata.append(row)
         ci = 0
     return pdata
@@ -47,7 +48,6 @@ def act_plan_item_to_link(data, col: list, i):
         virtualdict = {}
         for k in range(len(data[b])):
             virtualdict[col[k]['fieldname']] = data[b][k]
-        virtualdict['has_value'] = True
         virtualdata.append(virtualdict)
 
     return postprocesstree(virtualdata)
