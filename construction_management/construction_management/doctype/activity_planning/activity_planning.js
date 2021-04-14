@@ -13,47 +13,13 @@ function setFilter(mfrm) {
   });
 }
 
-function conditional_display_renderer(frm){
-  let group = ((frm.doc.is_group || 0)===1)
-  let real_fields = (frm.meta.fields||[]).map(field=>field.fieldname)
-  if(group){
-    real_fields.filter(v=>(always_visible.indexOf(v)===-1)).map(field=>{
-      frm.toggle_display(field,false)
-    })
-    conditional_importance.map(field=>{
-      frm.set_df_property(field, 'reqd', 0)
-    })
-    important_on_group.map(field=>{
-      frm.toggle_display(field,true)
-      frm.set_df_property(field, 'reqd', 1)
-    })
-  }else{
-    real_fields.filter(v=>(always_visible.indexOf(v)===-1)).map(field=>{
-      frm.toggle_display(field,true)
-    })
-    conditional_importance.map(field=>{
-      frm.set_df_property(field, 'reqd', 1)
-    })
-    important_on_group.map(field=>{
-      frm.toggle_display(field,false)
-      frm.set_df_property(field, 'reqd', 0)
-    })
-  }
-}
 
-//Only visible on group
-const important_on_group = ["group_name"]
-//Visible even with is_group
-const always_visible = ["project", "parent_activity", "is_group"];
-//Mandatory only if not is_group
-const conditional_importance = ["working_days", "unit", "unit_rate", "contract_quantity", "contract_amount"];
 
 
 frappe.ui.form.on("Activity Planning", {
   refresh: function (frm) {
     table_fetch_activities(frm);
     setFilter(frm)
-    conditional_display_renderer(frm)
   },
   activity: function (frm) {
     if((frm.doc.activity||"").length>0){
@@ -101,11 +67,7 @@ frappe.ui.form.on("Activity Planning", {
   },
   custom_contract_amount: function (frm) {
     fetch_contract_value(frm)
-  },
-  is_group: function(frm){
-    conditional_display_renderer(frm)
-  },
-
+  }
 });
 
 
