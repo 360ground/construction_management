@@ -13,35 +13,37 @@ import frappe.desk.reportview
 from frappe.permissions import get_role_permissions
 
 
-def act_plan_item_to_link(data,col:list, i):
-    ib = 0
+def postprocesstree(data: list):
+    currindent = 0
+    return data
+
+
+def act_plan_item_to_link(data, col: list, i):
     virtualdata = []
     for b in range(len(data)):
-        [plan,desc] = data[b][i].split("&&||")
-        data[b][i] = "<a href='"+frappe.utils.get_url_to_form("Activity Planning",plan)+"'>"+desc+"</a>"
+        [plan, desc] = data[b][i].split("&&||")
+        data[b][i] = "<a href='" + frappe.utils.get_url_to_form("Activity Planning", plan) + "'>" + desc + "</a>"
         virtualdict = {}
         for k in range(len(data[b])):
             virtualdict[col[k]['fieldname']] = data[b][k]
-        virtualdict['indent'] = ib
         virtualdict['has_value'] = True
         virtualdata.append(virtualdict)
-        ib+=1
-    return virtualdata
+
+    return postprocesstree(virtualdata)
 
 
 def execute(filters=None):
-
     project = "%%"
     start_date = ""
     end_date = ""
 
-    if(filters.get("start_date")):
+    if (filters.get("start_date")):
         start_date = filters.get("start_date")
 
-    if(filters.get("end_date")):
+    if (filters.get("end_date")):
         end_date = filters.get("end_date")
 
-    if(filters.get("project")):
+    if (filters.get("project")):
         project = filters.get("project")
 
     sql_dependency = """
@@ -179,7 +181,7 @@ WITH data_repo as (
 """
 
     data = []
-    if(filters.show_dates != 1):
+    if (filters.show_dates != 1):
         data = frappe.db.sql(sql_dependency + """
        SELECT 
        CONCAT(plan,"&&||",`act_item`) as "Link::100",
@@ -217,9 +219,10 @@ WITH data_repo as (
        `parent_activity` as `parent_activity`
 FROM data_repo
 
-            """, {"start_date": filters.start_date, "end_date": filters.end_date, "project": filters.project,"per_char":"%"}, as_list=1)
+            """, {"start_date": filters.start_date, "end_date": filters.end_date, "project": filters.project,
+                  "per_char": "%"}, as_list=1)
     else:
-        data = frappe.db.sql( sql_dependency + """
+        data = frappe.db.sql(sql_dependency + """
 SELECT 
        CONCAT(plan,"&&||",`act_item`) as "Link::100",
        report_date,
@@ -262,16 +265,16 @@ SELECT
 
 FROM data_repo
 
-            """, {"start_date": filters.start_date, "end_date": filters.end_date, "project": filters.project,"per_char":"%"}, as_list=1)
+            """, {"start_date": filters.start_date, "end_date": filters.end_date, "project": filters.project,
+                  "per_char": "%"}, as_list=1)
 
-    col = get_columns_withdates() if(filters.show_dates == 1) else get_columns() #["Date", "Planning", "Activity", "Unit", "Rate", "Planned Amount", "Planned Qty",
-    data = act_plan_item_to_link(data,col,0)
+    col = get_columns_withdates() if (
+                filters.show_dates == 1) else get_columns()  # ["Date", "Planning", "Activity", "Unit", "Rate", "Planned Amount", "Planned Qty",
+    data = act_plan_item_to_link(data, col, 0)
 
-    #"Executed Qty", "Daily Load Avg", "Remaining Qty", "Income", "Expense"]
-    #data = add_total_row(col, data)
+    # "Executed Qty", "Daily Load Avg", "Remaining Qty", "Income", "Expense"]
+    # data = add_total_row(col, data)
     return col, data
-
-
 
     # else:
     # 	data = []
@@ -344,129 +347,129 @@ FROM data_repo
 def get_columns_withdates():
     columns = [
         {
-            "fieldname":"planning",
-            "fieldtype":"HTML",
-            "label":_("Planning"),
-            "width":150
+            "fieldname": "planning",
+            "fieldtype": "HTML",
+            "label": _("Planning"),
+            "width": 150
         },
         {
-            "fieldname":"date",
-            "fieldtype":"Date",
-            "label":_("Report Date"),
-            "width":150
+            "fieldname": "date",
+            "fieldtype": "Date",
+            "label": _("Report Date"),
+            "width": 150
         },
         {
-            "fieldname":"pla_st",
-            "fieldtype":"Date",
-            "label":_("Planned Start Date"),
-            "width":200
+            "fieldname": "pla_st",
+            "fieldtype": "Date",
+            "label": _("Planned Start Date"),
+            "width": 200
         },
         {
-            "fieldname":"pla_en",
-            "fieldtype":"Date",
-            "label":_("Planned End Date"),
-            "width":200
+            "fieldname": "pla_en",
+            "fieldtype": "Date",
+            "label": _("Planned End Date"),
+            "width": 200
         },
         {
-            "fieldname":"pla_dur",
-            "fieldtype":"Float",
-            "label":_("Planned Duration (Days)"),
-            "width":250
+            "fieldname": "pla_dur",
+            "fieldtype": "Float",
+            "label": _("Planned Duration (Days)"),
+            "width": 250
         },
         {
-            "fieldname":"act_st",
-            "fieldtype":"Date",
-            "label":_("Actual Start Date"),
-            "width":200
+            "fieldname": "act_st",
+            "fieldtype": "Date",
+            "label": _("Actual Start Date"),
+            "width": 200
         },
         {
-            "fieldname":"act_en",
-            "fieldtype":"Date",
-            "label":_("Actual End Date"),
-            "width":200
+            "fieldname": "act_en",
+            "fieldtype": "Date",
+            "label": _("Actual End Date"),
+            "width": 200
         },
         {
-            "fieldname":"act_dur",
-            "fieldtype":"Float",
-            "label":_("Actual Duration (Days)"),
-            "width":250
+            "fieldname": "act_dur",
+            "fieldtype": "Float",
+            "label": _("Actual Duration (Days)"),
+            "width": 250
         },
         {
-            "fieldname":"unit",
-            "fieldtype":"Data",
-            "label":_("Unit"),
-            "width":150
+            "fieldname": "unit",
+            "fieldtype": "Data",
+            "label": _("Unit"),
+            "width": 150
         },
         {
-            "fieldname":"rate",
-            "fieldtype":"Currency",
-            "label":_("Rate"),
-            "width":150
+            "fieldname": "rate",
+            "fieldtype": "Currency",
+            "label": _("Rate"),
+            "width": 150
         },
         {
-            "fieldname":"pla_amt",
-            "fieldtype":"Currency",
-            "label":_("Planned Amount "),
-            "width":150
+            "fieldname": "pla_amt",
+            "fieldtype": "Currency",
+            "label": _("Planned Amount "),
+            "width": 150
         },
         {
-            "fieldname":"pla_qty",
-            "fieldtype":"Float",
-            "label":_("Planned Qty "),
-            "width":150
+            "fieldname": "pla_qty",
+            "fieldtype": "Float",
+            "label": _("Planned Qty "),
+            "width": 150
         },
         {
-            "fieldname":"exe_qty",
-            "fieldtype":"Float",
-            "label":_("Executed Qty "),
-            "width":150
+            "fieldname": "exe_qty",
+            "fieldtype": "Float",
+            "label": _("Executed Qty "),
+            "width": 150
         },
         {
-            "fieldname":"exe_per",
-            "fieldtype":"Data",
-            "label":_("Executed % "),
-            "width":150
+            "fieldname": "exe_per",
+            "fieldtype": "Data",
+            "label": _("Executed % "),
+            "width": 150
         },
         {
-            "fieldname":"daily_avg",
-            "fieldtype":"Data",
-            "label":_("Daily Load Avg"),
-            "width":150
+            "fieldname": "daily_avg",
+            "fieldtype": "Data",
+            "label": _("Daily Load Avg"),
+            "width": 150
         },
         {
-            "fieldname":"rem_qty",
-            "fieldtype":"Float",
-            "label":_("Remaining Qty "),
-            "width":150
+            "fieldname": "rem_qty",
+            "fieldtype": "Float",
+            "label": _("Remaining Qty "),
+            "width": 150
         },
         {
-            "fieldname":"income",
-            "fieldtype":"Currency",
-            "label":_("Income "),
-            "width":150
+            "fieldname": "income",
+            "fieldtype": "Currency",
+            "label": _("Income "),
+            "width": 150
         },
         {
-            "fieldname":"expense",
-            "fieldtype":"Currency",
-            "label":_("Expense "),
-            "width":150
+            "fieldname": "expense",
+            "fieldtype": "Currency",
+            "label": _("Expense "),
+            "width": 150
         },
         {
-            "fieldname":"eff_per",
-            "fieldtype":"Data",
-            "label":_("Efficiency % "),
-            "width":150
+            "fieldname": "eff_per",
+            "fieldtype": "Data",
+            "label": _("Efficiency % "),
+            "width": 150
         },
         {
-            "fieldname":"health_check",
-            "fieldtype":"HTML",
-            "label":_("Status "),
-            "width":150
+            "fieldname": "health_check",
+            "fieldtype": "HTML",
+            "label": _("Status "),
+            "width": 150
         },
         {
-            "fieldname":"parent_activity",
-            "fieldtype":"Link",
-            "label":_("Parent"),
+            "fieldname": "parent_activity",
+            "fieldtype": "Link",
+            "label": _("Parent"),
             "options": "Activity Planning"
         }
     ]
@@ -476,93 +479,93 @@ def get_columns_withdates():
 def get_columns():
     columns = [
         {
-            "fieldname":"planning",
-            "fieldtype":"HTML",
-            "label":_("Planning"),
-            "width":150
+            "fieldname": "planning",
+            "fieldtype": "HTML",
+            "label": _("Planning"),
+            "width": 150
         },
         {
-            "fieldname":"date",
-            "fieldtype":"Date",
-            "label":_("Report Date"),
-            "width":150
+            "fieldname": "date",
+            "fieldtype": "Date",
+            "label": _("Report Date"),
+            "width": 150
         },
         {
-            "fieldname":"unit",
-            "fieldtype":"Data",
-            "label":_("Unit"),
-            "width":150
+            "fieldname": "unit",
+            "fieldtype": "Data",
+            "label": _("Unit"),
+            "width": 150
         },
         {
-            "fieldname":"rate",
-            "fieldtype":"Currency",
-            "label":_("Rate"),
-            "width":150
+            "fieldname": "rate",
+            "fieldtype": "Currency",
+            "label": _("Rate"),
+            "width": 150
         },
         {
-            "fieldname":"pla_amt",
-            "fieldtype":"Currency",
-            "label":_("Planned Amount "),
-            "width":150
+            "fieldname": "pla_amt",
+            "fieldtype": "Currency",
+            "label": _("Planned Amount "),
+            "width": 150
         },
         {
-            "fieldname":"pla_qty",
-            "fieldtype":"Float",
-            "label":_("Planned Qty "),
-            "width":150
+            "fieldname": "pla_qty",
+            "fieldtype": "Float",
+            "label": _("Planned Qty "),
+            "width": 150
         },
         {
-            "fieldname":"exe_qty",
-            "fieldtype":"Float",
-            "label":_("Executed Qty "),
-            "width":150
+            "fieldname": "exe_qty",
+            "fieldtype": "Float",
+            "label": _("Executed Qty "),
+            "width": 150
         },
         {
-            "fieldname":"exe_per",
-            "fieldtype":"Data",
-            "label":_("Executed % "),
-            "width":150
+            "fieldname": "exe_per",
+            "fieldtype": "Data",
+            "label": _("Executed % "),
+            "width": 150
         },
         {
-            "fieldname":"daily_avg",
-            "fieldtype":"Data",
-            "label":_("Daily Load Avg"),
-            "width":150
+            "fieldname": "daily_avg",
+            "fieldtype": "Data",
+            "label": _("Daily Load Avg"),
+            "width": 150
         },
         {
-            "fieldname":"rem_qty",
-            "fieldtype":"Float",
-            "label":_("Remaining Qty "),
-            "width":150
+            "fieldname": "rem_qty",
+            "fieldtype": "Float",
+            "label": _("Remaining Qty "),
+            "width": 150
         },
         {
-            "fieldname":"income",
-            "fieldtype":"Currency",
-            "label":_("Income "),
-            "width":150
+            "fieldname": "income",
+            "fieldtype": "Currency",
+            "label": _("Income "),
+            "width": 150
         },
         {
-            "fieldname":"expense",
-            "fieldtype":"Currency",
-            "label":_("Expense "),
-            "width":150
+            "fieldname": "expense",
+            "fieldtype": "Currency",
+            "label": _("Expense "),
+            "width": 150
         },
         {
-            "fieldname":"eff_per",
-            "fieldtype":"Data",
-            "label":_("Efficiency % "),
-            "width":150
+            "fieldname": "eff_per",
+            "fieldtype": "Data",
+            "label": _("Efficiency % "),
+            "width": 150
         },
         {
-            "fieldname":"health_check",
-            "fieldtype":"HTML",
-            "label":_("Status "),
-            "width":150
+            "fieldname": "health_check",
+            "fieldtype": "HTML",
+            "label": _("Status "),
+            "width": 150
         },
         {
-            "fieldname":"parent_activity",
-            "fieldtype":"Link",
-            "label":_("Parent"),
+            "fieldname": "parent_activity",
+            "fieldtype": "Link",
+            "label": _("Parent"),
             "options": "Activity Planning"
         }
     ]
@@ -570,15 +573,15 @@ def get_columns():
 
 
 def add_total_row(columns, result):
-    total_row = [""]*len(columns)
+    total_row = [""] * len(columns)
     for row in result:
         for i, col in enumerate(columns):
             if isinstance(row[i], int) or isinstance(row[i], float):
-                total_row[i] = round(flt(total_row[i]) + flt(row[i]),2)
+                total_row[i] = round(flt(total_row[i]) + flt(row[i]), 2)
 
     total_row[0] = "<b>Total</b>"
-    if len(result)>0:
-        result.append([""]*len(columns))
+    if len(result) > 0:
+        result.append([""] * len(columns))
         result.append(total_row)
     return result
 
