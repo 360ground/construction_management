@@ -16,13 +16,20 @@ from itertools import groupby
 summables = ["pla_amt","income","expense"]
 group_cache = {}
 def summedrows(title,data:list):
-    return data
+    _sum = {"planning": title}
+    for summer in summables:
+        _sum[summer] = 0
+    for row in data:
+        for summer in summables:
+            _sum[summer] += row[summer]
+
+    return _sum
 
 def postprocesstree(data: list):
     pdata = []
     ci = 0
     for key, group in groupby(data, lambda x: x['project']):
-        pdata.append({"planning":"<a href='" + frappe.utils.get_url_to_form("Construction Project", key) + "'>" + key + "</a>", "indent":ci})
+        pdata.append(summedrows("<a href='" + frappe.utils.get_url_to_form("Construction Project", key) + "'>" + key + "</a>",group))
         ci = 1
         for row in group:
             row['indent'] = ci
