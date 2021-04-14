@@ -65,7 +65,8 @@
   {
    "fieldname": "working_days",
    "fieldtype": "Float",
-   "label": "Working Days"
+   "label": "Working Days",
+   "reqd": 1
   },
   {
    "fieldname": "break_date",
@@ -113,13 +114,15 @@
    "fieldtype": "Link",
    "label": "Unit",
    "options": "UOM",
-   "read_only": 1
+   "read_only": 1,
+   "reqd": 1
   },
   {
    "fetch_from": "activity.unit_rate",
    "fieldname": "unit_rate",
    "fieldtype": "Currency",
-   "label": "External Unit Rate"
+   "label": "External Unit Rate",
+   "reqd": 1
   },
   {
    "default": "0.0",
@@ -137,14 +140,16 @@
    "fetch_if_empty": 1,
    "fieldname": "contract_quantity",
    "fieldtype": "Float",
-   "label": "Contract Quantity"
+   "label": "Contract Quantity",
+   "reqd": 1
   },
   {
    "default": "0",
    "fieldname": "contract_amount",
    "fieldtype": "Currency",
    "label": "Contract Amount",
-   "read_only": 1
+   "read_only": 1,
+   "reqd": 1
   },
   {
    "fieldname": "section_break_26",
@@ -262,7 +267,7 @@
   }
  ],
  "is_submittable": 1,
- "modified": "2021-04-15 01:22:37.372415",
+ "modified": "2021-04-15 01:24:07.948660",
  "modified_by": "Administrator",
  "module": "Construction Management",
  "name": "Activity Planning",
