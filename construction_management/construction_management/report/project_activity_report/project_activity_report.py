@@ -38,9 +38,8 @@ def execute(filters=None):
     sql_dependency = """
     Create or replace Function statusText(last_date date, total_days float) RETURNS  varchar
      BEGIN 
-     date_prg = ((DATEDIFF(current_date,last_date)/total_days)*100);
-     RETURN (IF(date_prg > 95, "<b style='color:green'>Healthy</b>",
-     IF(date_prg BETWEEN 95 AND 80, "<b style='color:orange'>At risk</b>",
+     RETURN (IF(((DATEDIFF(current_date,last_date)/total_days)*100) > 95, "<b style='color:green'>Healthy</b>",
+     IF(((DATEDIFF(current_date,last_date)/total_days)*100) BETWEEN 95 AND 80, "<b style='color:orange'>At risk</b>",
      "<b style='color:red'>Halted</b>"
      )
      ));
