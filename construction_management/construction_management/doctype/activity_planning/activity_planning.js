@@ -80,9 +80,15 @@ frappe.ui.form.on("Activity Planning", {
       real_fields.filter(v=>(always_visible.indexOf(v)===-1)).map(field=>{
         frm.toggle_display(field,false)
       })
+      conditional_importance.map(field=>{
+        frm.set_df_property(field, 'reqd', 0)
+      })
     }else{
       real_fields.filter(v=>(always_visible.indexOf(v)===-1)).map(field=>{
         frm.toggle_display(field,true)
+      })
+      conditional_importance.map(field=>{
+        frm.set_df_property(field, 'reqd', 1)
       })
     }
 
