@@ -1,8 +1,7 @@
 // Copyright (c) 2016, Zoorya Technologies and contributors
 // For license information, please see license.txt
 /* eslint-disable */
-frappe.require("assets/construction_management/js/activity_report.js", function() {
-	frappe.query_reports["Project Activity Report"] = {
+frappe.query_reports["Project Activity Report"] = {
 		"filters": [
 			{
 				"fieldname":"project",
@@ -40,35 +39,5 @@ frappe.require("assets/construction_management/js/activity_report.js", function(
 				"label":__("Show Dates"),
 				"fieldtype": "Check"
 			},
-		],
-		"formatter": function(value, row, column, data, default_formatter) {
-			if (data && column.fieldname=="activity") {
-				value = data.activity_title || value;
-
-				column.link_onclick = "erpnext.activity_report.open_activity"
-				column.is_tree = true;
-			}
-
-			value = default_formatter(value, row, column, data);
-
-			if (data && !data.parent_activity) {
-				value = $(`<span>${value}</span>`);
-
-				var $value = $(value).css("font-weight", "bold");
-				if (data.warn_if_negative && data[column.fieldname] < 0) {
-					$value.addClass("text-danger");
-				}
-
-				value = $value.wrap("<p></p>").parent().html();
-			}
-
-			return value;
-		},
-		"tree": true,
-		"name_field": "activity",
-		"parent_field": "parent_activity",
-		"initial_depth":100
-	}
-
-	erpnext.utils.add_dimensions('Project Activity Report', 6);
-})
+		]
+}
