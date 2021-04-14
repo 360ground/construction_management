@@ -14,13 +14,13 @@ frappe.query_reports["Project Activity Report"] = {
 				"fieldname":"start_date",
 				"label": __("Start Date"),
 				"fieldtype": "Date",
-				"default": new Date(new Date().getTime()-1000*60*60*24*7)
+				"default": new Date(new Date().getTime()-1000*60*60*24*15)
 			},
 			{
 				"fieldname":"end_date",
 				"label": __("End Date"),
 				"fieldtype": "Date",
-				"default": new Date()
+				"default": new Date(new Date().getTime()+1000 * 60 * 60 * 24)
 			},
 			{
 				"fieldname":"show_dates",
