@@ -37,12 +37,14 @@ def execute(filters=None):
 
     sql_dependency = """
 WITH data_repo as (
-    SELECT `tabDaily Entry`.`date`                                           as report_date,
-           `tabActivity Planning`.`name`                                     as plan,
-           `tabActivity Item`.`activity`                                     as act_item,
-           `tabActivity Planning`.`start_date`                               as `pla_st`,
-           `tabActivity Planning`.`end_date`                                 as `pla_en`,
-           `tabActivity Planning`.`working_days`                             as `pla_dur`,
+    SELECT 
+    `tabDaily Entry`.`date`                                           as report_date,
+    `tabActivity Planning`.`name`                                     as plan,
+    `tabActivity Item`.`activity`                                     as act_item,
+    `tabActivity Planning`.`start_date`                               as `pla_st`,
+    `tabActivity Planning`.`end_date`                                 as `pla_en`,
+    `tabActivity Planning`.`working_days`                             as `pla_dur`,
+    `tabActivity Planning`.`parent_activity` as `parent_activity`,
            (SELECT `tabDaily Entry`.`date`
             FROM `tabActivity Entry`
                      INNER JOIN `tabDaily Entry` ON `tabDaily Entry`.`name` = `tabActivity Entry`.`parent`
@@ -202,9 +204,9 @@ SELECT report_date,
                                             '<b style="color:red">Halted</b>'
        ))),
        
-       `plan`,
+       `plan` as `activity`,
        
-       `act_item`
+       `parent_activity` as `parent_activity`
 
 FROM data_repo
 
@@ -247,9 +249,9 @@ SELECT report_date,
                                             '<b style="color:red">Halted</b>'
                                              ))),
        
-       `plan`,
+       `plan` as `activity`,
        
-       `act_item`
+      `parent_activity` as `parent_activity`
 
 FROM data_repo
 
@@ -354,13 +356,13 @@ def get_columns_withdates():
         _("Efficiency  ") + ":Data" + ":150",
         _("Status  ") + ":HTML" + ":150",
         {
-            "fieldname":"parent_activity",
+            "fieldname":"activity",
             "fieldtype":"Data",
             "hidden": 1,
             "print_hide":1,
         },
         {
-            "fieldname":"activity_description",
+            "fieldname":"parent_activity",
             "fieldtype":"Data",
             "hidden": 1,
             "print_hide":1,
@@ -386,13 +388,13 @@ def get_columns():
         _("Efficiency  ") + ":Data" + ":150",
         _("Status  ") + ":HTML" + ":150",
         {
-            "fieldname":"parent_activity",
+            "fieldname":"activity",
             "fieldtype":"Data",
             "hidden": 1,
             "print_hide":1,
         },
         {
-            "fieldname":"activity_description",
+            "fieldname":"parent_activity",
             "fieldtype":"Data",
             "hidden": 1,
             "print_hide":1,
