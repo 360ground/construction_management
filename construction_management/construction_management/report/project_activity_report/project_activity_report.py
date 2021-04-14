@@ -38,7 +38,6 @@ def execute(filters=None):
     sql_dependency = """
     Create or replace Function statusText(@last_date date, @total_days float)
      RETURNS  varchar
-     LANGUAGE SQL
      BEGIN 
      @date_prg = (DATEDIFF(current_date,@last_date)/@total_days)*100;
      RETURN IF(@date_prg > 95, "<b style='color:green'>Healthy</b>",
