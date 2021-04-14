@@ -340,7 +340,7 @@ FROM data_repo
 
 def get_columns_withdates():
     columns = [
-        _("Planning   "),
+        _("Planning   ")+ ":HTML" + ":150",
         _("Date   ") + ":Data" + ":150",
         _("Planned Start Date   ") + ":Date"+":200",
         _("Planned End Date   ") + ":Date"+":200",
@@ -384,7 +384,7 @@ def get_columns_withdates():
 
 def get_columns():
     columns = [
-        _("Planning   "),
+        _("Planning   ")+ ":HTML" + ":150",
         _("Date   ") + ":Data" + ":150",
         _("Unit   ") + ":Data" + ":150",
         _("Rate  ") + ":Currency" + ":150",
