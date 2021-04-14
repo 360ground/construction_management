@@ -60,7 +60,7 @@ WITH data_repo as (
     `tabActivity Planning`.`start_date`                               as `pla_st`,
     `tabActivity Planning`.`end_date`                                 as `pla_en`,
     `tabActivity Planning`.`working_days`                             as `pla_dur`,
-    `tabActivity Planning`.`parent_activity` as `parent_activity`,
+    `tabActivity Planning`.`parent_group` as `parent_group`,
            (SELECT `tabDaily Entry`.`date`
             FROM `tabActivity Entry`
                      INNER JOIN `tabDaily Entry` ON `tabDaily Entry`.`name` = `tabActivity Entry`.`parent`
@@ -221,7 +221,7 @@ WITH data_repo as (
                                          IF(((DATEDIFF(current_date, act_en) / pla_dur) * 100) BETWEEN 95 AND 80, '<b style="color:orange">At risk</b>',
                                             '<b style="color:red">Halted</b>'
        ))),
-       `parent_activity` as `parent_activity`,
+       `parent_group` as `parent_group`,
        `project`
 FROM data_repo
 
@@ -267,7 +267,7 @@ FROM data_repo
                                              ))),
        
        
-      `parent_activity` as `parent_activity`,
+      `parent_group` as `parent_group`,
       `project`
 
 FROM data_repo
@@ -474,10 +474,10 @@ def get_columns_withdates():
             "width": 150
         },
         {
-            "fieldname": "parent_activity",
+            "fieldname": "parent_group",
             "fieldtype": "Link",
             "label": _("Parent"),
-            "options": "Activity Planning"
+            "options": "Activity Item Group"
         },
         {
             "fieldname": "project",
@@ -576,10 +576,10 @@ def get_columns():
             "width": 150
         },
         {
-            "fieldname": "parent_activity",
+            "fieldname": "parent_group",
             "fieldtype": "Link",
             "label": _("Parent"),
-            "options": "Activity Planning"
+            "options": "Activity Item Group"
         },
         {
             "fieldname": "project",
