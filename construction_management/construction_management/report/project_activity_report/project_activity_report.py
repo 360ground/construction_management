@@ -13,13 +13,17 @@ import frappe.desk.reportview
 from frappe.permissions import get_role_permissions
 
 
+def sumrows(data:list):
+
+
 def postprocesstree(data: list):
-    currindent = 0
+
     return data
 
 
 def act_plan_item_to_link(data, col: list, i):
     virtualdata = []
+
     for b in range(len(data)):
         [plan, desc] = data[b][i].split("&&||")
         data[b][i] = "<a href='" + frappe.utils.get_url_to_form("Activity Planning", plan) + "'>" + desc + "</a>"
@@ -49,6 +53,7 @@ def execute(filters=None):
     sql_dependency = """
 WITH data_repo as (
     SELECT 
+    `tabActivity Planning`.`project` as `project`,
     `tabDaily Entry`.`date`                                           as report_date,
     `tabActivity Planning`.`name`                                     as plan,
     `tabActivity Item`.`activity`                                     as act_item,
@@ -216,14 +221,15 @@ WITH data_repo as (
                                          IF(((DATEDIFF(current_date, act_en) / pla_dur) * 100) BETWEEN 95 AND 80, '<b style="color:orange">At risk</b>',
                                             '<b style="color:red">Halted</b>'
        ))),
-       `parent_activity` as `parent_activity`
+       `parent_activity` as `parent_activity`,
+       `project`
 FROM data_repo
 
             """, {"start_date": filters.start_date, "end_date": filters.end_date, "project": filters.project,
                   "per_char": "%"}, as_list=1)
     else:
         data = frappe.db.sql(sql_dependency + """
-SELECT 
+       SELECT 
        CONCAT(plan,"&&||",`act_item`) as "Link::100",
        report_date,
        `pla_st`,
@@ -261,7 +267,8 @@ SELECT
                                              ))),
        
        
-      `parent_activity` as `parent_activity`
+      `parent_activity` as `parent_activity`,
+      `project`
 
 FROM data_repo
 
@@ -471,6 +478,12 @@ def get_columns_withdates():
             "fieldtype": "Link",
             "label": _("Parent"),
             "options": "Activity Planning"
+        },
+        {
+            "fieldname": "project",
+            "fieldtype": "Link",
+            "label": _("Parent"),
+            "options": "Construction Project"
         }
     ]
     return columns
@@ -567,6 +580,12 @@ def get_columns():
             "fieldtype": "Link",
             "label": _("Parent"),
             "options": "Activity Planning"
+        },
+        {
+            "fieldname": "project",
+            "fieldtype": "Link",
+            "label": _("Parent"),
+            "options": "Construction Project"
         }
     ]
     return columns

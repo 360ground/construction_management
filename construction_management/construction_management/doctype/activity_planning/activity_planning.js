@@ -15,9 +15,10 @@ function setFilter(mfrm) {
 
 
 
-
-
-
+//Visible even with is_group
+const always_visible = ["project", "activity", "activity_description", "parent_activity", "is_group"];
+//Mandatory only if not is_group
+const conditional_importance = ["working_days", "unit", "unit_rate", "contract_quantity", "contract_amount"];
 
 
 frappe.ui.form.on("Activity Planning", {
@@ -71,6 +72,13 @@ frappe.ui.form.on("Activity Planning", {
   },
   custom_contract_amount: function (frm) {
     fetch_contract_value(frm)
+  },
+  is_group: function(frm){
+    let group = ((frm.doc.is_group || 0)===1)
+    if(group){
+
+    }
+    console.log("Hie")
   }
 });
 
