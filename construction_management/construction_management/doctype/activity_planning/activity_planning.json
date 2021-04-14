@@ -8,6 +8,9 @@
   "project",
   "activity",
   "activity_description",
+  "group_name",
+  "parent_activity",
+  "is_group",
   "activity_supervisor",
   "supervisor_name",
   "activity_progress",
@@ -53,8 +56,7 @@
    "fieldname": "activity",
    "fieldtype": "Link",
    "label": "Activity",
-   "options": "Activity Item",
-   "reqd": 1
+   "options": "Activity Item"
   },
   {
    "fieldname": "start_date",
@@ -64,8 +66,7 @@
   {
    "fieldname": "working_days",
    "fieldtype": "Float",
-   "label": "Working Days",
-   "reqd": 1
+   "label": "Working Days"
   },
   {
    "fieldname": "break_date",
@@ -75,8 +76,7 @@
    "fieldname": "activity_description",
    "fieldtype": "Data",
    "in_list_view": 1,
-   "label": "Activity Description",
-   "reqd": 1
+   "label": "Activity Description"
   },
   {
    "fetch_from": "Employee.first_name",
@@ -113,15 +113,13 @@
    "fieldtype": "Link",
    "label": "Unit",
    "options": "UOM",
-   "read_only": 1,
-   "reqd": 1
+   "read_only": 1
   },
   {
    "fetch_from": "activity.unit_rate",
    "fieldname": "unit_rate",
    "fieldtype": "Currency",
-   "label": "External Unit Rate",
-   "reqd": 1
+   "label": "External Unit Rate"
   },
   {
    "default": "0.0",
@@ -139,16 +137,14 @@
    "fetch_if_empty": 1,
    "fieldname": "contract_quantity",
    "fieldtype": "Float",
-   "label": "Contract Quantity",
-   "reqd": 1
+   "label": "Contract Quantity"
   },
   {
    "default": "0",
    "fieldname": "contract_amount",
    "fieldtype": "Currency",
    "label": "Contract Amount",
-   "read_only": 1,
-   "reqd": 1
+   "read_only": 1
   },
   {
    "fieldname": "section_break_26",
@@ -255,10 +251,27 @@
    "fieldname": "financial_summary_section",
    "fieldtype": "Section Break",
    "label": "Financial Summary"
+  },
+  {
+   "fieldname": "parent_activity",
+   "fieldtype": "Link",
+   "label": "Parent Activity",
+   "options": "Activity Planning"
+  },
+  {
+   "default": "0",
+   "fieldname": "is_group",
+   "fieldtype": "Check",
+   "label": "Is Group"
+  },
+  {
+   "fieldname": "group_name",
+   "fieldtype": "Data",
+   "label": "Group Name"
   }
  ],
  "is_submittable": 1,
- "modified": "2021-04-14 21:29:13.073825",
+ "modified": "2021-04-15 00:07:37.811639",
  "modified_by": "Administrator",
  "module": "Construction Management",
  "name": "Activity Planning",
