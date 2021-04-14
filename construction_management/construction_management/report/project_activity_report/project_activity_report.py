@@ -172,8 +172,8 @@ WITH data_repo as (
     data = []
     if(filters.show_dates != 1):
         data = frappe.db.sql(sql_dependency + """
-SELECT report_date,
-       CONCAT(plan,"&&||",`act_item`) as "Link::100",
+SELECT CONCAT(plan,"&&||",`act_item`) as "Link::100",
+       report_date,
 
        `act_unit`,
 
@@ -215,8 +215,9 @@ FROM data_repo
             """, {"start_date": filters.start_date, "end_date": filters.end_date, "project": filters.project,"per_char":"%"}, as_list=1)
     else:
         data = frappe.db.sql( sql_dependency + """
-SELECT report_date,
+SELECT 
        CONCAT(plan,"&&||",`act_item`) as "Link::100",
+       report_date,
        `pla_st`,
        `pla_en`,
        `pla_dur`,
@@ -260,7 +261,7 @@ SELECT report_date,
 FROM data_repo
 
             """, {"start_date": filters.start_date, "end_date": filters.end_date, "project": filters.project,"per_char":"%"}, as_list=1)
-    data = act_plan_item_to_link(data,1)
+    data = act_plan_item_to_link(data,0)
 
     col = get_columns_withdates() if(filters.show_dates == 1) else get_columns() #["Date", "Planning", "Activity", "Unit", "Rate", "Planned Amount", "Planned Qty",
                #"Executed Qty", "Daily Load Avg", "Remaining Qty", "Income", "Expense"]
@@ -339,8 +340,8 @@ FROM data_repo
 
 def get_columns_withdates():
     columns = [
-        _("Date   ") + ":Data" + ":150",
         _("Planning   "),
+        _("Date   ") + ":Data" + ":150",
         _("Planned Start Date   ") + ":Date"+":200",
         _("Planned End Date   ") + ":Date"+":200",
         _("Planned Duration (Days)   ")+ ":Float"+":250",
@@ -383,8 +384,8 @@ def get_columns_withdates():
 
 def get_columns():
     columns = [
-        _("Date   ") + ":Data" + ":150",
         _("Planning   "),
+        _("Date   ") + ":Data" + ":150",
         _("Unit   ") + ":Data" + ":150",
         _("Rate  ") + ":Currency" + ":150",
         _("Planned Amount ") + ":Currency" + ":150",
