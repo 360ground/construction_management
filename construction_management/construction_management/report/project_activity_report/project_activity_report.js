@@ -65,9 +65,8 @@ frappe.query_reports["Project Activity Report"] = {
 
 		return value;
 	},
-	"treeView": true,
+	"tree": true,
 	"name_field": "activity",
 	"parent_field": "parent_activity",
-	"initial_depth": 3,
-	"indent": 2
+	"initial_depth": 3
 }
