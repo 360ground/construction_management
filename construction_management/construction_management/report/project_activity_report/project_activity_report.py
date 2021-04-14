@@ -35,7 +35,21 @@ def execute(filters=None):
     if(filters.get("project")):
         project = filters.get("project")
 
-    sql_dependency = """WITH 
+    sql_dependency = """
+    Create or replace Function statusText(@last_date date, @total_days float)
+     RETURNS  varchar
+     LANGUAGE SQL
+     BEGIN 
+     @date_prg = (DATEDIFF(current_date,@last_date)/@total_days)*100;
+     RETURN IF(@date_prg > 95, "<b style='color:green'>Healthy</b>",
+     IF(@date_prg BETWEEN 95 AND 80, "<b style='color:orange'>At risk</b>",
+     "<b style='color:red'>Halted</b>"
+     )
+     ); 
+     END;
+     
+
+    WITH 
     data_repo as (
     SELECT `tabDaily Entry`.`date` as report_date,
            `tabActivity Planning`.`name` as plan,
@@ -163,6 +177,7 @@ SELECT report_date,
 
        `today_amount`,
 
+        CONCAT(ROUND((`today_amount`/`contract_quantity`)*100,2), ' %'),
 
        total_done_amount/total_done_count,
 
@@ -174,6 +189,9 @@ SELECT report_date,
 
 
        `total_expenses`,
+       
+       CONCAT(ROUND((`today_amount`/(total_done_amount/total_done_count))*100,2), ' %'),
+       statusText(`act_en`,`pla_dur`),
        
        `plan`,
        
@@ -201,7 +219,8 @@ SELECT report_date,
        `contract_quantity`,
 
        `today_amount`,
-
+    
+       CONCAT(ROUND((`today_amount`/`contract_quantity`)*100,2), ' %'),
 
        total_done_amount/total_done_count,
 
@@ -213,6 +232,8 @@ SELECT report_date,
 
 
        `total_expenses`,
+       CONCAT(ROUND((`today_amount`/(total_done_amount/total_done_count))*100,2), ' %'),
+       statusText(`act_en`,`pla_dur`),
        
        `plan`,
        
@@ -313,10 +334,13 @@ def get_columns_withdates():
         _("Planned Amount ") + ":Currency" + ":250",
         _("Planned Qty   ") + ":Float" + ":150",
         _("Executed Qty   ") + ":Float" + ":150",
+        _("Executed % ") + ":Data" + ":150",
         _("Daily Load Avg   ") + ":Data" + ":150",
         _("Remaining Qty  ") + ":Float" + ":150",
         _("Income   ") + ":Currency" + ":150",
         _("Expense  ") + ":Currency" + ":150",
+        _("Efficiency  ") + ":Data" + ":150",
+        _("Status  ") + ":HTML" + ":150",
         {
             "fieldname":"parent_activity",
             "fieldtype":"Data",
@@ -342,10 +366,13 @@ def get_columns():
         _("Planned Amount ") + ":Currency" + ":150",
         _("Planned Qty   ") + ":Float" + ":150",
         _("Executed Qty   ") + ":Float" + ":150",
+        _("Executed % ") + ":Data" + ":150",
         _("Daily Load Avg   ") + ":Data" + ":150",
         _("Remaining Qty  ") + ":Float" + ":150",
         _("Income   ") + ":Currency" + ":150",
         _("Expense  ") + ":Currency" + ":150",
+        _("Efficiency  ") + ":Data" + ":150",
+        _("Status  ") + ":HTML" + ":150",
         {
             "fieldname":"parent_activity",
             "fieldtype":"Data",
