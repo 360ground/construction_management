@@ -23,6 +23,10 @@ function conditional_display_renderer(frm){
     conditional_importance.map(field=>{
       frm.set_df_property(field, 'reqd', 0)
     })
+    important_on_group.map(field=>{
+      frm.toggle_display(field,true)
+      frm.set_df_property(field, 'reqd', 1)
+    })
   }else{
     real_fields.filter(v=>(always_visible.indexOf(v)===-1)).map(field=>{
       frm.toggle_display(field,true)
@@ -30,12 +34,17 @@ function conditional_display_renderer(frm){
     conditional_importance.map(field=>{
       frm.set_df_property(field, 'reqd', 1)
     })
+    important_on_group.map(field=>{
+      frm.toggle_display(field,false)
+      frm.set_df_property(field, 'reqd', 0)
+    })
   }
 }
 
-
+//Only visible on group
+const important_on_group = ["group_name"]
 //Visible even with is_group
-const always_visible = ["project", "activity", "activity_description", "parent_activity", "is_group"];
+const always_visible = ["project", "parent_activity", "is_group"];
 //Mandatory only if not is_group
 const conditional_importance = ["working_days", "unit", "unit_rate", "contract_quantity", "contract_amount"];
 
