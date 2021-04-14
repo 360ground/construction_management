@@ -23,16 +23,10 @@ frappe.query_reports["Project Activity Report"] = {
 				"default": new Date()
 			},
 			{
-				"fieldname":"series",
-				"label":__("Activity Series"),
+				"fieldname":"parent",
+				"label":__("Parent Activity"),
 				"fieldtype": "Link",
-				"options": "Activity Series"
-			},
-			{
-				"fieldname":"activity_group",
-				"label":__("Activity Group"),
-				"fieldtype": "Link",
-				"options": "Activity Group"
+				"options": "Activity Planning"
 			},
 			{
 				"fieldname":"show_dates",
