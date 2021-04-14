@@ -214,12 +214,7 @@ WITH data_repo as (
                                          IF(((DATEDIFF(current_date, act_en) / pla_dur) * 100) BETWEEN 95 AND 80, '<b style="color:orange">At risk</b>',
                                             '<b style="color:red">Halted</b>'
        ))),
-       
-       
-       `parent_activity` as `parent_activity`,
-      
-      `act_item` as `activity_title`
-
+       `parent_activity` as `parent_activity`
 FROM data_repo
 
             """, {"start_date": filters.start_date, "end_date": filters.end_date, "project": filters.project,"per_char":"%"}, as_list=1)
@@ -264,9 +259,7 @@ SELECT
                                              ))),
        
        
-      `parent_activity` as `parent_activity`,
-      
-      `act_item` as `activity_title`
+      `parent_activity` as `parent_activity`
 
 FROM data_repo
 
@@ -470,6 +463,12 @@ def get_columns_withdates():
             "fieldtype":"HTML",
             "label":_("Status "),
             "width":150
+        },
+        {
+            "fieldname":"parent_activity",
+            "fieldtype":"Link",
+            "label":_("Parent"),
+            "options": "Activity Planning"
         }
     ]
     return columns
@@ -560,6 +559,12 @@ def get_columns():
             "fieldtype":"HTML",
             "label":_("Status "),
             "width":150
+        },
+        {
+            "fieldname":"parent_activity",
+            "fieldtype":"Link",
+            "label":_("Parent"),
+            "options": "Activity Planning"
         }
     ]
     return columns
