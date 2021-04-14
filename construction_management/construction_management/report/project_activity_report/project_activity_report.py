@@ -35,45 +35,57 @@ def execute(filters=None):
     if(filters.get("project")):
         project = filters.get("project")
 
-    sql_dependency = """
-    Create or replace Function statusText(last_date date, total_days float) RETURNS  varchar
-     BEGIN 
-     DECLARE date_prg float DEFAULT ((DATEDIFF(current_date,last_date)/total_days)*100);
-     DECLARE html_out varchar DEFAULT (IF(date_prg > 95, '<b style="color:green">Healthy</b>',
-                                          IF(date_prg BETWEEN 95 AND 80, '<b style="color:orange">At risk</b>',
-                                             '<b style="color:red">Halted</b>'
-                                              )));
-     RETURN html_out;
-     END
-    DELIMITER ; 
+    sql_dependency = """Create or replace Function statusText(last_date date, total_days float) RETURNS varchar
+BEGIN
 
-    WITH 
-    data_repo as (
-    SELECT `tabDaily Entry`.`date` as report_date,
-           `tabActivity Planning`.`name` as plan,
-           `tabActivity Item`.`activity` as act_item,
-           `tabActivity Planning`.`start_date` as `pla_st`,
-           `tabActivity Planning`.`end_date` as `pla_en`,
-            `tabActivity Planning`.`working_days` as `pla_dur`,
-            (SELECT `tabDaily Entry`.`date` FROM `tabActivity Entry`  INNER JOIN `tabDaily Entry` ON `tabDaily Entry`.`name` = `tabActivity Entry`.`parent` WHERE `tabActivity Entry`.`activity` = plan ORDER BY `tabDaily Entry`.`date` ASC LIMIT 1) as `act_st`,
-          (SELECT `tabDaily Entry`.`date` FROM `tabActivity Entry`  INNER JOIN `tabDaily Entry` ON `tabDaily Entry`.`name` = `tabActivity Entry`.`parent` WHERE `tabActivity Entry`.`activity` = plan ORDER BY `tabDaily Entry`.`date` desc LIMIT 1)  as `act_en`,
-            (SELECT COUNT(DISTINCT `tabDaily Entry`.`date`) FROM `tabActivity Entry`  INNER JOIN `tabDaily Entry` ON `tabDaily Entry`.`name` = `tabActivity Entry`.`parent` WHERE `tabActivity Entry`.`activity` = plan) as `act_dur`,
-           `tabActivity Item`.`unit` as `act_unit`,
-           `tabActivity Item`.`unit_rate` as `act_rate`,
-           `contract_amount` as `contract_amount`,
-           `contract_quantity` as `contract_quantity`,
-           `tabActivity Item`.`activity_group` as `activity_group`,
-           (SELECT SUM(`tabActivity Entry`.`amount`) FROM `tabActivity Entry` WHERE `tabActivity Entry`.`parent` = `tabDaily Entry`.`name` AND `tabActivity Entry`.`activity` = plan) as `today_amount`,
+    RETURN last_date;
+END
+DELIMITER;
+
+WITH data_repo as (
+    SELECT `tabDaily Entry`.`date`                                           as report_date,
+           `tabActivity Planning`.`name`                                     as plan,
+           `tabActivity Item`.`activity`                                     as act_item,
+           `tabActivity Planning`.`start_date`                               as `pla_st`,
+           `tabActivity Planning`.`end_date`                                 as `pla_en`,
+           `tabActivity Planning`.`working_days`                             as `pla_dur`,
+           (SELECT `tabDaily Entry`.`date`
+            FROM `tabActivity Entry`
+                     INNER JOIN `tabDaily Entry` ON `tabDaily Entry`.`name` = `tabActivity Entry`.`parent`
+            WHERE `tabActivity Entry`.`activity` = plan
+            ORDER BY `tabDaily Entry`.`date` ASC
+            LIMIT 1)                                                         as `act_st`,
+           (SELECT `tabDaily Entry`.`date`
+            FROM `tabActivity Entry`
+                     INNER JOIN `tabDaily Entry` ON `tabDaily Entry`.`name` = `tabActivity Entry`.`parent`
+            WHERE `tabActivity Entry`.`activity` = plan
+            ORDER BY `tabDaily Entry`.`date` desc
+            LIMIT 1)                                                         as `act_en`,
+           (SELECT COUNT(DISTINCT `tabDaily Entry`.`date`)
+            FROM `tabActivity Entry`
+                     INNER JOIN `tabDaily Entry` ON `tabDaily Entry`.`name` = `tabActivity Entry`.`parent`
+            WHERE `tabActivity Entry`.`activity` = plan)                     as `act_dur`,
+           `tabActivity Item`.`unit`                                         as `act_unit`,
+           `tabActivity Item`.`unit_rate`                                    as `act_rate`,
+           `contract_amount`                                                 as `contract_amount`,
+           `contract_quantity`                                               as `contract_quantity`,
+           `tabActivity Item`.`activity_group`                               as `activity_group`,
            (SELECT SUM(`tabActivity Entry`.`amount`)
             FROM `tabActivity Entry`
-                  INNER JOIN `tabDaily Entry` ON `tabDaily Entry`.`name` = `tabActivity Entry`.`parent`
-            WHERE IF(ISNULL(%(start_date)s), `tabDaily Entry`.`date` < report_date, `tabDaily Entry`.`date` BETWEEN (%(start_date)s) AND report_date) 
-              AND `tabActivity Entry`.`activity` = plan) as `total_done_amount`,
+            WHERE `tabActivity Entry`.`parent` = `tabDaily Entry`.`name`
+              AND `tabActivity Entry`.`activity` = plan)                     as `today_amount`,
+           (SELECT SUM(`tabActivity Entry`.`amount`)
+            FROM `tabActivity Entry`
+                     INNER JOIN `tabDaily Entry` ON `tabDaily Entry`.`name` = `tabActivity Entry`.`parent`
+            WHERE IF(ISNULL(%(start_date)s), `tabDaily Entry`.`date` < report_date,
+                     `tabDaily Entry`.`date` BETWEEN (%(start_date)s) AND report_date)
+              AND `tabActivity Entry`.`activity` = plan)                     as `total_done_amount`,
            (SELECT COUNT(*)
             FROM `tabActivity Entry`
                      INNER JOIN `tabDaily Entry` ON `tabDaily Entry`.`name` = `tabActivity Entry`.`parent`
-            WHERE IF(ISNULL(%(start_date)s), `tabDaily Entry`.`date` < report_date, `tabDaily Entry`.`date` BETWEEN (%(start_date)s) AND report_date)
-              AND `tabActivity Entry`.`activity` = plan) as `total_done_count`,
+            WHERE IF(ISNULL(%(start_date)s), `tabDaily Entry`.`date` < report_date,
+                     `tabDaily Entry`.`date` BETWEEN (%(start_date)s) AND report_date)
+              AND `tabActivity Entry`.`activity` = plan)                     as `total_done_count`,
            (SELECT IFNULL((SELECT IFNULL(SUM((`tabHuman Resource Request`.`monthly_salary` * `tabHR Log Entry`.`qty`)),
                                          0) AS hr_cost
                            FROM `tabHR Log Entry`
@@ -143,20 +155,22 @@ def execute(filters=None):
                              AND `tabMaterial Log`.`date` = report_date
                              AND `tabMaterial Log Entry`.`activity` = plan), 0))
                +
-           (SELECT IFNULL((SELECT IFNULL(SUM(`tabFuel Log Entry`.`qty` * `tabFuel Log Entry`.`unit_price`), 0) AS fuel_cost
+           (SELECT IFNULL((SELECT IFNULL(SUM(`tabFuel Log Entry`.`qty` * `tabFuel Log Entry`.`unit_price`),
+                                         0) AS fuel_cost
                            FROM `tabFuel Log Entry`
-                                    INNER JOIN `tabMaterial Log` ON `tabMaterial Log`.`name` = `tabFuel Log Entry`.`parent`
+                                    INNER JOIN `tabMaterial Log`
+                                               ON `tabMaterial Log`.`name` = `tabFuel Log Entry`.`parent`
                            WHERE `tabFuel Log Entry`.`activity` = plan
                              AND `tabMaterial Log`.`date` = report_date
                              AND `tabFuel Log Entry`.`activity` = plan), 0)) as total_expenses
     FROM `tabDaily Entry`
-    INNER JOIN `tabActivity Entry` ON `tabActivity Entry`.`parent` = `tabDaily Entry`.`name`
-    INNER JOIN `tabActivity Planning` ON `tabActivity Entry`.`activity` = `tabActivity Planning`.`name`
-    INNER JOIN `tabActivity Item` ON `tabActivity Item`.`name` = `tabActivity Planning`.`activity`
+             INNER JOIN `tabActivity Entry` ON `tabActivity Entry`.`parent` = `tabDaily Entry`.`name`
+             INNER JOIN `tabActivity Planning` ON `tabActivity Entry`.`activity` = `tabActivity Planning`.`name`
+             INNER JOIN `tabActivity Item` ON `tabActivity Item`.`name` = `tabActivity Planning`.`activity`
     WHERE IF(ISNULL(%(start_date)s), `tabDaily Entry`.`date` LIKE '',
              `tabDaily Entry`.`date` BETWEEN %(start_date)s AND %(end_date)s)
-    AND `tabDaily Entry`.`project` = IFNULL(%(project)s, `tabDaily Entry`.`project` LIKE '')
-    )
+      AND `tabDaily Entry`.`project` = IFNULL(%(project)s, `tabDaily Entry`.`project` LIKE '')
+)
 """
 
     data = []
