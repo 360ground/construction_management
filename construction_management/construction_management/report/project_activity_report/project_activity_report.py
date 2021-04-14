@@ -11,14 +11,24 @@ from frappe.utils import flt, cint, get_html_format
 from frappe.translate import send_translations
 import frappe.desk.reportview
 from frappe.permissions import get_role_permissions
+from itertools import groupby
 
-
-def sumrows(data:list):
+summables = ["pla_amt","income","expense"]
+group_cache = {}
+def summedrows(title,data:list):
     return data
 
 def postprocesstree(data: list):
-
-    return data
+    pdata = []
+    ci = 0
+    for key, group in groupby(data, lambda x: x['project']):
+        pdata.append({"planning":key, "indent":ci})
+        ci = 1
+        for row in group:
+            row['indent'] = ci
+            pdata.append(row)
+        ci = 0
+    return pdata
 
 
 def act_plan_item_to_link(data, col: list, i):
