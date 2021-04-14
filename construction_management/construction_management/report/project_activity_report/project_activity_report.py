@@ -177,7 +177,7 @@ SELECT report_date,
 
        `today_amount`,
 
-        CONCAT(ROUND((`today_amount`/`contract_quantity`)*100,2), ' %'),
+        CONCAT(ROUND((`today_amount`/`contract_quantity`)*100,2), %(per_char)s),
 
        total_done_amount/total_done_count,
 
@@ -190,7 +190,7 @@ SELECT report_date,
 
        `total_expenses`,
        
-       CONCAT(ROUND((`today_amount`/(total_done_amount/total_done_count))*100,2), ' %'),
+       CONCAT(ROUND((`today_amount`/(total_done_amount/total_done_count))*100,2), %(per_char)s),
        statusText(`act_en`,`pla_dur`),
        
        `plan`,
@@ -199,7 +199,7 @@ SELECT report_date,
 
 FROM data_repo
 
-            """, {"start_date": filters.start_date, "end_date": filters.end_date, "project": filters.project}, as_list=1)
+            """, {"start_date": filters.start_date, "end_date": filters.end_date, "project": filters.project,"per_char":"%"}, as_list=1)
     else:
         data = frappe.db.sql( sql_dependency + """
 SELECT report_date,
@@ -220,7 +220,7 @@ SELECT report_date,
 
        `today_amount`,
     
-       CONCAT(ROUND((`today_amount`/`contract_quantity`)*100,2), ' %'),
+       CONCAT(ROUND((`today_amount`/`contract_quantity`)*100,2), %(per_char)s),
 
        total_done_amount/total_done_count,
 
@@ -232,7 +232,7 @@ SELECT report_date,
 
 
        `total_expenses`,
-       CONCAT(ROUND((`today_amount`/(total_done_amount/total_done_count))*100,2), ' %'),
+       CONCAT(ROUND((`today_amount`/(total_done_amount/total_done_count))*100,2), %(per_char)s),
        statusText(`act_en`,`pla_dur`),
        
        `plan`,
@@ -241,7 +241,7 @@ SELECT report_date,
 
 FROM data_repo
 
-            """, {"start_date": filters.start_date, "end_date": filters.end_date, "project": filters.project}, as_list=1)
+            """, {"start_date": filters.start_date, "end_date": filters.end_date, "project": filters.project,"per_char":"%"}, as_list=1)
     data = act_plan_item_to_link(data,1)
 
     col = get_columns_withdates() if(filters.show_dates == 1) else get_columns() #["Date", "Planning", "Activity", "Unit", "Rate", "Planned Amount", "Planned Qty",
