@@ -22,7 +22,7 @@ def postprocesstree(data: list):
     pdata = []
     ci = 0
     for key, group in groupby(data, lambda x: x['project']):
-        pdata.append({"planning":key, "indent":ci})
+        pdata.append({"planning":"<a href='" + frappe.utils.get_url_to_form("Construction Project", key) + "'>" + key + "</a>", "indent":ci})
         ci = 1
         for row in group:
             row['indent'] = ci
