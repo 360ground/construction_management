@@ -7,7 +7,10 @@ import frappe
 from frappe.model.document import Document
 
 class ActivityPlanning(Document):
-	pass
+	def autoname(self):
+		if(self.is_group):
+			self.name = self.group_name
+
 
 @frappe.whitelist()
 def get_events(start, end, filters=None):
