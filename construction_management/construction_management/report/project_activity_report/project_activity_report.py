@@ -179,8 +179,9 @@ WITH data_repo as (
     data = []
     if(filters.show_dates != 1):
         data = frappe.db.sql(sql_dependency + """
-       `plan` as `activity`,
-SELECT CONCAT(plan,"&&||",`act_item`) as "Link::100",
+       SELECT 
+`plan` as `activity`,
+CONCAT(plan,"&&||",`act_item`) as "Link::100",
 
        report_date,
 
