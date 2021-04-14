@@ -39,8 +39,8 @@ def execute(filters=None):
 BEGIN
 
     RETURN last_date;
-END
-DELIMITER;
+END;
+
 
 WITH data_repo as (
     SELECT `tabDaily Entry`.`date`                                           as report_date,
