@@ -23,15 +23,33 @@ frappe.query_reports["Project Activity Report"] = {
 				"default": new Date()
 			},
 			{
-				"fieldname":"parent",
-				"label":__("Parent Activity"),
+				"fieldname":"series",
+				"label":__("Activity Series"),
 				"fieldtype": "Link",
-				"options": "Activity Planning"
+				"options": "Activity Series"
+			},
+			{
+				"fieldname":"activity_group",
+				"label":__("Activity Group"),
+				"fieldtype": "Link",
+				"options": "Activity Group"
 			},
 			{
 				"fieldname":"show_dates",
 				"label":__("Show Dates"),
 				"fieldtype": "Check"
 			},
-		]
-}
+		],
+		"formatter": function(value, row, column, data, default_formatter) {
+			if (data && column.fieldname=="planning") {
+				column.is_tree = true;
+			}
+
+			value = default_formatter(value, row, column, data);
+
+
+			return value;
+		},
+		"tree": true,
+		"initial_depth":100
+	}

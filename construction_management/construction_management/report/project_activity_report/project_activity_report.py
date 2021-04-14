@@ -14,6 +14,7 @@ from frappe.permissions import get_role_permissions
 
 
 def act_plan_item_to_link(data,col:list, i):
+    i = 0
     virtualdata = []
     for b in range(len(data)):
         [plan,desc] = data[b][i].split("&&||")
@@ -21,9 +22,10 @@ def act_plan_item_to_link(data,col:list, i):
         virtualdict = {}
         for k in range(len(data[b])):
             virtualdict[col[k]['fieldname']] = data[b][k]
-        virtualdict['indent'] = 0
+        virtualdict['indent'] = i
         virtualdict['has_value'] = True
         virtualdata.append(virtualdict)
+        i+=1
     return virtualdata
 
 
@@ -180,8 +182,7 @@ WITH data_repo as (
     if(filters.show_dates != 1):
         data = frappe.db.sql(sql_dependency + """
        SELECT 
-`plan` as `activity`,
-CONCAT(plan,"&&||",`act_item`) as "Link::100",
+       CONCAT(plan,"&&||",`act_item`) as "Link::100",
 
        report_date,
 
@@ -225,8 +226,6 @@ FROM data_repo
     else:
         data = frappe.db.sql( sql_dependency + """
 SELECT 
-       `plan` as `activity`,
-
        CONCAT(plan,"&&||",`act_item`) as "Link::100",
        
        report_date,
@@ -274,7 +273,7 @@ FROM data_repo
             """, {"start_date": filters.start_date, "end_date": filters.end_date, "project": filters.project,"per_char":"%"}, as_list=1)
 
     col = get_columns_withdates() if(filters.show_dates == 1) else get_columns() #["Date", "Planning", "Activity", "Unit", "Rate", "Planned Amount", "Planned Qty",
-    data = act_plan_item_to_link(data,col,1)
+    data = act_plan_item_to_link(data,col,0)
 
     #"Executed Qty", "Daily Load Avg", "Remaining Qty", "Income", "Expense"]
     #data = add_total_row(col, data)
@@ -353,12 +352,6 @@ FROM data_repo
 def get_columns_withdates():
     columns = [
         {
-                      "fieldname":"activity",
-                      "fieldtype":"Link",
-            "label":_("Planning"),
-            "options": "Activity Planning",
-            "width":150
-        },{
             "fieldname":"planning",
             "fieldtype":"HTML",
             "label":_("Planning"),
@@ -477,19 +470,6 @@ def get_columns_withdates():
             "fieldtype":"HTML",
             "label":_("Status "),
             "width":150
-        },
-
-        {
-            "fieldname":"parent_activity",
-            "fieldtype":"Data",
-            "hidden": 1,
-            "print_hide":1,
-        },
-        {
-            "fieldname":"activity_title",
-            "fieldtype":"Data",
-            "hidden": 1,
-            "print_hide":1,
         }
     ]
     return columns
@@ -497,13 +477,6 @@ def get_columns_withdates():
 
 def get_columns():
     columns = [
-        {
-            "fieldname":"activity",
-            "fieldtype":"Link",
-            "label":_("Planning"),
-            "options": "Activity Planning",
-            "width":150
-        },
         {
             "fieldname":"planning",
             "fieldtype":"HTML",
@@ -587,18 +560,6 @@ def get_columns():
             "fieldtype":"HTML",
             "label":_("Status "),
             "width":150
-        },
-        {
-            "fieldname":"parent_activity",
-            "fieldtype":"Data",
-            "hidden": 1,
-            "print_hide":1,
-        },
-        {
-            "fieldname":"activity_title",
-            "fieldtype":"Data",
-            "hidden": 1,
-            "print_hide":1,
         }
     ]
     return columns
