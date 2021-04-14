@@ -1,0 +1,223 @@
+{
+ "autoname": "field:project_name",
+ "creation": "2017-12-15 12:27:39.137315",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "project_name",
+  "status",
+  "project_type",
+  "warehouse",
+  "column_break_3",
+  "expected_start_date",
+  "expected_end_date",
+  "contract_duration",
+  "section_break_7",
+  "percent_completed",
+  "column_break_4",
+  "contract_amount",
+  "mini_financials",
+  "client_details",
+  "client",
+  "start_and_end_dates",
+  "actual_start_date",
+  "column_break_12",
+  "actual_end_date",
+  "human_resource_request_section",
+  "contact_person",
+  "column_break_20",
+  "contact_person_name",
+  "notes_section",
+  "notes",
+  "total_contingency",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "project_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Project Name",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Status",
+   "options": "In-Progress\nDelayed\nProblem\nCompleted\nAproved",
+   "reqd": 1
+  },
+  {
+   "fieldname": "project_type",
+   "fieldtype": "Select",
+   "label": "Project Type",
+   "options": "Bridge\nRoad\nBuilding\nOther"
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "expected_start_date",
+   "fieldtype": "Date",
+   "label": "Expected Start Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "expected_end_date",
+   "fieldtype": "Date",
+   "label": "Expected End Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "contract_duration",
+   "fieldtype": "Read Only",
+   "label": "Contract Duration (In Days)"
+  },
+  {
+   "fieldname": "section_break_7",
+   "fieldtype": "Section Break",
+   "label": "Project Summary"
+  },
+  {
+   "fieldname": "percent_completed",
+   "fieldtype": "Percent",
+   "in_list_view": 1,
+   "label": "% Completed (Time Elapsed)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_4",
+   "fieldtype": "Section Break",
+   "label": "Finances"
+  },
+  {
+   "fieldname": "contract_amount",
+   "fieldtype": "Currency",
+   "label": "Contract Amount (ETB)",
+   "reqd": 1
+  },
+  {
+   "fieldname": "client_details",
+   "fieldtype": "Section Break",
+   "label": "Client Details"
+  },
+  {
+   "fieldname": "client",
+   "fieldtype": "Link",
+   "label": "Client",
+   "options": "Customer"
+  },
+  {
+   "fieldname": "start_and_end_dates",
+   "fieldtype": "Section Break",
+   "label": "Start and End Dates"
+  },
+  {
+   "fieldname": "actual_start_date",
+   "fieldtype": "Date",
+   "label": "Actual Start Date"
+  },
+  {
+   "fieldname": "column_break_12",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "actual_end_date",
+   "fieldtype": "Date",
+   "label": "Actual End Date"
+  },
+  {
+   "fieldname": "human_resource_request_section",
+   "fieldtype": "Section Break",
+   "label": "Human Resources"
+  },
+  {
+   "fieldname": "contact_person",
+   "fieldtype": "Link",
+   "label": "Contact Person",
+   "options": "Employee"
+  },
+  {
+   "fieldname": "notes_section",
+   "fieldtype": "Section Break",
+   "label": "Notes"
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Text Editor",
+   "label": "Notes"
+  },
+  {
+   "fieldname": "total_contingency",
+   "fieldtype": "Data",
+   "label": "Project Contingency"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Construction Project",
+   "print_hide": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_20",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fetch_from": "contact_person.employee_name",
+   "fieldname": "contact_person_name",
+   "fieldtype": "Read Only",
+   "label": "Contact Person Name"
+  },
+  {
+   "bold": 1,
+   "fieldname": "mini_financials",
+   "fieldtype": "Table",
+   "in_preview": 1,
+   "label": "Financial Report",
+   "options": "Project Financials",
+   "read_only": 1
+  },
+  {
+   "fieldname": "warehouse",
+   "fieldtype": "Link",
+   "label": "Project Warehouse",
+   "options": "Warehouse",
+   "reqd": 1
+  }
+ ],
+ "is_submittable": 1,
+ "modified": "2021-04-09 01:24:48.861843",
+ "modified_by": "Administrator",
+ "module": "Construction Management",
+ "name": "Construction Project",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  }
+ ],
+ "search_fields": "project_name",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "title_field": "project_name",
+ "track_changes": 1
+}
