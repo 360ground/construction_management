@@ -13,11 +13,18 @@ import frappe.desk.reportview
 from frappe.permissions import get_role_permissions
 
 
-def act_plan_item_to_link(data, i):
+def act_plan_item_to_link(data,col:list, i):
+    virtualdata = []
     for b in range(len(data)):
         [plan,desc] = data[b][i].split("&&||")
         data[b][i] = "<a href='"+frappe.utils.get_url_to_form("Activity Planning",plan)+"'>"+desc+"</a>"
-    return data
+        virtualdict = {}
+        for k in range(len(data[b])):
+            virtualdict[col[k]['fieldname']] = data[b][k]
+        virtualdict['indent'] = 0
+        virtualdict['has_value'] = True
+        virtualdata.append(virtualdict)
+    return virtualdata
 
 
 def execute(filters=None):
@@ -261,10 +268,11 @@ SELECT
 FROM data_repo
 
             """, {"start_date": filters.start_date, "end_date": filters.end_date, "project": filters.project,"per_char":"%"}, as_list=1)
-    data = act_plan_item_to_link(data,0)
 
     col = get_columns_withdates() if(filters.show_dates == 1) else get_columns() #["Date", "Planning", "Activity", "Unit", "Rate", "Planned Amount", "Planned Qty",
-               #"Executed Qty", "Daily Load Avg", "Remaining Qty", "Income", "Expense"]
+    data = act_plan_item_to_link(data,col,0)
+
+    #"Executed Qty", "Daily Load Avg", "Remaining Qty", "Income", "Expense"]
     #data = add_total_row(col, data)
     return col, data
 
@@ -352,24 +360,114 @@ def get_columns_withdates():
             "label":_("Report Date"),
             "width":150
         },
-        _("Planned Start Date   ") + ":Date"+":200",
-        _("Planned End Date   ") + ":Date"+":200",
-        _("Planned Duration (Days)   ")+ ":Float"+":250",
-        _("Actual Start Date   ")+ ":Date"+":200",
-        _("Actual End Date    ")+ ":Date"+":200",
-        _("Actual Duration (Days)  ")+ ":Float"+":250",
-        _("Unit   ") + ":Data" + ":150",
-        _("Rate  ") + ":Currency" + ":150",
-        _("Planned Amount ") + ":Currency" + ":250",
-        _("Planned Qty   ") + ":Float" + ":150",
-        _("Executed Qty   ") + ":Float" + ":150",
-        _("Executed % ") + ":Data" + ":150",
-        _("Daily Load Avg   ") + ":Data" + ":150",
-        _("Remaining Qty  ") + ":Float" + ":150",
-        _("Income   ") + ":Currency" + ":150",
-        _("Expense  ") + ":Currency" + ":150",
-        _("Efficiency  ") + ":Data" + ":150",
-        _("Status  ") + ":HTML" + ":150",
+        {
+            "fieldname":"pla_st",
+            "fieldtype":"Date",
+            "label":_("Planned Start Date"),
+            "width":200
+        },
+        {
+            "fieldname":"pla_en",
+            "fieldtype":"Date",
+            "label":_("Planned End Date"),
+            "width":200
+        },
+        {
+            "fieldname":"pla_dur",
+            "fieldtype":"Float",
+            "label":_("Planned Duration (Days)"),
+            "width":250
+        },
+        {
+            "fieldname":"act_st",
+            "fieldtype":"Date",
+            "label":_("Actual Start Date"),
+            "width":200
+        },
+        {
+            "fieldname":"act_en",
+            "fieldtype":"Date",
+            "label":_("Actual End Date"),
+            "width":200
+        },
+        {
+            "fieldname":"act_dur",
+            "fieldtype":"Float",
+            "label":_("Actual Duration (Days)"),
+            "width":250
+        },
+        {
+            "fieldname":"unit",
+            "fieldtype":"Data",
+            "label":_("Unit"),
+            "width":150
+        },
+        {
+            "fieldname":"rate",
+            "fieldtype":"Currency",
+            "label":_("Rate"),
+            "width":150
+        },
+        {
+            "fieldname":"pla_amt",
+            "fieldtype":"Currency",
+            "label":_("Planned Amount "),
+            "width":150
+        },
+        {
+            "fieldname":"pla_qty",
+            "fieldtype":"Float",
+            "label":_("Planned Qty "),
+            "width":150
+        },
+        {
+            "fieldname":"exe_qty",
+            "fieldtype":"Float",
+            "label":_("Executed Qty "),
+            "width":150
+        },
+        {
+            "fieldname":"exe_per",
+            "fieldtype":"Data",
+            "label":_("Executed % "),
+            "width":150
+        },
+        {
+            "fieldname":"daily_avg",
+            "fieldtype":"Data",
+            "label":_("Daily Load Avg"),
+            "width":150
+        },
+        {
+            "fieldname":"rem_qty",
+            "fieldtype":"Float",
+            "label":_("Remaining Qty "),
+            "width":150
+        },
+        {
+            "fieldname":"income",
+            "fieldtype":"Currency",
+            "label":_("Income "),
+            "width":150
+        },
+        {
+            "fieldname":"expense",
+            "fieldtype":"Currency",
+            "label":_("Expense "),
+            "width":150
+        },
+        {
+            "fieldname":"eff_per",
+            "fieldtype":"Data",
+            "label":_("Efficiency % "),
+            "width":150
+        },
+        {
+            "fieldname":"health_check",
+            "fieldtype":"HTML",
+            "label":_("Status "),
+            "width":150
+        },
         {
             "fieldname":"activity",
             "fieldtype":"Data",
@@ -418,16 +516,66 @@ def get_columns():
             "label":_("Rate"),
             "width":150
         },
-        _("Planned Amount ") + ":Currency" + ":150",
-        _("Planned Qty   ") + ":Float" + ":150",
-        _("Executed Qty   ") + ":Float" + ":150",
-        _("Executed % ") + ":Data" + ":150",
-        _("Daily Load Avg   ") + ":Data" + ":150",
-        _("Remaining Qty  ") + ":Float" + ":150",
-        _("Income   ") + ":Currency" + ":150",
-        _("Expense  ") + ":Currency" + ":150",
-        _("Efficiency  ") + ":Data" + ":150",
-        _("Status  ") + ":HTML" + ":150",
+        {
+            "fieldname":"pla_amt",
+            "fieldtype":"Currency",
+            "label":_("Planned Amount "),
+            "width":150
+        },
+        {
+            "fieldname":"pla_qty",
+            "fieldtype":"Float",
+            "label":_("Planned Qty "),
+            "width":150
+        },
+        {
+            "fieldname":"exe_qty",
+            "fieldtype":"Float",
+            "label":_("Executed Qty "),
+            "width":150
+        },
+        {
+            "fieldname":"exe_per",
+            "fieldtype":"Data",
+            "label":_("Executed % "),
+            "width":150
+        },
+        {
+            "fieldname":"daily_avg",
+            "fieldtype":"Data",
+            "label":_("Daily Load Avg"),
+            "width":150
+        },
+        {
+            "fieldname":"rem_qty",
+            "fieldtype":"Float",
+            "label":_("Remaining Qty "),
+            "width":150
+        },
+        {
+            "fieldname":"income",
+            "fieldtype":"Currency",
+            "label":_("Income "),
+            "width":150
+        },
+        {
+            "fieldname":"expense",
+            "fieldtype":"Currency",
+            "label":_("Expense "),
+            "width":150
+        },
+        {
+            "fieldname":"eff_per",
+            "fieldtype":"Data",
+            "label":_("Efficiency % "),
+            "width":150
+        },
+        {
+            "fieldname":"health_check",
+            "fieldtype":"HTML",
+            "label":_("Status "),
+            "width":150
+        },
         {
             "fieldname":"activity",
             "fieldtype":"Data",
