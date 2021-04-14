@@ -14,7 +14,7 @@ from frappe.permissions import get_role_permissions
 
 
 def act_plan_item_to_link(data,col:list, i):
-    i = 0
+    ib = 0
     virtualdata = []
     for b in range(len(data)):
         [plan,desc] = data[b][i].split("&&||")
@@ -22,10 +22,10 @@ def act_plan_item_to_link(data,col:list, i):
         virtualdict = {}
         for k in range(len(data[b])):
             virtualdict[col[k]['fieldname']] = data[b][k]
-        virtualdict['indent'] = i
+        virtualdict['indent'] = ib
         virtualdict['has_value'] = True
         virtualdata.append(virtualdict)
-        i+=1
+        ib+=1
     return virtualdata
 
 
@@ -222,7 +222,6 @@ FROM data_repo
         data = frappe.db.sql( sql_dependency + """
 SELECT 
        CONCAT(plan,"&&||",`act_item`) as "Link::100",
-       
        report_date,
        `pla_st`,
        `pla_en`,
