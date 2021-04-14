@@ -28,15 +28,15 @@ def summedrows(title, indent,data:list):
 
 def postprocesstree(data: list):
     pdata = []
-    ci = 0
+    ci = 1
     for key, group in groupby(data, lambda x: x['project']):
         pdata.append(summedrows("<a href='" + frappe.utils.get_url_to_form("Construction Project", key) + "'>" + key + "</a>",ci,group))
-        ci = 1
+        ci = 2
         for row in group:
             row['indent'] = ci
             row['has_value'] = True
             pdata.append(row)
-        ci = 0
+        ci = 1
     return pdata
 
 
