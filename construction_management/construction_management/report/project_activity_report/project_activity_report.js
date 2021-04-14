@@ -45,6 +45,7 @@ frappe.query_reports["Project Activity Report"] = {
 		if (data && column.fieldname=="activity") {
 			value = data.activity_title || value;
 
+			column.link_onclick = "https://www.google.com"
 			column.is_tree = true;
 		}
 
@@ -68,3 +69,5 @@ frappe.query_reports["Project Activity Report"] = {
 	"parent_field": "parent_activity",
 	"initial_depth":100
 }
+
+erpnext.utils.add_dimensions('Project Activity Report', 6);
