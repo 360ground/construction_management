@@ -18,11 +18,12 @@ def execute(filters=None):
 	data = frappe.db.sql("""
 			SELECT 
 				`tabEquipment Log`.`project`,
-				`tabEquipment Log`.`type`,
+				`tabEquipment Profile`.`equipment_type`,
                                 COUNT(DISTINCT `tabEquipment Log`.`equipment_contract`)
 			FROM `tabEquipment Log`
-				WHERE `tabEquipment Log`.`project` = IFNULL(%(project)s,  `tabEquipment Log`.`project` LIKE '')
-			GROUP BY `tabEquipment Log`.`project`,`tabEquipment Log`.`type`
+			     INNER JOIN `tabEquipment Profile` ON `tabEquipment Profile`.`name`=`tabEquipment Log`.`equipment`
+				 WHERE `tabEquipment Log`.`project` = IFNULL(%(project)s,  `tabEquipment Log`.`project` LIKE '')
+			GROUP BY `tabEquipment Log`.`project`,`tabEquipment Profile`.`equipment_type`
 
 	""", {"project":filters.project , "equipment_type": filters.equipment_type}, as_list=1);
 	
