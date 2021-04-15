@@ -106,7 +106,7 @@ def postprocesstree(data: list):
                 for i, (at ,ind, gname,parent) in enumerate(grp_tree):
                     pdata.insert(at,summedrows(
                         "<a href='" + frappe.utils.get_url_to_form("Activity Item Group", gname) + "'>" + gname + "</a>",
-                        ind + ci, [],{"is_a_group":True}))
+                        ind + ci, [],{"activity_group":parent,"is_a_group":True, "gname":gname}))
         for row in group:
             row['indent'] = (ci + grp_indent[key][row["activity_group"]] + 1) if (row.get("activity_group")!=None) else ci
             row['has_value'] = True
@@ -114,10 +114,10 @@ def postprocesstree(data: list):
                 row)
 
         for (i,kd) in filter(lambda x:x[1].get('is_a_group') is True,enumerate(pdata)):
-            needed = kd['indent'] + 1
+
             pdata[i] = summedrows(
                 kd['planning'],
-                kd['indent'], list(filter(lambda m:(m[0]>i) and (m[1]['indent'] >= needed) and (m[1].get('is_a_group') is not True),enumerate(pdata))))
+                kd['indent'], list(filter(lambda m: (m['activity_group'] is kd['gname']),(pdata))))
 
 
         ci = 0
