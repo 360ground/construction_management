@@ -14,26 +14,21 @@ from frappe.permissions import get_role_permissions
 from itertools import groupby
 
 group_cache = {}
-
-
-def summedrows(title, indent, data):
-    _sum = {"planning": title, "indent": indent, "is_group": True, "has_value": True}
+def summedrows(title, indent,data):
+    _sum = {"planning": title, "indent":indent, "is_group":True,"has_value":True}
     for row in data:
         for i in row.keys():
             if isinstance(row[i], int) or isinstance(row[i], float):
-                _sum[i] = round(flt(_sum.get(i) or 0) + flt(row[i]), 2)
+                _sum[i] = round(flt(_sum.get(i) or 0) + flt(row[i]), 2)+1
 
     return _sum
-
 
 def postprocesstree(data: list):
     pdata = []
     ci = 0
     for key, grp in groupby(data, lambda x: x['project']):
         group = [i for i in grp]
-        pdata.append(
-            summedrows("<a href='" + frappe.utils.get_url_to_form("Construction Project", key) + "'>" + key + "</a>",
-                       ci, group))
+        pdata.append(summedrows("<a href='" + frappe.utils.get_url_to_form("Construction Project", key) + "'>" + key + "</a>",ci,group))
         ci = 1
         for row in group:
             row['indent'] = ci
@@ -297,11 +292,11 @@ FROM data_repo
                   "per_char": "%"}, as_list=1)
 
     col = get_columns_withdates() if (
-            filters.show_dates == 1) else get_columns()  # ["Date", "Planning", "Activity", "Unit", "Rate", "Planned Amount", "Planned Qty",
+                filters.show_dates == 1) else get_columns()  # ["Date", "Planning", "Activity", "Unit", "Rate", "Planned Amount", "Planned Qty",
     data = act_plan_item_to_link(data, col, 0)
 
     # "Executed Qty", "Daily Load Avg", "Remaining Qty", "Income", "Expense"]
-    data = add_total_row(col, data)
+    # data = add_total_row(col, data)
     return col, data
 
     # else:
@@ -499,16 +494,16 @@ def get_columns_withdates():
             "fieldtype": "Link",
             "label": _("Parent"),
             "options": "Activity Item Group",
-            "hidden": 1,
-            "print_hide": 1
+            "hidden":1,
+            "print_hide":1
         },
         {
             "fieldname": "project",
             "fieldtype": "Link",
             "label": _("Parent"),
             "options": "Construction Project",
-            "hidden": 1,
-            "print_hide": 1
+            "hidden":1,
+            "print_hide":1
         }
     ]
     return columns
@@ -605,33 +600,31 @@ def get_columns():
             "fieldtype": "Link",
             "label": _("Parent"),
             "options": "Activity Item Group",
-            "hidden": 1,
-            "print_hide": 1
+            "hidden":1,
+            "print_hide":1
         },
         {
             "fieldname": "project",
             "fieldtype": "Link",
             "label": _("Parent"),
             "options": "Construction Project",
-            "hidden": 1,
-            "print_hide": 1
+            "hidden":1,
+            "print_hide":1
         }
     ]
     return columns
 
 
 def add_total_row(columns, result):
-    total_row = {}
-    for c in columns:
-        total_row[c['fieldname']] = ""
+    total_row = [""] * len(columns)
     for row in result:
-        if (row.get('is_group') or False):
+        if(row.get('is_group') or False):
             continue
-        for i in row.keys():
-            if isinstance(row[i], int) or isinstance(row[i], float):
-                total_row[i] = round(flt(total_row[i]) + flt(row[i]), 2)
+        for i, col in enumerate(columns):
+            if isinstance(row[col['fieldname']], int) or isinstance(row[col['fieldname']], float):
+                total_row[i] = round(flt(total_row[i]) + flt(row[col['fieldname']]), 2)
 
-    total_row["planning"] = "<b>Total</b>"
+    total_row[0] = "<b>Total</b>"
     if len(result) > 0:
         result.append([""] * len(columns))
         result.append(total_row)
