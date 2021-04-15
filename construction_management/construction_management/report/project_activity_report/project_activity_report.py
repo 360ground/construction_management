@@ -271,7 +271,7 @@ WITH data_repo as (
                                                ON `tabMaterial Log`.`name` = `tabFuel Log Entry`.`parent`
                            WHERE `tabFuel Log Entry`.`activity` = plan
                              AND `tabMaterial Log`.`date` = report_date
-                             AND `tabFuel Log Entry`.`activity` = plan), 0)) as total_expenses,
+                             AND `tabFuel Log Entry`.`activity` = plan), 0)) as total_expenses
                              
            
     FROM `tabDaily Entry`
