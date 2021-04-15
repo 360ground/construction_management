@@ -273,7 +273,7 @@ WITH data_repo as (
                              AND `tabMaterial Log`.`date` = report_date
                              AND `tabFuel Log Entry`.`activity` = plan), 0)) as total_expenses,
                              
-           (SELECT * FROM `tabEvaluation Standard` WHERE  `tabEvaluation Standard`.`name` = (SELECT `evaluation` FROM `tabConstruction Project` where `tabConstruction Project`.`name`=`tabActivity Planning`.`project` LIMIT 1) LIMIT 1) as eval
+           (SELECT sum(*) FROM `tabEvaluation Standard` WHERE  `tabEvaluation Standard`.`name` = (SELECT `evaluation` FROM `tabConstruction Project` where `tabConstruction Project`.`name`=`tabActivity Planning`.`project` LIMIT 1) LIMIT 1) as eval
     FROM `tabDaily Entry`
              INNER JOIN `tabActivity Entry` ON `tabActivity Entry`.`parent` = `tabDaily Entry`.`name`
              INNER JOIN `tabActivity Planning` ON `tabActivity Entry`.`activity` = `tabActivity Planning`.`name`
