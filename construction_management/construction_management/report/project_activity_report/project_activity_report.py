@@ -177,7 +177,7 @@ WITH data_repo as (
             WHERE `tabActivity Entry`.`activity` = plan)                     as `act_dur`,
            `tabActivity Item`.`unit`                                         as `act_unit`,
            `tabActivity Item`.`unit_rate`                                    as `act_rate`,
-           `contract_amount`                                                 as `contract_amount`,
+           `contract_amount`                                                 as `act_contract_amount`,
            `contract_quantity`                                               as `contract_quantity`,
            (SELECT SUM(`tabActivity Entry`.`amount`)
             FROM `tabActivity Entry`
@@ -296,7 +296,7 @@ WITH data_repo as (
 
        `act_rate`,
 
-       `contract_amount`,
+       `act_contract_amount`,
 
        `contract_quantity`,
 
@@ -341,7 +341,7 @@ FROM data_repo
 
        `act_rate`,
 
-       `contract_amount`,
+       `act_contract_amount`,
 
        `contract_quantity`,
 
