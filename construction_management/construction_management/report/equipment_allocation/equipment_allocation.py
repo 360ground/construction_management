@@ -22,7 +22,7 @@ def execute(filters=None):
 		SELECT
 		project as `prj`,
 		equipment_type as `eq_type`,
-		COUNT(DISTINCT `tabEquipment Profile`.`name` )
+		COUNT(`tabEquipment Profile`.`name` )
 		FROM `tabEquipment Movement`
 		INNER JOIN `tabEquipment Profile`
 		ON `tabEquipment Profile`.`name` = `tabEquipment Movement`.`equipment_profile`
