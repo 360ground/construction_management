@@ -20,7 +20,7 @@ def summedrows(title, indent,data:list):
     for i in summables:
         for row in data:
             if isinstance(row[i], int) or isinstance(row[i], float):
-                _sum[i] = round(flt(_sum[i]) + flt(row[i]), 2)
+                _sum[i] = round(flt(_sum.get(i) or 0) + flt(row[i]), 2)
     return _sum
 
 def postprocesstree(data: list):
