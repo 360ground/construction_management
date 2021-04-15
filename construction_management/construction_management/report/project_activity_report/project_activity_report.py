@@ -81,18 +81,17 @@ def postprocesstree(data: list):
                        ci, group))
         ci = 1
         for row in group:
-            if ("activity_group" in row):
-                grp_tree = group_nester(row["activity_group"], len(pdata))
-                v = 0
+            if (row.get("activity_group")!=None):
+                grp_tree = group_nester(key,row["activity_group"], len(pdata))
                 for i, (at, gname) in enumerate(grp_tree):
                     pdata.insert(at,summedrows(
                         "<a href='" + frappe.utils.get_url_to_form("Activity Item Group", gname) + "'>" + gname + "</a>",
                         i + ci, group))
 
         for row in group:
-            row['indent'] = (ci + 1 + grp_indent[key][row["activity_group"]]) if ("activity_group" in row) else ci
+            row['indent'] = (ci + 1 + grp_indent[key][row["activity_group"]]) if (row.get("activity_group")!=None) else ci
             row['has_value'] = True
-            pdata.insert(grp_row[key][row["activity_group"]] + 1, row) if ("activity_group" in row) else pdata.append(
+            pdata.insert(grp_row[key][row["activity_group"]] + 1, row) if (row.get("activity_group")!=None) else pdata.append(
                 row)
 
         ci = 0
@@ -137,7 +136,7 @@ WITH data_repo as (
     `tabActivity Planning`.`start_date`                               as `pla_st`,
     `tabActivity Planning`.`end_date`                                 as `pla_en`,
     `tabActivity Planning`.`working_days`                             as `pla_dur`,
-    `tabActivity Planning`.`parent_group` as `parent_group`,
+    `tabActivity Planning`.`activity_group` as `activity_group`,
            (SELECT `tabDaily Entry`.`date`
             FROM `tabActivity Entry`
                      INNER JOIN `tabDaily Entry` ON `tabDaily Entry`.`name` = `tabActivity Entry`.`parent`
@@ -298,7 +297,7 @@ WITH data_repo as (
                                          IF(((DATEDIFF(current_date, act_en) / pla_dur) * 100) BETWEEN 95 AND 80, '<b style="color:orange">At risk</b>',
                                             '<b style="color:red">Halted</b>'
        ))),
-       `parent_group` as `parent_group`,
+       `activity_group` as `activity_group`,
        `project`
 FROM data_repo
 
@@ -344,7 +343,7 @@ FROM data_repo
                                              ))),
        
        
-      `parent_group` as `parent_group`,
+      `activity_group` as `activity_group`,
       `project`
 
 FROM data_repo
@@ -551,7 +550,7 @@ def get_columns_withdates():
             "width": 150
         },
         {
-            "fieldname": "parent_group",
+            "fieldname": "activity_group",
             "fieldtype": "Link",
             "label": _("Parent"),
             "options": "Activity Item Group",
@@ -657,7 +656,7 @@ def get_columns():
             "width": 150
         },
         {
-            "fieldname": "parent_group",
+            "fieldname": "activity_group",
             "fieldtype": "Link",
             "label": _("Parent"),
             "options": "Activity Item Group",
