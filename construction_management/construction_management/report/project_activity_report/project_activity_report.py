@@ -317,7 +317,7 @@ WITH data_repo as (
        
        CONCAT(ROUND((`today_amount`/(total_done_amount/total_done_count))*100,2), %(per_char)s),
        (IF(((DATEDIFF(current_date, act_en) / pla_dur) * 100) < eval.time_eff, '<b style="color:green">Healthy</b>',
-                                         IF(((DATEDIFF(current_date, act_en) / pla_dur) * 100) BETWEEN eval.time_eff AND (eval.time_eff), '<b style="color:orange">At risk</b>',
+                                         IF(((DATEDIFF(current_date, act_en) / pla_dur) * 100) BETWEEN eval.time_eff AND (3), '<b style="color:orange">At risk</b>',
                                             '<b style="color:red">Halted</b>'
        ))),
        `activity_group`,
@@ -361,7 +361,7 @@ FROM data_repo
        `total_expenses`,
        CONCAT(ROUND((`today_amount`/(total_done_amount/total_done_count))*100,2), %(per_char)s),
        (IF(((DATEDIFF(current_date, act_en) / pla_dur) * 100) < eval.time_eff, '<b style="color:green">Healthy</b>',
-                                         IF(((DATEDIFF(current_date, act_en) / pla_dur) * 100) BETWEEN eval.time_eff AND (eval.time_eff), '<b style="color:orange">At risk</b>',
+                                         IF(((DATEDIFF(current_date, act_en) / pla_dur) * 100) BETWEEN eval.time_eff AND (3), '<b style="color:orange">At risk</b>',
                                             '<b style="color:red">Halted</b>'
        ))),
       `activity_group`,
