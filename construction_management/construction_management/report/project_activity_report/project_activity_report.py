@@ -157,7 +157,6 @@ WITH data_repo as (
            `tabActivity Item`.`unit_rate`                                    as `act_rate`,
            `contract_amount`                                                 as `contract_amount`,
            `contract_quantity`                                               as `contract_quantity`,
-           `tabActivity Item`.`activity_group`                               as `activity_group`,
            (SELECT SUM(`tabActivity Entry`.`amount`)
             FROM `tabActivity Entry`
             WHERE `tabActivity Entry`.`parent` = `tabDaily Entry`.`name`
@@ -297,7 +296,7 @@ WITH data_repo as (
                                          IF(((DATEDIFF(current_date, act_en) / pla_dur) * 100) BETWEEN 95 AND 80, '<b style="color:orange">At risk</b>',
                                             '<b style="color:red">Halted</b>'
        ))),
-       `activity_group` as `activity_group`,
+       `activity_group`,
        `project`
 FROM data_repo
 
@@ -343,7 +342,7 @@ FROM data_repo
                                              ))),
        
        
-      `activity_group` as `activity_group`,
+      `activity_group`,
       `project`
 
 FROM data_repo
