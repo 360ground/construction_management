@@ -110,7 +110,7 @@ def act_plan_item_to_link(data, col: list, i):
             virtualdict[col[k]['fieldname']] = data[b][k]
         virtualdata.append(virtualdict)
 
-    return (virtualdata)
+    return postprocesstree(virtualdata)
 
 
 def execute(filters=None):
@@ -555,16 +555,16 @@ def get_columns_withdates():
             "fieldtype": "Link",
             "label": _("Parent"),
             "options": "Activity Item Group",
-            "hidden": 1,
-            "print_hide": 1
+            #"hidden": 1,
+            #"print_hide": 1
         },
         {
             "fieldname": "project",
             "fieldtype": "Link",
             "label": _("Parent"),
             "options": "Construction Project",
-            "hidden": 1,
-            "print_hide": 1
+            #"hidden": 1,
+            #"print_hide": 1
         }
     ]
     return columns
@@ -661,16 +661,16 @@ def get_columns():
             "fieldtype": "Link",
             "label": _("Parent"),
             "options": "Activity Item Group",
-            "hidden": 1,
-            "print_hide": 1
+            #"hidden": 1,
+            #"print_hide": 1
         },
         {
             "fieldname": "project",
             "fieldtype": "Link",
             "label": _("Parent"),
             "options": "Construction Project",
-            "hidden": 1,
-            "print_hide": 1
+            #"hidden": 1,
+            #"print_hide": 1
         }
     ]
     return columns
