@@ -42,7 +42,7 @@ def fetch_parent(group):
     `activity_group`
     FROM `tabActivity Item Group`
     WHERE `name`=%(grp)s
-    """, {"grp": group}, as_list=1)[0][0]
+    """, {"grp": group}, as_list=1)[0].get(0) or None
 
 
 def need_fetch(project, group):
