@@ -66,7 +66,7 @@ def group_nester(prj, group, index):
         in_row = False
         for prnt in parents:
             _in_row = parent_in_row(prj, prnt)
-            if _in_row != False:
+            if _in_row:
                 in_row = _in_row
         rnodes =  parents[in_row:] if (in_row is not False) else parents
         rindex = in_row if (in_row is not False) else index
