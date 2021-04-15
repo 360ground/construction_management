@@ -63,8 +63,8 @@ def group_nester(prj, group, index):
                 grp_row[prj][cp] = in_row + 1
                 break
             else:
-                sols.append((index, 1, cp))
-                grp_indent[prj][cp] = 1
+                sols.append((index, 0, cp))
+                grp_indent[prj][cp] = 0
                 grp_row[prj][cp] = index
             if cpar is None:
                 break
@@ -91,7 +91,7 @@ def postprocesstree(data: list):
                         "<a href='" + frappe.utils.get_url_to_form("Activity Item Group", gname) + "'>" + gname + "</a>",
                         1 + ind + ci, group))
         for row in group:
-            row['indent'] = (ci + 1 + grp_indent[key][row["activity_group"]]) if (row.get("activity_group")!=None) else ci
+            row['indent'] = (ci + 2 + grp_indent[key][row["activity_group"]]) if (row.get("activity_group")!=None) else ci
             row['has_value'] = True
             pdata.insert(grp_row[key][row["activity_group"]] + 1, row) if (row.get("activity_group")!=None) else pdata.append(
                 row)
