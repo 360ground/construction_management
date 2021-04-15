@@ -296,7 +296,7 @@ FROM data_repo
     data = act_plan_item_to_link(data, col, 0)
 
     # "Executed Qty", "Daily Load Avg", "Remaining Qty", "Income", "Expense"]
-    # data = add_total_row(col, data)
+    data = add_total_row(col, data)
     return col, data
 
     # else:
@@ -616,11 +616,13 @@ def get_columns():
 
 
 def add_total_row(columns, result):
-    total_row = [""] * len(columns)
+    total_row = {}
     for row in result:
-        for i, col in enumerate(columns):
+        if(row.is_group):
+            continue
+        for i in row.keys():
             if isinstance(row[i], int) or isinstance(row[i], float):
-                total_row[i] = round(flt(total_row[i]) + flt(row[i]), 2)
+                total_row[i] = round(flt(total_row.get(i) or 0) + flt(row[i]), 2)
 
     total_row[0] = "<b>Total</b>"
     if len(result) > 0:
