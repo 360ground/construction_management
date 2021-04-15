@@ -40,7 +40,7 @@ def fetch_parent(group):
     return frappe.db.sql("""
     SELECT 
     `activity_group`
-    FROM `Activity Item Group`
+    FROM `tabActivity Item Group`
     WHERE `name`=%(grp)s
     """, {"grp": group}, as_list=1)[0][0]
 
