@@ -121,7 +121,7 @@ def postprocesstree(data: list):
         pdata[i] = summedrows(
             pdata[i]['planning'],
             pdata[i]['indent'], list(filter(lambda m: (m.get('activity_group') is pdata[i]['gname']),(pdata))),
-            {"activity_group":pdata[i]['activity_group'],"is_a_group":True, "gname":pdata[i]['gname']}
+            {**pdata[i]}
         )
     return pdata
 
