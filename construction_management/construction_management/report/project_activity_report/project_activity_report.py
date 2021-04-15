@@ -17,9 +17,10 @@ summables = ["pla_amt","income","expense"]
 group_cache = {}
 def summedrows(title, indent,data:list):
     _sum = {"planning": title, "indent":indent, "is_group":True,"has_value":True}
-    for summer in summables:
-        _sum[summer] = 0
-
+    for i in summables:
+        for row in data:
+            if isinstance(row[i], int) or isinstance(row[i], float):
+                _sum[i] = round(flt(_sum[i]) + flt(row[i]), 2)
     return _sum
 
 def postprocesstree(data: list):
