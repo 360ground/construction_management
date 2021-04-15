@@ -56,6 +56,7 @@ def group_nester(prj, group, index):
         cp = group
         while True:
             cpar = fetch_parent(cp)
+            frappe.throw(cpar)
             in_row = parent_in_row(prj, cpar)
             if in_row is not False:
                 sols.append((in_row + 1, cp))
