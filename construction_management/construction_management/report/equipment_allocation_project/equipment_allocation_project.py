@@ -19,7 +19,7 @@ def execute(filters=None):
 			SELECT 
 				`tabEquipment Log`.`project`,
 				`tabEquipment Profile`.`equipment_type`,
-                                COUNT(`tabEquipment Profile`.`name`)
+                                COUNT(DISTINCT `tabEquipment Profile`.`name`)
 			FROM `tabEquipment Log`
 			     INNER JOIN `tabEquipment Profile` ON `tabEquipment Profile`.`name`=`tabEquipment Log`.`equipment`
 				 WHERE `tabEquipment Log`.`project` = IFNULL(%(project)s,  `tabEquipment Log`.`project` LIKE '')
