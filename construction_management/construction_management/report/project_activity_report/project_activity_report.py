@@ -13,9 +13,9 @@ import frappe.desk.reportview
 from frappe.permissions import get_role_permissions
 from itertools import groupby
 
-group_cache = {}
-def summedrows(title, indent,data):
-    _sum = {"planning": title, "indent":indent, "is_group":True,"has_value":True}
+
+def summedrows(title, indent, data):
+    _sum = {"planning": title, "indent": indent, "is_group": True, "has_value": True}
     for row in data:
         for i in row.keys():
             if isinstance(row[i], int) or isinstance(row[i], float):
@@ -23,17 +23,78 @@ def summedrows(title, indent,data):
 
     return _sum
 
+
+grp_indent = {"Wegert": {"Construction & Stuff": 1}}
+grp_row = {"Wegert": {"Construction & Stuff": 1, "Complicated Stuff": 2}}
+
+
+def fetch_group_parents(group):
+    pass
+
+
+def parent_in_row(project, parent):
+    return grp_row[project][parent] if (parent in grp_row[project].keys()) else False
+
+
+def fetch_parent(group):
+    return frappe.db.sql("""
+    SELECT 
+    `activity_group`
+    FROM `Activity Item Group`
+    WHERE `name`=%(grp)s
+    """, {"grp": group}, as_list=1)[0][0]
+
+
+def need_fetch(project, group):
+    return group not in grp_row[project].keys()
+
+
+def group_nester(prj, group, index):
+    sols = []
+    if need_fetch(prj, group):
+        cp = group
+        while True:
+            cpar = fetch_parent(cp)
+            in_row = parent_in_row(prj, cpar)
+            if in_row is not False:
+                sols.append((in_row + 1, cp))
+                grp_indent[prj][cp] = grp_indent[prj][cpar] + 1
+                grp_row[prj][cp] = in_row + 1
+                break
+            else:
+                sols.append((index, cp))
+                grp_indent[prj][cp] = 0
+                grp_row[prj][cp] = index
+            cp = cpar
+    return sols
+
+
 def postprocesstree(data: list):
     pdata = []
     ci = 0
     for key, grp in groupby(data, lambda x: x['project']):
+        grp_row[key] = {}
+        grp_indent[key] = {}
         group = [i for i in grp]
-        pdata.append(summedrows("<a href='" + frappe.utils.get_url_to_form("Construction Project", key) + "'>" + key + "</a>",ci,group))
+        pdata.append(
+            summedrows("<a href='" + frappe.utils.get_url_to_form("Construction Project", key) + "'>" + key + "</a>",
+                       ci, group))
         ci = 1
         for row in group:
-            row['indent'] = ci
+            if ("activity_group" in row):
+                grp_tree = group_nester(row["activity_group"], len(pdata))
+                v = 0
+                for i, (at, gname) in enumerate(grp_tree):
+                    pdata.insert(at,summedrows(
+                        "<a href='" + frappe.utils.get_url_to_form("Activity Item Group", gname) + "'>" + gname + "</a>",
+                        i + ci, group))
+
+        for row in group:
+            row['indent'] = (ci + 1 + grp_indent[key][row["activity_group"]]) if ("activity_group" in row) else ci
             row['has_value'] = True
-            pdata.append(row)
+            pdata.insert(grp_row[key][row["activity_group"]] + 1, row) if ("activity_group" in row) else pdata.append(
+                row)
+
         ci = 0
     return pdata
 
@@ -292,7 +353,7 @@ FROM data_repo
                   "per_char": "%"}, as_list=1)
 
     col = get_columns_withdates() if (
-                filters.show_dates == 1) else get_columns()  # ["Date", "Planning", "Activity", "Unit", "Rate", "Planned Amount", "Planned Qty",
+            filters.show_dates == 1) else get_columns()  # ["Date", "Planning", "Activity", "Unit", "Rate", "Planned Amount", "Planned Qty",
     data = act_plan_item_to_link(data, col, 0)
 
     # "Executed Qty", "Daily Load Avg", "Remaining Qty", "Income", "Expense"]
@@ -494,16 +555,16 @@ def get_columns_withdates():
             "fieldtype": "Link",
             "label": _("Parent"),
             "options": "Activity Item Group",
-            "hidden":1,
-            "print_hide":1
+            "hidden": 1,
+            "print_hide": 1
         },
         {
             "fieldname": "project",
             "fieldtype": "Link",
             "label": _("Parent"),
             "options": "Construction Project",
-            "hidden":1,
-            "print_hide":1
+            "hidden": 1,
+            "print_hide": 1
         }
     ]
     return columns
@@ -600,16 +661,16 @@ def get_columns():
             "fieldtype": "Link",
             "label": _("Parent"),
             "options": "Activity Item Group",
-            "hidden":1,
-            "print_hide":1
+            "hidden": 1,
+            "print_hide": 1
         },
         {
             "fieldname": "project",
             "fieldtype": "Link",
             "label": _("Parent"),
             "options": "Construction Project",
-            "hidden":1,
-            "print_hide":1
+            "hidden": 1,
+            "print_hide": 1
         }
     ]
     return columns
@@ -618,7 +679,7 @@ def get_columns():
 def add_total_row(columns, result):
     total_row = [""] * len(columns)
     for row in result:
-        if(row.get('is_group') or False):
+        if (row.get('is_group') or False):
             continue
         for i, col in enumerate(columns):
             if isinstance(row[col['fieldname']], int) or isinstance(row[col['fieldname']], float):
