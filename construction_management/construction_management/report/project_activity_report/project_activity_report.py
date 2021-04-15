@@ -623,7 +623,7 @@ def get_columns():
 def add_total_row(columns, result):
     total_row = {}
     for c in columns:
-        total_row[c.fieldname] = ""
+        total_row[c['fieldname']] = ""
     for row in result:
         if (row.get('is_group') or False):
             continue
