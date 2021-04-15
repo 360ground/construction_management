@@ -28,7 +28,7 @@ def execute(filters=None):
 		ON `tabEquipment Profile`.`name` = `tabEquipment Movement`.`equipment_profile`
 		WHERE project = IFNULL(%(project)s, project LIKE '') AND
 			  equipment_type = IFNULL(%(equipment_type)s, equipment_type LIKE '')
-		GROUP BY `prj`, `eq_type`  
+		GROUP BY project, equipment_type  
 			  """, {"project": filters.project, "equipment_type": filters.equipment_type}, as_list=1)
     return columns, data
 
