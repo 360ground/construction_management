@@ -115,10 +115,9 @@ def postprocesstree(data: list):
 
         for (i,kd) in filter(lambda x:x[1].get('is_a_group') is True,enumerate(pdata)):
             needed = kd['indent'] + 1
-            plan = kd['planning']
             pdata[i] = summedrows(
-                plan,
-                kd['indent'], filter(lambda m:(m['indent'] >= needed) and (m.get('is_a_group') is not True),pdata),{"is_a_group":True})
+                kd['planning'],
+                kd['indent'], list(filter(lambda m:(m['indent'] >= needed) and (m.get('is_a_group') is not True),pdata)))
 
 
         ci = 0
