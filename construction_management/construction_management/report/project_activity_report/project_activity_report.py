@@ -13,15 +13,12 @@ import frappe.desk.reportview
 from frappe.permissions import get_role_permissions
 from itertools import groupby
 
-summables = ["pla_amt","income","expense"]
 group_cache = {}
 def summedrows(title, indent,data):
     _sum = {"planning": title, "indent":indent, "is_group":True,"has_value":True}
-    frappe.throw(str([i for i in data]))
-    for i in summables:
-        for row in data:
-            if isinstance(row[i], int) or isinstance(row[i], float):
-                _sum[i] = flt(_sum.get(i) or 0) + row[i]
+    for row in data:
+        for i in row.keys():
+            _sum[i] = round(flt(_sum.get(i) or 0) + flt(row[i]), 2)
     return _sum
 
 def postprocesstree(data: list):
