@@ -273,13 +273,11 @@ WITH data_repo as (
                              AND `tabMaterial Log`.`date` = report_date
                              AND `tabFuel Log Entry`.`activity` = plan), 0)) as total_expenses,
                              
-           (SELECT * FROM evaluator) as eval
+           (SELECT * FROM `tabEvaluation Standard` WHERE  `tabEvaluation Standard`.`name` = (SELECT `evaluation` FROM `tabConstruction Project` where `tabConstruction Project`.`name`=`tabActivity Planning`.`project`)) as eval
     FROM `tabDaily Entry`
              INNER JOIN `tabActivity Entry` ON `tabActivity Entry`.`parent` = `tabDaily Entry`.`name`
              INNER JOIN `tabActivity Planning` ON `tabActivity Entry`.`activity` = `tabActivity Planning`.`name`
              INNER JOIN `tabActivity Item` ON `tabActivity Item`.`name` = `tabActivity Planning`.`activity`
-             INNER JOIN (SELECT `name`,`evaluation` FROM `tabConstruction Project`) as `tabConstruction Project` ON `tabActivity Planning`.`project` = `tabConstruction Project`.`name`
-             INNER JOIN `tabEvaluation Standard` as evaluator ON `tabConstruction Project`.`evaluation` = eval.`name`
     WHERE IF(ISNULL(%(start_date)s), `tabDaily Entry`.`date` LIKE '',
              `tabDaily Entry`.`date` BETWEEN %(start_date)s AND %(end_date)s)
       AND `tabDaily Entry`.`project` = IFNULL(%(project)s, `tabDaily Entry`.`project` LIKE '')
