@@ -135,18 +135,6 @@ def act_plan_item_to_link(data, col: list, i):
 
 
 def execute(filters=None):
-	project = "%%"
-	start_date = ""
-	end_date = ""
-
-	if (filters.get("start_date")):
-		start_date = filters.get("start_date")
-
-	if (filters.get("end_date")):
-		end_date = filters.get("end_date")
-
-	if (filters.get("project")):
-		project = filters.get("project")
 
 	sql_dependency = """
 WITH data_repo as (
