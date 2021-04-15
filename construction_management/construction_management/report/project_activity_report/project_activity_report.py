@@ -491,13 +491,17 @@ def get_columns_withdates():
             "fieldname": "parent_group",
             "fieldtype": "Link",
             "label": _("Parent"),
-            "options": "Activity Item Group"
+            "options": "Activity Item Group",
+            "hidden":1,
+            "print_hide":1
         },
         {
             "fieldname": "project",
             "fieldtype": "Link",
             "label": _("Parent"),
-            "options": "Construction Project"
+            "options": "Construction Project",
+            "hidden":1,
+            "print_hide":1
         }
     ]
     return columns
@@ -593,13 +597,17 @@ def get_columns():
             "fieldname": "parent_group",
             "fieldtype": "Link",
             "label": _("Parent"),
-            "options": "Activity Item Group"
+            "options": "Activity Item Group",
+            "hidden":1,
+            "print_hide":1
         },
         {
             "fieldname": "project",
             "fieldtype": "Link",
             "label": _("Parent"),
-            "options": "Construction Project"
+            "options": "Construction Project",
+            "hidden":1,
+            "print_hide":1
         }
     ]
     return columns
