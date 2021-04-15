@@ -273,7 +273,7 @@ WITH data_repo as (
                              AND `tabMaterial Log`.`date` = report_date
                              AND `tabFuel Log Entry`.`activity` = plan), 0)) as total_expenses,
                              
-           evaluator as eval
+           (SELECT * FROM evaluator) as eval
     FROM `tabDaily Entry`
              INNER JOIN `tabActivity Entry` ON `tabActivity Entry`.`parent` = `tabDaily Entry`.`name`
              INNER JOIN `tabActivity Planning` ON `tabActivity Entry`.`activity` = `tabActivity Planning`.`name`
