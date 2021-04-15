@@ -17,7 +17,7 @@ from itertools import groupby
 def summedrows(title, indent, data, addata=None):
     if addata is None:
         addata = {}
-    _sum = {"planning": title, "indent": indent, "is_group": True, "has_value": True,**addata}
+    _sum = {"planning": title, "indent": indent, "is_group": True, "has_value": True, **addata}
     for row in data:
         for i in row.keys():
             if isinstance(row[i], int) or isinstance(row[i], float):
@@ -28,6 +28,7 @@ def summedrows(title, indent, data, addata=None):
 
 grp_indent = {}
 grp_row = {}
+
 
 def fetch_group_parents(group):
     pass
@@ -44,12 +45,11 @@ def fetch_parent(group):
     FROM `tabActivity Item Group`
     WHERE `name`=%(grp)s
     """, {"grp": group}, as_list=1)
-    return the_pars[0][0] if(len(the_pars) > 0) else None
+    return the_pars[0][0] if (len(the_pars) > 0) else None
 
 
 def need_fetch(project, group):
     return group not in grp_row[project].keys()
-
 
 
 def group_nester(prj, group, index):
@@ -70,21 +70,20 @@ def group_nester(prj, group, index):
             _in_row = parent_in_row(prj, prnt)
             if _in_row:
                 in_row = _in_row
-        rnodes =  parents[in_row:] if (in_row is not False) else parents
+        rnodes = parents[in_row:] if (in_row is not False) else parents
         rindex = in_row if (in_row is not False) else index
         __index = rindex
-        for i,rnd in enumerate(rnodes):
-            cpar = rnodes[i-1] if(i > 0) else None
+        for i, rnd in enumerate(rnodes):
+            cpar = rnodes[i - 1] if (i > 0) else None
             if cpar is not None:
-                sols.append((__index, grp_indent[prj][cpar] + 1, rnd,cpar))
+                sols.append((__index, grp_indent[prj][cpar] + 1, rnd, cpar))
                 grp_indent[prj][rnd] = grp_indent[prj][cpar] + 1
                 grp_row[prj][rnd] = __index
             else:
-                sols.append((__index, 0, rnd,None))
+                sols.append((__index, 0, rnd, None))
                 grp_indent[prj][rnd] = 0
                 grp_row[prj][rnd] = __index
             __index += 1
-
 
     return sols
 
@@ -101,18 +100,20 @@ def postprocesstree(data: list):
                        ci, group))
         ci = 1
         for row in group:
-            if (row.get("activity_group")!=None):
-                grp_tree = group_nester(key,row["activity_group"], len(pdata))
-                for i, (at ,ind, gname,parent) in enumerate(grp_tree):
-                    pdata.insert(at,summedrows(
-                        "<a href='" + frappe.utils.get_url_to_form("Activity Item Group", gname) + "'>" + gname + "</a>",
-                        ind + ci, [],{"activity_group":parent,"is_a_group":True, "gname":gname}))
+            if (row.get("activity_group") != None):
+                grp_tree = group_nester(key, row["activity_group"], len(pdata))
+                for i, (at, ind, gname, parent) in enumerate(grp_tree):
+                    pdata.insert(at, summedrows(
+                        "<a href='" + frappe.utils.get_url_to_form("Activity Item Group",
+                                                                   gname) + "'>" + gname + "</a>",
+                        ind + ci, group, {"activity_group":parent,"is_a_group":True, "gname":gname}))
         for row in group:
-            row['indent'] = (ci + grp_indent[key][row["activity_group"]] + 1) if (row.get("activity_group")!=None) else ci
+            row['indent'] = (ci + grp_indent[key][row["activity_group"]] + 1) if (
+                        row.get("activity_group") != None) else ci
             row['has_value'] = True
-            pdata.insert(grp_row[key][row["activity_group"]] + 1, row) if (row.get("activity_group")!=None) else pdata.append(
+            pdata.insert(grp_row[key][row["activity_group"]] + 1, row) if (
+                        row.get("activity_group") != None) else pdata.append(
                 row)
-
 
         ci = 0
     for (i,kd) in filter(lambda x:x[1].get('is_a_group') is True,enumerate(pdata)):
@@ -580,16 +581,16 @@ def get_columns_withdates():
             "fieldtype": "Link",
             "label": _("Parent"),
             "options": "Activity Item Group",
-            #"hidden": 1,
-            #"print_hide": 1
+            # "hidden": 1,
+            # "print_hide": 1
         },
         {
             "fieldname": "project",
             "fieldtype": "Link",
             "label": _("Parent"),
             "options": "Construction Project",
-            #"hidden": 1,
-            #"print_hide": 1
+            # "hidden": 1,
+            # "print_hide": 1
         }
     ]
     return columns
@@ -686,16 +687,16 @@ def get_columns():
             "fieldtype": "Link",
             "label": _("Parent"),
             "options": "Activity Item Group",
-            #"hidden": 1,
-            #"print_hide": 1
+            # "hidden": 1,
+            # "print_hide": 1
         },
         {
             "fieldname": "project",
             "fieldtype": "Link",
             "label": _("Parent"),
             "options": "Construction Project",
-            #"hidden": 1,
-            #"print_hide": 1
+            # "hidden": 1,
+            # "print_hide": 1
         }
     ]
     return columns
