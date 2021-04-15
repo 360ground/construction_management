@@ -63,8 +63,8 @@ def group_nester(prj, group, index):
                 grp_row[prj][cp] = in_row + 1
                 break
             else:
-                sols.append((index, 1, cp))
-                grp_indent[prj][cp] = 1
+                sols.append((index, 0, cp))
+                grp_indent[prj][cp] = 0
                 grp_row[prj][cp] = index
             if cpar is None:
                 break
