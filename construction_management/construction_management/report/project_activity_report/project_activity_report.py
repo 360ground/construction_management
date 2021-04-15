@@ -273,7 +273,7 @@ WITH data_repo as (
                              AND `tabMaterial Log`.`date` = report_date
                              AND `tabFuel Log Entry`.`activity` = plan), 0)) as total_expenses,
                              
-           (SELECT sum(*) FROM `tabEvaluation Standard` WHERE  `tabEvaluation Standard`.`name` = (SELECT `evaluation` FROM `tabConstruction Project` where `tabConstruction Project`.`name`=`tabActivity Planning`.`project` LIMIT 1) LIMIT 1) as eval
+           (SELECT * FROM `tabEvaluation Standard` WHERE  `tabEvaluation Standard`.`name` = (SELECT `evaluation` FROM `tabConstruction Project` where `tabConstruction Project`.`name`=`tabActivity Planning`.`project` LIMIT 1) LIMIT 1) as eval
     FROM `tabDaily Entry`
              INNER JOIN `tabActivity Entry` ON `tabActivity Entry`.`parent` = `tabDaily Entry`.`name`
              INNER JOIN `tabActivity Planning` ON `tabActivity Entry`.`activity` = `tabActivity Planning`.`name`
@@ -317,7 +317,7 @@ WITH data_repo as (
        
        CONCAT(ROUND((`today_amount`/(total_done_amount/total_done_count))*100,2), %(per_char)s),
        (IF(((DATEDIFF(current_date, act_en) / pla_dur) * 100) < eval.time_eff, '<b style="color:green">Healthy</b>',
-                                         IF(((DATEDIFF(current_date, act_en) / pla_dur) * 100) BETWEEN eval.time_eff AND (eval.time_eff*0.80), '<b style="color:orange">At risk</b>',
+                                         IF(((DATEDIFF(current_date, act_en) / pla_dur) * 100) BETWEEN eval.time_eff AND (MAX(eval.time_eff)*0.80), '<b style="color:orange">At risk</b>',
                                             '<b style="color:red">Halted</b>'
        ))),
        `activity_group`,
@@ -361,7 +361,7 @@ FROM data_repo
        `total_expenses`,
        CONCAT(ROUND((`today_amount`/(total_done_amount/total_done_count))*100,2), %(per_char)s),
        (IF(((DATEDIFF(current_date, act_en) / pla_dur) * 100) < eval.time_eff, '<b style="color:green">Healthy</b>',
-                                         IF(((DATEDIFF(current_date, act_en) / pla_dur) * 100) BETWEEN eval.time_eff AND (eval.time_eff*0.80), '<b style="color:orange">At risk</b>',
+                                         IF(((DATEDIFF(current_date, act_en) / pla_dur) * 100) BETWEEN eval.time_eff AND (MAX(eval.time_eff)*0.80), '<b style="color:orange">At risk</b>',
                                             '<b style="color:red">Halted</b>'
        ))),
       `activity_group`,
