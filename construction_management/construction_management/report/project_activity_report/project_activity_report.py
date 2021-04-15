@@ -110,7 +110,7 @@ def act_plan_item_to_link(data, col: list, i):
             virtualdict[col[k]['fieldname']] = data[b][k]
         virtualdata.append(virtualdict)
 
-    return postprocesstree(virtualdata)
+    return (virtualdata)
 
 
 def execute(filters=None):
