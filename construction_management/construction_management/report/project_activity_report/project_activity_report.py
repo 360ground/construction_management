@@ -116,8 +116,10 @@ def postprocesstree(data: list):
         for (i,kd) in filter(lambda x:x[1].get('is_a_group') is True,enumerate(pdata)):
 
             pdata[i] = summedrows(
-                kd['planning'],
-                kd['indent'], list(filter(lambda m: (m.get('activity_group') is kd['gname']),(pdata))))
+                pdata[i]['planning'],
+                pdata[i]['indent'], list(filter(lambda m: (m.get('activity_group') is pdata[i]['gname']),(pdata))),
+                {"activity_group":pdata[i]['parent'],"is_a_group":True, "gname":pdata[i]['gname']}
+            )
 
 
         ci = 0
