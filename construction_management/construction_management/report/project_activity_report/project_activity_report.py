@@ -74,9 +74,9 @@ def group_nester(prj, group, index):
         for i,rnd in enumerate(rnodes):
             cpar = rnodes[i-1] if(i > 0) else None
             if cpar is not None:
-                sols.append((in_row + 1, grp_indent[prj][cpar] + 1, rnd))
+                sols.append((__index, grp_indent[prj][cpar] + 1, rnd))
                 grp_indent[prj][rnd] = grp_indent[prj][cpar] + 1
-                grp_row[prj][rnd] = in_row + 1
+                grp_row[prj][rnd] = __index
             else:
                 sols.append((__index, 0, rnd))
                 grp_indent[prj][rnd] = 0
