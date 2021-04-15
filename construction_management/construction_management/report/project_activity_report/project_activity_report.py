@@ -14,8 +14,10 @@ from frappe.permissions import get_role_permissions
 from itertools import groupby
 
 
-def summedrows(title, indent, data):
-    _sum = {"planning": title, "indent": indent, "is_group": True, "has_value": True}
+def summedrows(title, indent, data, addata=None):
+    if addata is None:
+        addata = {}
+    _sum = {"planning": title, "indent": indent, "is_group": True, "has_value": True,**addata}
     for row in data:
         for i in row.keys():
             if isinstance(row[i], int) or isinstance(row[i], float):
@@ -26,7 +28,6 @@ def summedrows(title, indent, data):
 
 grp_indent = {}
 grp_row = {}
-
 
 def fetch_group_parents(group):
     pass
@@ -48,6 +49,7 @@ def fetch_parent(group):
 
 def need_fetch(project, group):
     return group not in grp_row[project].keys()
+
 
 
 def group_nester(prj, group, index):
@@ -74,14 +76,15 @@ def group_nester(prj, group, index):
         for i,rnd in enumerate(rnodes):
             cpar = rnodes[i-1] if(i > 0) else None
             if cpar is not None:
-                sols.append((__index, grp_indent[prj][cpar] + 1, rnd))
+                sols.append((__index, grp_indent[prj][cpar] + 1, rnd,cpar))
                 grp_indent[prj][rnd] = grp_indent[prj][cpar] + 1
                 grp_row[prj][rnd] = __index
             else:
-                sols.append((__index, 0, rnd))
+                sols.append((__index, 0, rnd,None))
                 grp_indent[prj][rnd] = 0
                 grp_row[prj][rnd] = __index
             __index += 1
+
 
     return sols
 
@@ -100,15 +103,23 @@ def postprocesstree(data: list):
         for row in group:
             if (row.get("activity_group")!=None):
                 grp_tree = group_nester(key,row["activity_group"], len(pdata))
-                for i, (at ,ind, gname) in enumerate(grp_tree):
+                for i, (at ,ind, gname,parent) in enumerate(grp_tree):
                     pdata.insert(at,summedrows(
                         "<a href='" + frappe.utils.get_url_to_form("Activity Item Group", gname) + "'>" + gname + "</a>",
-                        ind + ci, group))
+                        ind + ci, [],{"is_a_group":True}))
         for row in group:
             row['indent'] = (ci + grp_indent[key][row["activity_group"]] + 1) if (row.get("activity_group")!=None) else ci
             row['has_value'] = True
             pdata.insert(grp_row[key][row["activity_group"]] + 1, row) if (row.get("activity_group")!=None) else pdata.append(
                 row)
+
+        for i,kd in sorted(filter(lambda i,x:x['is_a_group'] is True,enumerate(pdata)), key=lambda i,x:x['indent'], reverse=True):
+            needed = kd['indent'] + 1
+            plan = kd['planning']
+            pdata[i] = summedrows(
+                plan,
+                kd['indent'], filter(lambda m:(m['indent'] is needed),pdata),{"is_a_group":True})
+
 
         ci = 0
     return pdata
