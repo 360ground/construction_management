@@ -37,12 +37,13 @@ def parent_in_row(project, parent):
 
 
 def fetch_parent(group):
-    return frappe.db.sql("""
+    the_pars = frappe.db.sql("""
     SELECT 
     `activity_group`
     FROM `tabActivity Item Group`
     WHERE `name`=%(grp)s
-    """, {"grp": group}, as_list=1)[0].get(0) or None
+    """, {"grp": group}, as_list=1)
+    return the_pars[0][0] if(len(the_pars) > 0) else None
 
 
 def need_fetch(project, group):
