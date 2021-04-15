@@ -434,7 +434,7 @@ def get_columns_withdates():
             "fieldname": "planning",
             "fieldtype": "HTML",
             "label": _("Planning"),
-            "width": 150
+            "width": 300
         },
         {
             "fieldname": "date",
@@ -576,7 +576,7 @@ def get_columns():
             "fieldname": "planning",
             "fieldtype": "HTML",
             "label": _("Planning"),
-            "width": 150
+            "width": 300
         },
         {
             "fieldname": "date",
