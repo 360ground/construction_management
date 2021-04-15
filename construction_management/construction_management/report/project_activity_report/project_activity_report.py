@@ -43,7 +43,7 @@ def fetch_parent(group):
     FROM `tabActivity Item Group`
     WHERE `name`=%(grp)s
     """, {"grp": group}, as_list=1)
-    return the_pars[0] if(len(the_pars) > 0) else None
+    return str(the_pars[0][0]) if(len(the_pars) > 0) else None
 
 
 def need_fetch(project, group):
