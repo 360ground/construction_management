@@ -97,7 +97,6 @@ def postprocesstree(data: list):
                 row)
 
         ci = 0
-    frappe.throw(str((grp_row,grp_indent)))
     return pdata
 
 
