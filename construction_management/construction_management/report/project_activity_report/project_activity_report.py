@@ -12,12 +12,14 @@ from frappe.translate import send_translations
 import frappe.desk.reportview
 from frappe.permissions import get_role_permissions
 from itertools import groupby
+from operator import itemgetter
 
 group_cache = {}
 
 
 def summedrows(title, indent, data):
-    _sum = {"planning": title, "indent": indent, "is_group": True, "has_value": True, 'income': 99}
+    _sum = {"planning": title, "indent": indent, "is_group": True, "has_value": True,
+            'income': sum(map(itemgetter('income'),data))}
     return _sum
 
 
