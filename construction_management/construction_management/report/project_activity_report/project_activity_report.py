@@ -18,9 +18,9 @@ group_cache = {}
 
 
 def summedrows(title, indent, data):
-    _sum = {"planning": title, "indent": indent, "is_group": True, "has_value": True,
-            'income': 999999}
-    return _sum
+    summing = {"planning": title, "indent": indent, "is_group": True, "has_value": True,
+            'income': sum(map(itemgetter('income'),data))}
+    return summing
 
 
 def postprocesstree(data: list):
