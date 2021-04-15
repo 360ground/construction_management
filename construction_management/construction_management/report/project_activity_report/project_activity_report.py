@@ -90,7 +90,6 @@ def postprocesstree(data: list):
                     pdata.insert(at,summedrows(
                         "<a href='" + frappe.utils.get_url_to_form("Activity Item Group", gname) + "'>" + gname + "</a>",
                         i + ci, group))
-        frappe.throw(str((grp_row,grp_indent)))
         for row in group:
             row['indent'] = (ci + 1 + grp_indent[key][row["activity_group"]]) if (row.get("activity_group")!=None) else ci
             row['has_value'] = True
@@ -98,6 +97,7 @@ def postprocesstree(data: list):
                 row)
 
         ci = 0
+    frappe.throw(str((grp_row,grp_indent)))
     return pdata
 
 
