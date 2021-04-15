@@ -24,8 +24,8 @@ def summedrows(title, indent, data):
     return _sum
 
 
-grp_indent = {"Wegert": {"Construction & Stuff": 1}}
-grp_row = {"Wegert": {"Construction & Stuff": 1, "Complicated Stuff": 2}}
+grp_indent = {}
+grp_row = {}
 
 
 def fetch_group_parents(group):
@@ -58,13 +58,13 @@ def group_nester(prj, group, index):
             cpar = fetch_parent(cp)
             in_row = (cpar is not None) and parent_in_row(prj, cpar)
             if in_row is not False:
-                sols.append((index, cp))
-                grp_indent[prj][cp] = 0
-                grp_row[prj][cp] = index
+                sols.append((in_row + 1, cp))
+                grp_indent[prj][cp] = grp_indent[prj][cpar]
+                grp_row[prj][cp] = in_row + 1
                 break
             else:
                 sols.append((index, cp))
-                grp_indent[prj][cp] = 0
+                grp_indent[prj][cp] = 1
                 grp_row[prj][cp] = index
             if cpar is None:
                 break
