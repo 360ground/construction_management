@@ -113,12 +113,12 @@ def postprocesstree(data: list):
             pdata.insert(grp_row[key][row["activity_group"]] + 1, row) if (row.get("activity_group")!=None) else pdata.append(
                 row)
 
-        for (i,kd) in sorted(filter(lambda x:x[1].get('is_a_group') is True,enumerate(pdata)), key=lambda x:x[1]['indent'], reverse=True):
+        for (i,kd) in filter(lambda x:x[1].get('is_a_group') is True,enumerate(pdata)):
             needed = kd['indent'] + 1
             plan = kd['planning']
             pdata[i] = summedrows(
                 plan,
-                kd['indent'], filter(lambda m:(m['indent'] is needed),pdata),{"is_a_group":True})
+                kd['indent'], filter(lambda m:(m['indent'] >= needed),pdata),{"is_a_group":True})
 
 
         ci = 0
