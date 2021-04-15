@@ -69,7 +69,7 @@ def group_nester(prj, group, index):
             if cpar is None:
                 break
             cp = cpar
-    return list(reversed(sols))
+    return sols
 
 
 def postprocesstree(data: list):
