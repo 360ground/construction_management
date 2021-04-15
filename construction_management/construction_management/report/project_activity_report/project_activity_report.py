@@ -59,7 +59,7 @@ def group_nester(prj, group, index):
             in_row = (cpar is not None) and parent_in_row(prj, cpar)
             if in_row is not False:
                 sols.append((in_row + 1, cp))
-                grp_indent[prj][cp] = grp_indent[prj][cpar] + 1
+                grp_indent[prj][cp] = grp_indent[prj][cpar]
                 grp_row[prj][cp] = in_row + 1
                 break
             else:
@@ -69,7 +69,7 @@ def group_nester(prj, group, index):
             if cpar is None:
                 break
             cp = cpar
-    return list(reversed(sols))
+    return sols
 
 
 def postprocesstree(data: list):
