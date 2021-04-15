@@ -618,7 +618,7 @@ def get_columns():
 def add_total_row(columns, result):
     total_row = {}
     for row in result:
-        if(row.is_group):
+        if(row.get('is_group') or False):
             continue
         for i in row.keys():
             if isinstance(row[i], int) or isinstance(row[i], float):
