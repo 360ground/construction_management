@@ -17,14 +17,7 @@ group_cache = {}
 
 
 def summedrows(title, indent, data):
-    _sum = {"planning": title, "indent": indent, "is_group": True, "has_value": True}
-    for row in data:
-        for i in row.keys():
-            if isinstance(row[i], int) or isinstance(row[i], float):
-                try:
-                    _sum[i] = round(flt(_sum.get(i) or 0) + flt(row[i]), 2) + 1
-                except:
-                    pass
+    _sum = {"planning": title, "indent": indent, "is_group": True, "has_value": True, 'income': 99}
     return _sum
 
 
