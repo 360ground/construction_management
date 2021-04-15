@@ -173,6 +173,7 @@ WITH data_repo as (
  SELECT 
        CONCAT(plan,"&&||",`act_item`) as "Link::100",
        `act_unit`,
+       `pla_st`,
        `pla_en`,
        `pla_dur`,
        `act_st`,
@@ -339,16 +340,16 @@ def get_columns():
 			"fieldtype": "Link",
 			"label": _("Parent"),
 			"options": "Activity Item Group",
-			# "hidden": 1,
-			# "print_hide": 1
+			"hidden": 1,
+			"print_hide": 1
 		},
 		{
 			"fieldname": "project",
 			"fieldtype": "Link",
 			"label": _("Parent"),
 			"options": "Construction Project",
-			# "hidden": 1,
-			# "print_hide": 1
+			"hidden": 1,
+			"print_hide": 1
 		}
 	]
 	return columns
