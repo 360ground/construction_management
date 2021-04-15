@@ -144,7 +144,11 @@ WITH data_repo as (
     `tabActivity Item`.`activity`                                     as act_item,
     `tabActivity Planning`.`start_date`                               as `pla_st`,
     `tabActivity Planning`.`end_date`                                 as `pla_en`,
-    `tabActivity Planning`.`working_days`                             as `pla_dur`,
+    ((DATEDIFF(`tabActivity Planning`.`end_date`,`tabActivity Planning`.`start_date`))-(SELECT count(*) FROM `tabHoliday`
+    WHERE 
+    `tabHoliday`.`parent` = (SELECT `holiday` FROM `tabConstruction Project` WHERE `tabConstruction Project`.`name`=`tabActivity Planning`.`project`)
+    AND holiday_date BETWEEN 
+    `tabActivity Planning`.`start_date` AND `tabActivity Planning`.`end_date`)) as `pla_dur`,
     `tabActivity Planning`.`activity_group` as `activity_group`,
            (SELECT `tabDaily Entry`.`date`
             FROM `tabActivity Entry`
@@ -165,6 +169,7 @@ WITH data_repo as (
            `tabActivity Item`.`unit`                                         as `act_unit`                            
     FROM `tabActivity Planning`
     INNER JOIN `tabActivity Item` ON `tabActivity Item`.`name` = `tabActivity Planning`.`activity`
+    
 )
 """
 
