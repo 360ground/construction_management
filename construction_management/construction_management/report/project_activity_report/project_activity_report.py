@@ -58,18 +58,18 @@ def group_nester(prj, group, index):
             cpar = fetch_parent(cp)
             in_row = (cpar is not None) and parent_in_row(prj, cpar)
             if in_row is not False:
-                sols.append((in_row + 1, cp))
-                grp_indent[prj][cp] = grp_indent[prj][cpar]
+                sols.append((in_row + 1, grp_indent[prj][cpar] + 1, cp))
+                grp_indent[prj][cp] = grp_indent[prj][cpar] + 1
                 grp_row[prj][cp] = in_row + 1
                 break
             else:
-                sols.append((index, cp))
+                sols.append((index, 1, cp))
                 grp_indent[prj][cp] = 1
                 grp_row[prj][cp] = index
             if cpar is None:
                 break
             cp = cpar
-    return list(reversed(sols))
+    return sols
 
 
 def postprocesstree(data: list):
@@ -86,10 +86,10 @@ def postprocesstree(data: list):
         for row in group:
             if (row.get("activity_group")!=None):
                 grp_tree = group_nester(key,row["activity_group"], len(pdata))
-                for i, (at, gname) in enumerate(grp_tree):
+                for i, (at ,ind, gname) in enumerate(grp_tree):
                     pdata.insert(at,summedrows(
                         "<a href='" + frappe.utils.get_url_to_form("Activity Item Group", gname) + "'>" + gname + "</a>",
-                        i + ci, group))
+                        1 + ind + ci, group))
         for row in group:
             row['indent'] = (ci + 1 + grp_indent[key][row["activity_group"]]) if (row.get("activity_group")!=None) else ci
             row['has_value'] = True
