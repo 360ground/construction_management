@@ -18,7 +18,8 @@ def summedrows(title, indent,data):
     _sum = {"planning": title, "indent":indent, "is_group":True,"has_value":True}
     for row in data:
         for i in row.keys():
-            _sum[i] = round(flt(_sum.get(i) or 0) + flt(row[i]), 2)
+            if isinstance(row[i], int) or isinstance(row[i], float):
+                _sum[i] = round(flt(_sum.get(i) or 0) + flt(row[i]), 2)
     return _sum
 
 def postprocesstree(data: list):
