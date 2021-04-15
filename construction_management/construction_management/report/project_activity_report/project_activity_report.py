@@ -296,7 +296,7 @@ FROM data_repo
     data = act_plan_item_to_link(data, col, 0)
 
     # "Executed Qty", "Daily Load Avg", "Remaining Qty", "Income", "Expense"]
-    # data = add_total_row(col, data)
+    data = add_total_row(col, data)
     return col, data
 
     # else:
