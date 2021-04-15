@@ -43,7 +43,7 @@ def fetch_parent(group):
     FROM `tabActivity Item Group`
     WHERE `name`=%(grp)s
     """, {"grp": group}, as_list=1)
-    return bytes(the_pars[0][0]) if(len(the_pars) > 0) else None
+    return the_pars[0] if(len(the_pars) > 0) else None
 
 
 def need_fetch(project, group):
@@ -66,6 +66,8 @@ def group_nester(prj, group, index):
                 sols.append((index, cp))
                 grp_indent[prj][cp] = 0
                 grp_row[prj][cp] = index
+            if cpar is None:
+                break
             cp = cpar
     return sols
 
