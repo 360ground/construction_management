@@ -15,9 +15,9 @@ from itertools import groupby
 
 summables = ["pla_amt","income","expense"]
 group_cache = {}
-def summedrows(title, indent,data:list):
+def summedrows(title, indent,data):
     _sum = {"planning": title, "indent":indent, "is_group":True,"has_value":True}
-    frappe.throw(str(data))
+    frappe.throw(str(data[0]))
     for i in summables:
         for row in data:
             if isinstance(row[i], int) or isinstance(row[i], float):
