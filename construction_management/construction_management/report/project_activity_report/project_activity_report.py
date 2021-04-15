@@ -177,7 +177,7 @@ WITH data_repo as (
             WHERE `tabActivity Entry`.`activity` = plan)                     as `act_dur`,
            `tabActivity Item`.`unit`                                         as `act_unit`,
            `tabActivity Item`.`unit_rate`                                    as `act_rate`,
-           `contract_amount`                                                 as `act_contract_amount`,
+           `contract_amount`                                                 as `contract_amount`,
            `contract_quantity`                                               as `contract_quantity`,
            (SELECT SUM(`tabActivity Entry`.`amount`)
             FROM `tabActivity Entry`
@@ -276,7 +276,7 @@ WITH data_repo as (
              INNER JOIN `tabActivity Entry` ON `tabActivity Entry`.`parent` = `tabDaily Entry`.`name`
              INNER JOIN `tabActivity Planning` ON `tabActivity Entry`.`activity` = `tabActivity Planning`.`name`
              INNER JOIN `tabActivity Item` ON `tabActivity Item`.`name` = `tabActivity Planning`.`activity`
-             INNER JOIN `tabConstruction Project` as `construction_project` ON `tabActivity Planning`.`project` = `construction_project`.`name`
+             LEFT OUTER JOIN `tabConstruction Project` ON `tabActivity Planning`.`project` = `tabConstruction Project`.`name`
              INNER JOIN `tabEvaluation Standard` as eval ON `tabConstruction Project`.`evaluation` = eval.`name`
     WHERE IF(ISNULL(%(start_date)s), `tabDaily Entry`.`date` LIKE '',
              `tabDaily Entry`.`date` BETWEEN %(start_date)s AND %(end_date)s)
@@ -296,7 +296,7 @@ WITH data_repo as (
 
        `act_rate`,
 
-       `act_contract_amount`,
+       `contract_amount`,
 
        `contract_quantity`,
 
@@ -341,7 +341,7 @@ FROM data_repo
 
        `act_rate`,
 
-       `act_contract_amount`,
+       `contract_amount`,
 
        `contract_quantity`,
 
