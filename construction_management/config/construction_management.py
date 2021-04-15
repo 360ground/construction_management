@@ -77,15 +77,8 @@ def get_data():
 				},
 				{
 					"type": "report",
-					"name": "Overall Project Activity Report",
-					"doctype": "Daily Entry",
-					"is_query_report": True,
-					"label": _("Overall Project Activity Report")
-				},
-				{
-					"type": "report",
 					"name": "Progress Report",
-					"doctype": "Daily Entry",
+					"doctype": "Activity Planning",
 					"is_query_report": True,
 					"label": _("Progress Report")
 				},
