@@ -53,23 +53,36 @@ def need_fetch(project, group):
 def group_nester(prj, group, index):
     sols = []
     if need_fetch(prj, group):
+        parents = []
         cp = group
         while True:
             cpar = fetch_parent(cp)
-            in_row = (cpar is not None) and parent_in_row(prj, cpar)
-            print(str(in_row))
-            if in_row is not False:
-                sols.append((in_row + 1, grp_indent[prj][cpar] + 1, cp))
-                grp_indent[prj][cp] = grp_indent[prj][cpar] + 1
-                grp_row[prj][cp] = in_row + 1
-                break
-            else:
-                sols.append((index, 0, cp))
-                grp_indent[prj][cp] = 0
-                grp_row[prj][cp] = index
+            parents.append(cp)
             if cpar is None:
                 break
             cp = cpar
+        parents = list(reversed(parents))  # grandparent -> parent -> child
+
+        in_row = False
+        for prnt in parents:
+            _in_row = parent_in_row(prj, prnt)
+            if _in_row != False:
+                in_row = _in_row
+        rnodes =  parents[in_row:] if (in_row is not False) else parents
+        rindex = in_row if (in_row is not False) else index
+        __index = rindex
+        for i,rnd in enumerate(rnodes):
+            cpar = rnodes[i-1] if(i > 0) else None
+            if cpar is not None:
+                sols.append((in_row + 1, grp_indent[prj][cpar] + 1, rnd))
+                grp_indent[prj][rnd] = grp_indent[prj][cpar] + 1
+                grp_row[prj][rnd] = in_row + 1
+            else:
+                sols.append((__index, 0, rnd))
+                grp_indent[prj][rnd] = 0
+                grp_row[prj][rnd] = __index
+            __index += 1
+
     return sols
 
 
