@@ -87,9 +87,9 @@ def postprocesstree(data: list):
             if (row.get("activity_group")!=None):
                 grp_tree = group_nester(key,row["activity_group"], len(pdata))
                 for i, (at, gname) in enumerate(grp_tree):
-                    if(gname == "Construction & Stuff"):
-                        #frappe.throw(str((gname,at)))
-                        pass
+                    if(gname == "Complicated Stuff"):
+                        frappe.throw(str((gname,at)))
+
                     pdata.insert(at,summedrows(
                         "<a href='" + frappe.utils.get_url_to_form("Activity Item Group", gname) + "'>" + gname + "</a>",
                         i + ci, group))
