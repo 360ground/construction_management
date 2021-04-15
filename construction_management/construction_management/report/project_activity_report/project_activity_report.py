@@ -58,8 +58,8 @@ def group_nester(prj, group, index):
             cpar = fetch_parent(cp)
             in_row = (cpar is not None) and parent_in_row(prj, cpar)
             if in_row is not False:
-                sols.append((in_row + 1, grp_indent[prj][cpar], cp))
-                grp_indent[prj][cp] = grp_indent[prj][cpar]
+                sols.append((in_row + 1, grp_indent[prj][cpar] + 1, cp))
+                grp_indent[prj][cp] = grp_indent[prj][cpar] + 1
                 grp_row[prj][cp] = in_row + 1
                 break
             else:
