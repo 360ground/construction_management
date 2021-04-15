@@ -24,7 +24,7 @@ def execute(filters=None):
 		equipment_type as `eq_type`,
 		COUNT(DISTINCT `tabEquipment Profile`.`name` )
 		FROM `tabEquipment Movement`
-		LEFT JOIN `tabEquipment Profile`
+		INNER JOIN `tabEquipment Profile`
 		ON `tabEquipment Profile`.`name` = `tabEquipment Movement`.`equipment_profile`
 		WHERE project = IFNULL(%(project)s, project LIKE '') AND
 			  equipment_type = IFNULL(%(equipment_type)s, equipment_type LIKE '')
