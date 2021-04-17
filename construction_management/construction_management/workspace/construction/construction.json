@@ -1,0 +1,146 @@
+{
+ "cards_label": "Construction Management",
+ "category": "Modules",
+ "charts": [],
+ "creation": "2021-04-17 07:28:56.552734",
+ "developer_mode_only": 0,
+ "disable_user_customization": 1,
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "extends": "Construction",
+ "extends_another_page": 0,
+ "hide_custom": 0,
+ "icon": "organization",
+ "idx": 0,
+ "is_default": 0,
+ "is_standard": 1,
+ "label": "Construction",
+ "links": [
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Operation",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Projects",
+   "link_to": "Construction Project",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Activity Series",
+   "link_to": "Activity Series",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Activity Group",
+   "link_to": "Activity Item Group",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Activities",
+   "link_to": "Activity Planning",
+   "link_type": "DocType",
+   "onboard": 1,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Report Section",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "dependencies": "Equipment Movement",
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Equipment Allocation",
+   "link_to": "Equipment Allocation",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "Equipment Log",
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Equipment Allocation Project",
+   "link_to": "Equipment Allocation Project",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "Equipment Log",
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Equipment Report",
+   "link_to": "Equipment Report",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "Equipment Log",
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Overall Equipment Report",
+   "link_to": "Overall Equipment Report",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "Material Log",
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Fuel Report",
+   "link_to": "Fuel Report",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Project Activity Report",
+   "link_to": "Project Activity Report",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  }
+ ],
+ "modified": "2021-04-17 08:33:36.023998",
+ "modified_by": "Administrator",
+ "module": "Construction Management",
+ "name": "Construction",
+ "owner": "seidramimohammed@gmail.com",
+ "pin_to_bottom": 0,
+ "pin_to_top": 1,
+ "shortcuts": [
+  {
+   "doc_view": "New",
+   "label": "New Project",
+   "link_to": "Project",
+   "type": "DocType"
+  }
+ ]
+}
