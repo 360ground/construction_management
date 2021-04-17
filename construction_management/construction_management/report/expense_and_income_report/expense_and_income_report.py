@@ -76,7 +76,7 @@ def execute(filters=None):
          `tabActivity Planning`.`project` as `project`,
          `tabActivity Planning`.`name` as `act_name`,
         SUM(`tabActivity Planning`.`contract_amount`) as `contract_amount`,
-         `tabActivity Planning`.`total_overhead` as `overhead`
+         0 as `overhead`
          FROM 
 		     `tabActivity Planning`
 	     WHERE 

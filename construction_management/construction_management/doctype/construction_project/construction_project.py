@@ -104,7 +104,7 @@ def get_finances_today(project):
          `tabActivity Planning`.`project` as `project`,
          `tabActivity Planning`.`name` as `act_name`,
         SUM(`tabActivity Planning`.`contract_amount`) as `contract_amount`,
-         `tabActivity Planning`.`total_overhead` as `overhead`,
+         0 as `overhead`,
         (SELECT IF(SUM((case when `tabDaily Entry`.`name` is not null then 1 else 0 end)) > 0,SUM(`tabActivity Planning`.`contract_amount`),0)
         FROM `tabActivity Entry`
         INNER JOIN `tabDaily Entry` ON `tabDaily Entry`.`name` = `tabActivity Entry`.`parent` AND datediff(CURDATE(), `tabDaily Entry`.`date`) = 0
@@ -192,7 +192,7 @@ def get_finances_todate(project):
          `tabActivity Planning`.`project` as `project`,
          `tabActivity Planning`.`name` as `act_name`,
         SUM(`tabActivity Planning`.`contract_amount`) as `contract_amount`,
-         `tabActivity Planning`.`total_overhead` as `overhead`,
+         0 as `overhead`,
          ROUND(SUM(`tabActivity Planning`.`contract_amount`),4) as `contract_at`
         FROM 
 		     `tabActivity Planning`
@@ -273,7 +273,7 @@ def get_finances_full(project):
          `tabActivity Planning`.`project` as `project`,
          `tabActivity Planning`.`name` as `act_name`,
         SUM(`tabActivity Planning`.`contract_amount`) as `contract_amount`,
-         `tabActivity Planning`.`total_overhead` as `overhead`,
+         0 as `overhead`,
          (SELECT `contract_amount` FROM `tabConstruction Project` WHERE `tabConstruction Project`.`name` = `tabActivity Planning`.`project`) as full_contract
          FROM 
 		     `tabActivity Planning`
