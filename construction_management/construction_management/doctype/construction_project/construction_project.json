@@ -1,4 +1,5 @@
 {
+ "actions": [],
  "autoname": "field:project_name",
  "creation": "2017-12-15 12:27:39.137315",
  "doctype": "DocType",
@@ -9,10 +10,14 @@
   "status",
   "project_type",
   "warehouse",
+  "evaluation",
   "column_break_3",
   "expected_start_date",
   "expected_end_date",
   "contract_duration",
+  "actual_start_date",
+  "actual_end_date",
+  "holiday",
   "section_break_7",
   "percent_completed",
   "column_break_4",
@@ -20,10 +25,6 @@
   "mini_financials",
   "client_details",
   "client",
-  "start_and_end_dates",
-  "actual_start_date",
-  "column_break_12",
-  "actual_end_date",
   "human_resource_request_section",
   "contact_person",
   "column_break_20",
@@ -112,18 +113,9 @@
    "options": "Customer"
   },
   {
-   "fieldname": "start_and_end_dates",
-   "fieldtype": "Section Break",
-   "label": "Start and End Dates"
-  },
-  {
    "fieldname": "actual_start_date",
    "fieldtype": "Date",
    "label": "Actual Start Date"
-  },
-  {
-   "fieldname": "column_break_12",
-   "fieldtype": "Column Break"
   },
   {
    "fieldname": "actual_end_date",
@@ -190,10 +182,25 @@
    "label": "Project Warehouse",
    "options": "Warehouse",
    "reqd": 1
+  },
+  {
+   "fieldname": "evaluation",
+   "fieldtype": "Link",
+   "label": "Evaluation Standard",
+   "options": "Evaluation Standard",
+   "reqd": 1
+  },
+  {
+   "fieldname": "holiday",
+   "fieldtype": "Link",
+   "label": "Holiday List",
+   "options": "Holiday List",
+   "reqd": 1
   }
  ],
  "is_submittable": 1,
- "modified": "2021-04-09 01:24:48.861843",
+ "links": [],
+ "modified": "2021-04-17 09:02:31.166574",
  "modified_by": "Administrator",
  "module": "Construction Management",
  "name": "Construction Project",
