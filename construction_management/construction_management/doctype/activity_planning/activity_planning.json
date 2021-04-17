@@ -1,4 +1,5 @@
 {
+ "actions": [],
  "autoname": "format:{DD}-{MM}-{YY}-ACTP-{project}.{##}",
  "creation": "2017-12-14 19:08:30.788982",
  "doctype": "DocType",
@@ -267,7 +268,8 @@
   }
  ],
  "is_submittable": 1,
- "modified": "2021-04-15 01:34:55.275248",
+ "links": [],
+ "modified": "2021-04-17 08:26:56.494318",
  "modified_by": "Administrator",
  "module": "Construction Management",
  "name": "Activity Planning",
@@ -293,5 +295,7 @@
  "sort_field": "modified",
  "sort_order": "DESC",
  "title_field": "activity_description",
- "track_changes": 1
+ "track_changes": 1,
+ "track_seen": 1,
+ "track_views": 1
 }
