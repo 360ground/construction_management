@@ -13,6 +13,57 @@ function setFilter(mfrm) {
   });
 }
 
+function fill_one_table(data, fields, fldname, frm){
+  if((frm.doc[fldname]||[]).length == 0){
+    $.each(data, function (i, d) {
+      const c = frm.add_child(fldname);
+      fields.map(fld=>{c[fld] = data[i][fld]})
+      refresh_field(fldname);
+      frm.layout.refresh_sections();
+    })
+  }
+
+}
+
+
+function fill_data(frm){
+  if((frm.doc.activity||"").length>0){
+    frappe.call({
+      method: "frappe.client.get",
+      args: {
+        doctype: "Activity Item",
+        filters: {
+          name: frm.doc.activity,
+        },
+      },
+      callback: function (data) {
+        if (data) {
+          data = data.message;
+          if (data) {
+
+            frm.set_value("activity_description", data.description);
+            frm.set_value("unit", data.unit);
+            frm.set_value("unit_rate", data.unit_rate);
+
+            fill_one_table(data['equipment_standard']||[],["eq_type","unit","qty"], "equipment_planning",frm )
+            fill_one_table(data['manpower_standard']||[],["mp_type","unit","qty"], "manpower",frm )
+            fill_one_table(data['material_standard']||[],["mat_type","unit","unit_price","qty"], "material",frm )
+
+            $.each(data.overhead_standard, function (i, d) {
+              var c = frm.add_child("overhead_costs");
+              c.title = data.overhead_standard[i].title;
+              c.amount = data.overhead_standard[i].amount;
+            });
+            refresh_field("overhead_costs");
+            frm.layout.refresh_sections();
+          }
+        }
+      },
+    });
+  }
+
+}
+
 
 
 
@@ -22,37 +73,7 @@ frappe.ui.form.on("Activity Planning", {
     setFilter(frm)
   },
   activity: function (frm) {
-    if((frm.doc.activity||"").length>0){
-      frappe.call({
-        method: "frappe.client.get",
-        args: {
-          doctype: "Activity Item",
-          filters: {
-            name: frm.doc.activity,
-          },
-        },
-        callback: function (data) {
-          if (data) {
-            data = data.message;
-            if (data) {
-              frm.set_value("activity_description", data.description);
-              frm.set_value("unit", data.unit);
-              frm.set_value("unit_rate", data.unit_rate);
-              frm.clear_table("overhead_costs");
-
-              $.each(data.overhead_standard, function (i, d) {
-                var c = frm.add_child("overhead_costs");
-                c.title = data.overhead_standard[i].title;
-                c.amount = data.overhead_standard[i].amount;
-              });
-              refresh_field("overhead_costs");
-              frm.layout.refresh_sections();
-            }
-          }
-        },
-      });
-    }
-
+    fill_data(frm)
   },
   project: function (frm) { //overhead
     refresh_field("manpower")
@@ -367,3 +388,40 @@ function fetch_contract_value(frm) {
     });
   }
 }
+
+
+frappe.ui.form.on("Material Activity Planning", {
+  mat_type: function(frm, cdt,cdn){
+    const d = locals[cdt][cdn];
+    frappe.call({
+      method: "frappe.client.get_value",
+      args: {
+        doctype: "Item Price",
+        filters: { item_code: d.mat_type },
+        fieldname: ["price_list_rate"]
+      },
+      callback: function (data) {
+        if (data.message.price_list_rate) {
+          const unitprice = data.message.price_list_rate;
+          frappe.model.set_value(
+              d.doctype,
+              d.name,
+              "unit_price",
+              unitprice
+          );
+        } else {
+          frappe.new_doc("Item Price", {
+            item_code: d.mat_type
+          }, doc => {
+            doc.item_code = d.mat_type
+          });
+          frappe.show_alert({
+            message: __("The Item you select doesn't have Item Price, Create one for it in the dialog"),
+            indicator: 'orange'
+          }, 10);
+        }
+      },
+    });
+
+  }
+})

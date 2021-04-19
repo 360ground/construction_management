@@ -31,10 +31,7 @@ frappe.ui.form.on('Activity Item', {
 	}
 });
 
-
-/**
-
- frappe.ui.form.on("Material Standard", {
+frappe.ui.form.on("Material Standard", {
 	mat_type: function(frm, cdt,cdn){
 		const d = locals[cdt][cdn];
 		frappe.call({
@@ -69,6 +66,3 @@ frappe.ui.form.on('Activity Item', {
 
 	}
 })
-
- */
-
