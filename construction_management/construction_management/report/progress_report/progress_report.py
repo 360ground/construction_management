@@ -94,9 +94,9 @@ def group_nester(prj, group, index):
                 grp_indent[prj][rnd] = grp_indent[prj][cpar] + 1
                 grp_row[prj][rnd] = vind + 1
             else:
-                sols.append((99, 0, rnd))
+                sols.append((index, 0, rnd))
                 grp_indent[prj][rnd] = 0
-                grp_row[prj][rnd] = 99
+                grp_row[prj][rnd] = index
             __index += 1
 
     return sols
