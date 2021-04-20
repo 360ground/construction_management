@@ -16,9 +16,8 @@ frappe.listview_settings['Activity Planning'] = {
 	}
 
 };
-/*
 
-frappe.listview_settings['Activity Planning'].refresh = function (frm) {
+frappe.listview_settings['Activity Planning'].onload = function (frm) {
 
 	function add_button(name, type, action, wrapper_class=".page-actions") {
 		const button = document.createElement("button");
@@ -38,4 +37,3 @@ frappe.listview_settings['Activity Planning'].refresh = function (frm) {
 	})
 }
 
- */
