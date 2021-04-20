@@ -123,7 +123,7 @@ def postprocesstree(data: list):
                         ind + ci, [], {"is_a_group": True}))
 
         frappe.errprint(_(json.dumps(grp_row[key])))
-        """
+
         for row in group:
             try:
                 row['indent'] = (ci + grp_indent[key][row["activity_group"]] + 1) if (
@@ -134,7 +134,7 @@ def postprocesstree(data: list):
             pdata.insert(grp_row[key][row["activity_group"]] + 1, row) if (
                     row.get("activity_group") != None) else pdata.append(
                 row)
-        """
+
         ci = 0
 
     return pdata
