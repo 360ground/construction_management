@@ -68,15 +68,14 @@ def group_nester(prj, group, index):
 		um = 1 # one because we are looping without including the first element
 
 		inpi = False
-		for prnt in parents[1:]: # ['4.1.1', '4.1', '4']
+		for prnt in parents[1:]: # ['4.1.1', '4.1', '4'] so ['4.1', '4']
 			_in_row = parent_in_row(prj, prnt)
 			if _in_row:
 				in_row = _in_row
 				inpi = um
 				break
 			um += 1
-
-		rnodes = parents[inpi:] if (inpi is not False) else parents
+		rnodes = parents[:inpi] if (inpi is not False) else parents
 		rindex = in_row if (in_row is not False) else index
 		if("5.1.2 Concrete Work" in parents):
 			frappe.errprint(_(json.dumps((in_row, inpi,rnodes, rindex, parents, index))))
