@@ -16,13 +16,20 @@ frappe.listview_settings['Activity Planning'] = {
 	}
 
 };
-
 frappe.listview_settings['Activity Planning'].refresh = function (frm) {
-	frm.add_custom_button("Do", function(){
+
+	function add_button(name, type, action, wrapper_class=".page-actions") {
+		const button = document.createElement("button");
+		button.classList.add("btn", "btn-" + type, "btn-sm", "ml-2");
+		button.innerHTML = name;
+		button.onclick = action;
+		document.querySelector(wrapper_class).prepend(button);
+	}
+	add_button("Do", "default", function() {
 		frappe.confirm("Are you sure you know what you're doing?", function (){
 			frappe.msgprint("Congradulations you're a developer now")
 		}, function () {
 
 		})
-	}, "Okay");
+	})
 }
