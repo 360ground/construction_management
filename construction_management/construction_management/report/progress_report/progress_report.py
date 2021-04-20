@@ -116,7 +116,7 @@ def postprocesstree(data: list):
 						"<a href='" + frappe.utils.get_url_to_form("Activity Item Group",
 																   gname) + "'>" + gname + "</a>",
 						ind + ci, [], {"is_a_group":True}))
-		frappe.errprint(pdata)
+		frappe.errprint(_(json.dumps(pdata)))
 		for row in group:
 			try:
 				row['indent'] = (ci + grp_indent[key][row["activity_group"]] + 1) if (
