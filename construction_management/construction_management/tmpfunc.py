@@ -23,10 +23,10 @@ def insertdoc(type, datas, ttprgress,ttlimportables):
     for data in datas:
         if (ttprgress+k) % 3 == 0:
             frappe.publish_realtime("progress", dict(progress=[ttprgress+k, ttlimportables], title="Importing...", description="Creating "+type+" (" + str(k) + " of " + str(len(datas))+" )"), user=frappe.session.user)
-        doc = frappe.new_doc(type)
+        doc: Document = frappe.new_doc(type)
         for i in data.keys():
             doc.set(i, data[i])
-        doc.insert()
+        doc.insert(ignore_if_duplicate=True)
         k += 1
     return k
 
