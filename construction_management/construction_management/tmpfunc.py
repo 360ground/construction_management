@@ -30,6 +30,8 @@ def insertdoc(type, datas, ttprgress,ttlimportables):
             doc.insert(ignore_if_duplicate=True, ignore_links=True)
         except frappe.DuplicateEntryError as ex:
             pass
+        except Exception as ex:
+            raise Exception(ex,type+" : "+json.dumps(data))
         k += 1
 
     return k
