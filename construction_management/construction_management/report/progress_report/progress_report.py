@@ -81,15 +81,20 @@ def group_nester(prj, group, index):
             frappe.errprint(_(json.dumps((in_row, inpi, rnodes, rindex, parents, index))))
         __index = rindex
         for i, rnd in enumerate(rnodes):
-            cpar = rnodes[i - 1] if (i > 0) else None
+            dpind = parents.index(rnd) + 1
+            cpar = parents[dpind] if (dpind < len(parents)) else None
+            frappe.errprint(_(json.dumps((dpind, cpar, parents, rnd))))
             if cpar is not None:
-                sols.append((__index, grp_indent[prj][cpar] + 1, rnd))
+                grpks = grp_row[prj].keys()
+                vind = grp_row[prj][cpar] + len([_ for sibl in grpks if sibl.startswith(cpar + ".")])
+
+                sols.append((vind, grp_indent[prj][cpar] + 1, rnd))
                 grp_indent[prj][rnd] = grp_indent[prj][cpar] + 1
-                grp_row[prj][rnd] = __index
+                grp_row[prj][rnd] = vind
             else:
-                sols.append((__index, 0, rnd))
+                sols.append((99, 0, rnd))
                 grp_indent[prj][rnd] = 0
-                grp_row[prj][rnd] = __index
+                grp_row[prj][rnd] = 99
             __index += 1
 
     return sols
