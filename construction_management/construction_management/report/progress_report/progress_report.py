@@ -69,9 +69,10 @@ def group_nester(prj, group, index):
 
 		in_row = False
 		for prnt in parents:
-			if(prnt == "5.1.2 Concrete Work"):
-				raise (Exception("Hello"))
+
 			_in_row = parent_in_row(prj, prnt)
+			if prnt == "5.1.2 Concrete Work":
+				raise (Exception("Hello",_in_row))
 			if _in_row:
 				in_row = _in_row
 		rnodes = parents[in_row:] if (in_row is not False) else parents
