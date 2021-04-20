@@ -65,13 +65,15 @@ def group_nester(prj, group, index):
 			cp = cpar
 
 		in_row = False
-		um = 1
+		um = 1 # one because we are looping without including the first element
+
 		inpi = False
 		for prnt in parents[1:]: # ['4.1.1', '4.1', '4']
 			_in_row = parent_in_row(prj, prnt)
 			if _in_row:
 				in_row = _in_row
 				inpi = um
+				break
 			um += 1
 
 		rnodes = parents[inpi:] if (inpi is not False) else parents
