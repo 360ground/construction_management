@@ -76,7 +76,7 @@ def group_nester(prj, group, index):
 		rnodes = parents[in_row:] if (in_row is not False) else parents
 		rindex = in_row if (in_row is not False) else index
 		if("5.1.2 Concrete Work" in parents):
-			raise Exception(rnodes, rindex, parents, index)
+			raise Exception(in_row,rnodes, rindex, parents, index)
 		__index = rindex
 		for i, rnd in enumerate(rnodes):
 			cpar = rnodes[i - 1] if (i > 0) else None
