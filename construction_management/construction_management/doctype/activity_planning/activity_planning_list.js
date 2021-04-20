@@ -29,7 +29,7 @@ frappe.listview_settings['Activity Planning'].refresh = function (frm) {
 		frappe.confirm("Are you sure you know what you're doing?", function (){
 			frappe.call({
 					method: "tempimport",
-					doc: frm.doc, // place doc here
+					doc: "Activity Planning", // place doc here
 					callback: function (data) {
 						frappe.msgprint(data.message)
 					}
