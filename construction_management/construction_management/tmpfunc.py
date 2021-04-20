@@ -15,12 +15,14 @@ dependency = [
 ]
 
 
-def insertdoc(type, datas):
+
+def insertdoc(type, datas, ttprgress,ttlimportables):
     k = 0
     for data in datas:
-        frappe.publish_realtime("progress", dict(progress=[k+1, len(datas)], title=("Creating "+type+" Records")), user=frappe.session.user)
+        if k % 10 == 0:
+            frappe.publish_realtime("progress", dict(progress=[k+1, ttlimportables], title="Creating "+type+" (" + str(k) + " of " + str(len(datas))+" )"), user=frappe.session.user)
         k += 1
-
+    return k
 
 
 
@@ -28,13 +30,25 @@ def insertdoc(type, datas):
 def tempimport():
     strd = open("/home/frappe/frappe-bench/apps/construction_management/construction_management/construction_management/data.json",mode="r").read()
     data = json.loads(strd)
-    insertdoc("UOM",[{"uom_name":i} for i in data['units']])
-    insertdoc("Item",data['items'])
-    insertdoc("Item Price",data['itemps'])
-    insertdoc("Equipment Type",data['eqtypes'])
-    insertdoc("Designation",[{"designation_name":i} for i in data['desgs']])
-    insertdoc("Activity Item",data['actitems'])
-    insertdoc("Activity Series",[{"series":i} for i in data['series']])
-    insertdoc("Activity Item Group",data['groups'])
-    insertdoc("Activity Planning",data['acts'])
+
+    uoms = [{"uom_name":i} for i in data['units']]
+    items = data['items']
+    itemps = data['itemps']
+    eqtypes =data['eqtypes']
+    designs = [{"designation_name":i} for i in data['desgs']]
+    actitems = data['actitems']
+    series = [{"series":i} for i in data['series']]
+    grps =data['groups']
+    acts = data['acts']
+    ttlimportables = len(uoms) + len(items) + len(itemps) + len(eqtypes) + len(designs) + len(actitems) + len(series) + len(grps) + len(acts)
+    ttprgress=0
+    ttprgress += insertdoc("UOM",uoms, ttprgress, ttlimportables)
+    ttprgress += insertdoc("Item",items, ttprgress, ttlimportables)
+    ttprgress += insertdoc("Item Price",itemps, ttprgress, ttlimportables)
+    ttprgress += insertdoc("Equipment Type",eqtypes, ttprgress, ttlimportables)
+    ttprgress += insertdoc("Designation",designs, ttprgress, ttlimportables)
+    ttprgress += insertdoc("Activity Item",actitems, ttprgress, ttlimportables)
+    ttprgress += insertdoc("Activity Series",series, ttprgress, ttlimportables)
+    ttprgress += insertdoc("Activity Item Group",grps, ttprgress, ttlimportables)
+    ttprgress += insertdoc("Activity Planning",acts, ttprgress, ttlimportables)
     return "just read " + str(len(strd)) + " chars"
