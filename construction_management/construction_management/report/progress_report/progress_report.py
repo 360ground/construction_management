@@ -81,19 +81,15 @@ def group_nester(prj, group, index):
             frappe.errprint(_(json.dumps((in_row, inpi, rnodes, rindex, parents, index))))
         __index = rindex
         for i, rnd in enumerate(rnodes):
-            dpind = parents.index(rnd) + 1
-            cpar = parents[dpind] if (dpind < len(parents)) else None
+            cpar = rnodes[i - 1] if (i > 0) else None
             if cpar is not None:
-                grpks = grp_row[prj].keys()
-                vind = grp_row[prj][cpar] + len([_ for sibl in grpks if sibl.startswith(cpar + ".")])
-
-                sols.append((vind, grp_indent[prj][cpar] + 1, rnd))
+                sols.append((__index, grp_indent[prj][cpar] + 1, rnd))
                 grp_indent[prj][rnd] = grp_indent[prj][cpar] + 1
-                grp_row[prj][rnd] = vind
+                grp_row[prj][rnd] = __index
             else:
-                sols.append((99, 0, rnd))
+                sols.append((__index, 0, rnd))
                 grp_indent[prj][rnd] = 0
-                grp_row[prj][rnd] = 99
+                grp_row[prj][rnd] = __index
             __index += 1
 
     return sols
@@ -120,7 +116,7 @@ def postprocesstree(data: list):
                         ind + ci, [], {"is_a_group": True}))
 
         frappe.errprint(_(json.dumps(grp_row[key])))
-
+        """
         for row in group:
             try:
                 row['indent'] = (ci + grp_indent[key][row["activity_group"]] + 1) if (
@@ -131,7 +127,7 @@ def postprocesstree(data: list):
             pdata.insert(grp_row[key][row["activity_group"]] + 1, row) if (
                     row.get("activity_group") != None) else pdata.append(
                 row)
-
+        """
         ci = 0
 
     return pdata
