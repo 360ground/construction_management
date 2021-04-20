@@ -63,10 +63,14 @@ def group_nester(prj, group, index):
 			if cpar is None:
 				break
 			cp = cpar
+		# Only parent is needed from now on
+
 		parents = list(reversed(parents))  # grandparent -> parent -> child
 
 		in_row = False
 		for prnt in parents:
+			if(prnt == "5.1.2 Concrete Work"):
+				raise (Exception("Hello"))
 			_in_row = parent_in_row(prj, prnt)
 			if _in_row:
 				in_row = _in_row
