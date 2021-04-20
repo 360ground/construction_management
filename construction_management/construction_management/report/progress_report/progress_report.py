@@ -75,7 +75,7 @@ def group_nester(prj, group, index):
 				inpi = um
 				break
 			um += 1
-		rnodes = parents[:inpi] if (inpi is not False) else parents
+		rnodes = list(reversed(parents[:inpi] if (inpi is not False) else parents)) # ['4.1','4.1.1']
 		rindex = in_row if (in_row is not False) else index
 		if("5.1.2 Concrete Work" in parents):
 			frappe.errprint(_(json.dumps((in_row, inpi,rnodes, rindex, parents, index))))
