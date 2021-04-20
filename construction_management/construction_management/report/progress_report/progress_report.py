@@ -68,15 +68,19 @@ def group_nester(prj, group, index):
 		parents = list(reversed(parents))  # grandparent -> parent -> child
 
 		in_row = False
+		um = 0
+		inpi = None
 		for prnt in parents:
 			_in_row = parent_in_row(prj, prnt)
 			if _in_row:
 				in_row = _in_row
+				inpi = um
+			um += 1
 
-		rnodes = parents[in_row:] if (in_row is not False) else parents
+		rnodes = parents[inpi:] if (inpi is not False) else parents
 		rindex = in_row if (in_row is not False) else index
-		if("5.1.2 Concrete Work" in parents):
-			raise Exception(in_row,rnodes, rindex, parents, index)
+		#if("5.1.2 Concrete Work" in parents):
+		#	raise Exception(in_row,rnodes, rindex, parents, index)
 		__index = rindex
 		for i, rnd in enumerate(rnodes):
 			cpar = rnodes[i - 1] if (i > 0) else None
