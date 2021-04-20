@@ -116,7 +116,7 @@ def postprocesstree(data: list):
 																   gname) + "'>" + gname + "</a>",
 						ind + ci, [], {"is_a_group":True}))
 
-		frappe.errprint(_(json.dumps(pdata)))
+		frappe.errprint(_(json.dumps(grp_row[key])))
 
 		for row in group:
 			try:
