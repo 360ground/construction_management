@@ -39,8 +39,6 @@ def parent_in_row(project, parent):
 
 
 def fetch_parent(group):
-	if(group == "5.1.2 Concrete Work"):
-		raise Exception("Hmm, it's here")
 	the_pars = frappe.db.sql("""
     SELECT 
     `activity_group`
