@@ -1,5 +1,6 @@
 import json
 import frappe
+import time
 
 
 dependency = [
@@ -19,8 +20,9 @@ dependency = [
 def insertdoc(type, datas, ttprgress,ttlimportables):
     k = 0
     for data in datas:
-        if (ttprgress+k) % 50 == 0:
+        if (ttprgress+k) % 10 == 0:
             frappe.publish_realtime("progress", dict(progress=[ttprgress+k, ttlimportables], title="Importing...", description="Creating "+type+" (" + str(k) + " of " + str(len(datas))+" )"), user=frappe.session.user)
+        time.sleep(1)
         k += 1
     return k
 
