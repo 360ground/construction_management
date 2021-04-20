@@ -19,8 +19,7 @@ dependency = [
 def insertdoc(type, datas, ttprgress,ttlimportables):
     k = 0
     for data in datas:
-        if k % 10 == 0:
-            frappe.publish_realtime("progress", dict(progress=[k+1, ttlimportables], title="Creating "+type+" (" + str(k) + " of " + str(len(datas))+" )"), user=frappe.session.user)
+        frappe.publish_realtime("progress", dict(progress=[k+1, ttlimportables], title="Creating "+type+" (" + str(k) + " of " + str(len(datas))+" )"), user=frappe.session.user)
         k += 1
     return k
 
