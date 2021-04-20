@@ -24,6 +24,8 @@ def insertdoc(type, datas, ttprgress,ttlimportables):
         if (ttprgress+k) % 3 == 0:
             frappe.publish_realtime("progress", dict(progress=[ttprgress+k, ttlimportables], title="Importing...", description="Creating "+type+" (" + str(k) + " of " + str(len(datas))+" )"), user=frappe.session.user)
         doc = frappe.new_doc(type)
+        if type == "Activity Item Group":
+            data['group_name'] = data['group_name'][0:140]
         for i in data.keys():
             doc.set(i, data[i])
         try:
