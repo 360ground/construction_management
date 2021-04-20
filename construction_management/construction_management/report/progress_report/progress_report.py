@@ -116,17 +116,6 @@ def postprocesstree(data: list):
 						"<a href='" + frappe.utils.get_url_to_form("Activity Item Group",
 																   gname) + "'>" + gname + "</a>",
 						ind + ci, [], {"is_a_group":True}))
-		frappe.errprint(_(json.dumps(pdata)))
-		for row in group:
-			try:
-				row['indent'] = (ci + grp_indent[key][row["activity_group"]] + 1) if (
-					row.get("activity_group") != None) else ci
-			except KeyError as ke:
-				raise Exception(json.dumps(grp_indent))
-			row['has_value'] = True
-			pdata.insert(grp_row[key][row["activity_group"]] + 1, row) if (
-					row.get("activity_group") != None) else pdata.append(
-				row)
 
 		ci = 0
 
