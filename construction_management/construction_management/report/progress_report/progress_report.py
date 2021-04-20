@@ -69,7 +69,7 @@ def group_nester(prj, group, index):
 
 		in_row = False
 		um = 0
-		inpi = None
+		inpi = False
 		for prnt in parents:
 			_in_row = parent_in_row(prj, prnt)
 			if _in_row:
