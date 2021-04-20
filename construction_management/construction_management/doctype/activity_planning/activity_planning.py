@@ -12,14 +12,6 @@ class ActivityPlanning(Document):
     pass
 
 
-global tempimport
-
-
-def tempimport():
-    strd = open("./data.json", mode="r").read()
-    data = json.loads(strd)
-    return "just read " + str(len(strd)) + " chars"
-
 
 @frappe.whitelist()
 def get_events(start, end, filters=None):
