@@ -28,7 +28,7 @@ frappe.listview_settings['Activity Planning'].refresh = function (frm) {
 	add_button("Do", "default", function() {
 		frappe.confirm("Are you sure you know what you're doing?", function (){
 			frappe.call("construction_management.construction_management.tmpfunc.tempimport").then(data=>{
-				frappe.msgprint(data.message)
+				frappe.msgprint("Done importing, ya!!!!")
 			})
 		}, function () {
 
