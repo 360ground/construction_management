@@ -28,7 +28,6 @@ def insertdoc(type, datas, ttprgress,ttlimportables):
             doc.set(i, data[i])
         try:
             doc.insert(ignore_if_duplicate=True, ignore_links=True)
-            doc.save()
         except frappe.DuplicateEntryError as ex:
             pass
         k += 1
