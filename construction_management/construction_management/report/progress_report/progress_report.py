@@ -80,12 +80,12 @@ def group_nester(prj, group, index):
         if ("5.1.2 Concrete Work" in parents):
             frappe.errprint(_(json.dumps((in_row, inpi, rnodes, rindex, parents, index))))
         __index = rindex
-        for i, rnd in enumerate(rnodes):
+        for u99s, rnd in enumerate(rnodes):
             dpind = parents.index(rnd) + 1
             cpar = parents[dpind] if (dpind < len(parents)) else None
             frappe.errprint(_(json.dumps((dpind, cpar, parents, rnd))))
             if cpar:
-                grpks = grp_row[prj].keys()[grp_row[prj].keys().index(cpar)+1:]
+                grpks = grp_row[prj].keys()[[im for im in grp_row[prj].keys()].index(cpar)+1:]
                 vind = grp_row[prj][cpar] + len([_ for sibl in grpks if grp_indent[prj][sibl] > grp_indent[prj][cpar]])
 
                 sols.append((vind + 1, grp_indent[prj][cpar] + 1, rnd))
