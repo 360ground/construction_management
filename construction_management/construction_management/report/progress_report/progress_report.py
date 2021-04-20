@@ -80,7 +80,7 @@ def group_nester(prj, group, index):
 		rnodes = parents[inpi:] if (inpi is not False) else parents
 		rindex = in_row if (in_row is not False) else index
 		if("5.1.2 Concrete Work" in parents):
-			raise Exception(in_row, inpi,rnodes, rindex, parents, index)
+			frappe.msgprint((in_row, inpi,rnodes, rindex, parents, index))
 		__index = rindex
 		for i, rnd in enumerate(rnodes):
 			cpar = rnodes[i - 1] if (i > 0) else None
