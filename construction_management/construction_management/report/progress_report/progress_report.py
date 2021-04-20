@@ -85,7 +85,9 @@ def group_nester(prj, group, index):
             cpar = parents[dpind] if (dpind < len(parents)) else None
             frappe.errprint(_(json.dumps((dpind, cpar, parents, rnd))))
             if cpar:
-                grpks = grp_row[prj].keys()[[im for im in grp_row[prj].keys()].index(cpar)+1:]
+
+                _grpks = [ i for i in grp_row[prj].keys() ]
+                grpks = _grpks[_grpks.index(cpar)+1:]
                 vind = grp_row[prj][cpar] + len([_ for sibl in grpks if grp_indent[prj][sibl] > grp_indent[prj][cpar]])
 
                 sols.append((vind + 1, grp_indent[prj][cpar] + 1, rnd))
