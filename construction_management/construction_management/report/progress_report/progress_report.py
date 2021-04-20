@@ -15,15 +15,15 @@ from itertools import groupby
 
 
 def summedrows(title, indent, data, addata=None):
-	if addata is None:
-		addata = {}
-	_sum = {"planning": title, "indent": indent, "is_group": True, "has_value": True, **addata}
-	for row in data:
-		for i in row.keys():
-			if isinstance(row[i], int) or isinstance(row[i], float):
-				_sum[i] = round(flt(_sum.get(i) or 0) + flt(row[i]), 2)
+    if addata is None:
+        addata = {}
+    _sum = {"planning": title, "indent": indent, "is_group": True, "has_value": True, **addata}
+    for row in data:
+        for i in row.keys():
+            if isinstance(row[i], int) or isinstance(row[i], float):
+                _sum[i] = round(flt(_sum.get(i) or 0) + flt(row[i]), 2)
 
-	return _sum
+    return _sum
 
 
 grp_indent = {}
@@ -31,196 +31,194 @@ grp_row = {}
 
 
 def fetch_group_parents(group):
-	pass
+    pass
 
 
 def parent_in_row(project, parent):
-	return grp_row[project][parent] if (parent in grp_row[project].keys()) else False
+    return grp_row[project][parent] if (parent in grp_row[project].keys()) else False
 
 
 def fetch_parent(group):
-	the_pars = frappe.db.sql("""
-	SELECT 
-	`activity_group`
-	FROM `tabActivity Item Group`
-	WHERE `name`=%(grp)s
-	""", {"grp": group}, as_list=1)
-	return the_pars[0][0] if (len(the_pars) > 0) else None
+    the_pars = frappe.db.sql("""
+    SELECT 
+    `activity_group`
+    FROM `tabActivity Item Group`
+    WHERE `name`=%(grp)s
+    """, {"grp": group}, as_list=1)
+    return the_pars[0][0] if (len(the_pars) > 0) else None
 
 
 def need_fetch(project, group):
-	return group not in grp_row[project].keys()
+    return group not in grp_row[project].keys()
 
 
 def group_nester(prj, group, index):
-	sols = []
-	if need_fetch(prj, group):
-		parents = []
-		cp = group
-		while True:
-			cpar = fetch_parent(cp)
-			parents.append(cp)
-			if cpar is None:
-				break
-			cp = cpar
+    sols = []
+    if need_fetch(prj, group):
+        parents = []
+        cp = group
+        while True:
+            cpar = fetch_parent(cp)
+            parents.append(cp)
+            if cpar is None:
+                break
+            cp = cpar
 
-		in_row = False
-		um = 1  # one because we are looping without including the first element
+        in_row = False
+        um = 1  # one because we are looping without including the first element
 
-		inpi = False
-		for prnt in parents[1:]:  # ['4.1.1', '4.1', '4'] so ['4.1', '4']
-			_in_row = parent_in_row(prj, prnt)
-			if _in_row:
-				in_row = _in_row
-				inpi = um
-				break
-			um += 1
-		rnodes = list(reversed(parents[:inpi] if (inpi is not False) else parents))  # ['4.1','4.1.1']
-		rindex = in_row + 1 if (in_row is not False) else index
-		if ("5.1.2 Concrete Work" in parents):
-			frappe.errprint(_(json.dumps((in_row, inpi, rnodes, rindex, parents, index))))
-		__index = rindex
-		for i, rnd in enumerate(rnodes):
-			dpind = parents.index(rnd) + 1
-			cpar = parents[dpind] if (dpind < len(parents)) else None
-			if cpar is not None:
-				grpks = grp_row[prj].keys()
-				vind = grp_row[prj][cpar] + len([_ for sibl in grpks if sibl.startswith(cpar + ".")])
+        inpi = False
+        for prnt in parents[1:]:  # ['4.1.1', '4.1', '4'] so ['4.1', '4']
+            _in_row = parent_in_row(prj, prnt)
+            if _in_row:
+                in_row = _in_row
+                inpi = um
+                break
+            um += 1
+        rnodes = list(reversed(parents[:inpi] if (inpi is not False) else parents))  # ['4.1','4.1.1']
+        rindex = in_row + 1 if (in_row is not False) else index
+        if ("5.1.2 Concrete Work" in parents):
+            frappe.errprint(_(json.dumps((in_row, inpi, rnodes, rindex, parents, index))))
+        __index = rindex
+        for i, rnd in enumerate(rnodes):
+            dpind = parents.index(rnd) + 1
+            cpar = parents[dpind] if (dpind < len(parents)) else None
+            if cpar is not None:
+                grpks = grp_row[prj].keys()
+                vind = grp_row[prj][cpar] + len([_ for sibl in grpks if sibl.startswith(cpar + ".")])
 
-				sols.append((vind, grp_indent[prj][cpar] + 1, rnd))
-				grp_indent[prj][rnd] = grp_indent[prj][cpar] + 1
-				grp_row[prj][rnd] = vind
-			else:
-				#tplevels = len([kk for kk in grp_indent[prj].values() if kk == 0])
-				#qind = __index
-				sols.append((99, 0, rnd))
-				grp_indent[prj][rnd] = 0
-				grp_row[prj][rnd] = 99
-			__index += 1
+                sols.append((vind, grp_indent[prj][cpar] + 1, rnd))
+                grp_indent[prj][rnd] = grp_indent[prj][cpar] + 1
+                grp_row[prj][rnd] = vind
+            else:
+                sols.append((99, 0, rnd))
+                grp_indent[prj][rnd] = 0
+                grp_row[prj][rnd] = 99
+            __index += 1
 
-	return sols
+    return sols
 
 
 def postprocesstree(data: list):
-	pdata = []
-	ci = 0
-	for key, grp in groupby(data, lambda x: x['project']):
-		grp_row[key] = {}
-		grp_indent[key] = {}
-		group = [i for i in grp]
-		pdata.append(
-			summedrows("<a href='" + frappe.utils.get_url_to_form("Construction Project", key) + "'>" + key + "</a>",
-					   ci, group))
-		ci = 1
-		for row in group:
-			if (row.get("activity_group") != None):
-				grp_tree = group_nester(key, row["activity_group"], len(pdata))
-				for i, (at, ind, gname) in enumerate(grp_tree):
-					pdata.insert(at, summedrows(
-						"<a href='" + frappe.utils.get_url_to_form("Activity Item Group",
-																   gname) + "'>" + gname + "</a>",
-						ind + ci, [], {"is_a_group": True}))
+    pdata = []
+    ci = 0
+    for key, grp in groupby(data, lambda x: x['project']):
+        grp_row[key] = {}
+        grp_indent[key] = {}
+        group = [i for i in grp]
+        pdata.append(
+            summedrows("<a href='" + frappe.utils.get_url_to_form("Construction Project", key) + "'>" + key + "</a>",
+                       ci, group))
+        ci = 1
+        for row in group:
+            if (row.get("activity_group") != None):
+                grp_tree = group_nester(key, row["activity_group"], len(pdata))
+                for i, (at, ind, gname) in enumerate(grp_tree):
+                    pdata.insert(at, summedrows(
+                        "<a href='" + frappe.utils.get_url_to_form("Activity Item Group",
+                                                                   gname) + "'>" + gname + "</a>",
+                        ind + ci, [], {"is_a_group": True}))
 
-		frappe.errprint(_(json.dumps(grp_row[key])))
+        frappe.errprint(_(json.dumps(grp_row[key])))
 
-		for row in group:
-			try:
-				row['indent'] = (ci + grp_indent[key][row["activity_group"]] + 1) if (
-						row.get("activity_group") != None) else ci
-			except KeyError as ke:
-				raise Exception(json.dumps(grp_indent))
-			row['has_value'] = True
-			pdata.insert(grp_row[key][row["activity_group"]] + 1, row) if (
-					row.get("activity_group") != None) else pdata.append(
-				row)
+        for row in group:
+            try:
+                row['indent'] = (ci + grp_indent[key][row["activity_group"]] + 1) if (
+                        row.get("activity_group") != None) else ci
+            except KeyError as ke:
+                raise Exception(json.dumps(grp_indent))
+            row['has_value'] = True
+            pdata.insert(grp_row[key][row["activity_group"]] + 1, row) if (
+                    row.get("activity_group") != None) else pdata.append(
+                row)
 
-		ci = 0
+        ci = 0
 
-	return pdata
+    return pdata
 
 
 def act_plan_item_to_link(data, col: list, i):
-	virtualdata = []
+    virtualdata = []
 
-	for b in range(len(data)):
-		[plan, desc] = data[b][i].split("&&||")
-		data[b][i] = "<a href='" + frappe.utils.get_url_to_form("Activity Planning", plan) + "'>" + desc + "</a>"
-		virtualdict = {}
-		for k in range(len(data[b])):
-			virtualdict[col[k]['fieldname']] = data[b][k]
-		virtualdata.append(virtualdict)
+    for b in range(len(data)):
+        [plan, desc] = data[b][i].split("&&||")
+        data[b][i] = "<a href='" + frappe.utils.get_url_to_form("Activity Planning", plan) + "'>" + desc + "</a>"
+        virtualdict = {}
+        for k in range(len(data[b])):
+            virtualdict[col[k]['fieldname']] = data[b][k]
+        virtualdata.append(virtualdict)
 
-	return postprocesstree(virtualdata)
+    return postprocesstree(virtualdata)
 
 
 def execute(filters=None):
-	sql_dependency = """
+    sql_dependency = """
 WITH data_repo as (
-	SELECT 
-	`tabActivity Planning`.`project` as `project`,
-	`tabActivity Planning`.`name`                                     as plan,
-	`tabActivity Item`.`activity`                                     as act_item,
-	`tabActivity Planning`.`start_date`                               as `pla_st`,
-	`tabActivity Planning`.`end_date`                                 as `pla_en`,
-	((DATEDIFF(`tabActivity Planning`.`end_date`,`tabActivity Planning`.`start_date`))-(SELECT count(*) FROM `tabHoliday`
-	WHERE 
-	`tabHoliday`.`parent` = (SELECT `holiday` FROM `tabConstruction Project` WHERE `tabConstruction Project`.`name`=`tabActivity Planning`.`project`)
-	AND holiday_date BETWEEN 
-	`tabActivity Planning`.`start_date` AND `tabActivity Planning`.`end_date`)) as `pla_dur`,
-	`tabActivity Planning`.`activity_group` as `activity_group`,
-		   (SELECT `tabDaily Entry`.`date`
-			FROM `tabActivity Entry`
-					 INNER JOIN `tabDaily Entry` ON `tabDaily Entry`.`name` = `tabActivity Entry`.`parent`
-			WHERE `tabActivity Entry`.`activity` = plan
-			ORDER BY `tabDaily Entry`.`date` ASC
-			LIMIT 1)                                                         as `act_st`,
-		   (SELECT `tabDaily Entry`.`date`
-			FROM `tabActivity Entry`
-					 INNER JOIN `tabDaily Entry` ON `tabDaily Entry`.`name` = `tabActivity Entry`.`parent`
-			WHERE `tabActivity Entry`.`activity` = plan
-			ORDER BY `tabDaily Entry`.`date` desc
-			LIMIT 1)                                                         as `act_en`,
-		   (SELECT COUNT(DISTINCT `tabDaily Entry`.`date`)
-			FROM `tabActivity Entry`
-					 INNER JOIN `tabDaily Entry` ON `tabDaily Entry`.`name` = `tabActivity Entry`.`parent`
-			WHERE `tabActivity Entry`.`activity` = plan)                     as `act_dur`,
-		   `tabActivity Item`.`unit`                                         as `act_unit`                            
-	FROM `tabActivity Planning`
-	INNER JOIN `tabActivity Item` ON `tabActivity Item`.`name` = `tabActivity Planning`.`activity`
-	
+    SELECT 
+    `tabActivity Planning`.`project` as `project`,
+    `tabActivity Planning`.`name`                                     as plan,
+    `tabActivity Item`.`activity`                                     as act_item,
+    `tabActivity Planning`.`start_date`                               as `pla_st`,
+    `tabActivity Planning`.`end_date`                                 as `pla_en`,
+    ((DATEDIFF(`tabActivity Planning`.`end_date`,`tabActivity Planning`.`start_date`))-(SELECT count(*) FROM `tabHoliday`
+    WHERE 
+    `tabHoliday`.`parent` = (SELECT `holiday` FROM `tabConstruction Project` WHERE `tabConstruction Project`.`name`=`tabActivity Planning`.`project`)
+    AND holiday_date BETWEEN 
+    `tabActivity Planning`.`start_date` AND `tabActivity Planning`.`end_date`)) as `pla_dur`,
+    `tabActivity Planning`.`activity_group` as `activity_group`,
+           (SELECT `tabDaily Entry`.`date`
+            FROM `tabActivity Entry`
+                     INNER JOIN `tabDaily Entry` ON `tabDaily Entry`.`name` = `tabActivity Entry`.`parent`
+            WHERE `tabActivity Entry`.`activity` = plan
+            ORDER BY `tabDaily Entry`.`date` ASC
+            LIMIT 1)                                                         as `act_st`,
+           (SELECT `tabDaily Entry`.`date`
+            FROM `tabActivity Entry`
+                     INNER JOIN `tabDaily Entry` ON `tabDaily Entry`.`name` = `tabActivity Entry`.`parent`
+            WHERE `tabActivity Entry`.`activity` = plan
+            ORDER BY `tabDaily Entry`.`date` desc
+            LIMIT 1)                                                         as `act_en`,
+           (SELECT COUNT(DISTINCT `tabDaily Entry`.`date`)
+            FROM `tabActivity Entry`
+                     INNER JOIN `tabDaily Entry` ON `tabDaily Entry`.`name` = `tabActivity Entry`.`parent`
+            WHERE `tabActivity Entry`.`activity` = plan)                     as `act_dur`,
+           `tabActivity Item`.`unit`                                         as `act_unit`                            
+    FROM `tabActivity Planning`
+    INNER JOIN `tabActivity Item` ON `tabActivity Item`.`name` = `tabActivity Planning`.`activity`
+    
 )
 """
 
-	data = []
-	data = frappe.db.sql(sql_dependency + """
+    data = []
+    data = frappe.db.sql(sql_dependency + """
  SELECT 
-	   CONCAT(plan,"&&||",`act_item`) as "Link::100",
-	   `act_unit`,
-	   `pla_st`,
-	   `pla_en`,
-	   `pla_dur`,
-	   `act_st`,
-	   `act_en`,
-	   `act_dur`,
-	   `pla_dur`-`act_dur`,
-	   (IF(((DATEDIFF(current_date, act_en) / pla_dur) * 100) < 5, '<b style="color:green">Healthy</b>',
-										 IF(((DATEDIFF(current_date, act_en) / pla_dur) * 100) BETWEEN 5 AND (3), '<b style="color:orange">At risk</b>',
-											'<b style="color:red">Halted</b>'
-	   ))),
-	   CONCAT(ROUND((`act_dur`/`pla_dur`)*100,2),%(per_char)s),
-	  `activity_group`,
-	  `project`
+       CONCAT(plan,"&&||",`act_item`) as "Link::100",
+       `act_unit`,
+       `pla_st`,
+       `pla_en`,
+       `pla_dur`,
+       `act_st`,
+       `act_en`,
+       `act_dur`,
+       `pla_dur`-`act_dur`,
+       (IF(((DATEDIFF(current_date, act_en) / pla_dur) * 100) < 5, '<b style="color:green">Healthy</b>',
+                                         IF(((DATEDIFF(current_date, act_en) / pla_dur) * 100) BETWEEN 5 AND (3), '<b style="color:orange">At risk</b>',
+                                            '<b style="color:red">Halted</b>'
+       ))),
+       CONCAT(ROUND((`act_dur`/`pla_dur`)*100,2),%(per_char)s),
+      `activity_group`,
+      `project`
 
 FROM data_repo
 
-			""", {"per_char": "%"}, as_list=1)
+            """, {"per_char": "%"}, as_list=1)
 
-	col = get_columns()  # ["Date", "Planning", "Activity", "Unit", "Rate", "Planned Amount", "Planned Qty",
-	data = act_plan_item_to_link(data, col, 0)
+    col = get_columns()  # ["Date", "Planning", "Activity", "Unit", "Rate", "Planned Amount", "Planned Qty",
+    data = act_plan_item_to_link(data, col, 0)
 
-	# "Executed Qty", "Daily Load Avg", "Remaining Qty", "Income", "Expense"]
-	data = add_total_row(col, data)
-	return col, data
+    # "Executed Qty", "Daily Load Avg", "Remaining Qty", "Income", "Expense"]
+    data = add_total_row(col, data)
+    return col, data
 
 
 # else:
@@ -292,104 +290,104 @@ FROM data_repo
 
 
 def get_columns():
-	columns = [
-		{
-			"fieldname": "planning",
-			"fieldtype": "HTML",
-			"label": _("Planning"),
-			"width": 300
-		},
-		{
-			"fieldname": "unit",
-			"fieldtype": "Data",
-			"label": _("Unit"),
-			"width": 150
-		},
-		{
-			"fieldname": "pla_st",
-			"fieldtype": "Date",
-			"label": _("Planned Start Date"),
-			"width": 200
-		},
-		{
-			"fieldname": "pla_en",
-			"fieldtype": "Date",
-			"label": _("Planned End Date"),
-			"width": 200
-		},
-		{
-			"fieldname": "pla_dur",
-			"fieldtype": "Float",
-			"label": _("Planned Duration (Days)"),
-			"width": 250
-		},
-		{
-			"fieldname": "act_st",
-			"fieldtype": "Date",
-			"label": _("Actual Start Date"),
-			"width": 200
-		},
-		{
-			"fieldname": "act_en",
-			"fieldtype": "Date",
-			"label": _("Actual End Date"),
-			"width": 200
-		},
-		{
-			"fieldname": "act_dur",
-			"fieldtype": "Float",
-			"label": _("Actual Duration (Days)"),
-			"width": 250
-		},
-		{
-			"fieldname": "rem_dur",
-			"fieldtype": "Float",
-			"label": _("Remaining Duration (Days)"),
-			"width": 250
-		},
-		{
-			"fieldname": "health_check",
-			"fieldtype": "HTML",
-			"label": _("Status "),
-			"width": 150
-		},
-		{
-			"fieldname": "overall_per",
-			"fieldtype": "Data",
-			"label": _("Overall % "),
-			"width": 150
-		},
-		{
-			"fieldname": "activity_group",
-			"fieldtype": "Link",
-			"label": _("Parent"),
-			"options": "Activity Item Group",
-			"hidden": 1,
-			"print_hide": 1
-		},
-		{
-			"fieldname": "project",
-			"fieldtype": "Link",
-			"label": _("Parent"),
-			"options": "Construction Project",
-			"hidden": 1,
-			"print_hide": 1
-		}
-	]
-	return columns
+    columns = [
+        {
+            "fieldname": "planning",
+            "fieldtype": "HTML",
+            "label": _("Planning"),
+            "width": 300
+        },
+        {
+            "fieldname": "unit",
+            "fieldtype": "Data",
+            "label": _("Unit"),
+            "width": 150
+        },
+        {
+            "fieldname": "pla_st",
+            "fieldtype": "Date",
+            "label": _("Planned Start Date"),
+            "width": 200
+        },
+        {
+            "fieldname": "pla_en",
+            "fieldtype": "Date",
+            "label": _("Planned End Date"),
+            "width": 200
+        },
+        {
+            "fieldname": "pla_dur",
+            "fieldtype": "Float",
+            "label": _("Planned Duration (Days)"),
+            "width": 250
+        },
+        {
+            "fieldname": "act_st",
+            "fieldtype": "Date",
+            "label": _("Actual Start Date"),
+            "width": 200
+        },
+        {
+            "fieldname": "act_en",
+            "fieldtype": "Date",
+            "label": _("Actual End Date"),
+            "width": 200
+        },
+        {
+            "fieldname": "act_dur",
+            "fieldtype": "Float",
+            "label": _("Actual Duration (Days)"),
+            "width": 250
+        },
+        {
+            "fieldname": "rem_dur",
+            "fieldtype": "Float",
+            "label": _("Remaining Duration (Days)"),
+            "width": 250
+        },
+        {
+            "fieldname": "health_check",
+            "fieldtype": "HTML",
+            "label": _("Status "),
+            "width": 150
+        },
+        {
+            "fieldname": "overall_per",
+            "fieldtype": "Data",
+            "label": _("Overall % "),
+            "width": 150
+        },
+        {
+            "fieldname": "activity_group",
+            "fieldtype": "Link",
+            "label": _("Parent"),
+            "options": "Activity Item Group",
+            "hidden": 1,
+            "print_hide": 1
+        },
+        {
+            "fieldname": "project",
+            "fieldtype": "Link",
+            "label": _("Parent"),
+            "options": "Construction Project",
+            "hidden": 1,
+            "print_hide": 1
+        }
+    ]
+    return columns
 
 
 def add_total_row(columns, result):
-	total_row = [""] * len(columns)
-	for row in result:
-		if (row.get('is_group') or False):
-			continue
-		for i, col in enumerate(columns):
-			if isinstance(row[col['fieldname']], int) or isinstance(row[col['fieldname']], float):
-				total_row[i] = round(flt(total_row[i]) + flt(row[col['fieldname']]), 2)
+    total_row = [""] * len(columns)
+    for row in result:
+        if (row.get('is_group') or False):
+            continue
+        for i, col in enumerate(columns):
+            if isinstance(row[col['fieldname']], int) or isinstance(row[col['fieldname']], float):
+                total_row[i] = round(flt(total_row[i]) + flt(row[col['fieldname']]), 2)
 
-	total_row[0] = "<b>Total</b>"
-	if len(result) > 0:
-		result.append([""] * len(columns))
-		result.append(total_row)
-	return result
+    total_row[0] = "<b>Total</b>"
+    if len(result) > 0:
+        result.append([""] * len(columns))
+        result.append(total_row)
+    return result
