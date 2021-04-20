@@ -13,17 +13,18 @@ frappe.listview_settings['Activity Planning'] = {
 		}
 
 		return html;
-	},
-	onload: function(listview) {
-		listview.page.add_menu_item(__("Import"), function() {
-			frappe.confirm("Are you sure you know what you're doing?", function (){
-				frappe.msgprint("Congratulations you're a developer now")
-			}, function () {
-
-			})
-		});
 	}
 
 };
 
+frappe.listview_settings['doctype_name'] = {
+	refresh: function (frm) {
+		frm.add_custom_button("Do", function(){
+			frappe.confirm("Are you sure you know what you're doing?", function (){
+				frappe.msgprint("Congradulations you're a developer now")
+			}, function () {
 
+			})
+		}, "Okay");
+	}
+}
