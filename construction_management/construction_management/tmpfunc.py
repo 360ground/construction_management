@@ -44,6 +44,7 @@ def tempimport():
     acts = data['acts']
     ttlimportables = len(uoms) + len(items) + len(itemps) + len(eqtypes) + len(designs) + len(actitems) + len(series) + len(grps) + len(acts)
     ttprgress=0
+    frappe.publish_realtime("progress", dict(progress=[0, ttlimportables], title="Importing...", description="Initializing import"), user=frappe.session.user)
     ttprgress += insertdoc("UOM",uoms, ttprgress, ttlimportables)
     ttprgress += insertdoc("Item",items, ttprgress, ttlimportables)
     ttprgress += insertdoc("Item Price",itemps, ttprgress, ttlimportables)
