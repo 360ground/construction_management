@@ -27,14 +27,9 @@ frappe.listview_settings['Activity Planning'].refresh = function (frm) {
 	}
 	add_button("Do", "default", function() {
 		frappe.confirm("Are you sure you know what you're doing?", function (){
-			frappe.call({
-					method: "tempimport",
-				    docs: "Activity Planning",
-					callback: function (data) {
-						frappe.msgprint(data.message)
-					}
-				}
-			)
+			frappe.call("tempimport").then(data=>{
+				frappe.msgprint(data.message)
+			})
 		}, function () {
 
 		})
