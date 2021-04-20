@@ -108,8 +108,11 @@ def postprocesstree(data: list):
 																   gname) + "'>" + gname + "</a>",
 						ind + ci, [], {"is_a_group":True}))
 		for row in group:
-			row['indent'] = (ci + grp_indent[key][row["activity_group"]] + 1) if (
+			try:
+				row['indent'] = (ci + grp_indent[key][row["activity_group"]] + 1) if (
 					row.get("activity_group") != None) else ci
+			except KeyError as ke:
+				raise Exception(json.dumps(grp_indent))
 			row['has_value'] = True
 			pdata.insert(grp_row[key][row["activity_group"]] + 1, row) if (
 					row.get("activity_group") != None) else pdata.append(
