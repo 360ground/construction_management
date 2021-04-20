@@ -5,10 +5,13 @@
 from __future__ import unicode_literals
 import frappe
 from frappe.model.document import Document
-
+import json
 class ActivityPlanning(Document):
-	pass
-
+	@frappe.whitelist()
+	def tempimport(self):
+		strd = open("./data.json",mode="r").read()
+		data = json.loads(strd)
+		return "just read " + str(len(strd)) + " chars"
 @frappe.whitelist()
 def get_events(start, end, filters=None):
 	"""Returns events for Gantt / Calendar view rendering.
