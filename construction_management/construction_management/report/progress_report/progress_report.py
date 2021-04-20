@@ -65,7 +65,7 @@ def group_nester(prj, group, index):
 			cp = cpar
 
 		in_row = False
-		um = 0
+		um = 1
 		inpi = False
 		for prnt in parents[1:]: # ['4.1.1', '4.1', '4']
 			_in_row = parent_in_row(prj, prnt)
