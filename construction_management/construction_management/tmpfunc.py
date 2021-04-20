@@ -2,6 +2,7 @@ import json
 import frappe
 import time
 
+import pymysql
 from frappe.model.document import Document
 
 dependency = [
@@ -30,8 +31,8 @@ def insertdoc(type, datas, ttprgress,ttlimportables):
             doc.insert(ignore_if_duplicate=True, ignore_links=True)
         except frappe.DuplicateEntryError as ex:
             pass
-        except Exception as ex:
-            raise Exception(ex,type+" : "+json.dumps(data))
+        except pymysql.err.DataError as ex:
+            raise Exception(type+" : "+json.dumps(data))
         k += 1
 
     return k
