@@ -71,13 +71,7 @@ frappe.ui.form.on("Activity Planning", {
   refresh: function (frm) {
     table_fetch_activities(frm);
     setFilter(frm);
-    frm.add_custom_button("Do smtg", function(){
-      frappe.confirm("Are you sure you know what you're doing?", function (){
-        frappe.msgprint("Congratulations you're a developer now")
-      }, function () {
 
-      })
-    }, "Okay");
 
   },
   activity: function (frm) {
