@@ -23,13 +23,13 @@ def insertdoc(type, datas, ttprgress,ttlimportables):
     for data in datas:
         if (ttprgress+k) % 3 == 0:
             frappe.publish_realtime("progress", dict(progress=[ttprgress+k, ttlimportables], title="Importing...", description="Creating "+type+" (" + str(k) + " of " + str(len(datas))+" )"), user=frappe.session.user)
-        doc = frappe.new_doc(type)
+        doc: Document = frappe.new_doc(type)
         if type == "Activity Item Group":
             data['group_name'] = data['group_name'][0:140]
         for i in data.keys():
             doc.set(i, data[i])
         try:
-            doc.insert(ignore_if_duplicate=True)
+            doc.insert(ignore_if_duplicate=True, ignore_links=True)
         except frappe.DuplicateEntryError as ex:
             pass
         k += 1
