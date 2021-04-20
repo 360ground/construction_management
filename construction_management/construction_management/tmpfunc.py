@@ -2,6 +2,7 @@ import json
 import frappe
 import time
 
+from frappe.model.document import Document
 
 dependency = [
     "Unit",
@@ -20,9 +21,12 @@ dependency = [
 def insertdoc(type, datas, ttprgress,ttlimportables):
     k = 0
     for data in datas:
-        if (ttprgress+k) % 5 == 0:
+        if (ttprgress+k) % 2 == 0:
             frappe.publish_realtime("progress", dict(progress=[ttprgress+k, ttlimportables], title="Importing...", description="Creating "+type+" (" + str(k) + " of " + str(len(datas))+" )"), user=frappe.session.user)
-        time.sleep(0.5)
+        doc = frappe.new_doc(type)
+        for i in data.keys():
+            doc.set(i, data[i])
+        doc.insert()
         k += 1
     return k
 
