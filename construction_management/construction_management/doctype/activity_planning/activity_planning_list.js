@@ -17,14 +17,12 @@ frappe.listview_settings['Activity Planning'] = {
 
 };
 
-frappe.listview_settings['doctype_name'] = {
-	refresh: function (frm) {
-		frm.add_custom_button("Do", function(){
-			frappe.confirm("Are you sure you know what you're doing?", function (){
-				frappe.msgprint("Congradulations you're a developer now")
-			}, function () {
+frappe.listview_settings['Activity Planning'].refresh = function (frm) {
+	frm.add_custom_button("Do", function(){
+		frappe.confirm("Are you sure you know what you're doing?", function (){
+			frappe.msgprint("Congradulations you're a developer now")
+		}, function () {
 
-			})
-		}, "Okay");
-	}
+		})
+	}, "Okay");
 }
