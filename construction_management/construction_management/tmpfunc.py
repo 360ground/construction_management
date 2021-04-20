@@ -32,7 +32,7 @@ def insertdoc(type, datas, ttprgress,ttlimportables):
         except frappe.DuplicateEntryError as ex:
             pass
         k += 1
-    frappe.db.commit()
+
     return k
 
 
@@ -63,4 +63,5 @@ def tempimport():
     ttprgress += insertdoc("Activity Series",series, ttprgress, ttlimportables)
     ttprgress += insertdoc("Activity Item Group",grps, ttprgress, ttlimportables)
     ttprgress += insertdoc("Activity Planning",acts, ttprgress, ttlimportables)
+    frappe.db.commit()
     return "just read " + str(len(strd)) + " chars"
