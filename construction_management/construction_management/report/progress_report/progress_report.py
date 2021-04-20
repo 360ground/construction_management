@@ -93,9 +93,9 @@ def group_nester(prj, group, index):
 			else:
 				#tplevels = len([kk for kk in grp_indent[prj].values() if kk == 0])
 				#qind = __index
-				sols.append((__index, 0, rnd))
+				sols.append((index, 0, rnd))
 				grp_indent[prj][rnd] = 0
-				grp_row[prj][rnd] = __index
+				grp_row[prj][rnd] = index
 			__index += 1
 
 	return sols
