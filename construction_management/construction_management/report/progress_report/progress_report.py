@@ -85,10 +85,8 @@ def group_nester(prj, group, index):
 			cpar = parents[dpind] if (dpind < len(parents)) else None
 			if cpar is not None:
 				grpks = grp_row[prj].keys()
-				vind = grp_row[prj][cpar]
-				for sibl in grpks:
-					if sibl.startswith(cpar + "."):
-						vind += 1
+				vind = grp_row[prj][cpar] + sum([1 for sibl in grpks if sibl.startswith(cpar + ".")])
+
 				sols.append((vind, grp_indent[prj][cpar] + 1, rnd))
 				grp_indent[prj][rnd] = grp_indent[prj][cpar] + 1
 				grp_row[prj][rnd] = vind
