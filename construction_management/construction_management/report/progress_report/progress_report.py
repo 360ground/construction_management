@@ -63,14 +63,11 @@ def group_nester(prj, group, index):
 			if cpar is None:
 				break
 			cp = cpar
-		# Only parent is needed from now on
-
-		parents = list(reversed(parents))  # grandparent -> parent -> child
 
 		in_row = False
 		um = 0
 		inpi = False
-		for prnt in parents:
+		for prnt in parents[1:]: # ['4.1.1', '4.1', '4']
 			_in_row = parent_in_row(prj, prnt)
 			if _in_row:
 				in_row = _in_row
@@ -116,6 +113,21 @@ def postprocesstree(data: list):
 						"<a href='" + frappe.utils.get_url_to_form("Activity Item Group",
 																   gname) + "'>" + gname + "</a>",
 						ind + ci, [], {"is_a_group":True}))
+
+		frappe.errprint(_(json.dumps(pdata)))
+		"""
+				for row in group:
+			try:
+				row['indent'] = (ci + grp_indent[key][row["activity_group"]] + 1) if (
+					row.get("activity_group") != None) else ci
+			except KeyError as ke:
+				raise Exception(json.dumps(grp_indent))
+			row['has_value'] = True
+			pdata.insert(grp_row[key][row["activity_group"]] + 1, row) if (
+					row.get("activity_group") != None) else pdata.append(
+				row)
+
+		"""
 
 		ci = 0
 
