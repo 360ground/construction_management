@@ -83,7 +83,7 @@ def group_nester(prj, group, index):
         for u99s, rnd in enumerate(rnodes):
             dpind = parents.index(rnd) + 1
             cpar = parents[dpind] if (dpind < len(parents)) else None
-            frappe.errprint(_(json.dumps((dpind, cpar, parents, rnd))))
+            #frappe.errprint(_(json.dumps((dpind, cpar, parents, rnd))))
             if cpar:
 
                 _grpks = [ i for i in grp_row[prj].keys() ]
@@ -123,7 +123,6 @@ def postprocesstree(data: list):
                         ind + ci, [], {"is_a_group": True}))
 
         frappe.errprint(_(json.dumps(grp_row[key])))
-
         for row in group:
             try:
                 row['indent'] = (ci + grp_indent[key][row["activity_group"]] + 1) if (
