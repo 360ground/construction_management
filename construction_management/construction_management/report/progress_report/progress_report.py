@@ -304,13 +304,13 @@ def get_columns():
             "fieldname": "planning",
             "fieldtype": "HTML",
             "label": _("Planning"),
-            "width": 350
+            "width": 400
         },
         {
             "fieldname": "unit",
             "fieldtype": "Data",
             "label": _("Unit"),
-            "width": 50
+            "width": 90
         },
         {
             "fieldname": "pla_amt",
