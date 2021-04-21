@@ -105,6 +105,7 @@ def group_nester(prj, group, index):
 def postprocesstree(data: list):
     pdata = []
     ci = 0
+    j = 1
     for key, grp in groupby(data, lambda x: x['project']):
         grp_row[key] = {}
         grp_indent[key] = {}
@@ -123,6 +124,7 @@ def postprocesstree(data: list):
                         ind + ci, [], {"is_a_group": True}))
 
         frappe.errprint(_(json.dumps(grp_row[key])))
+
         for row in group:
             try:
                 row['indent'] = (ci + grp_indent[key][row["activity_group"]] + 1) if (
@@ -131,9 +133,10 @@ def postprocesstree(data: list):
                 raise Exception(json.dumps(grp_indent))
             row['has_value'] = True
 
-            nnd = grp_row[key][row["activity_group"]] + 1 if (row.get("activity_group") is not None) else None
+            nnd = grp_row[key][row["activity_group"]] + j if (row.get("activity_group") is not None) else None
             frappe.errprint(_(json.dumps((row["activity_group"], nnd))))
             pdata.insert(nnd, row) if (nnd is not None) else pdata.append(row)
+            j += 1
 
         ci = 0
 
