@@ -83,11 +83,11 @@ def group_nester(prj, group, index):
         for u99s, rnd in enumerate(rnodes):
             dpind = parents.index(rnd) + 1
             cpar = parents[dpind] if (dpind < len(parents)) else None
-            #frappe.errprint(_(json.dumps((dpind, cpar, parents, rnd))))
+            # frappe.errprint(_(json.dumps((dpind, cpar, parents, rnd))))
             if cpar:
 
-                _grpks = [ i for i in grp_row[prj].keys() ]
-                grpks = _grpks[_grpks.index(cpar)+1:]
+                _grpks = [i for i in grp_row[prj].keys()]
+                grpks = _grpks[_grpks.index(cpar) + 1:]
                 vind = grp_row[prj][cpar] + len([_ for sibl in grpks if grp_indent[prj][sibl] > grp_indent[prj][cpar]])
 
                 sols.append((vind + 1, grp_indent[prj][cpar] + 1, rnd))
@@ -130,9 +130,10 @@ def postprocesstree(data: list):
             except KeyError as ke:
                 raise Exception(json.dumps(grp_indent))
             row['has_value'] = True
-            pdata.insert(grp_row[key][row["activity_group"]] + 1, row) if (
-                    row.get("activity_group") != None) else pdata.append(
-                row)
+
+            nnd = grp_row[key][row["activity_group"]] + 1 if (row.get("activity_group") is not None) else None
+            frappe.errprint(_(json.dumps((row["activity_group"], nnd))))
+            pdata.insert(nnd, row) if (nnd is not None) else pdata.append(row)
 
         ci = 0
 
