@@ -109,7 +109,7 @@ def postprocesstree(data: list):
     for key, grp in groupby(data, lambda x: x['project']):
         grp_row[key] = {}
         grp_indent[key] = {}
-        group = [i for i in grp]
+        group = sorted([i for i in grp], key=lambda item:((item['activity_group'] if("activity_group" in item) else "") or ""))
         pdata.append(
             summedrows("<a href='" + frappe.utils.get_url_to_form("Construction Project", key) + "'>" + key + "</a>",
                        ci, group))
