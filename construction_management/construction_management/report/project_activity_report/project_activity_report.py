@@ -63,26 +63,40 @@ def group_nester(prj, group, index):
             if cpar is None:
                 break
             cp = cpar
-        parents = list(reversed(parents))  # grandparent -> parent -> child
 
         in_row = False
-        for prnt in parents:
+        um = 0  # one because we are looping without including the first element
+
+        inpi = False
+        for prnt in parents:  # ['4.1.1', '4.1', '4'] so ['4.1', '4']
             _in_row = parent_in_row(prj, prnt)
             if _in_row:
                 in_row = _in_row
-        rnodes = parents[in_row:] if (in_row is not False) else parents
-        rindex = in_row if (in_row is not False) else index
+                inpi = um
+                break
+            um += 1
+        rnodes = list(reversed(parents[:inpi] if (inpi is not False) else parents))  # ['4.1.1'] or ['4','4.1','4.1.1']
+        rindex = in_row + 1 if (in_row is not False) else index
+        if ("5.1.2 Concrete Work" in parents):
+            frappe.errprint(_(json.dumps((in_row, inpi, rnodes, rindex, parents, index))))
         __index = rindex
-        for i, rnd in enumerate(rnodes):
-            cpar = rnodes[i - 1] if (i > 0) else None
-            if cpar is not None:
-                sols.append((__index, grp_indent[prj][cpar] + 1, rnd))
+        for u99s, rnd in enumerate(rnodes):
+            dpind = parents.index(rnd) + 1
+            cpar = parents[dpind] if (dpind < len(parents)) else None
+            # frappe.errprint(_(json.dumps((dpind, cpar, parents, rnd))))
+            if cpar:
+
+                _grpks = [i for i in grp_row[prj].keys()]
+                grpks = _grpks[_grpks.index(cpar) + 1:]
+                vind = grp_row[prj][cpar] + len([_ for sibl in grpks if grp_indent[prj][sibl] > grp_indent[prj][cpar]])
+
+                sols.append((vind + 1, grp_indent[prj][cpar] + 1, rnd))
                 grp_indent[prj][rnd] = grp_indent[prj][cpar] + 1
-                grp_row[prj][rnd] = __index
+                grp_row[prj][rnd] = vind + 1
             else:
-                sols.append((__index, 0, rnd))
+                sols.append((index, 0, rnd))
                 grp_indent[prj][rnd] = 0
-                grp_row[prj][rnd] = __index
+                grp_row[prj][rnd] = index
             __index += 1
 
     return sols
@@ -91,10 +105,11 @@ def group_nester(prj, group, index):
 def postprocesstree(data: list):
     pdata = []
     ci = 0
+    j = 1
     for key, grp in groupby(data, lambda x: x['project']):
         grp_row[key] = {}
         grp_indent[key] = {}
-        group = [i for i in grp]
+        group = sorted([i for i in grp], key=lambda item:((item['activity_group'] if("activity_group" in item) else "") or ""))
         pdata.append(
             summedrows("<a href='" + frappe.utils.get_url_to_form("Construction Project", key) + "'>" + key + "</a>",
                        ci, group))
@@ -106,19 +121,25 @@ def postprocesstree(data: list):
                     pdata.insert(at, summedrows(
                         "<a href='" + frappe.utils.get_url_to_form("Activity Item Group",
                                                                    gname) + "'>" + gname + "</a>",
-                        ind + ci, [], {"is_a_group":True}))
+                        ind + ci, [], {"is_a_group": True}))
+
+        frappe.errprint(_(json.dumps(grp_row[key])))
+
         for row in group:
-            row['indent'] = (ci + grp_indent[key][row["activity_group"]] + 1) if (
+            try:
+                row['indent'] = (ci + grp_indent[key][row["activity_group"]] + 1) if (
                         row.get("activity_group") != None) else ci
+            except KeyError as ke:
+                raise Exception(json.dumps(grp_indent))
             row['has_value'] = True
-            pdata.insert(grp_row[key][row["activity_group"]] + 1, row) if (
-                        row.get("activity_group") != None) else pdata.append(
-                row)
+
+            nnd = grp_row[key][row["activity_group"]] + j if (row.get("activity_group") is not None) else None
+            pdata.insert(nnd, row) if (nnd is not None) else pdata.append(row)
+            j += 1
 
         ci = 0
 
     return pdata
-
 
 def act_plan_item_to_link(data, col: list, i):
     virtualdata = []
