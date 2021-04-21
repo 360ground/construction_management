@@ -134,7 +134,6 @@ def postprocesstree(data: list):
             row['has_value'] = True
 
             nnd = grp_row[key][row["activity_group"]] + j if (row.get("activity_group") is not None) else None
-            frappe.errprint(_(json.dumps((row["activity_group"], nnd))))
             pdata.insert(nnd, row) if (nnd is not None) else pdata.append(row)
             j += 1
 
