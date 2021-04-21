@@ -131,7 +131,9 @@ def postprocesstree(data: list):
             except KeyError as ke:
                 raise Exception(json.dumps(grp_indent))
             row['has_value'] = True
-
+            pdata.insert(grp_row[key][row["activity_group"]] + 1, row) if (
+                    row.get("activity_group") != None) else pdata.append(
+                row)
 
         ci = 0
 
