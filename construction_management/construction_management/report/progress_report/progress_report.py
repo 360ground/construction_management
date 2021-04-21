@@ -304,61 +304,61 @@ def get_columns():
             "fieldname": "planning",
             "fieldtype": "HTML",
             "label": _("Planning"),
-            "width": 300
+            "width": 350
         },
         {
             "fieldname": "unit",
             "fieldtype": "Data",
             "label": _("Unit"),
-            "width": 150
+            "width": 50
         },
         {
             "fieldname": "pla_amt",
             "fieldtype": "Float",
             "label": _("Planned Amount"),
-            "width": 250
+            "width": 150
         },
         {
             "fieldname": "pla_qty",
             "fieldtype": "Float",
             "label": _("Planned Qty"),
-            "width": 250
+            "width": 150
         },
         {
             "fieldname": "pla_st",
             "fieldtype": "Date",
             "label": _("Planned Start Date"),
-            "width": 200
+            "width": 150
         },
         {
             "fieldname": "pla_en",
             "fieldtype": "Date",
             "label": _("Planned End Date"),
-            "width": 200
+            "width": 150
         },
         {
             "fieldname": "pla_dur",
             "fieldtype": "Float",
             "label": _("Planned Duration (Days)"),
-            "width": 250
+            "width": 175
         },
         {
             "fieldname": "act_st",
             "fieldtype": "Date",
             "label": _("Actual Start Date"),
-            "width": 200
+            "width": 150
         },
         {
             "fieldname": "act_en",
             "fieldtype": "Date",
             "label": _("Actual End Date"),
-            "width": 200
+            "width": 150
         },
         {
             "fieldname": "act_dur",
             "fieldtype": "Float",
             "label": _("Actual Duration (Days)"),
-            "width": 250
+            "width": 175
         },
 
         {
@@ -377,7 +377,7 @@ def get_columns():
             "fieldname": "overall_per",
             "fieldtype": "Data",
             "label": _("Overall % "),
-            "width": 150
+            "width": 100
         },
         {
             "fieldname": "activity_group",
