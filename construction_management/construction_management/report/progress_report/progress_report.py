@@ -90,9 +90,9 @@ def group_nester(prj, group, index):
                 grpks = _grpks[_grpks.index(cpar)+1:]
                 vind = grp_row[prj][cpar] + len([_ for sibl in grpks if grp_indent[prj][sibl] > grp_indent[prj][cpar]])
 
-                sols.append((vind + 1, grp_indent[prj][cpar] + 1, rnd))
+                sols.append((vind , grp_indent[prj][cpar] + 1, rnd))
                 grp_indent[prj][rnd] = grp_indent[prj][cpar] + 1
-                grp_row[prj][rnd] = vind + 1
+                grp_row[prj][rnd] = vind
             else:
                 sols.append((index, 0, rnd))
                 grp_indent[prj][rnd] = 0
