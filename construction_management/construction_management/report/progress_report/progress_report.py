@@ -304,7 +304,7 @@ def get_columns():
             "fieldname": "planning",
             "fieldtype": "HTML",
             "label": _("Planning"),
-            "width": 400
+            "width": 600
         },
         {
             "fieldname": "unit",
