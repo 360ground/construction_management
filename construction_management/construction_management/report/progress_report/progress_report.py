@@ -165,6 +165,8 @@ WITH data_repo as (
     `tabActivity Item`.`activity`                                     as act_item,
     `tabActivity Planning`.`start_date`                               as `pla_st`,
     `tabActivity Planning`.`end_date`                                 as `pla_en`,
+    `tabActivity Planning`.`contract_quantity`                        as `pla_qty`,
+    `tabActivity Planning`.`contract_amount`                          as `pla_amt`,
     ((DATEDIFF(`tabActivity Planning`.`end_date`,`tabActivity Planning`.`start_date`))-(SELECT count(*) FROM `tabHoliday`
     WHERE 
     `tabHoliday`.`parent` = (SELECT `holiday` FROM `tabConstruction Project` WHERE `tabConstruction Project`.`name`=`tabActivity Planning`.`project`)
@@ -199,6 +201,8 @@ WITH data_repo as (
  SELECT 
        CONCAT(plan,"&&||",`act_item`) as "Link::100",
        `act_unit`,
+       `pla_amt`,
+       `pla_qty`,
        `pla_st`,
        `pla_en`,
        `pla_dur`,
@@ -309,6 +313,18 @@ def get_columns():
             "width": 150
         },
         {
+            "fieldname": "pla_amt",
+            "fieldtype": "Float",
+            "label": _("Planned Amount"),
+            "width": 250
+        },
+        {
+            "fieldname": "pla_qty",
+            "fieldtype": "Float",
+            "label": _("Planned Qty"),
+            "width": 250
+        },
+        {
             "fieldname": "pla_st",
             "fieldtype": "Date",
             "label": _("Planned Start Date"),
@@ -344,6 +360,7 @@ def get_columns():
             "label": _("Actual Duration (Days)"),
             "width": 250
         },
+
         {
             "fieldname": "rem_dur",
             "fieldtype": "Float",
