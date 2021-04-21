@@ -140,7 +140,7 @@ def postprocesstree(data: list):
 	for (ind,data) in _pdata:
 		if ind > largestind:
 			largestind = ind
-	pdata = [{}]*largestind
+	pdata = [{}]*(largestind+1)
 	for (ind,data) in _pdata:
 		pdata[ind] = data
 	return pdata
