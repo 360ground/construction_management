@@ -29,7 +29,7 @@ def get_events(start, end, filters=None):
       end_date as `end_date`,
 		activity_description as `activity_description`,
 		 project as `project`,
-		round((sum(SELECT `amount` FROM `tabActivity Entry`)/`contract_quantity`)*100,2) as `progress`,
+		round((sum((SELECT `amount` FROM `tabActivity Entry`))/`contract_quantity`)*100,2) as `progress`,
 		`dependencies` as `dependencies`
 		  from `tabActivity Planning`
 		where ((ifnull(start_date, '0000-00-00')!= '0000-00-00') \
