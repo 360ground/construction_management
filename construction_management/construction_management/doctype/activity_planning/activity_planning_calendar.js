@@ -5,7 +5,8 @@ frappe.views.calendar["Activity Planning"] = {
 		"id": "name",
 		"title": "activity_description",
 		"allDay": "allDay",
-		"progress": "progress"
+		"progress": "progress",
+		"dependencies": "dependencies"
 	},
 	gantt: true,
 	filters: [

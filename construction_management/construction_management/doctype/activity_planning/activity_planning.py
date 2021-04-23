@@ -24,8 +24,14 @@ def get_events(start, end, filters=None):
     from frappe.desk.calendar import get_event_conditions
     conditions = get_event_conditions("Activity Planning", filters)
 
-    data = frappe.db.sql("""select name, start_date, end_date,
-		activity_description, project from `tabActivity Planning`
+    data = frappe.db.sql("""select name as `name`,
+     start_date as `start_date`,
+      end_date as `end_date`,
+		activity_description as `activity_description`,
+		 project as `project`,
+		round((sum(SELECT `amount` FROM `tabActivity Entry`)/`contract_quantity`)*100,2) as `progress`,
+		`dependencies` as `dependencies`
+		  from `tabActivity Planning`
 		where ((ifnull(start_date, '0000-00-00')!= '0000-00-00') \
 				and (start_date <= %(end)s) \
 			or ((ifnull(end_date, '0000-00-00')!= '0000-00-00') \
