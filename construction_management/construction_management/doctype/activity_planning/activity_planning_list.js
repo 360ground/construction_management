@@ -1,6 +1,6 @@
 frappe.listview_settings['Activity Planning'] = {
 	add_fields: ["project", "start_date",
-		"end_date", "activity", "activity_description"],
+		"end_date", "activity", "activity_description", "dependencies", "progress"],
 	gantt_custom_popup_html: function(ganttobj, activity_planning) {
 		console.log("hello")
 		var html = `<h5>${ganttobj.name}</h5>`;
