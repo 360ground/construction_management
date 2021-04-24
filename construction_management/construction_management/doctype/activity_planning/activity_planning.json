@@ -1,6 +1,6 @@
 {
  "actions": [],
- "autoname": "format:{DD}-{MM}-{YY}-ACTP-{project}.{##}",
+ "autoname": "format:{start_date}-ACTP-{project}.{activity}",
  "creation": "2017-12-14 19:08:30.788982",
  "doctype": "DocType",
  "editable_grid": 1,
@@ -10,14 +10,16 @@
   "activity",
   "activity_description",
   "activity_group",
+  "dependencies",
   "activity_supervisor",
   "supervisor_name",
-  "activity_progress",
   "break_date",
   "start_date",
   "end_date",
   "working_days",
   "daily_work_hour",
+  "activity_progress",
+  "color",
   "amount_section",
   "unit",
   "unit_rate",
@@ -25,6 +27,7 @@
   "amount_column",
   "contract_quantity",
   "contract_amount",
+  "overhead",
   "section_break_26",
   "actual_price",
   "variance",
@@ -75,7 +78,7 @@
   },
   {
    "fieldname": "activity_description",
-   "fieldtype": "Data",
+   "fieldtype": "Small Text",
    "in_list_view": 1,
    "label": "Activity Description",
    "reqd": 1
@@ -265,11 +268,32 @@
    "fieldtype": "Link",
    "label": "Parent Group",
    "options": "Activity Item Group"
+  },
+  {
+   "default": "30",
+   "fetch_if_empty": 1,
+   "fieldname": "overhead",
+   "fieldtype": "Percent",
+   "label": "Overhead %",
+   "reqd": 1
+  },
+  {
+   "fieldname": "dependencies",
+   "fieldtype": "Link",
+   "label": "Depends on",
+   "options": "Activity Planning"
+  },
+  {
+   "default": "#4463F0",
+   "fieldname": "color",
+   "fieldtype": "Color",
+   "label": "Color",
+   "reqd": 1
   }
  ],
  "is_submittable": 1,
  "links": [],
- "modified": "2021-04-17 08:26:56.494318",
+ "modified": "2021-04-24 05:41:31.668271",
  "modified_by": "Administrator",
  "module": "Construction Management",
  "name": "Activity Planning",

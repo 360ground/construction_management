@@ -7,24 +7,30 @@
  "engine": "InnoDB",
  "field_order": [
   "project_name",
+  "client",
+  "column_break_9",
+  "contractor",
+  "sub_contractor",
+  "contractual_information_section",
+  "sign_date",
+  "commence_date",
+  "contract_duration",
+  "planning_information_section",
   "status",
   "project_type",
   "warehouse",
   "evaluation",
+  "holiday",
   "column_break_3",
   "expected_start_date",
   "expected_end_date",
-  "contract_duration",
   "actual_start_date",
   "actual_end_date",
-  "holiday",
   "section_break_7",
   "percent_completed",
   "column_break_4",
   "contract_amount",
   "mini_financials",
-  "client_details",
-  "client",
   "human_resource_request_section",
   "contact_person",
   "column_break_20",
@@ -102,15 +108,11 @@
    "reqd": 1
   },
   {
-   "fieldname": "client_details",
-   "fieldtype": "Section Break",
-   "label": "Client Details"
-  },
-  {
    "fieldname": "client",
    "fieldtype": "Link",
    "label": "Client",
-   "options": "Customer"
+   "options": "Customer",
+   "reqd": 1
   },
   {
    "fieldname": "actual_start_date",
@@ -196,11 +198,47 @@
    "label": "Holiday List",
    "options": "Holiday List",
    "reqd": 1
+  },
+  {
+   "fieldname": "contractor",
+   "fieldtype": "Link",
+   "label": "Contractor",
+   "options": "Supplier"
+  },
+  {
+   "fieldname": "sub_contractor",
+   "fieldtype": "Link",
+   "label": "Sub Contractor",
+   "options": "Supplier"
+  },
+  {
+   "fieldname": "planning_information_section",
+   "fieldtype": "Section Break",
+   "label": "Planning Information"
+  },
+  {
+   "fieldname": "column_break_9",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "contractual_information_section",
+   "fieldtype": "Section Break",
+   "label": "Contractual Information"
+  },
+  {
+   "fieldname": "sign_date",
+   "fieldtype": "Date",
+   "label": "Date of Contract Signature"
+  },
+  {
+   "fieldname": "commence_date",
+   "fieldtype": "Date",
+   "label": "Commencement Date"
   }
  ],
  "is_submittable": 1,
  "links": [],
- "modified": "2021-04-17 09:02:31.166574",
+ "modified": "2021-04-23 05:30:20.870245",
  "modified_by": "Administrator",
  "module": "Construction Management",
  "name": "Construction Project",

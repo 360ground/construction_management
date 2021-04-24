@@ -1,4 +1,5 @@
 {
+ "actions": [],
  "autoname": "field:group_name",
  "creation": "2018-01-25 11:55:58.520435",
  "doctype": "DocType",
@@ -37,6 +38,7 @@
    "fieldtype": "Data",
    "in_list_view": 1,
    "label": "Group Name",
+   "length": 200,
    "reqd": 1,
    "unique": 1
   },
@@ -59,7 +61,8 @@
    "options": "Activity Item Group"
   }
  ],
- "modified": "2021-04-15 01:32:43.226617",
+ "links": [],
+ "modified": "2021-04-20 12:18:37.085832",
  "modified_by": "Administrator",
  "module": "Construction Management",
  "name": "Activity Item Group",

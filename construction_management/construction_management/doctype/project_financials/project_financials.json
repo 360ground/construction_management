@@ -1,4 +1,5 @@
 {
+ "actions": [],
  "creation": "2021-04-03 18:55:20.212169",
  "doctype": "DocType",
  "engine": "InnoDB",
@@ -21,6 +22,7 @@
    "in_list_view": 1,
    "in_preview": 1,
    "in_standard_filter": 1,
+   "label": "Description",
    "read_only": 1,
    "search_index": 1
   },
@@ -90,7 +92,8 @@
   }
  ],
  "istable": 1,
- "modified": "2021-04-04 00:12:25.377412",
+ "links": [],
+ "modified": "2021-04-18 21:04:49.962916",
  "modified_by": "Administrator",
  "module": "Construction Management",
  "name": "Project Financials",
