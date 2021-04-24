@@ -57,6 +57,10 @@ def get_plan_list(doctype, txt, filters, limit_start, limit_page_length=20):
 
 
 def get_list_context(context):
-    context.title = "Activities"
-    context.introduction = 'Activity Plannings'
-    context.get_list = get_plan_list
+    return {
+        "show_sidebar": True,
+        "show_search": True,
+        'no_breadcrumbs': True,
+        "title": "Fees",
+        "get_list": get_plan_list
+    }
