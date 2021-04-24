@@ -57,6 +57,7 @@ def get_plan_list(doctype, txt, filters, limit_start, limit_page_length=20):
 
 
 def get_list_context(context):
+    raise Exception("Why aren't you working?")
     return {
         "show_sidebar": True,
         "show_search": True,
