@@ -13,6 +13,22 @@ const format = function (val) {
 };
 
 
+function time_details_calculator(frm){
+  frappe.call({
+    method: 'frappe.client.get_list',
+    args: {
+      doctype: "Project Time Extension",
+      fields: ["new_deadline"],
+      order_by: "new_deadline",
+      filter: {"project":frm.doc.name}
+    },
+    callback: function(data){
+      console.log("Hello there")
+    }
+  });
+}
+
+
 frappe.ui.form.on("Construction Project", {
   refresh: function (frm) {
     //fetch_activity_planning(frm);
@@ -66,6 +82,7 @@ frappe.ui.form.on("Construction Project", {
         }
       }
     });
+    time_details_calculator(frm)
   },
   validate: function(frm){
     if (new Date(frm.doc.actual_end_date).getTime() < new Date(frm.doc.actual_start_date).getTime()) {
