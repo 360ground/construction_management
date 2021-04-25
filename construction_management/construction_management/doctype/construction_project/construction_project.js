@@ -20,7 +20,8 @@ function time_details_calculator(frm){
       doctype: "Project Time Extension",
       fields: ["new_deadline"],
       order_by: "new_deadline",
-      filter: {"project":frm.doc.name}
+      filter: {"project":frm.doc.name},
+      sort: "DESC"
     },
     callback: function(data){
       console.log("Hello there")
