@@ -42,6 +42,21 @@ function time_details_calculator(frm){
         var exindays = Math.ceil(Math.abs(end.getTime() - start.getTime())/ (1000 * 3600 * 24));
         frm.set_value("granted_extension", exindays)
         frm.set_value("total_contract_period", exindays+cur_dur)
+
+        var contract_duration = exindays+cur_dur;
+        start = new Date().getTime();
+        var time_diff = Math.abs(end.getTime() - start);
+        var time_diff_days = Math.ceil(time_diff / (1000 * 60 * 60 * 24));
+        var prog = ((contract_duration - time_diff_days) * 100) / contract_duration;
+        var timediff = (contract_duration - time_diff_days)
+        if (!isNaN(prog)) {
+          frm.set_value("percent_completed", prog);
+          frm.set_value("complete_in_days", timediff)
+        }
+        else {
+          frm.set_value("percent_completed", 0);
+        }
+
       }
     }
   });
@@ -51,18 +66,7 @@ function time_details_calculator(frm){
 frappe.ui.form.on("Construction Project", {
   refresh: function (frm) {
     //fetch_activity_planning(frm);
-    var contract_duration = frm.doc.contract_duration;
-    var expected_end_date = frm.doc.expected_end_date;
-    var start = new Date().getTime();
-    var end = new Date(
-      expected_end_date//.replace(/(\d{4})-(\d{2})-(\d{2})/, "$2/$1/$3")
-    );
-    var time_diff = Math.abs(end.getTime() - start);
-    var time_diff_days = Math.ceil(time_diff / (1000 * 60 * 60 * 24));
-    var prog = ((contract_duration - time_diff_days) * 100) / contract_duration;
-    console.log(contract_duration, expected_end_date, start, end.getTime(), time_diff, time_diff_days, prog)
-    if (!isNaN(prog)) frm.set_value("percent_completed", prog);
-    else frm.set_value("percent_completed", 0);
+
     frappe.call({
       method:"mini_finance_query",
       doc:frm.doc, // place doc here
