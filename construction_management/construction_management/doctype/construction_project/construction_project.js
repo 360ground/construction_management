@@ -51,10 +51,14 @@ function time_details_calculator(frm){
         var timediff = (contract_duration - time_diff_days)
         if (!isNaN(prog)) {
           frm.set_value("percent_completed", prog);
+          frm.set_value("percent_remaining", 100-(prog || 0));
           frm.set_value("complete_in_days", timediff)
+          frm.set_value("remaining_in_days", contract_duration -timediff)
         }
         else {
           frm.set_value("percent_completed", 0);
+          frm.set_value("percent_remaining", 0);
+
         }
 
       }
