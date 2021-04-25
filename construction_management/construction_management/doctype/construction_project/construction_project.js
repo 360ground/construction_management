@@ -26,10 +26,22 @@ function time_details_calculator(frm){
     callback: function(data){
       if(data){
         data = data.message || []
+        var lastext = frm.doc.expected_end_date;
         if(data.length > 0){
-          const lastext = data[0].new_deadline
-          frm.set_value("revised_completion_date", lastext)
+          lastext = data[0].new_deadline
         }
+        frm.set_value("revised_completion_date", lastext)
+        const currenddate = frm.doc.expected_end_date;
+        const cur_dur = (frm.doc.contract_duration || 0)
+        var start = new Date(
+            currenddate.replace(/(\d{2})-(\d{2})-(\d{4})/, "$2/$1/$3")
+        );
+        var end = new Date(
+            lastext.replace(/(\d{2})-(\d{2})-(\d{4})/, "$2/$1/$3")
+        );
+        var exindays = Math.ceil(Math.abs(end.getTime() - start.getTime())/ (1000 * 3600 * 24));
+        frm.set_value("granted_extension", exindays)
+        frm.set_value("total_contract_period", exindays+cur_dur)
       }
     }
   });
