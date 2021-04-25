@@ -27,7 +27,7 @@ function time_details_calculator(frm){
       if(data){
         data = data.message || []
         if(data.length > 0){
-          lastext = data[0].new_deadline
+          const lastext = data[0].new_deadline
           frm.set_value("revised_completion_date", lastext)
         }
       }
