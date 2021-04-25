@@ -24,7 +24,13 @@ function time_details_calculator(frm){
       limit_page_length:1
     },
     callback: function(data){
-      console.log("Hello there")
+      if(data){
+        data = data.message || []
+        if(data.length > 0){
+          lastext = data[0].new_deadline
+          frm.set_value("revised_completion_date", lastext)
+        }
+      }
     }
   });
 }
