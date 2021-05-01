@@ -140,8 +140,9 @@ def single_project_process(key, grp):
         j += 1
 
     for (index, data) in enumerate(pdata):
-        gname = data["gname"]
-        pdata[index] = summedrows(data.get("planning"), data.get("indent"),
+        if data.get("is_a_group"):
+            gname = data["gname"]
+            pdata[index] = summedrows(data.get("planning"), data.get("indent"),
                                   [act for act in grp if (act["activity_group"] == gname)], {"is_a_group": True, "gname": gname})
 
     return pdata
