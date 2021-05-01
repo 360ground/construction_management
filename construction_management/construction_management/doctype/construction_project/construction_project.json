@@ -13,21 +13,27 @@
   "sub_contractor",
   "contractual_information_section",
   "sign_date",
-  "commence_date",
+  "expected_start_date",
   "contract_duration",
+  "expected_end_date",
+  "column_break_11",
+  "granted_extension",
+  "total_contract_period",
+  "revised_completion_date",
+  "column_break_10",
+  "percent_completed",
+  "complete_in_days",
+  "percent_remaining",
+  "remaining_in_days",
   "planning_information_section",
   "status",
   "project_type",
   "warehouse",
+  "column_break_3",
   "evaluation",
   "holiday",
-  "column_break_3",
-  "expected_start_date",
-  "expected_end_date",
-  "actual_start_date",
   "actual_end_date",
-  "section_break_7",
-  "percent_completed",
+  "actual_start_date",
   "column_break_4",
   "contract_amount",
   "mini_financials",
@@ -70,30 +76,26 @@
   {
    "fieldname": "expected_start_date",
    "fieldtype": "Date",
-   "label": "Expected Start Date",
+   "label": "Commencement Date",
    "reqd": 1
   },
   {
    "fieldname": "expected_end_date",
    "fieldtype": "Date",
-   "label": "Expected End Date",
+   "label": "Contract Completion Date",
    "reqd": 1
   },
   {
    "fieldname": "contract_duration",
-   "fieldtype": "Read Only",
-   "label": "Contract Duration (In Days)"
-  },
-  {
-   "fieldname": "section_break_7",
-   "fieldtype": "Section Break",
-   "label": "Project Summary"
+   "fieldtype": "Float",
+   "label": "Contract Duration (In Days)",
+   "read_only": 1
   },
   {
    "fieldname": "percent_completed",
    "fieldtype": "Percent",
    "in_list_view": 1,
-   "label": "% Completed (Time Elapsed)",
+   "label": "% Time Elapsed",
    "read_only": 1
   },
   {
@@ -110,7 +112,7 @@
   {
    "fieldname": "client",
    "fieldtype": "Link",
-   "label": "Client",
+   "label": "Employer",
    "options": "Customer",
    "reqd": 1
   },
@@ -231,14 +233,53 @@
    "label": "Date of Contract Signature"
   },
   {
-   "fieldname": "commence_date",
+   "fieldname": "column_break_10",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "granted_extension",
+   "fieldtype": "Float",
+   "label": "Time Extension Granted",
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_contract_period",
+   "fieldtype": "Float",
+   "label": "Total Contract Period",
+   "read_only": 1
+  },
+  {
+   "fieldname": "revised_completion_date",
    "fieldtype": "Date",
-   "label": "Commencement Date"
+   "label": "Revised Completion Date",
+   "read_only": 1
+  },
+  {
+   "fieldname": "complete_in_days",
+   "fieldtype": "Float",
+   "label": "Time Elapsed (in days)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "percent_remaining",
+   "fieldtype": "Percent",
+   "label": "% Remaining Duration",
+   "read_only": 1
+  },
+  {
+   "fieldname": "remaining_in_days",
+   "fieldtype": "Float",
+   "label": "Remaining Duration (in days)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_11",
+   "fieldtype": "Column Break"
   }
  ],
  "is_submittable": 1,
  "links": [],
- "modified": "2021-04-23 05:30:20.870245",
+ "modified": "2021-04-25 02:51:22.687688",
  "modified_by": "Administrator",
  "module": "Construction Management",
  "name": "Construction Project",
