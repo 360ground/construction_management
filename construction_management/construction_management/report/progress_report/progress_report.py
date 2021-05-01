@@ -102,11 +102,14 @@ def group_nester(prj, group, index):
     return sols
 
 
+
+
 def postprocesstree(data: list):
     pdata = []
     ci = 0
     j = 1
-    grped_val = groupby(data, lambda x: x['project'])
+    key = lambda x: x['project']
+    grped_val = groupby(sorted(data, key=key), key)
     raise Exception(len([k for k in grped_val]))
     for key, grp in grped_val:
         grp_row[key] = {}
