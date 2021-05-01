@@ -107,7 +107,7 @@ def postprocesstree(data: list):
     ci = 0
     j = 1
     grped_val = groupby(data, lambda x: x['project'])
-    raise Exception(grped_val)
+    raise Exception(len(grped_val))
     for key, grp in grped_val:
         grp_row[key] = {}
         grp_indent[key] = {}
