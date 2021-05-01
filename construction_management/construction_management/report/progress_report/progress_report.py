@@ -110,7 +110,6 @@ def single_project_process(key, grp):
     pdata = []
     ci = 1
     j = 1
-    groupsindexes = []
     group = sorted([i for i in grp],
                    key=lambda item: ((item['activity_group'] if ("activity_group" in item) else "") or ""))
     pdata.append(
@@ -121,11 +120,10 @@ def single_project_process(key, grp):
         if row.get("activity_group") is not None:
             grp_tree = group_nester(key, row["activity_group"], len(pdata))
             for i, (at, ind, gname) in enumerate(grp_tree):
-                groupsindexes.append((at, gname))
                 pdata.insert(at, summedrows(
                     "<a href='" + frappe.utils.get_url_to_form("Activity Item Group",
                                                                gname) + "'>" + gname + "</a>",
-                    ind + ci, [], {"is_a_group": True}))
+                    ind + ci, [], {"is_a_group": True, "gname": gname}))
 
     frappe.errprint(_(json.dumps(grp_row)))
 
@@ -141,10 +139,10 @@ def single_project_process(key, grp):
         pdata.insert(nnd, row) if (nnd is not None) else pdata.append(row)
         j += 1
 
-    for (index, gname) in groupsindexes:
-        data = pdata[index]
+    for (index, data) in enumerate(pdata):
+        gname = data["gname"]
         pdata[index] = summedrows(data.get("planning"), data.get("indent"),
-                                  [act for act in grp if (act["activity_group"] == gname)], {"is_a_group": True})
+                                  [act for act in grp if (act["activity_group"] == gname)], {"is_a_group": True, "gname": gname})
 
     return pdata
 
