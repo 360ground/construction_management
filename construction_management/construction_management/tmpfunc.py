@@ -44,26 +44,26 @@ def tempimport():
     strd = open("/home/frappe/frappe-bench/apps/construction_management/construction_management/construction_management/data.json",mode="r").read()
     data = json.loads(strd)
 
-    uoms = [{"uom_name":i} for i in data['units']]
-    items = data['items']
-    itemps = data['itemps']
-    eqtypes =data['eqtypes']
-    designs = [{"designation_name":i} for i in data['desgs']]
-    actitems = data['actitems']
-    series = [{"series":i} for i in data['series']]
-    grps =data['groups']
+    #uoms = [{"uom_name":i} for i in data['units']]
+    #items = data['items']
+    #itemps = data['itemps']
+    #eqtypes =data['eqtypes']
+    #designs = [{"designation_name":i} for i in data['desgs']]
+    #actitems = data['actitems']
+    #series = [{"series":i} for i in data['series']]
+    #grps =data['groups']
     acts = data['acts']
-    ttlimportables = len(uoms) + len(items) + len(itemps) + len(eqtypes) + len(designs) + len(actitems) + len(series) + len(grps) + len(acts)
+    ttlimportables =len(acts)  # len(uoms) + len(items) + len(itemps) + len(eqtypes) + len(designs) + len(actitems) + len(series) + len(grps) + len(acts)
     ttprgress=0
     frappe.publish_realtime("progress", dict(progress=[0, ttlimportables], title="Importing...", description="Initializing import"), user=frappe.session.user)
-    ttprgress += insertdoc("UOM",uoms, ttprgress, ttlimportables)
-    ttprgress += insertdoc("Item",items, ttprgress, ttlimportables)
-    ttprgress += insertdoc("Item Price",itemps, ttprgress, ttlimportables)
-    ttprgress += insertdoc("Equipment Type",eqtypes, ttprgress, ttlimportables)
-    ttprgress += insertdoc("Designation",designs, ttprgress, ttlimportables)
-    ttprgress += insertdoc("Activity Item",actitems, ttprgress, ttlimportables)
-    ttprgress += insertdoc("Activity Series",series, ttprgress, ttlimportables)
-    ttprgress += insertdoc("Activity Item Group",grps, ttprgress, ttlimportables)
+    #ttprgress += insertdoc("UOM",uoms, ttprgress, ttlimportables)
+    #ttprgress += insertdoc("Item",items, ttprgress, ttlimportables)
+    #ttprgress += insertdoc("Item Price",itemps, ttprgress, ttlimportables)
+    #ttprgress += insertdoc("Equipment Type",eqtypes, ttprgress, ttlimportables)
+    #ttprgress += insertdoc("Designation",designs, ttprgress, ttlimportables)
+    #ttprgress += insertdoc("Activity Item",actitems, ttprgress, ttlimportables)
+    #ttprgress += insertdoc("Activity Series",series, ttprgress, ttlimportables)
+    #ttprgress += insertdoc("Activity Item Group",grps, ttprgress, ttlimportables)
     ttprgress += insertdoc("Activity Planning",acts, ttprgress, ttlimportables)
     frappe.db.commit()
     return "just read " + str(len(strd)) + " chars"
