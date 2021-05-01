@@ -102,10 +102,15 @@ def group_nester(prj, group, index):
     return sols
 
 
+def is_nested_childof(item, grp):
+    pass
+
+
 def single_project_process(key, grp):
     pdata = []
     ci = 1
     j = 1
+    groupsindexes = []
     group = sorted([i for i in grp],
                    key=lambda item: ((item['activity_group'] if ("activity_group" in item) else "") or ""))
     pdata.append(
@@ -116,6 +121,7 @@ def single_project_process(key, grp):
         if row.get("activity_group") is not None:
             grp_tree = group_nester(key, row["activity_group"], len(pdata))
             for i, (at, ind, gname) in enumerate(grp_tree):
+                groupsindexes.append((at, gname))
                 pdata.insert(at, summedrows(
                     "<a href='" + frappe.utils.get_url_to_form("Activity Item Group",
                                                                gname) + "'>" + gname + "</a>",
@@ -134,6 +140,11 @@ def single_project_process(key, grp):
         nnd = grp_row[row["activity_group"]] + j if (row.get("activity_group") is not None) else None
         pdata.insert(nnd, row) if (nnd is not None) else pdata.append(row)
         j += 1
+
+    for (index, gname) in groupsindexes:
+        data = pdata[index]
+        pdata[index] = summedrows(data.get("planning"), data.get("indent"),
+                                  [act for act in grp if (act["activity_group"] == gname)], {"is_a_group": True})
 
     return pdata
 
