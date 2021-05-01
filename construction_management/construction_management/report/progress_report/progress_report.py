@@ -111,7 +111,7 @@ def single_project_process(key, grp):
     pdata.append(
         summedrows("<a href='" + frappe.utils.get_url_to_form("Construction Project", key) + "'>" + key + "</a>",
                    ci, group))
-    ci = 1
+
     for row in group:
         if row.get("activity_group") is not None:
             grp_tree = group_nester(key, row["activity_group"], len(pdata))
