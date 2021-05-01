@@ -109,9 +109,7 @@ def postprocesstree(data: list):
     ci = 0
     j = 1
     key = lambda x: x['project']
-    grped_val = groupby(sorted(data, key=key), key)
-    raise Exception(len([k for k in grped_val]))
-    for key, grp in grped_val:
+    for key, grp in groupby(sorted(data, key=key), key):
         grp_row[key] = {}
         grp_indent[key] = {}
         group = sorted([i for i in grp], key=lambda item:((item['activity_group'] if("activity_group" in item) else "") or ""))
