@@ -139,13 +139,22 @@ def single_project_process(key, grp):
         pdata.insert(nnd, row) if (nnd is not None) else pdata.append(row)
         j += 1
 
-    for (index, data) in enumerate(pdata):
+    return pdata
+
+
+"""
+
+    for (index, data) in enumerate(pdata): #Summing al the rows for the groups, didn't see that comming, heh.
         if data.get("is_a_group"):
             gname = data["gname"]
+            grp_children = []
+            for act in pdata[index: ]:
+                if()
+                
             pdata[index] = summedrows(data.get("planning"), data.get("indent"),
                                   [act for act in grp if (act["activity_group"] == gname)], {"is_a_group": True, "gname": gname})
 
-    return pdata
+"""
 
 
 def postprocesstree(data: list):
