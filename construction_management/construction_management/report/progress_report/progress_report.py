@@ -35,7 +35,7 @@ def fetch_group_parents(group):
 
 
 def parent_in_row(project, parent):
-    return grp_row[parent] if (parent in grp_row.keys()) else False
+    return grp_row[project][parent] if (parent in grp_row[project].keys()) else False
 
 
 def fetch_parent(group):
@@ -49,7 +49,7 @@ def fetch_parent(group):
 
 
 def need_fetch(project, group):
-    return group not in grp_row.keys()
+    return group not in grp_row[project].keys()
 
 
 def group_nester(prj, group, index):
@@ -86,17 +86,17 @@ def group_nester(prj, group, index):
             # frappe.errprint(_(json.dumps((dpind, cpar, parents, rnd))))
             if cpar:
 
-                _grpks = [i for i in grp_row.keys()]
+                _grpks = [i for i in grp_row[prj].keys()]
                 grpks = _grpks[_grpks.index(cpar) + 1:]
-                vind = grp_row[cpar] + len([_ for sibl in grpks if grp_indent[sibl] > grp_indent[cpar]])
+                vind = grp_row[prj][cpar] + len([_ for sibl in grpks if grp_indent[prj][sibl] > grp_indent[prj][cpar]])
 
-                sols.append((vind + 1, grp_indent[cpar] + 1, rnd))
-                grp_indent[rnd] = grp_indent[cpar] + 1
-                grp_row[rnd] = vind + 1
+                sols.append((vind + 1, grp_indent[prj][cpar] + 1, rnd))
+                grp_indent[prj][rnd] = grp_indent[prj][cpar] + 1
+                grp_row[prj][rnd] = vind + 1
             else:
                 sols.append((index, 0, rnd))
-                grp_indent[rnd] = 0
-                grp_row[rnd] = index
+                grp_indent[prj][rnd] = 0
+                grp_row[prj][rnd] = index
             __index += 1
 
     return sols
@@ -106,9 +106,11 @@ def postprocesstree(data: list):
     pdata = []
     ci = 0
     j = 1
-    for key, grp in groupby(data, lambda x: x['project']):
-        grp_row.clear()
-        grp_indent.clear()
+    grped_val = groupby(data, lambda x: x['project'])
+    raise Exception(grped_val)
+    for key, grp in grped_val:
+        grp_row[key] = {}
+        grp_indent[key] = {}
         group = sorted([i for i in grp], key=lambda item:((item['activity_group'] if("activity_group" in item) else "") or ""))
         pdata.append(
             summedrows("<a href='" + frappe.utils.get_url_to_form("Construction Project", key) + "'>" + key + "</a>",
@@ -123,17 +125,17 @@ def postprocesstree(data: list):
                                                                    gname) + "'>" + gname + "</a>",
                         ind + ci, [], {"is_a_group": True}))
 
-        frappe.errprint(_(json.dumps(grp_row)))
+        frappe.errprint(_(json.dumps(grp_row[key])))
 
         for row in group:
             try:
-                row['indent'] = (ci + grp_indent[row["activity_group"]] + 1) if (
+                row['indent'] = (ci + grp_indent[key][row["activity_group"]] + 1) if (
                         row.get("activity_group") != None) else ci
             except KeyError as ke:
                 raise Exception(json.dumps(grp_indent))
             row['has_value'] = True
 
-            nnd = grp_row[row["activity_group"]] + j if (row.get("activity_group") is not None) else None
+            nnd = grp_row[key][row["activity_group"]] + j if (row.get("activity_group") is not None) else None
             pdata.insert(nnd, row) if (nnd is not None) else pdata.append(row)
             j += 1
 
