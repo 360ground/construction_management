@@ -283,7 +283,7 @@ function table_fetch_project_history(frm) {
                 method: "frappe.client.get_list",
                 args: {
                     doctype: "Equipment Status Entry",
-                    fields: ["start_time", "end_time", "status, parent"],
+                    fields: ["start_time", "end_time", "status", "parent"],
                     filters: [
                         ["parent", "in", parents]
                     ],
