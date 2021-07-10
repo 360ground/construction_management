@@ -369,7 +369,7 @@ frappe.ui.form.on("Equipment Log", "plate", function (frm) {
     method: "frappe.client.get_list",
     args: {
       doctype: "Equipment Movement",
-      fields: "driver",
+      fields: ["driver"],
       filters: {
         plate_number: cur_frm.doc.plate,
       },

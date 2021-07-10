@@ -168,7 +168,7 @@ function table_fetch_movement(frm) {
         method: "frappe.client.get_list",
         args: {
             doctype: "Equipment Movement",
-            fields: "driver, project, date",
+            fields: ["driver", "project", "date"],
             filters: {
                 plate_number: cur_frm.doc.plate,
             },
@@ -235,7 +235,7 @@ function table_fetch_maintenanace(frm) {
         method: "frappe.client.get_list",
         args: {
             doctype: "Repair Request",
-            fields: "plate_number, maintenance_type, cost_total",
+            fields: ["plate_number", "maintenance_type", "cost_total"],
             filters: {
                 plate_number: cur_frm.doc.plate,
             },
@@ -265,7 +265,7 @@ function table_fetch_project_history(frm) {
         method: "frappe.client.get_list",
         args: {
             doctype: "Equipment Log",
-            fields: "name, project, report_date",
+            fields: ["name", "project", "report_date"],
             filters: [
                 ["plate", "=", cur_frm.doc.plate]
             ],
@@ -283,7 +283,7 @@ function table_fetch_project_history(frm) {
                 method: "frappe.client.get_list",
                 args: {
                     doctype: "Equipment Status Entry",
-                    fields: "start_time, end_time, status, parent",
+                    fields: ["start_time", "end_time", "status, parent"],
                     filters: [
                         ["parent", "in", parents]
                     ],
@@ -337,7 +337,7 @@ function table_fetch_project_history(frm) {
                                                 method: "frappe.client.get_list",
                                                 args: {
                                                     doctype: "Fuel Log Entry",
-                                                    fields: "qty",
+                                                    fields: ["qty"],
                                                     filters: [
                                                         ["parent", "=", data.message[0].name],
                                                         ["plate", "=", cur_frm.doc.name]

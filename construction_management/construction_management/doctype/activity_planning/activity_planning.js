@@ -371,7 +371,7 @@ function fetch_contract_value(frm) {
       method: "frappe.client.get_list",
       args: {
         doctype: "Construction Project",
-        fields: "contract_amount",
+        fields: ["contract_amount"],
         filters: {
           name: cur_frm.doc.project,
         },
